@@ -2,8 +2,9 @@
 # One-hour monitored Nemotron LoRA SFT on kd@192.168.1.65 (or run locally).
 # Uses HF native loss + AdamW8bit (see script header) until CCE + fp32 Adam is stable on 6 GPUs.
 #
-# Defaults target **all six GPUs**: DEVICE_MAP=balanced, ATTN=sdpa,
-# MAX_MEMORY_GIB=28,28,21,21,28,21, GRADIENT_CHECKPOINTING=hf (stable with multi-device + Mamba).
+# Defaults target **all six GPUs**: DEVICE_MAP=sequential, ATTN=sdpa,
+# MAX_MEMORY_GIB=11,11,11,11,11,11 (equal low caps force all 6 GPUs; activation headroom 13-21GB each),
+# GRADIENT_CHECKPOINTING=none (avoids Mamba+meta backward errors).
 # CPU_OFFLOAD_IN_MAX_MEMORY=0 by default — PEFT + CPU-sharded weights caused Mamba backward meta/cuda errors.
 #
 # Usage (on GPU server, repo root):
@@ -27,9 +28,9 @@ cd "$ROOT"
 : "${MAX_SEQ:=512}"
 : "${CUDA_VISIBLE_DEVICES:=0,1,2,3,4,5}"
 : "${WALL_SEC:=3600}"
-: "${DEVICE_MAP:=balanced}"
+: "${DEVICE_MAP:=sequential}"
 # 5090,5090,4090,4090,5090,4090 — headroom for bf16 + fp32 LoRA; keep weights on GPUs (see cpu offload below).
-: "${MAX_MEMORY_GIB:=28,28,21,21,28,21}"
+: "${MAX_MEMORY_GIB:=11,11,11,11,11,11}"
 # none: no activation checkpointing — often required for 6×GPU MoE + device_map + Mamba backward.
 : "${GRADIENT_CHECKPOINTING:=none}"
 : "${ATTN:=sdpa}"
