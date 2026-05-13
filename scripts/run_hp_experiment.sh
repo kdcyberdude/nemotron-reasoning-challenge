@@ -38,6 +38,9 @@ cd "$ROOT"
 : "${MAX_MEMORY_GIB:=11,11,11,11,11,11}"
 : "${CUDA_VISIBLE_DEVICES:=0,1,2,3,4,5}"
 : "${CPU_OFFLOAD_IN_MAX_MEMORY:=0}"
+# 1 = use HF labels loss (materializes full logits tensor; OOMs at MAX_SEQ>=8K with full vocab on 4090).
+# 0 = use Cut Cross-Entropy (avoids materializing [seq, vocab] logits; required for MAX_SEQ=16000).
+: "${SIMPLE_HF_LOSS:=1}"
 
 RUN_DIR="${ROOT}/runs/sft-hyperparam-search/${RUN_NAME}"
 mkdir -p "$RUN_DIR"
@@ -66,7 +69,8 @@ cat > "$RUN_DIR/config.json" <<JSON
   "device_map": "${DEVICE_MAP}",
   "max_memory_gib": "${MAX_MEMORY_GIB}",
   "cuda_visible_devices": "${CUDA_VISIBLE_DEVICES}",
-  "cpu_offload_in_max_memory": ${CPU_OFFLOAD_IN_MAX_MEMORY}
+  "cpu_offload_in_max_memory": ${CPU_OFFLOAD_IN_MAX_MEMORY},
+  "simple_hf_loss": ${SIMPLE_HF_LOSS}
 }
 JSON
 
@@ -93,6 +97,10 @@ CPU_OFFLOAD_FLAG=()
 if [[ "${CPU_OFFLOAD_IN_MAX_MEMORY}" == "1" ]]; then
   CPU_OFFLOAD_FLAG=(--cpu-offload-in-max-memory)
 fi
+SIMPLE_FLAG=()
+if [[ "${SIMPLE_HF_LOSS}" == "1" ]]; then
+  SIMPLE_FLAG=(--simple-hf-loss)
+fi
 
 set +e
 .venv/bin/python scripts/nemotron_sft_multigpu_balanced.py \
@@ -103,7 +111,7 @@ set +e
   --max-seq-len "$MAX_SEQ" \
   --max-wall-seconds "$WALL_SEC" \
   --cycle-training \
-  --simple-hf-loss \
+  "${SIMPLE_FLAG[@]}" \
   --gradient-checkpointing "${GRADIENT_CHECKPOINTING}" \
   --device-map "${DEVICE_MAP}" \
   --attn "${ATTN}" \
