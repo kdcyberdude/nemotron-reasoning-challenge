@@ -65,7 +65,7 @@ _DEFAULT_LR = 2e-4
 MOE_TIE_WEIGHTS = True
 SHUFFLE_DATASET = False
 
-TARGET_MODULES = [
+_DEFAULT_TARGET_MODULES = [
     "q_proj",
     "k_proj",
     "v_proj",
@@ -76,6 +76,14 @@ TARGET_MODULES = [
     "out_proj",
     "lm_head",
 ]
+# NEMOTRON_TARGET_MODULES env (comma-separated) overrides for emergency fallback
+# when lm_head LoRA can't fit (MAX_SEQ=16000 on a 24 GB card).
+_env_targets = os.environ.get("NEMOTRON_TARGET_MODULES", "").strip()
+TARGET_MODULES = (
+    [t.strip() for t in _env_targets.split(",") if t.strip()]
+    if _env_targets
+    else list(_DEFAULT_TARGET_MODULES)
+)
 
 
 @dataclass
@@ -513,7 +521,10 @@ def train(cfg: RuntimeCfg) -> None:
     for k in sorted(byd.keys(), key=lambda x: (x != "cpu", x)):
         print(f"  {k}: {byd[k] / 1e9:.3f} GB", flush=True)
 
-    _add_lm_head_lora(model, LoraConfig(r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout))
+    if "lm_head" in TARGET_MODULES:
+        _add_lm_head_lora(model, LoraConfig(r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout))
+    else:
+        print("lm_head not in TARGET_MODULES: skipping lm_head LoRA inject.", flush=True)
     if not cfg.simple_hf_loss:
         _patch_forward_cce(model)
     else:
