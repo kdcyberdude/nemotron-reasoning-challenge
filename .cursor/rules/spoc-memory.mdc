@@ -1,0 +1,26 @@
+---
+description: Load SPOC memory at session start, update at session end
+alwaysApply: true
+---
+
+# SPOC Memory
+
+This project uses the SPOC (Single Point of Contact) memory framework.
+
+## Session Start
+
+1. Read `.memory/coordinator_spoc.md`. If it doesn't exist, create it from `~/.cursor/skills/spoc-memory/templates/node_template.md` with project context.
+2. Use the **Delegate Index** and **Relevant Experts** in the coordinator to locate the right `.memory/` file for the current task. Only open delegates you need.
+
+## Session End / Before Handoff
+
+1. Update every `.memory/` node that was touched or rendered stale.
+2. Update **Current State**, **Hypothesis Graveyard**, **Decisions & Rationale** as needed.
+3. Append a timestamped one-liner to **Session Log** on each touched node.
+4. Run `~/.cursor/skills/spoc-memory/hooks/check_spoc_limit.sh`. If any file is at or over 75,000 words, follow `~/.cursor/skills/spoc-memory/skills/delegation.md`.
+
+## Rules
+
+- Trust the codebase over memory if they conflict; fix the memory afterward.
+- One canonical home per fact. Link, don't duplicate.
+- Never store tokens, keys, or PII in `.memory/`.

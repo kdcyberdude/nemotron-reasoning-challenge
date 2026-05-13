@@ -174,10 +174,13 @@ def _add_lm_head_lora(model, lora_cfg) -> None:
 
 def _patch_forward_cce(model: torch.nn.Module) -> None:
     from cut_cross_entropy import linear_cross_entropy
+    from peft.tuners.lora import Linear as LoraLinear
 
     _base = model
     while hasattr(_base, "model"):
         _base = _base.model
+
+    _has_lmhead_lora = isinstance(_base.lm_head, LoraLinear)
 
     def _patched_causal_forward(
         input_ids=None, attention_mask=None, labels=None, **kwargs
@@ -193,17 +196,25 @@ def _patch_forward_cce(model: torch.nn.Module) -> None:
         )
         hidden_states = backbone_out[0]
         lm_head = _base.lm_head
-        dev = lm_head.base_layer.weight.device
+        if _has_lmhead_lora:
+            base_w = lm_head.base_layer.weight
+            dev = base_w.device
+            lora_A = lm_head.lora_A["default"].weight
+            lora_B = lm_head.lora_B["default"].weight
+            scaling = lm_head.scaling["default"]
+            # CCE Triton kernel rejects mixed dtypes; collapse LoRA delta into bf16 weight.
+            delta = (scaling * (lora_B.to(base_w.dtype) @ lora_A.to(base_w.dtype)))
+            lm_weight = (base_w + delta).contiguous()
+        else:
+            lm_weight = lm_head.weight
+            dev = lm_weight.device
         if hidden_states.device != dev:
             hidden_states = hidden_states.to(dev)
-        base_w = lm_head.base_layer.weight
-        lora_A = lm_head.lora_A["default"].weight
-        lora_B = lm_head.lora_B["default"].weight
-        scaling = lm_head.scaling["default"]
-        lm_weight = base_w + scaling * lora_B @ lora_A
+        hidden_states = hidden_states.to(lm_weight.dtype).contiguous()
         if labels is not None:
             if labels.device != dev:
                 labels = labels.to(dev)
+            labels = labels.contiguous()
             per_token_ce = linear_cross_entropy(
                 hidden_states, lm_weight, labels, reduction="none"
             )
