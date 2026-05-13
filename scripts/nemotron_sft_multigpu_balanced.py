@@ -56,12 +56,12 @@ import torch
 # Kaggle notebook parity defaults (override via RuntimeCfg / CLI)
 _DEFAULT_BATCH_SIZE = 1
 _DEFAULT_MICRO_BATCH_SIZE = 1
-LORA_RANK = 32
-LORA_ALPHA = 32
-LORA_DROPOUT = 0.0
+_DEFAULT_LORA_RANK = 32
+_DEFAULT_LORA_ALPHA = 32
+_DEFAULT_LORA_DROPOUT = 0.0
 MAX_SEQ_LEN = 8192
 NUM_STEPS = 1000
-LEARNING_RATE = 2e-4
+_DEFAULT_LR = 2e-4
 MOE_TIE_WEIGHTS = True
 SHUFFLE_DATASET = False
 
@@ -101,6 +101,16 @@ class RuntimeCfg:
     batch_size: int = _DEFAULT_BATCH_SIZE
     micro_batch_size: int = _DEFAULT_MICRO_BATCH_SIZE
     allow_tf32: bool = True
+    lora_r: int = _DEFAULT_LORA_RANK
+    lora_alpha: int = _DEFAULT_LORA_ALPHA
+    lora_dropout: float = _DEFAULT_LORA_DROPOUT
+    learning_rate: float = _DEFAULT_LR
+    lr_scheduler: Literal["constant", "linear", "cosine", "auto"] = "auto"
+    warmup_steps: int = 0
+    weight_decay: float = 0.0
+    beta1: float = 0.9
+    beta2: float = 0.95
+    optimizer: Literal["adamw8bit", "adamw_fp32"] = "adamw8bit"
 
 
 def _load_examples(path: str, max_seq_len: int) -> list[dict[str, Any]]:
@@ -488,10 +498,10 @@ def train(cfg: RuntimeCfg) -> None:
         use_gc = "unsloth"
     model = FastLanguageModel.get_peft_model(
         model,
-        r=LORA_RANK,
+        r=cfg.lora_r,
         target_modules=TARGET_MODULES,
-        lora_alpha=LORA_ALPHA,
-        lora_dropout=LORA_DROPOUT,
+        lora_alpha=cfg.lora_alpha,
+        lora_dropout=cfg.lora_dropout,
         bias="none",
         use_gradient_checkpointing=use_gc,
         random_state=42,
@@ -503,7 +513,7 @@ def train(cfg: RuntimeCfg) -> None:
     for k in sorted(byd.keys(), key=lambda x: (x != "cpu", x)):
         print(f"  {k}: {byd[k] / 1e9:.3f} GB", flush=True)
 
-    _add_lm_head_lora(model, LoraConfig(r=LORA_RANK, lora_alpha=LORA_ALPHA, lora_dropout=LORA_DROPOUT))
+    _add_lm_head_lora(model, LoraConfig(r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout))
     if not cfg.simple_hf_loss:
         _patch_forward_cce(model)
     else:
@@ -616,30 +626,46 @@ def train(cfg: RuntimeCfg) -> None:
             )
 
         if opt is None:
-            try:
-                import bitsandbytes as bnb
+            params = [p for p in model.parameters() if p.requires_grad]
+            opt_kw = dict(
+                lr=cfg.learning_rate,
+                betas=(cfg.beta1, cfg.beta2),
+                eps=1e-8,
+                weight_decay=cfg.weight_decay,
+            )
+            if cfg.optimizer == "adamw_fp32":
+                opt = torch.optim.AdamW(params, **opt_kw)
+                print("Optimizer: torch.AdamW (fp32 states)", flush=True)
+            else:
+                try:
+                    import bitsandbytes as bnb
 
-                opt = bnb.optim.AdamW8bit(
-                    [p for p in model.parameters() if p.requires_grad],
-                    lr=LEARNING_RATE,
-                    betas=(0.9, 0.95),
-                    eps=1e-8,
-                    weight_decay=0.0,
-                )
-                print("Optimizer: bitsandbytes AdamW8bit", flush=True)
-            except Exception as e:
-                print(f"bitsandbytes AdamW8bit unavailable ({e}); using torch AdamW", flush=True)
-                opt = torch.optim.AdamW(
-                    [p for p in model.parameters() if p.requires_grad],
-                    lr=LEARNING_RATE,
-                    betas=(0.9, 0.95),
-                    eps=1e-8,
-                    weight_decay=0.0,
-                )
-        if cfg.num_steps >= 999999:
-            lr = LEARNING_RATE
+                    opt = bnb.optim.AdamW8bit(params, **opt_kw)
+                    print("Optimizer: bitsandbytes AdamW8bit", flush=True)
+                except Exception as e:
+                    print(f"bitsandbytes AdamW8bit unavailable ({e}); using torch AdamW", flush=True)
+                    opt = torch.optim.AdamW(params, **opt_kw)
+        # LR schedule (with optional linear warmup over cfg.warmup_steps)
+        # Total horizon for decay is cfg.num_steps when explicit, else max_steps_cfg.
+        sched = cfg.lr_scheduler
+        if sched == "auto":
+            sched = "constant" if cfg.num_steps >= 999999 else "linear"
+        horizon = cfg.num_steps if cfg.num_steps < 999999 else max_steps_cfg
+        horizon = max(horizon, 1)
+        warm = max(0, cfg.warmup_steps)
+        if step < warm:
+            lr = cfg.learning_rate * (step + 1) / max(warm, 1)
         else:
-            lr = LEARNING_RATE * (1 - step / max(max_steps_cfg, 1))
+            progress = (step - warm) / max(horizon - warm, 1)
+            progress = min(max(progress, 0.0), 1.0)
+            if sched == "constant":
+                lr = cfg.learning_rate
+            elif sched == "linear":
+                lr = cfg.learning_rate * (1.0 - progress)
+            elif sched == "cosine":
+                lr = cfg.learning_rate * 0.5 * (1.0 + math.cos(math.pi * progress))
+            else:
+                lr = cfg.learning_rate
         for g in opt.param_groups:
             g["lr"] = lr
         tie()
@@ -781,6 +807,26 @@ def main() -> None:
         default="unsloth",
         help="unsloth|hf|none. none disables checkpointing (often needed for 6×GPU MoE + device_map + Mamba backward).",
     )
+    ap.add_argument("--lora-r", type=int, default=_DEFAULT_LORA_RANK)
+    ap.add_argument("--lora-alpha", type=int, default=_DEFAULT_LORA_ALPHA)
+    ap.add_argument("--lora-dropout", type=float, default=_DEFAULT_LORA_DROPOUT)
+    ap.add_argument("--learning-rate", type=float, default=_DEFAULT_LR)
+    ap.add_argument(
+        "--lr-scheduler",
+        choices=("constant", "linear", "cosine", "auto"),
+        default="auto",
+        help="auto: constant if num_steps>=999999 else linear (legacy). Otherwise pick explicitly.",
+    )
+    ap.add_argument("--warmup-steps", type=int, default=0)
+    ap.add_argument("--weight-decay", type=float, default=0.0)
+    ap.add_argument("--beta1", type=float, default=0.9)
+    ap.add_argument("--beta2", type=float, default=0.95)
+    ap.add_argument(
+        "--optimizer",
+        choices=("adamw8bit", "adamw_fp32"),
+        default="adamw8bit",
+        help="adamw8bit (bitsandbytes) or adamw_fp32 (torch.AdamW).",
+    )
     args = ap.parse_args()
 
     mem_list = _parse_max_memory_gib_list(args.max_memory_gib_by_index or None)
@@ -812,6 +858,16 @@ def main() -> None:
             batch_size=args.batch_size,
             micro_batch_size=args.micro_batch_size,
             allow_tf32=not args.no_tf32,
+            lora_r=args.lora_r,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=args.lora_dropout,
+            learning_rate=args.learning_rate,
+            lr_scheduler=args.lr_scheduler,
+            warmup_steps=args.warmup_steps,
+            weight_decay=args.weight_decay,
+            beta1=args.beta1,
+            beta2=args.beta2,
+            optimizer=args.optimizer,
         )
     )
 
