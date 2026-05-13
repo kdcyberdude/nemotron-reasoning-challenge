@@ -1,0 +1,24 @@
+{
+  "id": "kdcyberdude/nemotron-full-train-adapter-inference",
+  "title": "nemotron-full-train-adapter-inference",
+  "code_file": "nemotron-full-train-adapter-inference.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "nvidia-nemotron-model-reasoning-challenge"
+  ],
+  "kernel_sources": [
+    "metric/nvidia-metric-utility-script"
+  ],
+  "model_sources": [
+    "metric/nemotron-3-nano-30b-a3b-bf16/transformers/default/1",
+    "kienngx/nemotron-nano-30b-trained/Triton/tinker-adapter/1"
+  ],
+  "machine_shape": "nvidiaRtxPro6000",
+  "id_no": 118949145
+}
