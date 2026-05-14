@@ -1,0 +1,31 @@
+loaded 164 cryptarithm_guess puzzles
+
+========================================================================
+Resolving operator '<'
+========================================================================
+single-op puzzles (examples use ONLY '<'): 0
+  (no single-op puzzles for '<' — see mixed-op mode below)
+
+mixed-op puzzles (LHS contains '<' somewhere): 17
+  candidate            hits / total   pct
+  lt_compare               0 /  17      0.0%   (0.6s)
+  shift_left_decimal       0 /  17      0.0%   (0.5s)
+  min                      0 /  17      0.0%   (0.5s)
+  max                      0 /  17      0.0%   (0.5s)
+  prepend                  0 /  17      0.0%   (0.5s)
+  digit_lt                 0 /  17      0.0%   (0.5s)
+
+========================================================================
+Resolving operator '>'
+========================================================================
+single-op puzzles (examples use ONLY '>'): 0
+  (no single-op puzzles for '>' — see mixed-op mode below)
+
+mixed-op puzzles (LHS contains '>' somewhere): 25
+  candidate            hits / total   pct
+  gt_compare               0 /  25      0.0%   (0.0s)
+  shift_right_decimal      0 /  25      0.0%   (0.0s)
+  min                      0 /  25      0.0%   (0.0s)
+  max                      0 /  25      0.0%   (0.0s)
+  append_reverse           0 /  25      0.0%   (0.0s)
+  digit_gt                 0 /  25      0.0%   (0.0s)
