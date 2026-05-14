@@ -1,0 +1,138 @@
+SUBSTITUTION CIPHER TRACE — ID: 00efa37c
+=========================================
+
+DEMOS:
+  vmelt lyvutu wyt lfmfcaom keccfc -> alice chases the colorful mirror
+  lvw afobd wyt xfmdtb dffc -> cat found the golden door
+  wyt uemitc wtvlytc tnjmfctu -> the silver teacher explores
+  jcebltuu lctvwtu wyt locefou sffp -> princess creates the curious book
+  pbexyw hvwlytu wyt xfmdtb joggmt -> knight watches the golden puzzle
+
+QUERY: wocwmt hvwlytu wyt kzuwtcefou xvcdtb
+
+---
+
+STEP 1 — Enumerate alphabet used in demos
+Cipher characters observed in demos + query:
+  a b c d e f g h i j k l m n o p s t u v w x y z
+
+---
+
+STEP 2 — Build sigma by character-level alignment, demo by demo
+
+Demo 1: 'vmelt lyvutu wyt lfmfcaom keccfc' -> 'alice chases the colorful mirror'
+  Word alignment:
+    vmelt    -> alice    : v->a, m->l, e->i, l->c, t->e
+    lyvutu   -> chases   : l->c, y->h, v->a, u->s, t->e, u->s
+    wyt      -> the      : w->t, y->h, t->e
+    lfmfcaom -> colorful : l->c, f->o, m->l, f->o, c->r, a->f, o->u, m->l
+    keccfc   -> mirror   : k->m, e->i, c->r, c->r, f->o, c->r
+
+Demo 2: 'lvw afobd wyt xfmdtb dffc' -> 'cat found the golden door'
+  Word alignment:
+    lvw    -> cat    : l->c, v->a, w->t
+    afobd  -> found  : a->f, f->o, o->u, b->n, d->d
+    wyt    -> the    : (confirmed)
+    xfmdtb -> golden : x->g, f->o, m->l, d->d, t->e, b->n
+    dffc   -> door   : d->d, f->o, f->o, c->r
+
+Demo 3: 'wyt uemitc wtvlytc tnjmfctu' -> 'the silver teacher explores'
+  Word alignment:
+    wyt      -> the      : (confirmed)
+    uemitc   -> silver   : u->s, e->i, m->l, i->v, t->e, c->r
+    wtvlytc  -> teacher  : w->t, t->e, v->a, l->c, y->h, t->e, c->r
+    tnjmfctu -> explores : t->e, n->x, j->p, m->l, f->o, c->r, t->e, u->s
+
+Demo 4: 'jcebltuu lctvwtu wyt locefou sffp' -> 'princess creates the curious book'
+  Word alignment:
+    jcebltuu -> princess : j->p, c->r, e->i, b->n, l->c, t->e, u->s, u->s
+    lctvwtu  -> creates  : l->c, c->r, t->e, v->a, w->t, t->e, u->s
+    wyt      -> the      : (confirmed)
+    locefou  -> curious  : l->c, o->u, c->r, e->i, f->o, o->u, u->s
+    sffp     -> book     : s->b, f->o, f->o, p->k
+
+Demo 5: 'pbexyw hvwlytu wyt xfmdtb joggmt' -> 'knight watches the golden puzzle'
+  Word alignment:
+    pbexyw  -> knight  : p->k, b->n, e->i, x->g, y->h, w->t
+    hvwlytu -> watches : h->w, v->a, w->t, l->c, y->h, t->e, u->s
+    wyt     -> the     : (confirmed)
+    xfmdtb  -> golden  : (confirmed)
+    joggmt  -> puzzle  : j->p, o->u, g->z, g->z, m->l, t->e
+
+---
+
+STEP 3 — Detect and resolve conflicts
+
+Mapping built from demos (cipher -> plain):
+  a -> f
+  b -> n
+  c -> r
+  d -> d
+  e -> i
+  f -> o
+  g -> z
+  h -> w
+  i -> v
+  j -> p
+  k -> m
+  l -> c
+  m -> l
+  n -> x
+  o -> u
+  p -> k
+  s -> b
+  t -> e
+  u -> s
+  v -> a
+  w -> t
+  x -> g
+  y -> h
+
+No conflicts detected among the 23 mapped characters.
+
+'z' appears only in query word 'kzuwtcefou'.
+  k->m, z->?, u->s, w->t, t->e, c->r, e->i, f->o, o->u, u->s
+  Applying known mappings: m?sterious
+  English word of length 10 starting with 'm': 'mysterious'
+  Therefore z -> y (consistent, no conflict with existing y->h in cipher since 'y' cipher was already mapped to 'h')
+
+Full sigma (cipher -> plain):
+  a->f, b->n, c->r, d->d, e->i, f->o, g->z, h->w, i->v, j->p,
+  k->m, l->c, m->l, n->x, o->u, p->k, s->b, t->e, u->s, v->a,
+  w->t, x->g, y->h, z->y
+
+---
+
+STEP 4 — Verify sigma across all demos
+
+Demo 1: vmelt lyvutu wyt lfmfcaom keccfc
+  -> alice chases the colorful mirror  [MATCH: True]
+
+Demo 2: lvw afobd wyt xfmdtb dffc
+  -> cat found the golden door  [MATCH: True]
+
+Demo 3: wyt uemitc wtvlytc tnjmfctu
+  -> the silver teacher explores  [MATCH: True]
+
+Demo 4: jcebltuu lctvwtu wyt locefou sffp
+  -> princess creates the curious book  [MATCH: True]
+
+Demo 5: pbexyw hvwlytu wyt xfmdtb joggmt
+  -> knight watches the golden puzzle  [MATCH: True]
+
+All 5 demos verified successfully.
+
+---
+
+STEP 5 — Apply sigma to query, character by character
+
+Query: w  o  c  w  m  t     h  v  w  l  y  t  u     w  y  t     k  z  u  w  t  c  e  f  o  u     x  v  c  d  t  b
+Plain: t  u  r  t  l  e     w  a  t  c  h  e  s     t  h  e     m  y  s  t  e  r  i  o  u  s     g  a  r  d  e  n
+
+Decrypted: turtle watches the mysterious garden
+
+---
+
+STEP 6 — Final answer
+
+\boxed{turtle watches the mysterious garden}

@@ -1,0 +1,121 @@
+SUBSTITUTION CIPHER PUZZLE TRACE
+ID: 018c6f61
+===================================
+
+DEMOS:
+  lzddf adda edm -> queen sees key
+  uqd iztshza udwiqdt sgwvsfda -> the curious teacher imagines
+  pstc dokbhtda xhtdau -> bird explores forest
+  udwiqdt dokbhtda fdwt nwbbdm -> teacher explores near valley
+
+QUERY: uqd rsad ctwvhf rwuiqda
+
+---
+
+STEP 1 — Enumerate alphabet used in the demos
+  Cipher chars: a b c d e f g h i k l m n o p q s t u v w x z
+  Plain chars:  a b c d e f g h i k l m n o p q r s t u v x y
+
+---
+
+STEP 2 — Build σ by character-level alignment, demo by demo
+
+Demo 1: lzddf adda edm -> queen sees key
+  Word: lzddf -> queen  (l->q, z->u, d->e, d->e, f->n)
+  Word: adda  -> sees   (a->s, d->e, d->e, a->s)
+  Word: edm   -> key    (e->k, d->e, m->y)
+  New mappings: l->q, z->u, d->e, f->n, a->s, e->k, m->y
+
+Demo 2: uqd iztshza udwiqdt sgwvsfda -> the curious teacher imagines
+  Word: uqd      -> the      (u->t, q->h, d->e)
+  Word: iztshza  -> curious  (i->c, z->u, t->r, s->i, h->o, z->u, a->s)
+  Word: udwiqdt  -> teacher  (u->t, d->e, w->a, i->c, q->h, d->e, t->r)
+  Word: sgwvsfda -> imagines (s->i, g->m, w->a, v->g, s->i, f->n, d->e, a->s)
+  New mappings: u->t, q->h, i->c, t->r, s->i, h->o, w->a, g->m, v->g
+
+Demo 3: pstc dokbhtda xhtdau -> bird explores forest
+  Word: pstc     -> bird     (p->b, s->i, t->r, c->d)
+  Word: dokbhtda -> explores (d->e, o->x, k->p, b->l, h->o, t->r, d->e, a->s)
+  Word: xhtdau   -> forest   (x->f, h->o, t->r, d->e, a->s, u->t)  [wait: "forest" = f,o,r,e,s,t]
+  New mappings: p->b, c->d, o->x, k->p, b->l, x->f
+
+Demo 4: udwiqdt dokbhtda fdwt nwbbdm -> teacher explores near valley
+  Word: udwiqdt  -> teacher  (all consistent)
+  Word: dokbhtda -> explores (all consistent)
+  Word: fdwt     -> near     (f->n, d->e, w->a, t->r)
+  Word: nwbbdm   -> valley   (n->v, w->a, b->l, b->l, d->e, m->y)
+  New mappings: n->v
+
+---
+
+STEP 3 — Detect and resolve conflicts
+
+No conflicts found in demos 1-4 (all consistent).
+
+Query word "rsad" and "rwuiqda" contain cipher letter 'r' not seen in demos.
+  rsad:    r,s,a,d -> ?,i,s,e -> ?ise
+  rwuiqda: r,w,u,i,q,d,a -> ?,a,t,c,h,e,s -> ?atches
+
+Plain letters already used: a,b,c,d,e,f,g,h,i,k,l,m,n,o,p,q,r,s,t,u,v,x,y
+Remaining plain letters available: j, w, z
+
+Testing r->w:
+  rsad    -> wise    (w,i,s,e)  -- valid English word
+  rwuiqda -> watches (w,a,t,c,h,e,s) -- valid English word
+Conclusion: r -> w (consistent, unambiguous)
+
+---
+
+STEP 4 — Verify σ across all demos
+
+Mapping table (cipher -> plain):
+  a->s  b->l  c->d  d->e  e->k  f->n  g->m
+  h->o  i->c  k->p  l->q  m->y  n->v  o->x
+  p->b  q->h  r->w  s->i  t->r  u->t  v->g
+  w->a  x->f  z->u
+
+Verification:
+  lzddf adda edm        -> queen sees key       [OK]
+  uqd iztshza udwiqdt sgwvsfda -> the curious teacher imagines [OK]
+  pstc dokbhtda xhtdau  -> bird explores forest  [OK]
+  udwiqdt dokbhtda fdwt nwbbdm -> teacher explores near valley [OK]
+
+All demos verified correctly.
+
+---
+
+STEP 5 — Apply σ⁻¹ to the query, character by character
+
+Query: uqd rsad ctwvhf rwuiqda
+
+  u -> t
+  q -> h
+  d -> e
+  (space)
+  r -> w
+  s -> i
+  a -> s
+  d -> e
+  (space)
+  c -> d
+  t -> r
+  w -> a
+  v -> g
+  h -> o
+  f -> n
+  (space)
+  r -> w
+  w -> a
+  u -> t
+  i -> c
+  q -> h
+  d -> e
+  a -> s
+
+Decoded: the wise dragon watches
+
+---
+
+STEP 6 — Final Answer
+
+\boxed{the wise dragon watches}

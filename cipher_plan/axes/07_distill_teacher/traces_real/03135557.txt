@@ -1,0 +1,187 @@
+SUBSTITUTION CIPHER — COMPLETE 6-STEP TRACE
+ID: 03135557
+Query: svncgb ogkkgem xzw ygkgvork uggj
+
+==============================================================
+STEP 1: ENUMERATE THE ALPHABET
+==============================================================
+Collect every unique cipher character appearing across all demos,
+then list the alphabet coverage.
+
+Demos provided:
+  D1: jlbc ogrbs uwagbs yniw  ->  king found beyond cave
+  D2: xzw uvlczx xwnyzwv enxyzwm  ->  the bright teacher watches
+  D3: jblczx enxyzwm xvwnmrvw  ->  knight watches treasure
+  D4: xzw nbylwbx qgrmw yznmwm  ->  the ancient mouse chases
+  D5: xrvxkw wpfkgvwm nugiw ynmxkw  ->  turtle explores above castle
+
+Cipher letters observed (sorted): a b c e f g i j k l m n o p q r s u v w x y z
+Missing from demos (not observed): d h t
+(These missing cipher chars do not appear in the query either, so no guesses needed.)
+
+==============================================================
+STEP 2: BUILD sigma BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+==============================================================
+Align each cipher word to its plain word, character-by-character.
+
+D1: jlbc -> king
+  j->k, l->i, b->n, c->g
+
+D1: ogrbs -> found
+  o->f, g->o, r->u, b->n, s->d
+
+D1: uwagbs -> beyond
+  u->b, w->e, a->y, g->o, b->n, s->d
+
+D1: yniw -> cave
+  y->c, n->a, i->v, w->e
+
+D2: xzw -> the
+  x->t, z->h, w->e
+
+D2: uvlczx -> bright
+  u->b, v->r, l->i, c->g, z->h, x->t
+
+D2: xwnyzwv -> teacher
+  x->t, w->e, n->a, y->c, z->h, w->e, v->r
+
+D2: enxyzwm -> watches
+  e->w, n->a, x->t, y->c, z->h, w->e, m->s
+
+D3: jblczx -> knight
+  j->k, b->n, l->i, c->g, z->h, x->t
+
+D3: enxyzwm -> watches
+  (same as D2, confirms: e->w, n->a, x->t, y->c, z->h, w->e, m->s)
+
+D3: xvwnmrvw -> treasure
+  x->t, v->r, w->e, n->a, m->s, r->u, v->r, w->e
+
+D4: xzw -> the
+  (confirms x->t, z->h, w->e)
+
+D4: nbylwbx -> ancient
+  n->a, b->n, y->c, l->i, w->e, b->n, x->t
+
+D4: qgrmw -> mouse
+  q->m, g->o, r->u, m->s, w->e
+
+D4: yznmwm -> chases
+  y->c, z->h, n->a, m->s, w->e, m->s
+
+D5: xrvxkw -> turtle
+  x->t, r->u, v->r, x->t, k->l, w->e
+
+D5: wpfkgvwm -> explores
+  w->e, p->x, f->p, k->l, g->o, v->r, w->e, m->s
+
+D5: nugiw -> above
+  n->a, u->b, g->o, i->v, w->e
+
+D5: ynmxkw -> castle
+  y->c, n->a, m->s, x->t, k->l, w->e
+
+Accumulated sigma (cipher -> plain):
+  a -> y
+  b -> n
+  c -> g
+  e -> w
+  f -> p
+  g -> o
+  i -> v
+  j -> k
+  k -> l
+  l -> i
+  m -> s
+  n -> a
+  o -> f
+  p -> x
+  q -> m
+  r -> u
+  s -> d
+  u -> b
+  v -> r
+  w -> e
+  x -> t
+  y -> c
+  z -> h
+
+==============================================================
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+==============================================================
+No conflicts were detected. Every cipher letter maps consistently
+to exactly one plain letter across all five demos. No re-alignment needed.
+
+==============================================================
+STEP 4: VERIFY sigma FORWARD ACROSS ALL DEMOS
+==============================================================
+Apply sigma to each cipher text and confirm it matches the known plain text.
+
+D1: jlbc ogrbs uwagbs yniw
+    k-i-n-g  f-o-u-n-d  b-e-y-o-n-d  c-a-v-e
+    -> "king found beyond cave"  [OK]
+
+D2: xzw uvlczx xwnyzwv enxyzwm
+    t-h-e  b-r-i-g-h-t  t-e-a-c-h-e-r  w-a-t-c-h-e-s
+    -> "the bright teacher watches"  [OK]
+
+D3: jblczx enxyzwm xvwnmrvw
+    k-n-i-g-h-t  w-a-t-c-h-e-s  t-r-e-a-s-u-r-e
+    -> "knight watches treasure"  [OK]
+
+D4: xzw nbylwbx qgrmw yznmwm
+    t-h-e  a-n-c-i-e-n-t  m-o-u-s-e  c-h-a-s-e-s
+    -> "the ancient mouse chases"  [OK]
+
+D5: xrvxkw wpfkgvwm nugiw ynmxkw
+    t-u-r-t-l-e  e-x-p-l-o-r-e-s  a-b-o-v-e  c-a-s-t-l-e
+    -> "turtle explores above castle"  [OK]
+
+All 5 demos verify correctly. sigma is consistent and complete.
+
+==============================================================
+STEP 5: APPLY sigma^-1 TO QUERY CHARACTER-BY-CHARACTER
+==============================================================
+Query: s v n c g b   o g k k g e m   x z w   y g k g v o r k   u g g j
+
+  s -> d
+  v -> r
+  n -> a
+  c -> g
+  g -> o
+  b -> n
+  [space]
+  o -> f
+  g -> o
+  k -> l
+  k -> l
+  g -> o
+  e -> w
+  m -> s
+  [space]
+  x -> t
+  z -> h
+  w -> e
+  [space]
+  y -> c
+  g -> o
+  k -> l
+  g -> o
+  v -> r
+  o -> f
+  r -> u
+  k -> l
+  [space]
+  u -> b
+  g -> o
+  g -> o
+  j -> k
+
+Assembled: d-r-a-g-o-n  f-o-l-l-o-w-s  t-h-e  c-o-l-o-r-f-u-l  b-o-o-k
+
+No unknown cipher characters were encountered in the query; no guessing required.
+
+==============================================================
+STEP 6: EMIT RESULT
+==============================================================
+\boxed{dragon follows the colorful book}

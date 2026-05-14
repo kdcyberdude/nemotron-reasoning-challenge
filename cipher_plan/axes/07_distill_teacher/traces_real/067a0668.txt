@@ -1,0 +1,268 @@
+SUBSTITUTION CIPHER — COMPLETE 6-STEP TRACE
+ID: 067a0668
+Query: ipzsd gappakm rdil simypd
+
+========================================================
+STEP 1: ENUMERATE ALPHABET
+========================================================
+Ciphertext letters observed across all demos:
+  a b d f g h i k l m n q r s t v w y z
+
+Plaintext letters observed across all demos:
+  a b c d e f g h i k m n o r s t u w
+
+========================================================
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+========================================================
+
+--- Demo 1 ---
+Cipher : livvzy  flikm   ilaqrf   asdir
+Plain  : rabbit  draws   around   ocean
+
+  livvzy -> rabbit
+    l -> r
+    i -> a
+    v -> b
+    v -> b  (consistent)
+    z -> i
+    y -> t
+
+  flikm -> draws
+    f -> d
+    l -> r  (consistent)
+    i -> a  (consistent)
+    k -> w
+    m -> s
+
+  ilaqrf -> around
+    i -> a  (consistent)
+    l -> r  (consistent)
+    a -> o
+    q -> u
+    r -> n
+    f -> d  (consistent)
+
+  asdir -> ocean
+    a -> o  (consistent)
+    s -> c
+    d -> e
+    i -> a  (consistent)
+    r -> n  (consistent)
+
+Partial σ after Demo 1:
+  a->o, d->e, f->d, i->a, k->w, l->r, m->s, q->u, r->n, s->c, v->b, y->t, z->i
+
+--- Demo 2 ---
+Cipher : ydistdl  fldinm   ytd   mylirhd   yldimqld
+Plain  : teacher  dreams   the   strange   treasure
+
+  ydistdl -> teacher
+    y -> t  (consistent)
+    d -> e  (consistent)
+    i -> a  (consistent)
+    s -> c  (consistent)
+    t -> h
+    d -> e  (consistent)
+    l -> r  (consistent)
+
+  fldinm -> dreams
+    f -> d  (consistent)
+    l -> r  (consistent)
+    d -> e  (consistent)
+    i -> a  (consistent)
+    n -> m
+    m -> s  (consistent)
+
+  ytd -> the
+    y -> t  (consistent)
+    t -> h  (consistent)
+    d -> e  (consistent)
+
+  mylirhd -> strange
+    m -> s  (consistent)
+    y -> t  (consistent)
+    l -> r  (consistent)
+    i -> a  (consistent)
+    r -> n  (consistent)
+    h -> g
+    d -> e  (consistent)
+
+  yldimqld -> treasure
+    y -> t  (consistent)
+    l -> r  (consistent)
+    d -> e  (consistent)
+    i -> a  (consistent)
+    m -> s  (consistent)
+    q -> u  (consistent)
+    l -> r  (consistent)
+    d -> e  (consistent)
+
+New mappings from Demo 2: t->h, n->m, h->g
+
+--- Demo 3 ---
+Cipher : ydistdl  stimdm   qrfdl   yakdl
+Plain  : teacher  chases   under   tower
+
+  ydistdl -> teacher  (all consistent, verified)
+
+  stimdm -> chases
+    s -> c  (consistent)
+    t -> h  (consistent)
+    i -> a  (consistent)
+    m -> s  (consistent)
+    d -> e  (consistent)
+    m -> s  (consistent)
+
+  qrfdl -> under
+    q -> u  (consistent)
+    r -> n  (consistent)
+    f -> d  (consistent)
+    d -> e  (consistent)
+    l -> r  (consistent)
+
+  yakdl -> tower
+    y -> t  (consistent)
+    a -> o  (consistent)
+    k -> w  (consistent)
+    d -> e  (consistent)
+    l -> r  (consistent)
+
+No new mappings from Demo 3; all consistent.
+
+--- Demo 4 ---
+Cipher : wzrh   sldiydm    qrfdl   galdmy
+Plain  : king   creates    under   forest
+
+  wzrh -> king
+    w -> k
+    z -> i  (consistent)
+    r -> n  (consistent)
+    h -> g  (consistent)
+
+  sldiydm -> creates
+    s -> c  (consistent)
+    l -> r  (consistent)
+    d -> e  (consistent)
+    i -> a  (consistent)
+    y -> t  (consistent)
+    d -> e  (consistent)
+    m -> s  (consistent)
+
+  qrfdl -> under  (all consistent, verified)
+
+  galdmy -> forest
+    g -> f
+    a -> o  (consistent)
+    l -> r  (consistent)
+    d -> e  (consistent)
+    m -> s  (consistent)
+    y -> t  (consistent)
+
+New mappings from Demo 4: w->k, g->f
+
+========================================================
+STEP 3: RESOLVE CONFLICTS / FINALIZE σ
+========================================================
+No conflicts detected across all demos. All alignments are consistent.
+
+Final substitution mapping σ (cipher -> plain):
+  a -> o
+  d -> e
+  f -> d
+  g -> f
+  h -> g
+  i -> a
+  k -> w
+  l -> r
+  m -> s
+  n -> m
+  q -> u
+  r -> n
+  s -> c
+  t -> h
+  v -> b
+  w -> k
+  y -> t
+  z -> i
+
+Letter 'p' not yet observed in demos — will resolve via context in Step 5.
+
+========================================================
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+========================================================
+
+Demo 1:
+  livvzy  -> l(r) i(a) v(b) v(b) z(i) y(t) = "rabbit" ✓
+  flikm   -> f(d) l(r) i(a) k(w) m(s) = "draws" ✓
+  ilaqrf  -> i(a) l(r) a(o) q(u) r(n) f(d) = "around" ✓
+  asdir   -> a(o) s(c) d(e) i(a) r(n) = "ocean" ✓
+
+Demo 2:
+  ydistdl  -> y(t) d(e) i(a) s(c) t(h) d(e) l(r) = "teacher" ✓
+  fldinm   -> f(d) l(r) d(e) i(a) n(m) m(s) = "dreams" ✓
+  ytd      -> y(t) t(h) d(e) = "the" ✓
+  mylirhd  -> m(s) y(t) l(r) i(a) r(n) h(g) d(e) = "strange" ✓
+  yldimqld -> y(t) l(r) d(e) i(a) m(s) q(u) l(r) d(e) = "treasure" ✓
+
+Demo 3:
+  ydistdl  -> "teacher" ✓
+  stimdm   -> s(c) t(h) i(a) m(s) d(e) m(s) = "chases" ✓
+  qrfdl    -> q(u) r(n) f(d) d(e) l(r) = "under" ✓
+  yakdl    -> y(t) a(o) k(w) d(e) l(r) = "tower" ✓
+
+Demo 4:
+  wzrh     -> w(k) z(i) r(n) h(g) = "king" ✓
+  sldiydm  -> s(c) l(r) d(e) i(a) y(t) d(e) m(s) = "creates" ✓
+  qrfdl    -> "under" ✓
+  galdmy   -> g(f) a(o) l(r) d(e) m(s) y(t) = "forest" ✓
+
+All demos verify perfectly. σ is confirmed correct.
+
+========================================================
+STEP 5: APPLY σ⁻¹ TO QUERY CHAR-BY-CHAR
+========================================================
+Query: ipzsd gappakm rdil simypd
+
+Word 1: i p z s d
+  i -> a
+  p -> ? (not in σ)
+       Context: 5-letter Wonderland word starting with "a" followed by known i,c,e
+       ipzsd: a _ i c e  — "alice" fits perfectly, so p -> l
+  z -> i
+  s -> c
+  d -> e
+  Result: "alice"
+
+Word 2: g a p p a k m
+  g -> f
+  a -> o
+  p -> l  (resolved above)
+  p -> l
+  a -> o
+  k -> w
+  m -> s
+  Result: "follows"
+
+Word 3: r d i l
+  r -> n
+  d -> e
+  i -> a
+  l -> r
+  Result: "near"
+
+Word 4: s i m y p d
+  s -> c
+  i -> a
+  m -> s
+  y -> t
+  p -> l
+  d -> e
+  Result: "castle"
+
+Decrypted query: "alice follows near castle"
+
+========================================================
+STEP 6: BOXED ANSWER
+========================================================
+
+\boxed{alice follows near castle}

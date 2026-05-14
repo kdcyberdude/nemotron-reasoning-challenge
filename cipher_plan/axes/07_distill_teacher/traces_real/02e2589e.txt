@@ -1,0 +1,239 @@
+CIPHER SOLUTION TRACE
+ID: 02e2589e
+Query: phjlzr miaaipc uhzziz
+================================================================================
+
+STEP 1: Enumerate Alphabet
+--------------------------
+Cipher chars (from all demos): a b c e f h i l m n o p q r s t w x y z
+Plain chars  (from all demos): a b c d e f g h i l n o p r s t u v w y
+
+Note: cipher letters j and u do not appear in demos — will handle in Step 5.
+
+================================================================================
+
+STEP 2: Build sigma by character alignment, demo-by-demo
+---------------------------------------------------------
+
+Demo 1: 'yslqxsz rhcqioszc etrsz qlcyas' -> 'teacher discovers under castle'
+
+  Word 'yslqxsz' (len=7) <-> 'teacher' (len=7):
+    y -> t
+    s -> e
+    l -> a
+    q -> c
+    x -> h
+    s -> e  (consistent)
+    z -> r
+
+  Word 'rhcqioszc' (len=9) <-> 'discovers' (len=9):
+    r -> d
+    h -> i
+    c -> s
+    q -> c  (consistent)
+    i -> o
+    o -> v
+    s -> e  (consistent)
+    z -> r  (consistent)
+    c -> s  (consistent)
+
+  Word 'etrsz' (len=5) <-> 'under' (len=5):
+    e -> u
+    t -> n
+    r -> d  (consistent)
+    s -> e  (consistent)
+    z -> r  (consistent)
+
+  Word 'qlcyas' (len=6) <-> 'castle' (len=6):
+    q -> c  (consistent)
+    l -> a  (consistent)
+    c -> s  (consistent)
+    y -> t  (consistent)
+    a -> l
+    s -> e  (consistent)
+
+Demo 2: 'yxs cyzltws rzlwit mietr' -> 'the strange dragon found'
+
+  Word 'yxs' (len=3) <-> 'the' (len=3):
+    y -> t  (consistent)
+    x -> h  (consistent)
+    s -> e  (consistent)
+
+  Word 'cyzltws' (len=7) <-> 'strange' (len=7):
+    c -> s  (consistent)
+    y -> t  (consistent)
+    z -> r  (consistent)
+    l -> a  (consistent)
+    t -> n  (consistent)
+    w -> g
+    s -> e  (consistent)
+
+  Word 'rzlwit' (len=6) <-> 'dragon' (len=6):
+    r -> d  (consistent)
+    z -> r  (consistent)
+    l -> a  (consistent)
+    w -> g  (consistent)
+    i -> o  (consistent)
+    t -> n  (consistent)
+
+  Word 'mietr' (len=5) <-> 'found' (len=5):
+    m -> f
+    i -> o  (consistent)
+    e -> u  (consistent)
+    t -> n  (consistent)
+    r -> d  (consistent)
+
+Demo 3: 'zlffhy plyqxsc tslz nlalqs' -> 'rabbit watches near palace'
+
+  Word 'zlffhy' (len=6) <-> 'rabbit' (len=6):
+    z -> r  (consistent)
+    l -> a  (consistent)
+    f -> b
+    f -> b  (consistent)
+    h -> i  (consistent)
+    y -> t  (consistent)
+
+  Word 'plyqxsc' (len=7) <-> 'watches' (len=7):
+    p -> w
+    l -> a  (consistent)
+    y -> t  (consistent)
+    q -> c  (consistent)
+    x -> h  (consistent)
+    s -> e  (consistent)
+    c -> s  (consistent)
+
+  Word 'tslz' (len=4) <-> 'near' (len=4):
+    t -> n  (consistent)
+    s -> e  (consistent)
+    l -> a  (consistent)
+    z -> r  (consistent)
+
+  Word 'nlalqs' (len=6) <-> 'palace' (len=6):
+    n -> p
+    l -> a  (consistent)
+    a -> l  (consistent)
+    l -> a  (consistent)
+    q -> c  (consistent)
+    s -> e  (consistent)
+
+Demo 4: 'qly qzslysc qzbcyla' -> 'cat creates crystal'
+
+  Word 'qly' (len=3) <-> 'cat' (len=3):
+    q -> c  (consistent)
+    l -> a  (consistent)
+    y -> t  (consistent)
+
+  Word 'qzslysc' (len=7) <-> 'creates' (len=7):
+    q -> c  (consistent)
+    z -> r  (consistent)
+    s -> e  (consistent)
+    l -> a  (consistent)
+    y -> t  (consistent)
+    s -> e  (consistent)
+    c -> s  (consistent)
+
+  Word 'qzbcyla' (len=7) <-> 'crystal' (len=7):
+    q -> c  (consistent)
+    z -> r  (consistent)
+    b -> y
+    c -> s  (consistent)
+    y -> t  (consistent)
+    l -> a  (consistent)
+    a -> l  (consistent)
+
+================================================================================
+
+STEP 3: Resolve Conflicts
+--------------------------
+No conflicts were found during alignment. Every mapping was consistent across
+all appearances. The complete sigma table (cipher -> plain):
+
+  a -> l
+  b -> y
+  c -> s
+  e -> u
+  f -> b
+  h -> i
+  i -> o
+  l -> a
+  m -> f
+  n -> p
+  o -> v
+  p -> w
+  q -> c
+  r -> d
+  s -> e
+  t -> n
+  w -> g
+  x -> h
+  y -> t
+  z -> r
+
+================================================================================
+
+STEP 4: Verify sigma forward across all demos
+----------------------------------------------
+
+Demo 1:
+  CT:       yslqxsz rhcqioszc etrsz qlcyas
+  Decoded:  teacher discovers under castle
+  Expected: teacher discovers under castle
+  PASS
+
+Demo 2:
+  CT:       yxs cyzltws rzlwit mietr
+  Decoded:  the strange dragon found
+  Expected: the strange dragon found
+  PASS
+
+Demo 3:
+  CT:       zlffhy plyqxsc tslz nlalqs
+  Decoded:  rabbit watches near palace
+  Expected: rabbit watches near palace
+  PASS
+
+Demo 4:
+  CT:       qly qzslysc qzbcyla
+  Decoded:  cat creates crystal
+  Expected: cat creates crystal
+  PASS
+
+All 4 demos verify correctly. Sigma is consistent.
+
+================================================================================
+
+STEP 5: Apply sigma^-1 to query character-by-character
+-------------------------------------------------------
+Query: p h j l z r   m i a a i p c   u h z z i z
+
+  p -> w
+  h -> i
+  j -> ? (not in demos) — context: "wi_ard" — GUESS: j -> z (wizard, common Wonderland word)
+  l -> a
+  z -> r
+  r -> d
+  [space]
+  m -> f
+  i -> o
+  a -> l
+  a -> l
+  i -> o
+  p -> w
+  c -> s
+  [space]
+  u -> ? (not in demos) — context: "_irror" — GUESS: u -> m (mirror, Alice Through the Looking Glass)
+  h -> i
+  z -> r
+  z -> r
+  i -> o
+  z -> r
+
+Assembled:
+  w i z a r d   f o l l o w s   m i r r o r
+= "wizard follows mirror"
+
+================================================================================
+
+STEP 6: Result
+--------------
+\boxed{wizard follows mirror}

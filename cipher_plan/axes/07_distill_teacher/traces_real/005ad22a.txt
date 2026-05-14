@@ -1,0 +1,181 @@
+SUBSTITUTION CIPHER PUZZLE — FULL TRACE
+ID: 005ad22a
+
+================================================================================
+STEP 1 — Enumerate alphabet used in demos
+================================================================================
+
+Ciphertext characters observed: a b d e f g h i j l m n o p q r s t u v w x y z
+Plaintext characters observed:  a c d e g h i j k l m n o p q r s t u v w x y z
+
+Note: 'b' appears only in the query, not in any demo.
+
+================================================================================
+STEP 2 — Build σ by character-level alignment, demo by demo
+================================================================================
+
+DEMO 1: hmxad apdhvdq vid ohexahm apwqvhm
+PLAIN:  alice creates   the magical   crystal
+
+Word-by-word alignment:
+  hmxad   -> alice:   h→a, m→l, x→i, a→c, d→e
+  apdhvdq -> creates: a→c, p→r, d→e, h→a, v→t, d→e, q→s
+  vid     -> the:     v→t, i→h, d→e
+  ohexahm -> magical: o→m, h→a, e→g, x→i, a→c, h→a, m→l
+  apwqvhm -> crystal: a→c, p→r, w→y, q→s, v→t, h→a, m→l
+
+Mappings from Demo 1: h→a, m→l, x→i, a→c, d→e, p→r, v→t, q→s, i→h, o→m, e→g, w→y
+
+DEMO 2: zxuhpl zhvaidq xyqxld txmmhed
+PLAIN:  wizard watches  inside  village
+
+Word-by-word alignment:
+  zxuhpl  -> wizard:  z→w, x→i, u→z, h→a, p→r, l→d
+  zhvaidq -> watches: z→w, h→a, v→t, a→c, i→h, d→e, q→s
+  xyqxld  -> inside:  x→i, y→n, q→s, x→i, l→d, d→e
+  txmmhed -> village: t→v, x→i, m→l, m→l, h→a, e→g, d→e
+
+New mappings from Demo 2: z→w, u→z, l→d, y→n, t→v
+
+DEMO 3: nfddy xohexydq xy ehpldy
+PLAIN:  queen imagines  in garden
+
+Word-by-word alignment:
+  nfddy    -> queen:   n→q, f→u, d→e, d→e, y→n
+  xohexydq -> imagines: x→i, o→m, h→a, e→g, x→i, y→n, d→e, q→s
+  xy       -> in:      x→i, y→n
+  ehpldy   -> garden:  e→g, h→a, p→r, l→d, d→e, y→n
+
+New mappings from Demo 3: n→q, f→u
+
+DEMO 4: osfqd qddq lssp
+PLAIN:  mouse sees door
+
+Word-by-word alignment:
+  osfqd -> mouse: o→m, s→o, f→u, q→s, d→e
+  qddq  -> sees:  q→s, d→e, d→e, q→s
+  lssp  -> door:  l→d, s→o, s→o, p→r
+
+New mappings from Demo 4: s→o
+
+DEMO 5: vid amdtdp zxuhpl dgjmspdq
+PLAIN:  the clever wizard explores
+
+Word-by-word alignment:
+  vid      -> the:     v→t, i→h, d→e
+  amdtdp   -> clever:  a→c, m→l, d→e, t→v, d→e, p→r
+  zxuhpl   -> wizard:  z→w, x→i, u→z, h→a, p→r, l→d
+  dgjmspdq -> explores: d→e, g→x, j→p, m→l, s→o, p→r, d→e, q→s
+
+New mappings from Demo 5: g→x, j→p
+
+================================================================================
+STEP 3 — Detect and resolve conflicts
+================================================================================
+
+Complete σ table (cipher letter → plaintext letter):
+  a → c
+  d → e
+  e → g
+  f → u
+  g → x
+  h → a
+  i → h
+  j → p
+  l → d
+  m → l
+  n → q
+  o → m
+  p → r
+  q → s
+  s → o
+  t → v
+  u → z
+  v → t
+  w → y
+  x → i
+  y → n
+  z → w
+
+No conflicts detected. Every cipher letter maps to exactly one plaintext letter,
+and no plaintext letter is mapped from two different cipher letters (within the
+observed set). The mapping is consistent across all 5 demos.
+
+Unmapped cipher letters (not observed in demos): b, c, k, r
+Unmapped plaintext letters (not observed in demos): b, f, j, k
+(Note: 'b' appears in the query only)
+
+================================================================================
+STEP 4 — Verify σ across all demos (forward application)
+================================================================================
+
+Demo 1 verification:
+  hmxad   → a,l,i,c,e     = "alice"   ✓
+  apdhvdq → c,r,e,a,t,e,s = "creates" ✓
+  vid     → t,h,e         = "the"     ✓
+  ohexahm → m,a,g,i,c,a,l = "magical" ✓
+  apwqvhm → c,r,y,s,t,a,l = "crystal" ✓
+
+Demo 2 verification:
+  zxuhpl  → w,i,z,a,r,d   = "wizard"  ✓
+  zhvaidq → w,a,t,c,h,e,s = "watches" ✓
+  xyqxld  → i,n,s,i,d,e   = "inside"  ✓
+  txmmhed → v,i,l,l,a,g,e = "village" ✓
+
+Demo 3 verification:
+  nfddy    → q,u,e,e,n     = "queen"   ✓
+  xohexydq → i,m,a,g,i,n,e,s = "imagines" ✓
+  xy       → i,n           = "in"      ✓
+  ehpldy   → g,a,r,d,e,n   = "garden"  ✓
+
+Demo 4 verification:
+  osfqd → m,o,u,s,e = "mouse" ✓
+  qddq  → s,e,e,s   = "sees"  ✓
+  lssp  → d,o,o,r   = "door"  ✓
+
+Demo 5 verification:
+  vid      → t,h,e           = "the"     ✓
+  amdtdp   → c,l,e,v,e,r     = "clever"  ✓
+  zxuhpl   → w,i,z,a,r,d     = "wizard"  ✓
+  dgjmspdq → e,x,p,l,o,r,e,s = "explores" ✓
+
+All demos verified. σ is correct.
+
+================================================================================
+STEP 5 — Apply σ⁻¹ to query: bxye aihqdq ahqvmd
+================================================================================
+
+Query ciphertext: bxye aihqdq ahqvmd
+
+Word 1: bxye
+  b → ? (b not in training demos; applying identity: b→b)
+  x → i
+  y → n
+  e → g
+  Result: "bing"
+
+Word 2: aihqdq
+  a → c
+  i → h
+  h → a
+  q → s
+  d → e
+  q → s
+  Result: "chases"
+
+Word 3: ahqvmd
+  a → c
+  h → a
+  q → s
+  v → t
+  m → l
+  d → e
+  Result: "castle"
+
+Decrypted query: bing chases castle
+
+================================================================================
+STEP 6 — Final Answer
+================================================================================
+
+\boxed{bing chases castle}

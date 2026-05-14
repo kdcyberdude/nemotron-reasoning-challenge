@@ -1,0 +1,41 @@
+Step 1: Enumerate alphabet
+a b c d e f g h i j k l m n o p q r s t u v w x y z
+
+Step 2: Build sigma via char alignment from examples
+
+Example 1: fdp sban vbf peojhapl -> the dark cat explores
+  fdp -> the:       f->t, d->h, p->e
+  sban -> dark:     s->d, b->a, a->r, n->k
+  vbf -> cat:       v->c, b->a, f->t
+  peojhapl -> explores: p->e, e->x, o->p, j->l, h->o, a->r, p->e, l->s
+
+Example 2: nkwcdf ghuks wk hvpbk -> knight found in ocean
+  nkwcdf -> knight:  n->k, k->n, w->i, c->g, d->h, f->t
+  ghuks -> found:    g->f, h->o, u->u, k->n, s->d
+  wk -> in:          w->i, k->n
+  hvpbk -> ocean:    h->o, v->c, p->e, b->a, k->n
+
+Example 3: iuppk swlvhmpal ouzzjp -> queen discovers puzzle
+  iuppk -> queen:    i->q, u->u, p->e, p->e, k->n
+  swlvhmpal -> discovers: s->d, w->i, l->s, v->c, h->o, m->v, p->e, a->r, l->s
+  ouzzjp -> puzzle:  o->p, u->u, z->z, z->z, j->l, p->e
+
+Step 3: Consolidated sigma (cipher->plain)
+  a->r, b->a, c->g, d->h, e->x, f->t, g->f, h->o, i->q, j->l,
+  k->n, l->s, m->v, n->k, o->p, p->e, s->d, u->u, v->c, w->i, z->z
+
+Step 4: Verify sigma forward
+  iuppk -> q,u,e,e,n = "queen" PASS
+  swlvhmpal -> d,i,s,c,o,v,e,r,s = "discovers" PASS
+  ouzzjp -> p,u,z,z,l,e = "puzzle" PASS
+
+Step 5: Apply sigma inverse to query: xwas swlvhmpal bahuks vbmp
+  xwas:      x->?, w->i, a->r, s->d  => _ird
+  swlvhmpal: s->d, w->i, l->s, v->c, h->o, m->v, p->e, a->r, l->s => "discovers"
+  bahuks:    b->a, a->r, h->o, u->u, k->n, s->d => "around"
+  vbmp:      v->c, b->a, m->v, p->e => "cave"
+
+  Context: "?ird discovers around cave" => x->b, plaintext = "bird"
+
+Step 6: Result
+\boxed{bird discovers around cave}

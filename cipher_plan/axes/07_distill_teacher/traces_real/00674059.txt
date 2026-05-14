@@ -1,0 +1,73 @@
+SUBSTITUTION CIPHER TRACE — ID: 00674059
+========================================
+
+PROBLEM:
+  xkffmh chmkfmn ewhmnf -> hatter creates forest
+  hkyydf cxknmn chbnfkj -> rabbit chases crystal
+  shkawg cxknmn dg owugfkdg -> dragon chases in mountain
+  Query: kjdcm pkfcxmn ugsmh pwgsmhjkgs
+
+STEP 1 — Enumerate alphabet used in demos
+Cipher chars: x k f m h c n e w y d b j s a g o u p (query adds p)
+Plain chars:  h a t e r c s f o b i y l d g n m u w
+
+STEP 2 — Build σ by character-level alignment, demo by demo
+
+Demo 1: xkffmh chmkfmn ewhmnf -> hatter creates forest
+  Word 1: x->h, k->a, f->t, f->t, m->e, h->r
+  Word 2: c->c, h->r, m->e, k->a, f->t, m->e, n->s
+  Word 3: e->f, w->o, h->r, m->e, n->s, f->t
+
+Demo 2: hkyydf cxknmn chbnfkj -> rabbit chases crystal
+  Word 1: h->r, k->a, y->b, y->b, d->i, f->t
+  Word 2: c->c, x->h, k->a, n->s, m->e, n->s
+  Word 3: c->c, h->r, b->y, n->s, f->t, k->a, j->l
+
+Demo 3: shkawg cxknmn dg owugfkdg -> dragon chases in mountain
+  Word 1: s->d, h->r, k->a, a->g, w->o, g->n
+  Word 2: c->c, x->h, k->a, n->s, m->e, n->s
+  Word 3: d->i, g->n
+  Word 4: o->m, w->o, u->u, g->n, f->t, k->a, d->i, g->n
+
+STEP 3 — Full σ table (cipher -> plain), no conflicts found
+  a->g
+  b->y
+  c->c
+  d->i
+  e->f
+  f->t
+  g->n
+  h->r
+  j->l
+  k->a
+  m->e
+  n->s
+  o->m
+  s->d
+  u->u
+  w->o
+  x->h
+  y->b
+  p->w  (inferred from query context: "watches" fits word 2)
+
+STEP 4 — Verify σ across all demos
+  Demo 1 word 1: x=h,k=a,f=t,f=t,m=e,h=r -> "hatter" PASS
+  Demo 1 word 2: c=c,h=r,m=e,k=a,f=t,m=e,n=s -> "creates" PASS
+  Demo 1 word 3: e=f,w=o,h=r,m=e,n=s,f=t -> "forest" PASS
+  Demo 2 word 1: h=r,k=a,y=b,y=b,d=i,f=t -> "rabbit" PASS
+  Demo 2 word 2: c=c,x=h,k=a,n=s,m=e,n=s -> "chases" PASS
+  Demo 2 word 3: c=c,h=r,b=y,n=s,f=t,k=a,j=l -> "crystal" PASS
+  Demo 3 word 1: s=d,h=r,k=a,a=g,w=o,g=n -> "dragon" PASS
+  Demo 3 word 2: c=c,x=h,k=a,n=s,m=e,n=s -> "chases" PASS
+  Demo 3 word 3: d=i,g=n -> "in" PASS
+  Demo 3 word 4: o=m,w=o,u=u,g=n,f=t,k=a,d=i,g=n -> "mountain" PASS
+  ALL PASS.
+
+STEP 5 — Apply σ⁻¹ to query: kjdcm pkfcxmn ugsmh pwgsmhjkgs
+  Word 1: k=a, j=l, d=i, c=c, m=e -> "alice"
+  Word 2: p=w, k=a, f=t, c=c, x=h, m=e, n=s -> "watches"
+  Word 3: u=u, g=n, s=d, m=e, h=r -> "under"
+  Word 4: p=w, w=o, g=n, s=d, m=e, h=r, j=l, k=a, g=n, s=d -> "wonderland"
+
+STEP 6 — Final answer
+\boxed{alice watches under wonderland}

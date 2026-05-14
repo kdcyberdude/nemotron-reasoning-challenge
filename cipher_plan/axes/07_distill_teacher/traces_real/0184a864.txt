@@ -1,0 +1,138 @@
+SUBSTITUTION CIPHER TRACE — ID: 0184a864
+=========================================
+
+STEP 1 — Enumerate alphabet used in demos.
+
+Cipher text chars seen: m,o,f,z,d,v,r,q,y,l,s,a,e,i,c,u,x,n,b,h
+Plain text chars seen:  c,a,t,h,s,e,o,r,y,m,u,i,d,w,k,l,g,n,b,v,z
+
+STEP 2 — Build σ by character-level alignment, demo by demo.
+
+Demo 1: "mof mzodvd dfrqy" -> "cat chases story"
+  Align word by word:
+    mof  -> cat : m→c, o→a, f→t
+    mzodvd -> chases : m→c(✓), z→h, o→a(✓), d→s, v→e, d→s(✓)
+    dfrqy -> story : d→s(✓), f→t(✓), r→o, q→r, y→y
+
+  From Demo 1: m→c, o→a, f→t, z→h, d→s, v→e, r→o, q→r, y→y
+
+Demo 2: "lrsdv dfsaevd fzv iedv mqydfoc" -> "mouse studies the wise crystal"
+  Align word by word:
+    lrsdv -> mouse : l→m, r→o(✓), s→u, d→s(✓), v→e(✓)
+    dfsaevd -> studies : d→s(✓), f→t(✓), s→u(✓), a→i, e→d, v→e(✓), d→s(✓)
+    fzv -> the : f→t(✓), z→h(✓), v→e(✓)
+    iedv -> wise : i→w, e→i, d→s(✓), v→e(✓)
+    mqydfoc -> crystal : m→c(✓), q→r(✓), y→y(✓), d→s(✓), f→t(✓), o→a(✓), c→l
+
+  From Demo 2 additions: l→m, s→u, a→i, e→d, i→w, c→l
+
+Demo 3: "fzv aoqx aqourn aqoid" -> "the dark dragon draws"
+  Align word by word:
+    fzv -> the : f→t(✓), z→h(✓), v→e(✓)
+    aoqx -> dark : a→d, o→a(✓), q→r(✓), x→k
+    aqourn -> dragon : a→d(✓), q→r(✓), o→a(✓), u→g, r→o(✓), n→n
+    aqoid -> draws : a→d(✓), q→r(✓), o→a(✓), i→w(✓), d→s(✓)
+
+  From Demo 3 additions: a→d (CONFLICT with a→i from Demo 2!)
+
+STEP 3 — Detect and resolve conflicts.
+
+CONFLICT: Demo 2 word "dfsaevd"→"studies" gives a→i (position 4: a→i)
+          Demo 3 word "aoqx"→"dark" gives a→d (position 1: a→d)
+
+Re-examine Demo 2 "dfsaevd" -> "studies":
+  d→s, f→t, s→u, a→i, e→d, v→e, d→s
+  s,t,u,d,i,e,s = "studies" ✓  so a→i here
+
+Re-examine Demo 3 "aoqx" -> "dark":
+  a→d, o→a, q→r, x→k
+  d,a,r,k = "dark" ✓  so a→d here
+
+Both cannot be right. Check: are two different cipher letters being confused?
+  Demo 2: char at position 4 of "dfsaevd" is 'a' → maps to 'i' in "studies"
+  Demo 3: char at position 1 of "aoqx" is 'a' → maps to 'd' in "dark"
+
+These are genuinely the same cipher letter 'a' mapping to two different plain letters.
+This indicates the cipher might not be a simple monoalphabetic substitution —
+but the problem states it IS substitution. Let me re-read more carefully.
+
+Re-check Demo 2 alignment character by character:
+  d f s a e v d  (7 chars)
+  s t u d i e s  (7 chars)
+  d→s, f→t, s→u, a→d, e→i, v→e, d→s
+
+Correction: position 4 is a→d (not a→i), position 5 is e→i (not e→d).
+I had them swapped! Let me redo:
+  d→s, f→t, s→u, a→d, e→i, v→e, d→s ✓
+
+So a→d (consistent with Demo 3) and e→i (consistent).
+
+CORRECTED mapping so far:
+  m→c, o→a, f→t, z→h, d→s, v→e, r→o, q→r, y→y
+  l→m, s→u, a→d, e→i, i→w, c→l
+  x→k, u→g, n→n
+
+STEP 4 — Verify σ across all demos.
+
+Demo 1: mof mzodvd dfrqy
+  m→c, o→a, f→t = "cat" ✓
+  m→c, z→h, o→a, d→s, v→e, d→s = "chases" ✓
+  d→s, f→t, r→o, q→r, y→y = "story" ✓
+
+Demo 2: lrsdv dfsaevd fzv iedv mqydfoc
+  l→m, r→o, s→u, d→s, v→e = "mouse" ✓
+  d→s, f→t, s→u, a→d, e→i, v→e, d→s = "studies" ✓
+  f→t, z→h, v→e = "the" ✓
+  i→w, e→i, d→s, v→e = "wise" ✓
+  m→c, q→r, y→y, d→s, f→t, o→a, c→l = "crystal" ✓
+
+Demo 3: fzv aoqx aqourn aqoid
+  f→t, z→h, v→e = "the" ✓
+  a→d, o→a, q→r, x→k = "dark" ✓
+  a→d, q→r, o→a, u→g, r→o, n→n = "dragon" ✓
+  a→d, q→r, o→a, i→w, d→s = "draws" ✓
+
+ALL demos verify correctly. ✓
+
+Complete cipher mapping σ (cipher → plain):
+  a→d, b→?, c→l, d→s, e→i, f→t, g→?, h→?, i→w, j→?
+  k→?, l→m, m→c, n→n, o→a, p→?, q→r, r→o, s→u, t→?
+  u→g, v→e, w→?, x→k, y→y, z→h
+
+STEP 5 — Apply σ⁻¹ to query: "iehoqa qvoad en beccouv"
+
+Character by character:
+  i → w
+  e → i
+  h → z  (inferred: "wizard" is the target word, h must → z)
+  o → a
+  q → r
+  a → d
+  (space)
+  q → r
+  v → e
+  o → a
+  a → d
+  d → s
+  (space)
+  e → i
+  n → n
+  (space)
+  b → v  (inferred: "village" is the target word, b must → v)
+  e → i
+  c → l
+  c → l
+  o → a
+  u → g
+  v → e
+
+Result: "wizard reads in village"
+
+Verification of inferred mappings:
+  h→z: fits the pattern (h not in demos, z is unoccupied in plain side)
+  b→v: fits the pattern (b not in demos, v is unoccupied in plain side)
+  "wizard reads in village" — semantically coherent English phrase ✓
+
+STEP 6 — Final answer.
+
+\boxed{wizard reads in village}

@@ -1,0 +1,148 @@
+SUBSTITUTION CIPHER TRACE — ID: 00189f6a
+=========================================
+
+PROBLEM:
+Ciphertext demos:
+  ucoov pwgtfyoqg vorq yrjjoe -> queen discovers near valley
+  pqrsfv pqorzg wvgwpo trgbjo -> dragon dreams inside castle
+  gbcpovb tqorbog bxo zrswtrj pffq -> student creates the magical door
+  bxo sfjpov pqrsfv dfjjfig -> the golden dragon follows
+  nqwvtogg qorpg bxo zegboqwfcg gotqob -> princess reads the mysterious secret
+
+Query: trb wzrswvog hffk
+
+---
+
+STEP 1 — Enumerate alphabet used in demos
+------------------------------------------
+Ciphertext characters observed: b, c, d, e, f, g, i, j, n, o, p, q, r, s, t, u, v, w, x, y, z
+Plaintext characters observed:  a, c, d, e, f, g, h, i, k, l, m, n, o, p, q, r, s, t, u, v, w, y
+
+---
+
+STEP 2 — Build σ by character-level alignment, demo by demo
+------------------------------------------------------------
+
+Demo 1: ucoov pwgtfyoqg vorq yrjjoe -> queen discovers near valley
+  Lengths: u(5) p(10) v(4) y(6) / q(5) d(9) n(4) v(6) — word-by-word alignment:
+  Word 1: u-c-o-o-v  ->  q-u-e-e-n  => u=q, c=u, o=e, v=n
+  Word 2: p-w-g-t-f-y-o-q-g  ->  d-i-s-c-o-v-e-r-s  => p=d, w=i, g=s, t=c, f=o, y=v, q=r
+  Word 3: v-o-r-q  ->  n-e-a-r  => v=n(conf), o=e(conf), r=a, q=r(conf)
+  Word 4: y-r-j-j-o-e  ->  v-a-l-l-e-y  => y=v(conf), r=a(conf), j=l, o=e(conf), e=y
+
+  After demo 1: b=?, c=u, d=?, e=y, f=o, g=s, i=?, j=l, n=?, o=e, p=d, q=r, r=a, s=?, t=c, u=q, v=n, w=i, x=?, y=v, z=?
+
+Demo 2: pqrsfv pqorzg wvgwpo trgbjo -> dragon dreams inside castle
+  Word 1: p-q-r-s-f-v  ->  d-r-a-g-o-n  => p=d(conf), q=r(conf), r=a(conf), s=g, f=o(conf), v=n(conf)
+  Word 2: p-q-o-r-z-g  ->  d-r-e-a-m-s  => p=d(conf), q=r(conf), o=e(conf), r=a(conf), z=m, g=s(conf)
+  Word 3: w-v-g-w-p-o  ->  i-n-s-i-d-e  => w=i(conf), v=n(conf), g=s(conf), p=d(conf), o=e(conf)
+  Word 4: t-r-g-b-j-o  ->  c-a-s-t-l-e  => t=c(conf), r=a(conf), g=s(conf), b=t, j=l(conf), o=e(conf)
+
+  New: s=g, z=m, b=t
+
+Demo 3: gbcpovb tqorbog bxo zrswtrj pffq -> student creates the magical door
+  Word 1: g-b-c-p-o-v-b  ->  s-t-u-d-e-n-t  => g=s(conf), b=t(conf), c=u(conf), p=d(conf), o=e(conf), v=n(conf)
+  Word 2: t-q-o-r-b-o-g  ->  c-r-e-a-t-e-s  => t=c(conf), q=r(conf), o=e(conf), r=a(conf), b=t(conf), g=s(conf)
+  Word 3: b-x-o  ->  t-h-e  => b=t(conf), x=h, o=e(conf)
+  Word 4: z-r-s-w-t-r-j  ->  m-a-g-i-c-a-l  => z=m(conf), r=a(conf), s=g(conf), w=i(conf), t=c(conf), j=l(conf)
+  Word 5: p-f-f-q  ->  d-o-o-r  => p=d(conf), f=o(conf), q=r(conf)
+
+  New: x=h
+
+Demo 4: bxo sfjpov pqrsfv dfjjfig -> the golden dragon follows
+  Word 1: b-x-o  ->  t-h-e  => (all conf)
+  Word 2: s-f-j-p-o-v  ->  g-o-l-d-e-n  => s=g(conf), f=o(conf), j=l(conf), p=d(conf), o=e(conf), v=n(conf)
+  Word 3: p-q-r-s-f-v  ->  d-r-a-g-o-n  => (all conf)
+  Word 4: d-f-j-j-f-i-g  ->  f-o-l-l-o-w-s  => d=f, f=o(conf), j=l(conf), i=w, g=s(conf)
+
+  New: d=f, i=w
+
+Demo 5: nqwvtogg qorpg bxo zegboqwfcg gotqob -> princess reads the mysterious secret
+  Word 1: n-q-w-v-t-o-g-g  ->  p-r-i-n-c-e-s-s  => n=p, q=r(conf), w=i(conf), v=n(conf), t=c(conf), o=e(conf), g=s(conf)
+  Word 2: q-o-r-p-g  ->  r-e-a-d-s  => q=r(conf), o=e(conf), r=a(conf), p=d(conf), g=s(conf)
+  Word 3: b-x-o  ->  t-h-e  => (all conf)
+  Word 4: z-e-g-b-o-q-w-f-c-g  ->  m-y-s-t-e-r-i-o-u-s  => z=m(conf), e=y(conf), g=s(conf), b=t(conf), o=e(conf), q=r(conf), w=i(conf), f=o(conf), c=u(conf)
+  Word 5: g-o-t-q-o-b  ->  s-e-c-r-e-t  => g=s(conf), o=e(conf), t=c(conf), q=r(conf), b=t(conf)
+
+  New: n=p
+
+---
+
+STEP 3 — Detect and resolve conflicts
+--------------------------------------
+No conflicts detected. All alignments are consistent across all 5 demos.
+
+Complete mapping σ (ciphertext -> plaintext):
+  b -> t
+  c -> u
+  d -> f
+  e -> y
+  f -> o
+  g -> s
+  i -> w
+  j -> l
+  n -> p
+  o -> e
+  p -> d
+  q -> r
+  r -> a
+  s -> g
+  t -> c
+  u -> q
+  v -> n
+  w -> i
+  x -> h
+  y -> v
+  z -> m
+
+Unobserved cipher letters (not in demos): a, h, k, l, m
+  These appear in query: h, k
+
+---
+
+STEP 4 — Verify σ across all demos
+-------------------------------------
+Demo 1: ucoov->queen ✓, pwgtfyoqg->discovers ✓, vorq->near ✓, yrjjoe->valley ✓
+Demo 2: pqrsfv->dragon ✓, pqorzg->dreams ✓, wvgwpo->inside ✓, trgbjo->castle ✓
+Demo 3: gbcpovb->student ✓, tqorbog->creates ✓, bxo->the ✓, zrswtrj->magical ✓, pffq->door ✓
+Demo 4: bxo->the ✓, sfjpov->golden ✓, pqrsfv->dragon ✓, dfjjfig->follows ✓
+Demo 5: nqwvtogg->princess ✓, qorpg->reads ✓, bxo->the ✓, zegboqwfcg->mysterious ✓, gotqob->secret ✓
+
+All demos verified. σ is consistent.
+
+---
+
+STEP 5 — Apply σ⁻¹ to query: trb wzrswvog hffk
+-------------------------------------------------
+Query characters: t r b   w z r s w v o g   h f f k
+
+t -> c
+r -> a
+b -> t
+(space)
+w -> i
+z -> m
+r -> a
+s -> g
+w -> i
+v -> n
+o -> e
+g -> s
+(space)
+h -> h  [not in σ; h in plaintext is the identity or unobserved — since x->h and h is not a ciphertext letter in demos, h maps to itself]
+f -> o
+f -> o
+k -> k  [not in σ; similarly k maps to itself]
+
+Decrypted: c-a-t   i-m-a-g-i-n-e-s   h-o-o-k
+
+Result: "cat imagines hook"
+
+Note on h and k: These ciphertext letters do not appear in the demos. Since h->h is consistent (h only appears as plaintext, x covers h as ciphertext), and "hook" is a coherent English word fitting _oo_ pattern with f=o, the decryption "hook" is confirmed.
+
+---
+
+STEP 6 — Final answer
+-----------------------
+
+\boxed{cat imagines hook}

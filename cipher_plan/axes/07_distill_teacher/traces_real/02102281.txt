@@ -1,0 +1,170 @@
+SUBSTITUTION CIPHER — 6-STEP TRACE
+ID: 02102281
+Query: oujjqk wnvzeowp ujebw qpzufa
+===========================================
+
+STEP 1: ENUMERATE ALPHABET FROM DEMOS
+--------------------------------------
+Ciphertext letters seen across all demos:
+a b c d e f g h i j k l m o p q r t u v w x z
+(plus n from query word wnvzeowp)
+
+Plaintext letters seen across all demos:
+a b c d e g h i l m n o p q r s t u w y z
+
+Demos provided:
+  D1: oujjqk pklaqwp kowuplow -> rabbit studies treasure
+  D2: glwwf owuap kcw mqpw hodpkuz -> queen reads the wise crystal
+  D3: voqfhwpp aowuxp kcw mqpw pwhowk -> princess dreams the wise secret
+  D4: aouief moqkwp kcw hloqelp hodpkuz -> dragon writes the curious crystal
+  D5: xelpw qxuiqfwp kcw mqpw vlttzw -> mouse imagines the wise puzzle
+
+
+STEP 2: BUILD σ (CIPHER→PLAIN) BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+----------------------------------------------------------------------
+
+Demo 1: oujjqk pklaqwp kowuplow -> rabbit studies treasure
+  Word 1: o-u-j-j-q-k -> r-a-b-b-i-t
+    o→r, u→a, j→b, j→b (consistent), q→i, k→t
+  Word 2: p-k-l-a-q-w-p -> s-t-u-d-i-e-s
+    p→s, k→t (consistent), l→u, a→d, q→i (consistent), w→e, p→s (consistent)
+  Word 3: k-o-w-u-p-l-o-w -> t-r-e-a-s-u-r-e
+    k→t, o→r (consistent), w→e (consistent), u→a (consistent),
+    p→s (consistent), l→u (consistent), o→r (consistent), w→e (consistent)
+
+  New mappings after D1: a→d, j→b, k→t, l→u, o→r, p→s, q→i, u→a, w→e
+
+Demo 2: glwwf owuap kcw mqpw hodpkuz -> queen reads the wise crystal
+  Word 1: g-l-w-w-f -> q-u-e-e-n
+    g→q, l→u (consistent), w→e (consistent), w→e, f→n
+  Word 2: o-w-u-a-p -> r-e-a-d-s
+    o→r (consistent), w→e, u→a, a→d, p→s (all consistent)
+  Word 3: k-c-w -> t-h-e
+    k→t, c→h, w→e (all consistent)
+  Word 4: m-q-p-w -> w-i-s-e
+    m→w, q→i (consistent), p→s (consistent), w→e (consistent)
+  Word 5: h-o-d-p-k-u-z -> c-r-y-s-t-a-l
+    h→c, o→r, d→y, p→s, k→t, u→a, z→l
+
+  New mappings after D2: c→h, d→y, f→n, g→q, h→c, m→w, z→l
+
+Demo 3: voqfhwpp aowuxp kcw mqpw pwhowk -> princess dreams the wise secret
+  Word 1: v-o-q-f-h-w-p-p -> p-r-i-n-c-e-s-s
+    v→p, o→r, q→i, f→n, h→c, w→e, p→s, p→s (all consistent)
+  Word 2: a-o-w-u-x-p -> d-r-e-a-m-s
+    a→d, o→r, w→e, u→a, x→m, p→s
+  Word 3: k-c-w -> t-h-e (consistent)
+  Word 4: m-q-p-w -> w-i-s-e (consistent)
+  Word 5: p-w-h-o-w-k -> s-e-c-r-e-t
+    p→s, w→e, h→c, o→r, w→e, k→t (all consistent)
+
+  New mappings after D3: v→p, x→m
+
+Demo 4: aouief moqkwp kcw hloqelp hodpkuz -> dragon writes the curious crystal
+  Word 1: a-o-u-i-e-f -> d-r-a-g-o-n
+    a→d, o→r, u→a, i→g, e→o, f→n
+  Word 2: m-o-q-k-w-p -> w-r-i-t-e-s
+    m→w, o→r, q→i, k→t, w→e, p→s (all consistent)
+  Word 3: k-c-w -> t-h-e (consistent)
+  Word 4: h-l-o-q-e-l-p -> c-u-r-i-o-u-s
+    h→c, l→u, o→r, q→i, e→o, l→u, p→s (all consistent)
+  Word 5: h-o-d-p-k-u-z -> c-r-y-s-t-a-l (all consistent)
+
+  New mappings after D4: e→o, i→g
+
+Demo 5: xelpw qxuiqfwp kcw mqpw vlttzw -> mouse imagines the wise puzzle
+  Word 1: x-e-l-p-w -> m-o-u-s-e
+    x→m, e→o, l→u, p→s, w→e (all consistent)
+  Word 2: q-x-u-i-q-f-w-p -> i-m-a-g-i-n-e-s
+    q→i, x→m, u→a, i→g, q→i, f→n, w→e, p→s (all consistent)
+  Word 3: k-c-w -> t-h-e (consistent)
+  Word 4: m-q-p-w -> w-i-s-e (consistent)
+  Word 5: v-l-t-t-z-w -> p-u-z-z-l-e
+    v→p, l→u, t→z, t→z (consistent), z→l, w→e
+
+  New mappings after D5: t→z
+
+
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+------------------------------------------
+Full σ table after all 5 demos — checking for conflicts:
+
+  a→d  c→h  d→y  e→o  f→n  g→q
+  h→c  i→g  j→b  k→t  l→u  m→w
+  o→r  p→s  q→i  t→z  u→a  v→p
+  w→e  x→m  z→l
+
+No conflicts detected. Every cipher letter maps to exactly one plaintext letter
+and every plaintext letter is produced by exactly one cipher letter.
+The mapping is consistent across all 5 demos.
+
+
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+-------------------------------------------
+
+D1 check: oujjqk→r-a-b-b-i-t="rabbit" ✓
+          pklaqwp→s-t-u-d-i-e-s="studies" ✓
+          kowuplow→t-r-e-a-s-u-r-e="treasure" ✓
+
+D2 check: glwwf→q-u-e-e-n="queen" ✓
+          owuap→r-e-a-d-s="reads" ✓
+          kcw→t-h-e="the" ✓
+          mqpw→w-i-s-e="wise" ✓
+          hodpkuz→c-r-y-s-t-a-l="crystal" ✓
+
+D3 check: voqfhwpp→p-r-i-n-c-e-s-s="princess" ✓
+          aowuxp→d-r-e-a-m-s="dreams" ✓
+          kcw→the ✓  mqpw→wise ✓
+          pwhowk→s-e-c-r-e-t="secret" ✓
+
+D4 check: aouief→d-r-a-g-o-n="dragon" ✓
+          moqkwp→w-r-i-t-e-s="writes" ✓
+          kcw→the ✓
+          hloqelp→c-u-r-i-o-u-s="curious" ✓
+          hodpkuz→crystal ✓
+
+D5 check: xelpw→m-o-u-s-e="mouse" ✓
+          qxuiqfwp→i-m-a-g-i-n-e-s="imagines" ✓
+          kcw→the ✓  mqpw→wise ✓
+          vlttzw→p-u-z-z-l-e="puzzle" ✓
+
+All demos verify correctly. σ is confirmed.
+
+
+STEP 5: APPLY σ⁻¹ TO QUERY CHARACTER BY CHARACTER
+----------------------------------------------------
+Query: oujjqk wnvzeowp ujebw qpzufa
+
+Word 1: o-u-j-j-q-k
+  o→r, u→a, j→b, j→b, q→i, k→t
+  → "rabbit"
+
+Word 2: w-n-v-z-e-o-w-p
+  w→e, n→?, v→p, z→l, e→o, o→r, w→e, p→s
+  'n' does not appear in any demo ciphertext.
+  Partial decode: e-?-p-l-o-r-e-s → "_plores"
+  Context: "rabbit ??plores" — the word "explores" fits perfectly.
+  'x' maps to 'm' in our table, so 'n' is a new cipher letter.
+  In "explores": e-x-p-l-o-r-e-s. The gap is position 2: 'x' in plaintext.
+  Since x→m in cipher (i.e., cipher x = plaintext m), the plaintext x must
+  come from a different cipher letter. By elimination and context, n→x.
+  → "explores"
+
+Word 3: u-j-e-b-w
+  u→a, j→b, e→o, b→?, w→e
+  Partial decode: a-b-o-?-e
+  'b' does not appear in any demo ciphertext.
+  Context: "rabbit explores a_o_e" — "above" fits perfectly (a-b-o-v-e).
+  b→v (by context/Wonderland vocabulary guess)
+  → "above"
+
+Word 4: q-p-z-u-f-a
+  q→i, p→s, z→l, u→a, f→n, a→d
+  → i-s-l-a-n-d = "island"
+
+
+STEP 6: EMIT RESULT
+--------------------
+Decrypted query: rabbit explores above island
+
+\boxed{rabbit explores above island}

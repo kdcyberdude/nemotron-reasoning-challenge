@@ -1,0 +1,292 @@
+SUBSTITUTION CIPHER — COMPLETE 6-STEP TRACE
+ID: 05aa40de
+Query: mqooc xdrhv sc wrppoe
+
+============================================================
+STEP 1: ENUMERATE CIPHER AND PLAIN ALPHABETS FROM DEMOS
+============================================================
+
+Demo 1: vuqxocu xdorfv aqiipo -> student dreams puzzle
+Demo 2: uqdupo ydoruov rdtqcx tyorc -> turtle creates around ocean
+Demo 3: mqooc ogaptdov ulo frksyrp yrvupo -> queen explores the magical castle
+Demo 4: mqooc sfrkscov ulo vudrcko udorvqdo -> queen imagines the strange treasure
+
+We will align cipher words to plaintext words positionally to extract letter mappings.
+
+============================================================
+STEP 2: BUILD σ (CIPHER→PLAIN) BY CHARACTER ALIGNMENT, DEMO BY DEMO
+============================================================
+
+--- DEMO 1: vuqxocu xdorfv aqiipo -> student dreams puzzle ---
+
+Word 1: vuqxocu -> student  (7 letters each)
+  v -> s
+  u -> t
+  q -> u
+  x -> d
+  o -> e
+  c -> n
+  u -> t   (u->t consistent)
+
+Word 2: xdorfv -> dreams  (6 letters each)
+  x -> d   (consistent with x->d above)
+  d -> r
+  o -> e   (consistent)
+  r -> a
+  f -> m
+  v -> s   (consistent)
+
+Word 3: aqiipo -> puzzle  (6 letters each)
+  a -> p
+  q -> u   (consistent)
+  i -> z
+  i -> z   (consistent)
+  p -> l
+  o -> e   (consistent)
+
+Mappings from Demo 1:
+  v->s, u->t, q->u, x->d, o->e, c->n, d->r, r->a, f->m, a->p, i->z, p->l
+
+--- DEMO 2: uqdupo ydoruov rdtqcx tyorc -> turtle creates around ocean ---
+
+Word 1: uqdupo -> turtle  (6 letters each)
+  u -> t   (consistent)
+  q -> u   (consistent)
+  d -> r   (consistent)
+  u -> t   (consistent)
+  p -> l   (consistent)
+  o -> e   (consistent)
+
+Word 2: ydoruov -> creates  (7 letters each)
+  y -> c
+  d -> r   (consistent)
+  o -> e   (consistent)
+  r -> a   (consistent)
+  u -> t   (consistent)
+  o -> e   (consistent)
+  v -> s   (consistent)
+
+Word 3: rdtqcx -> around  (6 letters each)
+  r -> a   (consistent)
+  d -> r   (consistent)
+  t -> o
+  q -> u   (consistent)
+  c -> n   (consistent)
+  x -> d   (consistent)
+
+Word 4: tyorc -> ocean  (5 letters each)
+  t -> o   (consistent)
+  y -> c   (consistent)
+  o -> e   (consistent)
+  r -> a   (consistent)
+  c -> n   (consistent)
+
+New mappings from Demo 2:
+  y->c, t->o
+
+Running σ so far:
+  a->p, c->n, d->r, f->m, i->z, o->e, p->l, q->u, r->a, t->o, u->t, v->s, x->d, y->c
+
+--- DEMO 3: mqooc ogaptdov ulo frksyrp yrvupo -> queen explores the magical castle ---
+
+Word 1: mqooc -> queen  (5 letters each)
+  m -> q
+  q -> u   (consistent)
+  o -> e   (consistent)
+  o -> e   (consistent)
+  c -> n   (consistent)
+
+Word 2: ogaptdov -> explores  (8 letters each)
+  o -> e   (consistent)
+  g -> x
+  a -> p   (consistent)
+  p -> l   (consistent)
+  t -> o   (consistent)
+  d -> r   (consistent)
+  o -> e   (consistent)
+  v -> s   (consistent)
+
+Word 3: ulo -> the  (3 letters each)
+  u -> t   (consistent)
+  l -> h
+  o -> e   (consistent)
+
+Word 4: frksyrp -> magical  (7 letters each)
+  f -> m   (consistent)
+  r -> a   (consistent)
+  k -> g
+  s -> i
+  y -> c   (consistent)
+  r -> a   (consistent)
+  p -> l   (consistent)
+
+Word 5: yrvupo -> castle  (6 letters each)
+  y -> c   (consistent)
+  r -> a   (consistent)
+  v -> s   (consistent)
+  u -> t   (consistent)
+  p -> l   (consistent)
+  o -> e   (consistent)
+
+New mappings from Demo 3:
+  m->q, g->x, l->h, k->g, s->i
+
+Running σ so far:
+  a->p, c->n, d->r, f->m, g->x, i->z, k->g, l->h, m->q, o->e, p->l, q->u, r->a, s->i, t->o, u->t, v->s, x->d, y->c
+
+--- DEMO 4: mqooc sfrkscov ulo vudrcko udorvqdo -> queen imagines the strange treasure ---
+
+Word 1: mqooc -> queen  (consistent: m->q, q->u, o->e, o->e, c->n)
+
+Word 2: sfrkscov -> imagines  (8 letters each)
+  s -> i   (consistent)
+  f -> m   (consistent)
+  r -> a   (consistent)
+  k -> g   (consistent)
+  s -> i   (consistent)
+  c -> n   (consistent)
+  o -> e   (consistent)
+  v -> s   (consistent)
+
+Word 3: ulo -> the  (consistent: u->t, l->h, o->e)
+
+Word 4: vudrcko -> strange  (7 letters each)
+  v -> s   (consistent)
+  u -> t   (consistent)
+  d -> r   (consistent)
+  r -> a   (consistent)
+  c -> n   (consistent)
+  k -> g   (consistent)
+  o -> e   (consistent)
+
+Word 5: udorvqdo -> treasure  (8 letters each)
+  u -> t   (consistent)
+  d -> r   (consistent)
+  o -> e   (consistent)
+  r -> a   (consistent)
+  v -> s   (consistent)
+  q -> u   (consistent)
+  d -> r   (consistent)
+  o -> e   (consistent)
+
+No new mappings from Demo 4 — all consistent.
+
+============================================================
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+============================================================
+
+No conflicts detected. All mappings are fully consistent across all 4 demos.
+
+Final σ (cipher -> plain):
+  a -> p
+  c -> n
+  d -> r
+  f -> m
+  g -> x
+  i -> z
+  k -> g
+  l -> h
+  m -> q
+  o -> e
+  p -> l
+  q -> u
+  r -> a
+  s -> i
+  t -> o
+  u -> t
+  v -> s
+  x -> d
+  y -> c
+
+============================================================
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+============================================================
+
+Demo 1 verification:
+  vuqxocu -> v=s, u=t, q=u, x=d, o=e, c=n, u=t -> "student" ✓
+  xdorfv  -> x=d, d=r, o=e, r=a, f=m, v=s -> "dreams" ✓
+  aqiipo  -> a=p, q=u, i=z, i=z, p=l, o=e -> "puzzle" ✓
+
+Demo 2 verification:
+  uqdupo  -> u=t, q=u, d=r, u=t, p=l, o=e -> "turtle" ✓
+  ydoruov -> y=c, d=r, o=e, r=a, u=t, o=e, v=s -> "creates" ✓
+  rdtqcx  -> r=a, d=r, t=o, q=u, c=n, x=d -> "around" ✓
+  tyorc   -> t=o, y=c, o=e, r=a, c=n -> "ocean" ✓
+
+Demo 3 verification:
+  mqooc   -> m=q, q=u, o=e, o=e, c=n -> "queen" ✓
+  ogaptdov-> o=e, g=x, a=p, p=l, t=o, d=r, o=e, v=s -> "explores" ✓
+  ulo     -> u=t, l=h, o=e -> "the" ✓
+  frksyrp -> f=m, r=a, k=g, s=i, y=c, r=a, p=l -> "magical" ✓
+  yrvupo  -> y=c, r=a, v=s, u=t, p=l, o=e -> "castle" ✓
+
+Demo 4 verification:
+  mqooc   -> "queen" ✓
+  sfrkscov-> s=i, f=m, r=a, k=g, s=i, c=n, o=e, v=s -> "imagines" ✓
+  ulo     -> "the" ✓
+  vudrcko -> v=s, u=t, d=r, r=a, c=n, k=g, o=e -> "strange" ✓
+  udorvqdo-> u=t, d=r, o=e, r=a, v=s, q=u, d=r, o=e -> "treasure" ✓
+
+All demos verify correctly. σ is confirmed.
+
+============================================================
+STEP 5: APPLY σ⁻¹ TO QUERY "mqooc xdrhv sc wrppoe"
+============================================================
+
+Query: mqooc xdrhv sc wrppoe
+
+Word 1: mqooc
+  m -> q
+  q -> u
+  o -> e
+  o -> e
+  c -> n
+  => "queen"
+
+Word 2: xdrhv
+  x -> d
+  d -> r
+  r -> a
+  h -> ?  (h not seen in demos — need to guess)
+  v -> s
+  => "dra?s"
+
+  Context: "queen dra?s" — Wonderland context. Common word: "draws", "drags", "brags"...
+  "draws" fits: h -> w
+  => "draws"
+
+Word 3: sc
+  s -> i
+  c -> n
+  => "in"
+
+Word 4: wrppoe
+  w -> ?  (w not seen in demos — need to guess)
+  r -> a
+  p -> l
+  p -> l
+  o -> e
+  e -> ?  (e not seen in demos — need to guess)
+  => "?alle?"
+
+  Context: "queen draws in ?alle?" — Wonderland theme.
+  Common words: "wonder", "valley", "wallet", "ballet", "fallen", "called"...
+  "valley" fits well: w->v, e->y
+  => "valley"
+
+Full decryption: "queen draws in valley"
+
+Checking h->w: The cipher letter h maps to w. In the known cipher alphabet, letters shift in a pattern. Let's verify by checking the shift pattern:
+  cipher: a c d f g i k l m o p q r s t u v x y
+  plain:  p n r m x z g h q e l u a i o t s d c
+This is a substitution (not a simple shift), so h->w is a reasonable assignment.
+
+For e->y: Looking at the cipher, e is not yet assigned. "valley" requires e->y. This is consistent — e is unassigned, and "valley" is a very natural Wonderland context word.
+
+Final answer: queen draws in valley
+
+============================================================
+STEP 6: EMIT RESULT
+============================================================
+
+\boxed{queen draws in valley}

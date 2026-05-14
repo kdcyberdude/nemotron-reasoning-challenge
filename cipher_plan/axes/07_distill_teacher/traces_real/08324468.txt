@@ -1,0 +1,45 @@
+Step 1: Enumerate alphabet from examples
+  Examples: lewgo xewnv taobgwao -> mouse found treasure
+            znryct fbtqcog bsepo gqceei -> knight watches above school
+            frkbav qaobtog tco saryct xeaogt -> wizard creates the bright forest
+
+Step 2: Build sigma via character alignment
+  Example 1 (lewgo->mouse, xewnv->found, taobgwao->treasure):
+    l->m, e->o, w->u, g->s, o->e
+    x->f, e->o, w->u, n->n, v->d
+    t->t, a->r, o->e, b->a, g->s, w->u, a->r, o->e
+
+  Example 2 (znryct->knight, fbtqcog->watches, bsepo->above, gqceei->school):
+    z->k, n->n, r->i, y->g, c->h, t->t
+    f->w, b->a, t->t, q->c, c->h, o->e, g->s
+    b->a, s->b, e->o, p->v, o->e
+    g->s, q->c, c->h, e->o, e->o, i->l
+
+  Example 3 (frkbav->wizard, qaobtog->creates, tco->the, saryct->bright, xeaogt->forest):
+    f->w, r->i, k->z, b->a, a->r, v->d
+    q->c, a->r, o->e, b->a, t->t, o->e, g->s
+    t->t, c->h, o->e
+    s->b, a->r, r->i, y->g, c->h, t->t
+    x->f, e->o, a->r, o->e, g->s, t->t
+
+Step 3: Resolve conflicts and compile sigma
+  a->r, b->a, c->h, e->o, f->w, g->s, i->l, k->z, l->m,
+  n->n, o->e, p->v, q->c, r->i, s->b, t->t, v->d, w->u,
+  x->f, y->g, z->k
+  (No conflicts found)
+
+Step 4: Verify sigma forward
+  lewgo: l->m, e->o, w->u, g->s, o->e = "mouse" CORRECT
+  xewnv: x->f, e->o, w->u, n->n, v->d = "found" CORRECT
+  znryct: z->k, n->n, r->i, y->g, c->h, t->t = "knight" CORRECT
+
+Step 5: Apply sigma inverse to query
+  Query: twatio xewnv bsepo fenvoaibnv
+
+  twatio: t->t, w->u, a->r, t->t, i->l, o->e = "turtle"
+  xewnv:  x->f, e->o, w->u, n->n, v->d = "found"
+  bsepo:  b->a, s->b, e->o, p->v, o->e = "above"
+  fenvoaibnv: f->w, e->o, n->n, v->d, o->e, a->r, i->l, b->a, n->n, v->d = "wonderland"
+
+Step 6: Plaintext
+  \boxed{turtle found above wonderland}

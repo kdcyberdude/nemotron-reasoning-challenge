@@ -1,0 +1,266 @@
+SUBSTITUTION CIPHER DECRYPTION TRACE
+ID: 05d979c3
+Query: bhlv eaffadu vaal
+================================================================================
+
+STEP 1: ENUMERATE ALPHABET
+--------------------------
+Collect all unique ciphertext characters and their plaintext counterparts from
+the four demonstration pairs.
+
+Demo 1: dhpklv slmkwmu slquwkf -> wizard creates crystal
+Demo 2: oghrnw eaffadu klaxgv ealmuw -> knight follows around forest
+Demo 3: yaxum eaxgv wnm dhum rklvmg -> mouse found the wise garden
+Demo 4: vlkrag dlhwmu wnm sfmjml yhllal -> dragon writes the clever mirror
+
+Ciphertext characters seen: a b d e f g h j k l m n o p q r s u v w x y
+Plaintext characters seen:  a c d e f g h i k l m n o r s t u w y z
+
+================================================================================
+
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+----------------------------------------------------
+Align each ciphertext word to its plaintext word, character by character.
+
+--- Demo 1: dhpklv slmkwmu slquwkf -> wizard creates crystal ---
+
+  dhpklv -> wizard:
+    d -> w
+    h -> i
+    p -> z
+    k -> a
+    l -> r
+    v -> d
+
+  slmkwmu -> creates:
+    s -> c
+    l -> r  (consistent: l=r confirmed)
+    m -> e
+    k -> a  (consistent: k=a confirmed)
+    w -> t
+    m -> e  (consistent: m=e confirmed)
+    u -> s
+
+  slquwkf -> crystal:
+    s -> c  (consistent: s=c confirmed)
+    l -> r  (consistent)
+    q -> y
+    u -> s  (consistent: u=s confirmed)
+    w -> t  (consistent: w=t confirmed)
+    k -> a  (consistent)
+    f -> l
+
+--- Demo 2: oghrnw eaffadu klaxgv ealmuw -> knight follows around forest ---
+
+  oghrnw -> knight:
+    o -> k
+    g -> n
+    h -> i  (consistent: h=i confirmed)
+    r -> g
+    n -> h
+    w -> t  (consistent)
+
+  eaffadu -> follows:
+    e -> f
+    a -> o
+    f -> l  (consistent: f=l confirmed)
+    f -> l  (consistent)
+    a -> o  (consistent: a=o confirmed)
+    d -> w  (consistent: d=w confirmed)
+    u -> s  (consistent)
+
+  klaxgv -> around:
+    k -> a  (consistent)
+    l -> r  (consistent)
+    a -> o  (consistent)
+    x -> u
+    g -> n  (consistent: g=n confirmed)
+    v -> d  (consistent: v=d confirmed)
+
+  ealmuw -> forest:
+    e -> f  (consistent: e=f confirmed)
+    a -> o  (consistent)
+    l -> r  (consistent)
+    m -> e  (consistent)
+    u -> s  (consistent)
+    w -> t  (consistent)
+
+--- Demo 3: yaxum eaxgv wnm dhum rklvmg -> mouse found the wise garden ---
+
+  yaxum -> mouse:
+    y -> m
+    a -> o  (consistent)
+    x -> u  (consistent: x=u confirmed)
+    u -> s  (consistent)
+    m -> e  (consistent)
+
+  eaxgv -> found:
+    e -> f  (consistent)
+    a -> o  (consistent)
+    x -> u  (consistent)
+    g -> n  (consistent)
+    v -> d  (consistent)
+
+  wnm -> the:
+    w -> t  (consistent)
+    n -> h  (consistent: n=h confirmed)
+    m -> e  (consistent)
+
+  dhum -> wise:
+    d -> w  (consistent)
+    h -> i  (consistent)
+    u -> s  (consistent)
+    m -> e  (consistent)
+
+  rklvmg -> garden:
+    r -> g  (consistent: r=g confirmed)
+    k -> a  (consistent)
+    l -> r  (consistent)
+    v -> d  (consistent)
+    m -> e  (consistent)
+    g -> n  (consistent)
+
+--- Demo 4: vlkrag dlhwmu wnm sfmjml yhllal -> dragon writes the clever mirror ---
+
+  vlkrag -> dragon:
+    v -> d  (consistent)
+    l -> r  (consistent)
+    k -> a  (consistent)
+    r -> g  (consistent)
+    a -> o  (consistent)
+    g -> n  (consistent)
+
+  dlhwmu -> writes:
+    d -> w  (consistent)
+    l -> r  (consistent)
+    h -> i  (consistent)
+    w -> t  (consistent)
+    m -> e  (consistent)
+    u -> s  (consistent)
+
+  wnm -> the:
+    w -> t  (consistent)
+    n -> h  (consistent)
+    m -> e  (consistent)
+
+  sfmjml -> clever:
+    s -> c  (consistent)
+    f -> l  (consistent)
+    m -> e  (consistent)
+    j -> v  [NEW mapping]
+    m -> e  (consistent)
+    l -> r  (consistent)
+
+  yhllal -> mirror:
+    y -> m  (consistent: y=m confirmed)
+    h -> i  (consistent)
+    l -> r  (consistent)
+    l -> r  (consistent)
+    a -> o  (consistent)
+    l -> r  (consistent)
+
+================================================================================
+
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+-----------------------------------------
+After scanning all four demos, zero conflicts detected. Every character that
+appeared more than once mapped to the same plaintext letter every time.
+
+Complete substitution table σ (cipher -> plain):
+  a -> o
+  b -> ? (not seen in demos — to be handled in Step 5)
+  d -> w
+  e -> f
+  f -> l
+  g -> n
+  h -> i
+  j -> v
+  k -> a
+  l -> r
+  m -> e
+  n -> h
+  o -> k
+  p -> z
+  q -> y
+  r -> g
+  s -> c
+  u -> s
+  v -> d
+  w -> t
+  x -> u
+  y -> m
+
+================================================================================
+
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+------------------------------------------
+Re-encode each plaintext word and confirm it matches the ciphertext.
+
+Demo 1:
+  wizard  -> d h p k l v -> dhpklv  MATCH
+  creates -> s l m k w m u -> slmkwmu MATCH
+  crystal -> s l q u w k f -> slquwkf MATCH
+
+Demo 2:
+  knight  -> o g h r n w -> oghrnw  MATCH
+  follows -> e a f f a d u -> eaffadu MATCH
+  around  -> k l a x g v -> klaxgv  MATCH
+  forest  -> e a l m u w -> ealmuw  MATCH
+
+Demo 3:
+  mouse   -> y a x u m -> yaxum   MATCH
+  found   -> e a x g v -> eaxgv   MATCH
+  the     -> w n m -> wnm     MATCH
+  wise    -> d h u m -> dhum    MATCH
+  garden  -> r k l v m g -> rklvmg  MATCH
+
+Demo 4:
+  dragon  -> v l k r a g -> vlkrag  MATCH
+  writes  -> d l h w m u -> dlhwmu  MATCH
+  the     -> w n m -> wnm     MATCH
+  clever  -> s f m j m l -> sfmjml  MATCH
+  mirror  -> y h l l a l -> yhllal  MATCH
+
+All 15 words verified. σ is correct and complete.
+
+================================================================================
+
+STEP 5: APPLY σ⁻¹ TO QUERY CHAR-BY-CHAR
+-----------------------------------------
+Query: bhlv eaffadu vaal
+
+Word 1: bhlv
+  b -> ? (not present in any demo)
+  h -> i
+  l -> r
+  v -> d
+  Partial decode: ?ird
+  Context guess: "bird" is a common Wonderland creature; "b" is not in σ but
+  the plaintext slot is clearly "b" (identity). No other common 4-letter word
+  ends in "ird". Guess: b -> b, giving plaintext "bird".
+
+Word 2: eaffadu
+  e -> f
+  a -> o
+  f -> l
+  f -> l
+  a -> o
+  d -> w
+  u -> s
+  Plaintext: follows
+
+Word 3: vaal
+  v -> d
+  a -> o
+  a -> o
+  l -> r
+  Plaintext: door
+
+Decrypted query: bird follows door
+
+================================================================================
+
+STEP 6: EMIT ANSWER
+--------------------
+
+\boxed{bird follows door}

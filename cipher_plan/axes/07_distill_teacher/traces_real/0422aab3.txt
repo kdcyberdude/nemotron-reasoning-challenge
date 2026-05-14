@@ -1,0 +1,228 @@
+SUBSTITUTION CIPHER — COMPLETE 6-STEP TRACE
+ID: 0422aab3
+
+================================================================================
+STEP 1: ENUMERATE ALPHABET
+================================================================================
+
+Ciphertext chars observed across all demos + query:
+  a b c d e f g h i k l m n p r s t u v w x
+
+Plaintext chars observed across all demos:
+  a b c d e g h i k l m n o p r s t u v w y
+
+Goal: build bijection σ: cipher_char -> plain_char
+
+================================================================================
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT, DEMO-BY-DEMO
+================================================================================
+
+--- DEMO 1 ---
+Cipher:  ktcamhvv ucvmgrhtv whngau xdtuha
+Plain:   princess discovers beyond garden
+
+Word alignment (lengths match):
+  ktcamhvv (8) -> princess (8)
+    k->p, t->r, c->i, a->n, m->c, h->e, v->s, v->s
+
+  ucvmgrhtv (9) -> discovers (9)
+    u->d, c->i, v->s, m->c, g->o, r->v, h->e, t->r, v->s
+    (c->i, m->c, h->e, v->s, t->r all consistent with above)
+
+  whngau (6) -> beyond (6)
+    w->b, h->e, n->y, g->o, a->n, u->d
+    (h->e, g->o, a->n, u->d all consistent)
+
+  xdtuha (6) -> garden (6)
+    x->g, d->a, t->r, u->d, h->e, a->n
+    (t->r, u->d, h->e, a->n all consistent)
+
+Mappings after Demo 1:
+  a->n, c->i, d->a, g->o, h->e, k->p, m->c, n->y, r->v, t->r, u->d, v->s, w->b, x->g
+
+--- DEMO 2 ---
+Cipher:  bhdmlht vbpuchv blh vcfrht xdtuha
+Plain:   teacher studies the silver garden
+
+Word alignment:
+  bhdmlht (7) -> teacher (7)
+    b->t, h->e, d->a, m->c, l->h, h->e, t->r
+    NEW: b->t, l->h
+    (d->a, m->c, h->e, t->r consistent)
+
+  vbpuchv (7) -> studies (7)
+    v->s, b->t, p->u, u->d, c->i, h->e, v->s
+    NEW: p->u
+    (v->s, b->t, u->d, c->i, h->e consistent)
+
+  blh (3) -> the (3)
+    b->t, l->h, h->e  (all consistent)
+
+  vcfrht (6) -> silver (6)
+    v->s, c->i, f->l, r->v, h->e, t->r
+    NEW: f->l
+    (v->s, c->i, r->v, h->e, t->r consistent)
+
+  xdtuha (6) -> garden (6)  (all consistent, verified)
+
+Mappings after Demo 2:
+  a->n, b->t, c->i, d->a, f->l, g->o, h->e, k->p, l->h, m->c, n->y, p->u, r->v, t->r, u->d, v->s, w->b, x->g
+
+--- DEMO 3 ---
+Cipher:  tdwwcb etcbhv blh udts ihvvdxh
+Plain:   rabbit writes the dark message
+
+Word alignment:
+  tdwwcb (6) -> rabbit (6)
+    t->r, d->a, w->b, w->b, c->i, b->t
+    (all consistent)
+
+  etcbhv (6) -> writes (6)
+    e->w, t->r, c->i, b->t, h->e, v->s
+    NEW: e->w
+    (t->r, c->i, b->t, h->e, v->s consistent)
+
+  blh (3) -> the (3)  (consistent)
+
+  udts (4) -> dark (4)
+    u->d, d->a, t->r, s->k
+    NEW: s->k
+    (u->d, d->a, t->r consistent)
+
+  ihvvdxh (7) -> message (7)
+    i->m, h->e, v->s, v->s, d->a, x->g, h->e
+    NEW: i->m
+    (h->e, v->s, d->a, x->g consistent)
+
+Mappings after Demo 3:
+  a->n, b->t, c->i, d->a, e->w, f->l, g->o, h->e, i->m, k->p, l->h, m->c, n->y, p->u, r->v, s->k, t->r, u->d, v->s, w->b, x->g
+
+--- DEMO 4 ---
+Cipher:  ldbbht mthdbhv whngau fcwtdtn
+Plain:   hatter creates beyond library
+
+Word alignment:
+  ldbbht (6) -> hatter (6)
+    l->h, d->a, b->t, b->t, h->e, t->r
+    (all consistent)
+
+  mthdbhv (7) -> creates (7)
+    m->c, t->r, h->e, d->a, b->t, h->e, v->s
+    (all consistent)
+
+  whngau (6) -> beyond (6)  (all consistent)
+
+  fcwtdtn (7) -> library (7)
+    f->l, c->i, w->b, t->r, d->a, t->r, n->y
+    (all consistent)
+
+No new mappings. σ is complete and conflict-free.
+
+================================================================================
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+================================================================================
+
+No conflicts detected anywhere in the mapping construction.
+Every letter assigned in one demo was confirmed consistently in all subsequent demos.
+
+Final σ (cipher -> plain):
+  a -> n
+  b -> t
+  c -> i
+  d -> a
+  e -> w
+  f -> l
+  g -> o
+  h -> e
+  i -> m
+  k -> p
+  l -> h
+  m -> c
+  n -> y
+  p -> u
+  r -> v
+  s -> k
+  t -> r
+  u -> d
+  v -> s
+  w -> b
+  x -> g
+
+================================================================================
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+================================================================================
+
+Demo 1 verification:
+  ktcamhvv -> p-r-i-n-c-e-s-s = "princess" ✓
+  ucvmgrhtv -> d-i-s-c-o-v-e-r-s = "discovers" ✓
+  whngau -> b-e-y-o-n-d = "beyond" ✓
+  xdtuha -> g-a-r-d-e-n = "garden" ✓
+
+Demo 2 verification:
+  bhdmlht -> t-e-a-c-h-e-r = "teacher" ✓
+  vbpuchv -> s-t-u-d-i-e-s = "studies" ✓
+  blh -> t-h-e = "the" ✓
+  vcfrht -> s-i-l-v-e-r = "silver" ✓
+  xdtuha -> g-a-r-d-e-n = "garden" ✓
+
+Demo 3 verification:
+  tdwwcb -> r-a-b-b-i-t = "rabbit" ✓
+  etcbhv -> w-r-i-t-e-s = "writes" ✓
+  blh -> t-h-e = "the" ✓
+  udts -> d-a-r-k = "dark" ✓
+  ihvvdxh -> m-e-s-s-a-g-e = "message" ✓
+
+Demo 4 verification:
+  ldbbht -> h-a-t-t-e-r = "hatter" ✓
+  mthdbhv -> c-r-e-a-t-e-s = "creates" ✓
+  whngau -> b-e-y-o-n-d = "beyond" ✓
+  fcwtdtn -> l-i-b-r-a-r-y = "library" ✓
+
+All 4 demos verified perfectly. σ is correct.
+
+================================================================================
+STEP 5: APPLY σ⁻¹ TO QUERY char-by-char
+================================================================================
+
+Query: blh invbhtcgpv wctu vhhv
+
+Word 1: blh
+  b -> t
+  l -> h
+  h -> e
+  Result: "the"
+
+Word 2: invbhtcgpv
+  i -> m
+  n -> y
+  v -> s
+  b -> t
+  h -> e
+  t -> r
+  c -> i
+  g -> o
+  p -> u
+  v -> s
+  Result: "mysterious"
+
+Word 3: wctu
+  w -> b
+  c -> i
+  t -> r
+  u -> d
+  Result: "bird"
+
+Word 4: vhhv
+  v -> s
+  h -> e
+  h -> e
+  v -> s
+  Result: "sees"
+
+Decrypted: "the mysterious bird sees"
+
+================================================================================
+STEP 6: EMIT BOXED PLAINTEXT
+================================================================================
+
+\boxed{the mysterious bird sees}

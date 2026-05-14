@@ -1,0 +1,222 @@
+SUBSTITUTION CIPHER — 6-STEP TRACE
+ID: 024678e0
+
+================================================================================
+DEMOS
+================================================================================
+Demo 1: fxs wvvw sqv wscxkov ihttjv  ->  cat sees the strange puzzle
+Demo 2: sqv fmjmcghj nutxcd fcvxsvw  ->  the colorful wizard creates
+Demo 3: svxfqvc wvvw xembv gmcvws    ->  teacher sees above forest
+Demo 4: sqv ecuoqs dcxomk dcxnw      ->  the bright dragon draws
+
+QUERY: eucd wvvw uk nmkdvcjxkd
+
+================================================================================
+STEP 1 — ENUMERATE ALPHABET
+================================================================================
+Collect all distinct ciphertext characters across demos and query:
+b, c, d, e, f, g, h, i, j, k, m, n, o, q, s, t, u, v, w, x
+
+================================================================================
+STEP 2 — BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+================================================================================
+
+--- Demo 1: fxs wvvw sqv wscxkov ihttjv -> cat sees the strange puzzle ---
+
+Word 1: fxs -> cat
+  f -> c
+  x -> a
+  s -> t
+
+Word 2: wvvw -> sees
+  w -> s
+  v -> e
+  v -> e  (consistent)
+  w -> s  (consistent)
+
+Word 3: sqv -> the
+  s -> t  (consistent with s->t above)
+  q -> h
+  v -> e  (consistent)
+
+Word 4: wscxkov -> strange
+  w -> s  (consistent)
+  s -> t  (consistent)
+  c -> r
+  x -> a  (consistent)
+  k -> n
+  o -> g
+  v -> e  (consistent)
+
+Word 5: ihttjv -> puzzle
+  i -> p
+  h -> u
+  t -> z
+  t -> z  (consistent)
+  j -> l
+  v -> e  (consistent)
+
+Mappings after Demo 1: {f->c, x->a, s->t, w->s, v->e, q->h, c->r, k->n, o->g, i->p, h->u, t->z, j->l}
+
+--- Demo 2: sqv fmjmcghj nutxcd fcvxsvw -> the colorful wizard creates ---
+
+Word 1: sqv -> the
+  s->t, q->h, v->e  (all consistent)
+
+Word 2: fmjmcghj -> colorful
+  f -> c  (consistent)
+  m -> o
+  j -> l  (consistent)
+  m -> o  (consistent)
+  c -> r  (consistent)
+  g -> f
+  h -> u  (consistent)
+  j -> l  (consistent)
+
+Word 3: nutxcd -> wizard
+  n -> w
+  u -> i
+  t -> z  (consistent)
+  x -> a  (consistent)
+  c -> r  (consistent)
+  d -> d
+
+Word 4: fcvxsvw -> creates
+  f->c, c->r, v->e, x->a, s->t, v->e, w->s  (all consistent)
+
+Mappings after Demo 2: added {m->o, g->f, n->w, u->i, d->d}
+
+--- Demo 3: svxfqvc wvvw xembv gmcvws -> teacher sees above forest ---
+
+Word 1: svxfqvc -> teacher
+  s->t, v->e, x->a, f->c, q->h, v->e, c->r  (all consistent)
+
+Word 2: wvvw -> sees
+  w->s, v->e, v->e, w->s  (all consistent)
+
+Word 3: xembv -> above
+  x -> a  (consistent)
+  e -> b   [NEW]
+  m -> o  (consistent)
+  b -> v   [NEW]
+  v -> e  (consistent)
+
+Word 4: gmcvws -> forest
+  g->f, m->o, c->r, v->e, w->s, s->t  (all consistent)
+
+Mappings after Demo 3: added {e->b, b->v}
+
+--- Demo 4: sqv ecuoqs dcxomk dcxnw -> the bright dragon draws ---
+
+Word 1: sqv -> the
+  s->t, q->h, v->e  (all consistent)
+
+Word 2: ecuoqs -> bright
+  e -> b  (consistent)
+  c -> r  (consistent)
+  u -> i  (consistent)
+  o -> g  (consistent)
+  q -> h  (consistent)
+  s -> t  (consistent)
+
+Word 3: dcxomk -> dragon
+  d -> d  (consistent)
+  c -> r  (consistent)
+  x -> a  (consistent)
+  o -> g  (consistent)
+  m -> o  (consistent)
+  k -> n  (consistent)
+
+Word 4: dcxnw -> draws
+  d -> d  (consistent)
+  c -> r  (consistent)
+  x -> a  (consistent)
+  n -> w  (consistent)
+  w -> s  (consistent)
+
+No new mappings needed; all consistent.
+
+================================================================================
+STEP 3 — RESOLVE CONFLICTS
+================================================================================
+No conflicts were detected. Every cipher character maps to exactly one plaintext
+character consistently across all four demos.
+
+Final consolidated σ (cipher -> plain):
+  b -> v
+  c -> r
+  d -> d
+  e -> b
+  f -> c
+  g -> f
+  h -> u
+  i -> p
+  j -> l
+  k -> n
+  m -> o
+  n -> w
+  o -> g
+  q -> h
+  s -> t
+  t -> z
+  u -> i
+  v -> e
+  w -> s
+  x -> a
+
+================================================================================
+STEP 4 — VERIFY σ FORWARD ACROSS ALL DEMOS
+================================================================================
+
+Demo 1: fxs->cat ✓  wvvw->sees ✓  sqv->the ✓  wscxkov->strange ✓  ihttjv->puzzle ✓
+Demo 2: sqv->the ✓  fmjmcghj->colorful ✓  nutxcd->wizard ✓  fcvxsvw->creates ✓
+Demo 3: svxfqvc->teacher ✓  wvvw->sees ✓  xembv->above ✓  gmcvws->forest ✓
+Demo 4: sqv->the ✓  ecuoqs->bright ✓  dcxomk->dragon ✓  dcxnw->draws ✓
+
+All demos verified. σ is correct.
+
+================================================================================
+STEP 5 — APPLY σ⁻¹ TO QUERY CHARACTER-BY-CHARACTER
+================================================================================
+
+Query: eucd wvvw uk nmkdvcjxkd
+
+Word 1: eucd
+  e -> b
+  u -> i
+  c -> r
+  d -> d
+  Result: "bird"
+
+Word 2: wvvw
+  w -> s
+  v -> e
+  v -> e
+  w -> s
+  Result: "sees"
+
+Word 3: uk
+  u -> i
+  k -> n
+  Result: "in"
+
+Word 4: nmkdvcjxkd
+  n -> w
+  m -> o
+  k -> n
+  d -> d
+  v -> e
+  c -> r
+  j -> l
+  x -> a
+  k -> n
+  d -> d
+  Result: "wonderland"
+
+Full decrypted query: bird sees in wonderland
+
+================================================================================
+STEP 6 — FINAL ANSWER
+================================================================================
+
+\boxed{bird sees in wonderland}

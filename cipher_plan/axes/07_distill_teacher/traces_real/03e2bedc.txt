@@ -1,0 +1,243 @@
+SUBSTITUTION CIPHER SOLUTION — ID: 03e2bedc
+===========================================
+
+CIPHERTEXT DEMOS:
+  mjttld bdzxlab dka baqmad dmajbzma -> rabbit studies the secret treasure
+  gczba majxb dka gjwlqji qmrbdji -> mouse reads the magical crystal
+  jilqa baab jmczvx lbijvx -> alice sees around island
+
+QUERY: mjttld xmajgb lv qjbdia
+
+===========================================
+STEP 1: ENUMERATE ALPHABET
+===========================================
+Ciphertext characters observed in demos:
+  m, j, t, l, d, b, z, x, a, k, q, g, c, w, i, r, v, e
+
+Plaintext characters observed in demos:
+  r, a, b, i, t, s, u, d, e, h, c, m, o, g, l, y, n
+
+===========================================
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+===========================================
+
+--- DEMO 1 ---
+Cipher:  mjttld   bdzxlab   dka   baqmad   dmajbzma
+Plain:   rabbit   studies   the   secret   treasure
+
+  mjttld → rabbit:
+    m → r
+    j → a
+    t → b
+    t → b  (consistent)
+    l → i
+    d → t
+
+  bdzxlab → studies:
+    b → s
+    d → t  (consistent with d→t)
+    z → u
+    x → d  (NOTE: cipher 'x' maps to plain 'd', not same as cipher 'd')
+    l → i  (consistent)
+    a → e
+    b → s  (consistent)
+
+  dka → the:
+    d → t  (consistent)
+    k → h
+    a → e  (consistent)
+
+  baqmad → secret:
+    b → s  (consistent)
+    a → e  (consistent)
+    q → c
+    m → r  (consistent)
+    a → e  (consistent)
+    d → t  (consistent)
+
+  dmajbzma → treasure:
+    d → t  (consistent)
+    m → r  (consistent)
+    a → e  (consistent)
+    j → a  (consistent)
+    b → s  (consistent)
+    z → u  (consistent)
+    m → r  (consistent)
+    a → e  (consistent)
+
+Mappings after Demo 1:
+  m→r, j→a, t→b, l→i, d→t, b→s, z→u, x→d, a→e, k→h, q→c
+
+--- DEMO 2 ---
+Cipher:  gczba   majxb   dka   gjwlqji   qmrbdji
+Plain:   mouse   reads   the   magical   crystal
+
+  gczba → mouse:
+    g → m
+    c → o
+    z → u  (consistent)
+    b → s  (consistent)
+    a → e  (consistent)
+
+  majxb → reads:
+    m → r  (consistent)
+    a → e  (consistent)
+    j → a  (consistent)
+    x → d  (consistent)
+    b → s  (consistent)
+
+  dka → the:
+    d → t  (consistent)
+    k → h  (consistent)
+    a → e  (consistent)
+
+  gjwlqji → magical:
+    g → m  (consistent)
+    j → a  (consistent)
+    w → g
+    l → i  (consistent)
+    q → c  (consistent)
+    j → a  (consistent)
+    i → l
+
+  qmrbdji → crystal:
+    q → c  (consistent)
+    m → r  (consistent)
+    r → y
+    b → s  (consistent)
+    d → t  (consistent)
+    j → a  (consistent)
+    i → l  (consistent)
+
+New mappings from Demo 2: g→m, c→o, w→g, i→l, r→y
+
+--- DEMO 3 ---
+Cipher:  jilqa   baab   jmczvx   lbijvx
+Plain:   alice   sees   around   island
+
+  jilqa → alice:
+    j → a  (consistent)
+    i → l  (consistent)
+    l → i  (consistent)
+    q → c  (consistent)
+    a → e  (consistent)
+
+  baab → sees:
+    b → s  (consistent)
+    a → e  (consistent)
+    a → e  (consistent)
+    b → s  (consistent)
+
+  jmczvx → around:
+    j → a  (consistent)
+    m → r  (consistent)
+    c → o  (consistent)
+    z → u  (consistent)
+    v → n
+    x → d  (consistent)
+
+  lbijvx → island:
+    l → i  (consistent)
+    b → s  (consistent)
+    i → l  (consistent)
+    j → a  (consistent)
+    v → n  (consistent)
+    x → d  (consistent)
+
+New mapping from Demo 3: v→n
+
+===========================================
+STEP 3: RESOLVE CONFLICTS
+===========================================
+No conflicts detected. All mappings are fully consistent across all three demos.
+
+Complete σ (cipher → plain):
+  a → e
+  b → s
+  c → o
+  d → t
+  g → m
+  i → l
+  j → a
+  k → h
+  l → i
+  m → r
+  q → c
+  r → y
+  t → b
+  v → n
+  w → g
+  x → d
+  z → u
+
+===========================================
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+===========================================
+
+Demo 1 verification:
+  mjttld   → r a b b i t  = "rabbit"   ✓
+  bdzxlab  → s t u d i e s = "studies"  ✓
+  dka      → t h e         = "the"      ✓
+  baqmad   → s e c r e t   = "secret"   ✓
+  dmajbzma → t r e a s u r e = "treasure" ✓
+
+Demo 2 verification:
+  gczba    → m o u s e     = "mouse"    ✓
+  majxb    → r e a d s     = "reads"    ✓
+  dka      → t h e         = "the"      ✓
+  gjwlqji  → m a g i c a l = "magical"  ✓
+  qmrbdji  → c r y s t a l = "crystal"  ✓
+
+Demo 3 verification:
+  jilqa    → a l i c e     = "alice"    ✓
+  baab     → s e e s       = "sees"     ✓
+  jmczvx   → a r o u n d   = "around"   ✓
+  lbijvx   → i s l a n d   = "island"   ✓
+
+All demos verified correctly. σ is consistent and complete.
+
+===========================================
+STEP 5: APPLY σ⁻¹ TO QUERY CHARACTER-BY-CHARACTER
+===========================================
+
+Query: mjttld xmajgb lv qjbdia
+
+  Word 1: mjttld
+    m → r
+    j → a
+    t → b
+    t → b
+    l → i
+    d → t
+    = "rabbit"
+
+  Word 2: xmajgb
+    x → d
+    m → r
+    a → e
+    j → a
+    g → m
+    b → s
+    = "dreams"
+
+  Word 3: lv
+    l → i
+    v → n
+    = "in"
+
+  Word 4: qjbdia
+    q → c
+    j → a
+    b → s
+    d → t
+    i → l
+    a → e
+    = "castle"
+
+Decrypted query: rabbit dreams in castle
+
+===========================================
+STEP 6: FINAL ANSWER
+===========================================
+
+\boxed{rabbit dreams in castle}

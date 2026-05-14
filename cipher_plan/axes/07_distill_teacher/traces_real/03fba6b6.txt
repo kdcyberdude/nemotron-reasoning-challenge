@@ -1,0 +1,205 @@
+STEP 1: Enumerate alphabet
+
+Ciphertext letters observed across all demos and query:
+u, i, s, t, h, p, v, w, y, b, k, g, n, x, j, q, e, d, r, o, m
+
+Plaintext letters observed across all demos:
+r, a, b, i, t, s, e, h, o, u, g, p, l, c, x, d, v, w, z, y
+
+---
+
+STEP 2: Build σ by character alignment demo-by-demo
+
+Demo 1: uissth pvvp hwuybkw ginixv -> rabbit sees through palace
+
+  Word 1: uissth -> rabbit (length 6)
+    u -> r
+    i -> a
+    s -> b
+    s -> b (consistent)
+    t -> i
+    h -> t
+
+  Word 2: pvvp -> sees (length 4)
+    p -> s
+    v -> e
+    v -> e (consistent)
+    p -> s (consistent)
+
+  Word 3: hwuybkw -> through (length 7)
+    h -> t (consistent with Word 1)
+    w -> h
+    u -> r (consistent)
+    y -> o
+    b -> u
+    k -> g
+    w -> h (consistent)
+
+  Word 4: ginixv -> palace (length 6)
+    g -> p
+    i -> a (consistent)
+    n -> l
+    i -> a (consistent)
+    x -> c
+    v -> e (consistent)
+
+Mappings from Demo 1:
+  u->r, i->a, s->b, t->i, h->t, p->s, v->e, w->h, y->o, b->u, k->g, g->p, n->l, x->c
+
+---
+
+Demo 2: hbuhnv vdgnyuvp phyur -> turtle explores story
+
+  Word 1: hbuhnv -> turtle (length 6)
+    h -> t (consistent)
+    b -> u (consistent)
+    u -> r (consistent)
+    h -> t (consistent)
+    n -> l (consistent)
+    v -> e (consistent)
+
+  Word 2: vdgnyuvp -> explores (length 8)
+    v -> e (consistent)
+    d -> x
+    g -> p (consistent)
+    n -> l (consistent)
+    y -> o (consistent)
+    u -> r (consistent)
+    v -> e (consistent)
+    p -> s (consistent)
+
+  Word 3: phyur -> story (length 5)
+    p -> s (consistent)
+    h -> t (consistent)
+    y -> o (consistent)
+    u -> r (consistent)
+    r -> y
+
+New mappings from Demo 2: d->x, r->y
+
+---
+
+Demo 3: jtoiuq qtpxyevup xiphnv -> wizard discovers castle
+
+  Word 1: jtoiuq -> wizard (length 6)
+    j -> w
+    t -> i (consistent)
+    o -> z
+    i -> a (consistent)
+    u -> r (consistent)
+    q -> d
+
+  Word 2: qtpxyevup -> discovers (length 9)
+    q -> d (consistent)
+    t -> i (consistent)
+    p -> s (consistent)
+    x -> c (consistent)
+    y -> o (consistent)
+    e -> v
+    v -> e (consistent)
+    u -> r (consistent)
+    p -> s (consistent)
+
+  Word 3: xiphnv -> castle (length 6)
+    x -> c (consistent)
+    i -> a (consistent)
+    p -> s (consistent)
+    h -> t (consistent)
+    n -> l (consistent)
+    v -> e (consistent)
+
+New mappings from Demo 3: j->w, o->z, q->d, e->v
+
+---
+
+STEP 3: Resolve conflicts by re-aligning
+
+No conflicts found. All character mappings are consistent across all three demos.
+
+Complete σ (cipher -> plain):
+  b -> u
+  d -> x
+  e -> v
+  g -> p
+  h -> t
+  i -> a
+  j -> w
+  k -> g
+  n -> l
+  o -> z
+  p -> s
+  q -> d
+  r -> y
+  s -> b
+  t -> i
+  u -> r
+  v -> e
+  w -> h
+  x -> c
+  y -> o
+
+---
+
+STEP 4: Verify σ forward across all demos
+
+Demo 1 verification: uissth pvvp hwuybkw ginixv
+  u(r) i(a) s(b) s(b) t(i) h(t) -> "rabbit" ✓
+  p(s) v(e) v(e) p(s)            -> "sees"   ✓
+  h(t) w(h) u(r) y(o) b(u) k(g) w(h) -> "through" ✓
+  g(p) i(a) n(l) i(a) x(c) v(e) -> "palace" ✓
+
+Demo 2 verification: hbuhnv vdgnyuvp phyur
+  h(t) b(u) u(r) h(t) n(l) v(e) -> "turtle"   ✓
+  v(e) d(x) g(p) n(l) y(o) u(r) v(e) p(s) -> "explores" ✓
+  p(s) h(t) y(o) u(r) r(y)      -> "story"    ✓
+
+Demo 3 verification: jtoiuq qtpxyevup xiphnv
+  j(w) t(i) o(z) i(a) u(r) q(d) -> "wizard"    ✓
+  q(d) t(i) p(s) x(c) y(o) e(v) v(e) u(r) p(s) -> "discovers" ✓
+  x(c) i(a) p(s) h(t) n(l) v(e) -> "castle"   ✓
+
+All demos verify correctly.
+
+---
+
+STEP 5: Apply σ⁻¹ to query character-by-character
+
+Query: intxv jihxwvp gyhtym
+
+Word 1: intxv (length 5)
+  i -> a
+  n -> l
+  t -> i
+  x -> c
+  v -> e
+  Result: "alice"
+
+Word 2: jihxwvp (length 7)
+  j -> w
+  i -> a
+  h -> t
+  x -> c
+  w -> h
+  v -> e
+  p -> s
+  Result: "watches"
+
+Word 3: gyhtym (length 6)
+  g -> p
+  y -> o
+  h -> t
+  t -> i
+  y -> o
+  m -> ? (m not seen in demos)
+
+  Context so far: "alice watches potiom..." → "potion" fits perfectly.
+  Guessing m -> n (common Wonderland word "potion" completes the phrase).
+  Result: "potion"
+
+Decrypted query: alice watches potion
+
+---
+
+STEP 6: Final answer
+
+\boxed{alice watches potion}

@@ -1,0 +1,100 @@
+CIPHER TRACE: 073c40ce
+======================
+
+## Step 1: Enumerate alphabet
+Collect all cipher/plain letter pairs from the four training examples.
+
+## Step 2: Build sigma via char alignment
+
+Example 1: wnlstnx pxcwnz wtn pczn slzwhn -> teacher writes the wise castle
+  wnlstnx -> teacher: w=t, n=e, l=a, s=c, t=h, n=e, x=r
+  pxcwnz  -> writes:  p=w, x=r, c=i, w=t, n=e, z=s
+  wtn     -> the:     w=t, t=h, n=e
+  pczn    -> wise:    p=w, c=i, z=s, n=e
+  slzwhn  -> castle:  s=c, l=a, z=s, w=t, h=l, n=e
+
+Example 2: zwujnfw pxcwnz wtn zwxlfkn jyyx -> student writes the strange door
+  zwujnfw -> student: z=s, w=t, u=u, j=d, n=e, f=n, w=t
+  zwxlfkn -> strange: z=s, w=t, x=r, l=a, f=n, k=g, n=e
+  jyyx    -> door:    j=d, y=o, y=o, x=r
+
+Example 3: ecfk stlznz wtn suxcyuz slzwhn -> king chases the curious castle
+  ecfk    -> king:    e=k, c=i, f=n, k=g
+  stlznz  -> chases:  s=c, t=h, l=a, z=s, n=e, z=s
+  suxcyuz -> curious: s=c, u=u, x=r, c=i, y=o, u=u, z=s
+
+Example 4: slw cglkcfnz cfzcjn hcdxlxo -> cat imagines inside library
+  slw     -> cat:     s=c, l=a, w=t
+  cglkcfnz-> imagines:c=i, g=m, l=a, k=g, c=i, f=n, n=e, z=s
+  cfzcjn  -> inside:  c=i, f=n, z=s, c=i, j=d, n=e
+  hcdxlxo -> library: h=l, c=i, d=b, x=r, l=a, x=r, o=y
+
+## Step 3: Sigma table (cipher -> plain)
+  c -> i
+  d -> b
+  e -> k
+  f -> n
+  g -> m
+  h -> l
+  j -> d
+  k -> g
+  l -> a
+  n -> e
+  o -> y
+  p -> w
+  s -> c
+  t -> h
+  u -> u
+  w -> t
+  x -> r
+  y -> o
+  z -> s
+
+## Step 4: Verify sigma forward
+  Encode "teacher": t->w, e->n, a->l, c->s, h->t, e->n, r->x => wnlstnx [MATCH]
+  Encode "castle":  c->s, a->l, s->z, t->w, l->h, e->n => slzwhn [MATCH]
+
+## Step 5: Apply sigma-inverse to query
+Query: lhcsn vyhhypz ldybn klxjnf
+
+  lhcsn:
+    l -> a
+    h -> l
+    c -> i
+    s -> c
+    n -> e
+    => "alice"
+
+  vyhhypz:
+    v -> ? (unseen cipher letter)
+    y -> o
+    h -> l
+    h -> l
+    y -> o
+    p -> w
+    z -> s
+    => "_ollows"
+    Context (Alice's Wonderland): "follows" => v=f
+
+  ldybn:
+    l -> a
+    d -> b
+    y -> o
+    b -> ? (unseen cipher letter)
+    n -> e
+    => "abo_e"
+    Context: "above" => b=v
+
+  klxjnf:
+    k -> g
+    l -> a
+    x -> r
+    j -> d
+    n -> e
+    f -> n
+    => "garden"
+
+Plaintext: alice follows above garden
+
+## Step 6: Result
+\boxed{alice follows above garden}

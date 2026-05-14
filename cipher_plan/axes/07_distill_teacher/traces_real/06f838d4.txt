@@ -1,0 +1,99 @@
+CIPHER SOLVE TRACE — id: 06f838d4
+==================================================
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Examples provided:
+  hye aoks heojyek gohjyeu        -> the dark teacher watches
+  hye mvuhekdqbu sdln eifrqkeu   -> the mysterious king explores
+  ordje uhbadeu hye uejkeh hkeoubke -> alice studies the secret treasure
+  kowwdh akogu leok gqlaekrola   -> rabbit draws near wonderland
+  mqbue adujqxeku hye wkdnyh uhqkv -> mouse discovers the bright story
+
+STEP 2: Build sigma via character alignment
+--------------------------------------------
+Aligning each ciphertext word with its plaintext word, letter by letter:
+
+Ex1: hye->the:        h=t, y=h, e=e
+Ex1: aoks->dark:      a=d, o=a, k=r, s=k
+Ex1: heojyek->teacher: h=t, e=e, o=a, j=c, y=h, e=e, k=r
+Ex1: gohjyeu->watches: g=w, o=a, h=t, j=c, y=h, e=e, u=s
+
+Ex2: hye->the:        h=t, y=h, e=e (confirms)
+Ex2: mvuhekdqbu->mysterious: m=m, v=y, u=s, h=t, e=e, k=r, d=i, q=o, b=u, u=s
+Ex2: sdln->king:      s=k, d=i, l=n, n=g
+  NOTE: Wait — "sdln" (4) -> "king" (4): s=k, d=i, l=n, n=g
+Ex2: eifrqkeu->explores: e=e, i=x, f=p, r=l, q=o, k=r, e=e, u=s
+
+Ex3: ordje->alice:    o=a, r=l, d=i, j=c, e=e
+Ex3: uhbadeu->studies: u=s, h=t, b=u, a=d, d=i, e=e, u=s
+Ex3: hye->the:        confirms
+Ex3: uejkeh->secret:  u=s, e=e, j=c, k=r, e=e, h=t
+Ex3: hkeoubke->treasure: h=t, k=r, e=e, o=a, u=s, b=u, k=r, e=e
+
+Ex4: kowwdh->rabbit:  k=r, o=a, w=b, w=b, d=i, h=t
+Ex4: akogu->draws:    a=d, k=r, o=a, g=w, u=s
+Ex4: leok->near:      l=n, e=e, o=a, k=r
+Ex4: gqlaekrola->wonderland: g=w, q=o, l=n, a=d, e=e, k=r, r=l, o=a, l=n, a=d
+
+Ex5: mqbue->mouse:    m=m, q=o, b=u, u=s, e=e
+Ex5: adujqxeku->discovers: a=d, d=i, u=s, j=c, q=o, x=v, e=e, k=r, u=s
+Ex5: hye->the:        confirms
+Ex5: wkdnyh->bright:  w=b, k=r, d=i, n=g, y=h, h=t
+Ex5: uhqkv->story:    u=s, h=t, q=o, k=r, v=y
+
+STEP 3: Resolve conflicts and finalize sigma table
+----------------------------------------------------
+No conflicts found. Consolidated sigma (cipher->plain):
+
+  a -> d
+  b -> u
+  d -> i
+  e -> e
+  f -> p
+  g -> w
+  h -> t
+  i -> x
+  j -> c
+  k -> r
+  l -> n
+  m -> m
+  n -> g
+  o -> a
+  q -> o
+  r -> l
+  s -> k
+  u -> s
+  v -> y
+  w -> b
+  x -> v
+  y -> h
+
+STEP 4: Verify sigma forward
+-----------------------------
+  "ordje" -> o=a, r=l, d=i, j=c, e=e -> "alice" CORRECT
+  "kowwdh" -> k=r, o=a, w=b, w=b, d=i, h=t -> "rabbit" CORRECT
+  "gohjyeu" -> g=w, o=a, h=t, j=c, y=h, e=e, u=s -> "watches" CORRECT
+  "gqlaekrola" -> g=w, q=o, l=n, a=d, e=e, k=r, r=l, o=a, l=n, a=d -> "wonderland" CORRECT
+
+STEP 5: Apply sigma-inverse to query
+--------------------------------------
+Query: mqbue gohjyeu hykqbny jouhre
+
+  mqbue:
+    m=m, q=o, b=u, u=s, e=e -> "mouse"
+
+  gohjyeu:
+    g=w, o=a, h=t, j=c, y=h, e=e, u=s -> "watches"
+
+  hykqbny:
+    h=t, y=h, k=r, q=o, b=u, n=g, y=h -> "through"
+
+  jouhre:
+    j=c, o=a, u=s, h=t, r=l, e=e -> "castle"
+
+Plaintext: mouse watches through castle
+
+STEP 6: Result
+--------------
+\boxed{mouse watches through castle}

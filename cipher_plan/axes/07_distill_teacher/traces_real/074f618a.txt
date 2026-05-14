@@ -1,0 +1,84 @@
+SUBSTITUTION CIPHER TRACE — ID: 074f618a
+========================================
+
+STEP 1: ENUMERATE ALPHABET
+Ciphertext chars observed: h r o d c i n e j u s l p w x z k v y m g a
+Plaintext chars observed:  k n i g h t d r e a m s b o v c f w u l p x
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+
+Example 1: hrodci nejusl upwxj zuxj -> knight dreams above cave
+  h→k, r→n, o→i, d→g, c→h, i→t
+  n→d, e→r, j→e, u→a, s→m, l→s
+  u→a, p→b, w→o, x→v, j→e
+  z→c, u→a, x→v, j→e
+
+Example 2: umozj kwmmwvl icewydc lzcwwm -> alice follows through school
+  u→a, m→l, o→i, z→c, j→e
+  k→f, w→o, m→l, w→o, v→w, l→s
+  i→t, c→h, e→r, w→o, y→u, d→g, c→h
+  l→s, z→c, c→h, w→o, m→l
+
+Example 3: zui vuizcjl icj lieurdj kwejli -> cat watches the strange forest
+  z→c, u→a, i→t
+  v→w, u→a, i→t, z→c, c→h, j→e, l→s
+  i→t, c→h, j→e
+  l→s, i→t, e→r, u→a, r→n, d→g, j→e
+  k→f, w→o, e→r, j→e, l→s, i→t
+
+Example 4: ijuzcje veoijl nwwe -> teacher writes door
+  i→t, j→e, u→a, z→c, c→h, j→e, e→r
+  v→w, e→r, o→i, i→t, j→e, l→s
+  n→d, w→o, e→r
+
+STEP 3: CONSOLIDATED σ (cipher → plain)
+  a → x
+  c → h
+  d → g
+  e → r
+  g → p
+  h → k
+  i → t
+  j → e
+  k → f
+  l → s
+  m → l
+  n → d
+  o → i
+  p → b
+  r → n
+  s → m
+  u → a
+  v → w
+  w → o
+  x → v
+  y → u
+  z → c
+
+STEP 4: VERIFY σ FORWARD
+  hrodci  → k,n,i,g,h,t = "knight"  ✓
+  umozj   → a,l,i,c,e   = "alice"   ✓
+  zui     → c,a,t       = "cat"     ✓
+  ijuzcje → t,e,a,c,h,e,r = "teacher" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY: liynjri jagmwejl rjue gumuzj
+
+  liynjri:
+    l→s, i→t, y→u, n→d, j→e, r→n, i→t
+    = "student"
+
+  jagmwejl:
+    j→e, a→x, g→p, m→l, w→o, e→r, j→e, l→s
+    = "explores"
+
+  rjue:
+    r→n, j→e, u→a, e→r
+    = "near"
+
+  gumuzj:
+    g→p, u→a, m→l, u→a, z→c, j→e
+    = "palace"
+
+STEP 6: RESULT
+
+\boxed{student explores near palace}

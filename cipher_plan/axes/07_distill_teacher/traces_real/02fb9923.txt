@@ -1,0 +1,189 @@
+SUBSTITUTION CIPHER — FULL 6-STEP TRACE
+ID: 02fb9923
+
+DEMOS:
+  yib mibylzd blz dnutzx vsbnsh -> cat watches the silver potion
+  iunyz wndystzxd icstz syzih -> alice discovers above ocean
+  mnkixw ylidzd rzddiez -> wizard chases message
+  blz rjdbzxnsfd cnxw xziwd -> the mysterious bird reads
+
+QUERY: blz yfxnsfd rsfdz nrienhzd
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1: ENUMERATE ALPHABET FROM DEMOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Collect all cipher tokens and their plaintext counterparts:
+
+  yib        -> cat
+  mibylzd    -> watches
+  blz        -> the
+  dnutzx     -> silver
+  vsbnsh     -> potion
+  iunyz      -> alice
+  wndystzxd  -> discovers
+  icstz      -> above
+  syzih      -> ocean
+  mnkixw     -> wizard
+  ylidzd     -> chases
+  rzddiez    -> message
+  rjdbzxnsfd -> mysterious
+  cnxw       -> bird
+  xziwd      -> reads
+
+Cipher letters seen: y i b m l z d n u t x v s h w c k r e j f
+Plain letters seen:  c a t w h e s i l v r p o n d b z g m y u
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+From "blz" -> "the":
+  b[0]=t  l[1]=h  z[2]=e
+
+From "yib" -> "cat":
+  y[0]=c  i[1]=a  b[2]=t  [b=t consistent ✓]
+
+From "mibylzd" -> "watches":
+  m[0]=w  i[1]=a [✓]  b[2]=t [✓]  y[3]=c [✓]  l[4]=h [✓]  z[5]=e [✓]  d[6]=s
+
+From "dnutzx" -> "silver":
+  d[0]=s [✓]  n[1]=i  u[2]=l  t[3]=v  z[4]=e [✓]  x[5]=r
+
+From "vsbnsh" -> "potion":
+  v[0]=p  s[1]=o  b[2]=t [✓]  n[3]=i [✓]  s[4]=o [✓]  h[5]=n
+
+From "iunyz" -> "alice":
+  i[0]=a [✓]  u[1]=l [✓]  n[2]=i [✓]  y[3]=c [✓]  z[4]=e [✓]
+
+From "wndystzxd" -> "discovers":
+  w[0]=d  n[1]=i [✓]  d[2]=s [✓]  y[3]=c [✓]  s[4]=o [✓]  t[5]=v [✓]  z[6]=e [✓]  x[7]=r [✓]  d[8]=s [✓]
+
+From "icstz" -> "above":
+  i[0]=a [✓]  c[1]=b  s[2]=o [✓]  t[3]=v [✓]  z[4]=e [✓]
+
+From "syzih" -> "ocean":
+  s[0]=o [✓]  y[1]=c [✓]  z[2]=e [✓]  i[3]=a [✓]  h[4]=n [✓]
+
+From "mnkixw" -> "wizard":
+  m[0]=w [✓]  n[1]=i [✓]  k[2]=z  i[3]=a [✓]  x[4]=r [✓]  w[5]=d [✓]
+
+From "ylidzd" -> "chases":
+  y[0]=c [✓]  l[1]=h [✓]  i[2]=a [✓]  d[3]=s [✓]  z[4]=e [✓]  d[5]=s [✓]
+
+From "rzddiez" -> "message":
+  r[0]=m  z[1]=e [✓]  d[2]=s [✓]  d[3]=s [✓]  i[4]=a [✓]  e[5]=g  z[6]=e [✓]
+
+From "rjdbzxnsfd" -> "mysterious":
+  r[0]=m [✓]  j[1]=y  d[2]=s [✓]  b[3]=t [✓]  z[4]=e [✓]  x[5]=r [✓]  n[6]=i [✓]  s[7]=o [✓]  f[8]=u  d[9]=s [✓]
+
+From "cnxw" -> "bird":
+  c[0]=b [✓]  n[1]=i [✓]  x[2]=r [✓]  w[3]=d [✓]
+
+From "xziwd" -> "reads":
+  x[0]=r [✓]  z[1]=e [✓]  i[2]=a [✓]  w[3]=d [✓]  d[4]=s [✓]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3: RESOLVE CONFLICTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+No conflicts detected. All mappings are fully consistent across all demos.
+
+Complete σ table (cipher -> plain):
+  b -> t
+  c -> b
+  d -> s
+  e -> g
+  f -> u
+  h -> n
+  i -> a
+  j -> y
+  k -> z
+  l -> h
+  m -> w
+  n -> i
+  r -> m
+  s -> o
+  t -> v
+  u -> l
+  v -> p
+  w -> d
+  x -> r
+  y -> c
+  z -> e
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Demo 1: "yib mibylzd blz dnutzx vsbnsh"
+  yib       -> c a t           = "cat"         ✓
+  mibylzd   -> w a t c h e s   = "watches"     ✓
+  blz       -> t h e           = "the"         ✓
+  dnutzx    -> s i l v e r     = "silver"      ✓
+  vsbnsh    -> p o t i o n     = "potion"      ✓
+
+Demo 2: "iunyz wndystzxd icstz syzih"
+  iunyz     -> a l i c e       = "alice"       ✓
+  wndystzxd -> d i s c o v e r s = "discovers" ✓
+  icstz     -> a b o v e       = "above"       ✓
+  syzih     -> o c e a n       = "ocean"       ✓
+
+Demo 3: "mnkixw ylidzd rzddiez"
+  mnkixw    -> w i z a r d     = "wizard"      ✓
+  ylidzd    -> c h a s e s     = "chases"      ✓
+  rzddiez   -> m e s s a g e   = "message"     ✓
+
+Demo 4: "blz rjdbzxnsfd cnxw xziwd"
+  blz        -> t h e               = "the"         ✓
+  rjdbzxnsfd -> m y s t e r i o u s = "mysterious"  ✓
+  cnxw       -> b i r d             = "bird"        ✓
+  xziwd      -> r e a d s           = "reads"       ✓
+
+All demos verified. σ is correct.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 5: APPLY σ⁻¹ TO QUERY CHARACTER-BY-CHARACTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Query: blz yfxnsfd rsfdz nrienhzd
+
+Token 1: "blz"
+  b -> t
+  l -> h
+  z -> e
+  Result: "the"
+
+Token 2: "yfxnsfd"
+  y -> c
+  f -> u
+  x -> r
+  n -> i
+  s -> o
+  f -> u
+  d -> s
+  Result: "curious"
+
+Token 3: "rsfdz"
+  r -> m
+  s -> o
+  f -> u
+  d -> s
+  z -> e
+  Result: "mouse"
+
+Token 4: "nrienhzd"
+  n -> i
+  r -> m
+  i -> a
+  e -> g
+  n -> i
+  h -> n
+  z -> e
+  d -> s
+  Result: "imagines"
+
+Full decryption: "the curious mouse imagines"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 6: EMIT BOXED ANSWER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+\boxed{the curious mouse imagines}

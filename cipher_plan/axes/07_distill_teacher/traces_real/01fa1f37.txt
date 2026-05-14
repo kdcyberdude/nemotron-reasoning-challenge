@@ -1,0 +1,122 @@
+SUBSTITUTION CIPHER TRACE — ID: 01fa1f37
+=========================================
+
+PROBLEM:
+Demos:
+  ejrus ivjjvcq udlqmej -> alice follows crystal
+  mos yedt trbx uoeqsq -> the dark king chases
+  trbx ivgby fvmrvb -> king found potion
+  crhedy udsemsq zvvt -> wizard creates book
+  ngssb qmgyrsq wef -> queen studies map
+
+Query: trbx qmgyrsq zslvby aejjsl
+
+-----------------------------------------
+STEP 1 — Enumerate alphabet used in demos
+-----------------------------------------
+Cipher letters seen: b c d e f g h i j l m n o q r s t u v w x y z (+ 'a' in query only)
+Plain letters seen:  a b c d e f g h i k l m n o p q r s t u w y z
+
+-----------------------------------------
+STEP 2 — Build σ by character-level alignment, demo by demo
+-----------------------------------------
+Demo 1: e-j-r-u-s   i-v-j-j-v-c-q   u-d-l-q-m-e-j
+        a-l-i-c-e   f-o-l-l-o-w-s   c-r-y-s-t-a-l
+  => e->a, j->l, r->i, u->c, s->e,
+     i->f, v->o, j->l, j->l, v->o, c->w, q->s,
+     u->c, d->r, l->y, q->s, m->t, e->a, j->l
+
+Demo 2: m-o-s   y-e-d-t   t-r-b-x   u-o-e-q-s-q
+        t-h-e   d-a-r-k   k-i-n-g   c-h-a-s-e-s
+  => m->t, o->h, s->e,
+     y->d, e->a, d->r, t->k,
+     t->k, r->i, b->n, x->g,
+     u->c, o->h, e->a, q->s, s->e, q->s
+
+Demo 3: t-r-b-x   i-v-g-b-y   f-v-m-r-v-b
+        k-i-n-g   f-o-u-n-d   p-o-t-i-o-n
+  => t->k, r->i, b->n, x->g,
+     i->f, v->o, g->u, b->n, y->d,
+     f->p, v->o, m->t, r->i, v->o, b->n
+
+Demo 4: c-r-h-e-d-y   u-d-s-e-m-s-q   z-v-v-t
+        w-i-z-a-r-d   c-r-e-a-t-e-s   b-o-o-k
+  => c->w, r->i, h->z, e->a, d->r, y->d,
+     u->c, d->r, s->e, e->a, m->t, s->e, q->s,
+     z->b, v->o, v->o, t->k
+
+Demo 5: n-g-s-s-b   q-m-g-y-r-s-q   w-e-f
+        q-u-e-e-n   s-t-u-d-i-e-s   m-a-p
+  => n->q, g->u, s->e, s->e, b->n,
+     q->s, m->t, g->u, y->d, r->i, s->e, q->s,
+     w->m, e->a, f->p
+
+-----------------------------------------
+STEP 3 — Detect and resolve conflicts
+-----------------------------------------
+Consolidated σ (cipher -> plain), no conflicts found:
+  a -> v   (deduced: only unmapped cipher letter; only unmapped plain letter is 'v')
+  b -> n
+  c -> w
+  d -> r
+  e -> a
+  f -> p
+  g -> u
+  h -> z
+  i -> f
+  j -> l
+  l -> y
+  m -> t
+  n -> q
+  o -> h
+  q -> s
+  r -> i
+  s -> e
+  t -> k
+  u -> c
+  v -> o
+  w -> m
+  x -> g
+  y -> d
+  z -> b
+
+Note on 'a': cipher 'a' does not appear in any demo ciphertext side. Plain 'v' does not appear
+in any demo plaintext output from a cipher letter. So a<->v is the only consistent assignment.
+Cross-check: plain 'v' appears in "follows" but mapped from cipher 'v' (v->o maps to 'o'),
+and in "potion" cipher 'f'->p... actually plain 'v' does NOT appear in any demo plaintext word:
+  alice follows crystal dark king chases found potion wizard creates book queen studies map
+No 'v' in any plaintext! So 'v' is unused in demos but must appear in query answer.
+The query word "aejjsl": a + e(a) + j(l) + j(l) + s(e) + l(y) = a + "alley" -> "valley" => a->v ✓
+
+-----------------------------------------
+STEP 4 — Verify σ across all demos
+-----------------------------------------
+Demo 1: e(a)j(l)r(i)u(c)s(e) i(f)v(o)j(l)j(l)v(o)c(w)q(s) u(c)d(r)l(y)q(s)m(t)e(a)j(l)
+      = "alice follows crystal" ✓
+
+Demo 2: m(t)o(h)s(e) y(d)e(a)d(r)t(k) t(k)r(i)b(n)x(g) u(c)o(h)e(a)q(s)s(e)q(s)
+      = "the dark king chases" ✓
+
+Demo 3: t(k)r(i)b(n)x(g) i(f)v(o)g(u)b(n)y(d) f(p)v(o)m(t)r(i)v(o)b(n)
+      = "king found potion" ✓
+
+Demo 4: c(w)r(i)h(z)e(a)d(r)y(d) u(c)d(r)s(e)e(a)m(t)s(e)q(s) z(b)v(o)v(o)t(k)
+      = "wizard creates book" ✓
+
+Demo 5: n(q)g(u)s(e)s(e)b(n) q(s)m(t)g(u)y(d)r(i)s(e)q(s) w(m)e(a)f(p)
+      = "queen studies map" ✓
+
+-----------------------------------------
+STEP 5 — Apply σ⁻¹ to query: trbx qmgyrsq zslvby aejjsl
+-----------------------------------------
+t(k) r(i) b(n) x(g)       -> "king"
+q(s) m(t) g(u) y(d) r(i) s(e) q(s)  -> "studies"
+z(b) s(e) l(y) v(o) b(n) y(d)  -> "beyond"
+a(v) e(a) j(l) j(l) s(e) l(y)  -> "valley"
+
+Full decryption: "king studies beyond valley"
+
+-----------------------------------------
+STEP 6 — Final Answer
+-----------------------------------------
+\boxed{king studies beyond valley}

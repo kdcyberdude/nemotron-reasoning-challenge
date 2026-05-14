@@ -1,0 +1,111 @@
+STEP 1: Enumerate alphabet from examples
+
+Cipher letters seen across all demos:
+a e f g h i j l m n o q r s t u v w x z
+
+Plaintext letters mapped:
+w h i b d c t m u r e f a g y l z s o v
+
+STEP 2: Build σ (cipher -> plain) by character alignment demo-by-demo
+
+Demo 1: "lxmwo qxuuxaw lfnnxn" -> "mouse follows mirror"
+  Word 1: l x m w o -> m o u s e
+    l->m, x->o, m->u, w->s, o->e
+  Word 2: q x u u x a w -> f o l l o w s
+    q->f, x->o, u->l, u->l, x->o, a->w, w->s
+  Word 3: l f n n x n -> m i r r o r
+    l->m, f->i, n->r, n->r, x->o, n->r
+
+Demo 2: "afvrnh hfwixzonw jenxmse ufgnrnt" -> "wizard discovers through library"
+  Word 1: a f v r n h -> w i z a r d
+    a->w, f->i, v->z, r->a, n->r, h->d
+  Word 2: h f w i x z o n w -> d i s c o v e r s
+    h->d, f->i, w->s, i->c, x->o, z->v, o->e, n->r, w->s
+  Word 3: j e n x m s e -> t h r o u g h
+    j->t, e->h, n->r, x->o, m->u, s->g, e->h
+  Word 4: u f g n r n t -> l i b r a r y
+    u->l, f->i, g->b, n->r, r->a, n->r, t->y
+
+Demo 3: "afvrnh inorjow lfnnxn" -> "wizard creates mirror"
+  Word 1: a f v r n h -> w i z a r d
+    a->w, f->i, v->z, r->a, n->r, h->d   [consistent with Demo 2]
+  Word 2: i n o r j o w -> c r e a t e s
+    i->c, n->r, o->e, r->a, j->t, o->e, w->s
+  Word 3: l f n n x n -> m i r r o r
+    l->m, f->i, n->r, n->r, x->o, n->r   [consistent with Demo 1]
+
+Complete σ table (cipher -> plain):
+  a->w  e->h  f->i  g->b  h->d
+  i->c  j->t  l->m  m->u  n->r
+  o->e  q->f  r->a  s->g  t->y
+  u->l  v->z  w->s  x->o  z->v
+
+STEP 3: Resolve conflicts by re-aligning
+
+No conflicts detected. All cipher letters map to exactly one plaintext letter,
+and all cross-demo alignments are consistent:
+  - x->o confirmed in demos 1, 2, 3
+  - n->r confirmed in demos 1, 2, 3
+  - f->i confirmed in demos 1, 2, 3
+  - w->s confirmed in demos 1, 2, 3
+  - a->w confirmed in demos 2, 3
+  - r->a confirmed in demos 2, 3
+  - o->e confirmed in demos 1, 2, 3
+  - l->m confirmed in demos 1, 3
+  - j->t confirmed in demos 2, 3
+
+σ is internally consistent. No re-alignment needed.
+
+STEP 4: Verify σ forward across all demos
+
+Demo 1 forward check:
+  "lxmwo"  : l->m, x->o, m->u, w->s, o->e  = "mouse"   [CORRECT]
+  "qxuuxaw": q->f, x->o, u->l, u->l, x->o, a->w, w->s = "follows" [CORRECT]
+  "lfnnxn" : l->m, f->i, n->r, n->r, x->o, n->r = "mirror"  [CORRECT]
+
+Demo 2 forward check:
+  "afvrnh"   : a->w, f->i, v->z, r->a, n->r, h->d = "wizard"    [CORRECT]
+  "hfwixzonw": h->d, f->i, w->s, i->c, x->o, z->v, o->e, n->r, w->s = "discovers" [CORRECT]
+  "jenxmse"  : j->t, e->h, n->r, x->o, m->u, s->g, e->h = "through"  [CORRECT]
+  "ufgnrnt"  : u->l, f->i, g->b, n->r, r->a, n->r, t->y = "library"  [CORRECT]
+
+Demo 3 forward check:
+  "afvrnh" : a->w, f->i, v->z, r->a, n->r, h->d = "wizard"  [CORRECT]
+  "inorjow": i->c, n->r, o->e, r->a, j->t, o->e, w->s = "creates" [CORRECT]
+  "lfnnxn" : l->m, f->i, n->r, n->r, x->o, n->r = "mirror"  [CORRECT]
+
+All 10 words verify correctly. σ is validated.
+
+STEP 5: Apply σ⁻¹ to query "jorieon opcuxnow dorn irwjuo" char-by-char
+
+Word 1: j o r i e o n
+  j->t, o->e, r->a, i->c, e->h, o->e, n->r
+  = "teacher"
+
+Word 2: o p c u x n o w
+  o->e, p->?, c->?, u->l, x->o, n->r, o->e, w->s
+  p and c are not in the demo alphabet.
+  Pattern so far: e _ _ l o r e s
+  Candidate: "explores" (e-x-p-l-o-r-e-s)
+  Therefore: p->x, c->p
+  = "explores"
+
+Word 3: d o r n
+  d->?, o->e, r->a, n->r
+  Pattern: _ e a r
+  d is not in the demo alphabet.
+  Candidates: "near", "dear", "fear", "bear", "hear", "lear", "year"
+  Context: "teacher explores _ear castle"
+  "near" fits naturally as a location preposition/adjective.
+  Therefore: d->n
+  = "near"
+
+Word 4: i r w j u o
+  i->c, r->a, w->s, j->t, u->l, o->e
+  = "castle"
+
+Full decryption: "teacher explores near castle"
+
+STEP 6: Emit boxed result
+
+\boxed{teacher explores near castle}

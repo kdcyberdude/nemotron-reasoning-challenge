@@ -1,0 +1,22 @@
+Step 1: Enumerate alphabet from examples.
+
+Step 2: Build σ via character alignment across all 5 examples:
+  t→t, r→h, g→e, w→w, u→i, y→s, z→k, p→n, j→g, o→f, x→o, v→l
+  b→m, f→a, h→c, n→u, s→b, q→x, c→p, e→r, d→d
+
+Step 3: Conflict check — no conflicts found. Map is consistent across all examples.
+
+Step 4: Verify forward:
+  "hft oxvvxwy sxxz" → cat follows book ✓
+  "trg wuyg zpujrt oxvvxwy" → the wise knight follows ✓
+
+Step 5: Apply σ⁻¹ to query "hft ubfjupgy trg seujrt cxtuxp":
+  hft     : h=c, f=a, t=t           → cat
+  ubfjupgy: u=i, b=m, f=a, j=g, u=i, p=n, g=e, y=s → imagines
+  trg     : t=t, r=h, g=e           → the
+  seujrt  : s=b, e=r, u=i, j=g, r=h, t=t → bright
+  cxtuxp  : c=p, x=o, t=t, u=i, x=o, p=n → potion
+
+Step 6: Plaintext = cat imagines the bright potion
+
+\boxed{cat imagines the bright potion}

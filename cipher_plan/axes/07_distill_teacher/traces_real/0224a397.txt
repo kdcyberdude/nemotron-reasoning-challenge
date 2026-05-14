@@ -1,0 +1,203 @@
+CIPHER TRACE — ID: 0224a397
+Query: pynnv inni ban aoccnv qlls
+
+==============================================================
+STEP 1: ENUMERATE ALPHABET
+==============================================================
+
+Cipher characters seen across all demos:
+  a b c f g i k l m n o p q r s v w x y z
+
+Plaintext characters seen across all demos:
+  a c d e f g h i k l m n o p q r s t u
+
+==============================================================
+STEP 2: BUILD σ (cipher -> plain) CHARACTER ALIGNMENT DEMO-BY-DEMO
+==============================================================
+
+--- Demo 1 ---
+Cipher:    ban    klrcnv    svokab    zlyvc
+Plain:     the    golden    knight    found
+
+  ban -> the:
+    b -> t
+    a -> h
+    n -> e
+
+  klrcnv -> golden:
+    k -> g
+    l -> o
+    r -> l
+    c -> d
+    n -> e  (consistent with above)
+    v -> n
+
+  svokab -> knight:
+    s -> k
+    v -> n  (consistent with above)
+    o -> i
+    k -> g  (consistent with above)
+    a -> h  (consistent with above)
+    b -> t  (consistent with above)
+
+  zlyvc -> found:
+    z -> f
+    l -> o  (consistent with above)
+    y -> u
+    v -> n  (consistent with above)
+    c -> d  (consistent with above)
+
+Partial σ after Demo 1:
+  a=h, b=t, c=d, k=g, l=o, n=e, o=i, r=l, s=k, v=n, y=u, z=f
+
+--- Demo 2 ---
+Cipher:    pynnv    xamini    glbolv
+Plain:     queen    chases    potion
+
+  pynnv -> queen:
+    p -> q
+    y -> u  (consistent)
+    n -> e  (consistent)
+    n -> e  (consistent)
+    v -> n  (consistent)
+
+  xamini -> chases:
+    x -> c
+    a -> h  (consistent)
+    m -> a
+    i -> s
+    n -> e  (consistent)
+    i -> s  (consistent)
+
+  glbolv -> potion:
+    g -> p
+    l -> o  (consistent)
+    b -> t  (consistent)
+    o -> i  (consistent)
+    l -> o  (consistent)
+    v -> n  (consistent)
+
+New entries after Demo 2: g=p, i=s, m=a, p=q, x=c
+
+Partial σ after Demo 2:
+  a=h, b=t, c=d, g=p, i=s, k=g, l=o, m=a, n=e, o=i, p=q, r=l, s=k, v=n, x=c, y=u, z=f
+
+--- Demo 3 ---
+Cipher:    ban    cmws    gwovxnii    cwnmfi
+Plain:     the    dark    princess    dreams
+
+  ban -> the:
+    b -> t  (consistent)
+    a -> h  (consistent)
+    n -> e  (consistent)
+
+  cmws -> dark:
+    c -> d  (consistent)
+    m -> a  (consistent)
+    w -> r
+    s -> k  (consistent)
+
+  gwovxnii -> princess:
+    g -> p  (consistent)
+    w -> r  (consistent)
+    o -> i  (consistent)
+    v -> n  (consistent)
+    x -> c  (consistent)
+    n -> e  (consistent)
+    i -> s  (consistent)
+    i -> s  (consistent)
+
+  cwnmfi -> dreams:
+    c -> d  (consistent)
+    w -> r  (consistent)
+    n -> e  (consistent)
+    m -> a  (consistent)
+    f -> m
+    i -> s  (consistent)
+
+New entries after Demo 3: f=m, w=r
+
+Final σ after all demos:
+  a=h, b=t, c=d, f=m, g=p, i=s, k=g, l=o, m=a, n=e, o=i, p=q, r=l, s=k, v=n, w=r, x=c, y=u, z=f
+
+==============================================================
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+==============================================================
+
+Re-examined all assignments above — no conflicts found.
+Every mapping that appeared multiple times across demos was consistent.
+
+==============================================================
+STEP 4: VERIFY σ FORWARD ACROSS DEMOS
+==============================================================
+
+Demo 1 forward check:
+  ban    -> t(b) h(a) e(n)           = "the"    ✓
+  klrcnv -> g(k) o(l) l(r) d(c) e(n) n(v)  = "golden"  ✓
+  svokab -> k(s) n(v) i(o) g(k) h(a) t(b)  = "knight"  ✓
+  zlyvc  -> f(z) o(l) u(y) n(v) d(c)       = "found"   ✓
+
+Demo 2 forward check:
+  pynnv  -> q(p) u(y) e(n) e(n) n(v)       = "queen"   ✓
+  xamini -> c(x) h(a) a(m) s(i) e(n) s(i)  = "chases"  ✓
+  glbolv -> p(g) o(l) t(b) i(o) o(l) n(v)  = "potion"  ✓
+
+Demo 3 forward check:
+  ban     -> t(b) h(a) e(n)                            = "the"      ✓
+  cmws    -> d(c) a(m) r(w) k(s)                       = "dark"     ✓
+  gwovxnii-> p(g) r(w) i(o) n(v) c(x) e(n) s(i) s(i)  = "princess" ✓
+  cwnmfi  -> d(c) r(w) e(n) a(m) m(f) s(i)             = "dreams"   ✓
+
+All demos verify correctly.
+
+==============================================================
+STEP 5: APPLY σ⁻¹ TO QUERY CHARACTER-BY-CHARACTER
+==============================================================
+
+Query: pynnv inni ban aoccnv qlls
+
+Word 1: p y n n v
+  p -> q
+  y -> u
+  n -> e
+  n -> e
+  v -> n
+  Result: "queen"
+
+Word 2: i n n i
+  i -> s
+  n -> e
+  n -> e
+  i -> s
+  Result: "sees"
+
+Word 3: b a n
+  b -> t
+  a -> h
+  n -> e
+  Result: "the"
+
+Word 4: a o c c n v
+  a -> h
+  o -> i
+  c -> d
+  c -> d
+  n -> e
+  v -> n
+  Result: "hidden"
+
+Word 5: q l l s
+  q -> ? (not seen in demos)
+  l -> o
+  l -> o
+  s -> k
+  Pattern: _ook  — common Wonderland word is "book", so q -> b
+  Result: "book"
+
+Decoded query: queen sees the hidden book
+
+==============================================================
+STEP 6: BOXED ANSWER
+==============================================================
+
+\boxed{queen sees the hidden book}

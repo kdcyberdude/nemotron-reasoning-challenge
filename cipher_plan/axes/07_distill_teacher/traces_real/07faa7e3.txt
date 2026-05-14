@@ -1,0 +1,70 @@
+CIPHER SOLVE TRACE — id: 07faa7e3
+==================================
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Examples given:
+  shgsrv kvvk lvtiyp siovg -> turtle sees beyond tower
+  ldgp kshpdvk wgtksur     -> bird studies crystal
+  sev pugx jgdywvkk weukvk -> the dark princess chases
+  svuwevg wgvusvk hypvg dkruyp -> teacher creates under island
+
+STEP 2: Build σ via character alignment (cipher → plaintext)
+--------------------------------------------------------------
+shgsrv → turtle : s→t, h→u, g→r, s→t, r→l, v→e
+kvvk   → sees   : k→s, v→e, v→e, k→s
+lvtiyp → beyond : l→b, v→e, t→y, i→o, y→n, p→d
+siovg  → tower  : s→t, i→o, o→w, v→e, g→r
+ldgp   → bird   : l→b, d→i, g→r, p→d
+kshpdvk→ studies: k→s, s→t, h→u, p→d, d→i, v→e, k→s
+wgtksur→ crystal: w→c, g→r, t→y, k→s, s→t, u→a, r→l
+sev    → the    : s→t, e→h, v→e
+pugx   → dark   : p→d, u→a, g→r, x→k
+jgdywvkk→princess: j→p, g→r, d→i, y→n, w→c, v→e, k→s, k→s
+weukvk → chases : w→c, e→h, u→a, k→s, v→e, k→s
+svuwevg→ teacher: s→t, v→e, u→a, w→c, e→h, v→e, g→r
+wgvusvk→ creates: w→c, g→r, v→e, u→a, s→t, v→e, k→s
+hypvg  → under  : h→u, y→n, p→d, v→e, g→r
+dkruyp → island : d→i, k→s, r→l, u→a, y→n, p→d
+
+STEP 3: Consolidated σ mapping (no conflicts)
+---------------------------------------------
+a → f  (inferred from context in step 5)
+d → i
+e → h
+g → r
+h → u
+i → o
+j → p
+k → s
+l → b
+o → w
+p → d
+r → l
+s → t
+t → y
+u → a
+v → e
+w → c
+x → k
+y → n
+
+STEP 4: Verify σ forward
+-------------------------
+sev       → t,h,e       = "the"      ✓
+kvvk      → s,e,e,s     = "sees"     ✓
+shgsrv    → t,u,r,t,l,e = "turtle"   ✓
+wgtksur   → c,r,y,s,t,a,l = "crystal" ✓
+svuwevg   → t,e,a,c,h,e,r = "teacher" ✓
+
+STEP 5: Apply σ⁻¹ to query: sev kvwgvs ldgp airriok
+-----------------------------------------------------
+sev     : s→t, e→h, v→e              = "the"
+kvwgvs  : k→s, v→e, w→c, g→r, v→e, s→t = "secret"
+ldgp    : l→b, d→i, g→r, p→d        = "bird"
+airriok : a→f, i→o, r→l, r→l, i→o, o→w, k→s = "follows"
+  (a→f inferred: pattern ?ollows in Wonderland context → "follows")
+
+STEP 6: Plaintext
+-----------------
+\boxed{the secret bird follows}

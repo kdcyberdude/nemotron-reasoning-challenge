@@ -1,0 +1,96 @@
+STEP 1: Enumerate alphabet
+Ciphertext characters observed across all demos and query:
+a b c d f g h k m o p q s u v w x y z (and space as delimiter)
+
+Plaintext characters observed:
+a c d e g h i k l m n o q r s t u w
+
+STEP 2: Build σ by character alignment demo-by-demo
+
+Demo 1: kxz yavgzw godyaw pkugczp -> the golden dragon studies
+  Word alignment:
+    kxz    -> the    : k=t, x=h, z=e
+    yavgzw -> golden : y=g, a=o, v=l, g=d, z=e, w=n
+    godyaw -> dragon : g=d, o=r, d=a, y=g, a=o, w=n
+    pkugczp-> studies: p=s, k=t, u=u, g=d, c=i, z=e, p=s
+
+  σ after Demo 1: {k->t, x->h, z->e, y->g, a->o, v->l, g->d, w->n, o->r, d->a, p->s, u->u, c->i}
+
+Demo 2: mcwy qdkhxzp kxz pzhozk szppdyz -> king watches the secret message
+  Word alignment:
+    mcwy    -> king   : m=k, c=i(ok), w=n(ok), y=g(ok)
+    qdkhxzp -> watches: q=w, d=a(ok), k=t(ok), h=c, x=h(ok), z=e(ok), p=s(ok)
+    kxz     -> the    : consistent
+    pzhozk  -> secret : p=s(ok), z=e(ok), h=c(ok), o=r(ok), z=e(ok), k=t(ok)
+    szppdyz -> message: s=m, z=e(ok), p=s(ok), p=s(ok), d=a(ok), y=g(ok), z=e(ok)
+
+  New mappings: m->k, q->w, h->c, s->m
+  σ after Demo 2: adds {m->k, q->w, h->c, s->m}
+
+Demo 3: fuzzw hozdkzp hdpkvz -> queen creates castle
+  Word alignment:
+    fuzzw   -> queen  : f=q, u=u(ok), z=e(ok), z=e(ok), w=n(ok)
+    hozdkzp -> creates: h=c(ok), o=r(ok), z=e(ok), d=a(ok), k=t(ok), z=e(ok), p=s(ok)
+    hdpkvz  -> castle : h=c(ok), d=a(ok), p=s(ok), k=t(ok), v=l(ok), z=e(ok)
+
+  New mapping: f->q
+  σ after Demo 3: adds {f->q}
+
+Demo 4: kxz yavgzw hdk gozdsp -> the golden cat dreams
+  Word alignment:
+    kxz    -> the    : consistent
+    yavgzw -> golden : consistent
+    hdk    -> cat    : h=c(ok), d=a(ok), k=t(ok)
+    gozdsp -> dreams : g=d(ok), o=r(ok), z=e(ok), d=a(ok), s=m(ok), p=s(ok)
+
+  All consistent. No new mappings.
+
+STEP 3: Resolve conflicts
+No conflicts detected. Every mapping is fully consistent across all four demos.
+The substitution cipher σ is well-defined.
+
+STEP 4: Verify σ forward across all demos
+
+Full σ (cipher char -> plain char):
+  a->o, c->i, d->a, f->q, g->d, h->c, k->t, m->k,
+  o->r, p->s, q->w, s->m, u->u, v->l, w->n, x->h, y->g, z->e
+
+Verification Demo 1: k x z   y a v g z w   g o d y a w   p k u g c z p
+  Plain:             t h e   g o l d e n   d r a g o n   s t u d i e s  = "the golden dragon studies" ✓
+
+Verification Demo 2: m c w y   q d k h x z p   k x z   p z h o z k   s z p p d y z
+  Plain:             k i n g   w a t c h e s   t h e   s e c r e t   m e s s a g e  = "king watches the secret message" ✓
+
+Verification Demo 3: f u z z w   h o z d k z p   h d p k v z
+  Plain:             q u e e n   c r e a t e s   c a s t l e  = "queen creates castle" ✓
+
+Verification Demo 4: k x z   y a v g z w   h d k   g o z d s p
+  Plain:             t h e   g o l d e n   c a t   d r e a m s  = "the golden cat dreams" ✓
+
+All four demos verify correctly.
+
+STEP 5: Apply σ⁻¹ to query char-by-char
+
+Query: mcwy qockzp cwpcgz sauwkdcw
+
+Word 1: m c w y
+  m->k, c->i, w->n, y->g
+  = "king"
+
+Word 2: q o c k z p
+  q->w, o->r, c->i, k->t, z->e, p->s
+  = "writes"
+
+Word 3: c w p c g z
+  c->i, w->n, p->s, c->i, g->d, z->e
+  = "inside"
+
+Word 4: s a u w k d c w
+  s->m, a->o, u->u, w->n, k->t, d->a, c->i, w->n
+  = "mountain"
+
+Decrypted query: "king writes inside mountain"
+
+STEP 6: Emit boxed plaintext
+
+\boxed{king writes inside mountain}

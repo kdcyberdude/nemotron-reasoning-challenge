@@ -1,0 +1,185 @@
+SUBSTITUTION CIPHER — COMPLETE 6-STEP TRACE
+ID: 04768bb8
+Query: rjciyo tuwdmx cj idutwj
+
+=============================================================
+STEP 1: ENUMERATE ALPHABET
+=============================================================
+Collect every unique ciphertext character across all five demos and the query.
+
+Demo 1 cipher : g s w w j  h a b b a v x  o u w d x s u w
+Demo 2 cipher : p u c j q w x x  v d o q y w x  o y w  d j q c w j o  h a u w x o
+Demo 3 cipher : o y w  i a b t w j  d b c q w  t c x q a z w u x
+Demo 4 cipher : o w d q y w u  t u d v x  c j  q d z w
+Demo 5 cipher : p u c j q w x x  q u w d o w x  c j x c t w  c x b d j t
+Query cipher  : r j c i y o  t u w d m x  c j  i d u t w j
+
+Unique ciphertext letters (sorted):
+  a b c d g h i j m o p q r s t u v w x y z
+
+=============================================================
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT, DEMO BY DEMO
+=============================================================
+
+--- Demo 1 ---
+Cipher : g  s  w  w  j  | h  a  b  b  a  v  x  | o  u  w  d  x  s  u  w
+Plain  : q  u  e  e  n  | f  o  l  l  o  w  s  | t  r  e  a  s  u  r  e
+
+Extracted mappings:
+  g→q, s→u, w→e, j→n
+  h→f, a→o, b→l, v→w, x→s
+  o→t, u→r, d→a
+
+Running σ after Demo 1:
+  a→o, b→l, d→a, g→q, h→f, j→n, o→t, s→u, u→r, v→w, w→e, x→s
+
+--- Demo 2 ---
+Cipher : p  u  c  j  q  w  x  x  | v  d  o  q  y  w  x  | o  y  w  | d  j  q  c  w  j  o  | h  a  u  w  x  o
+Plain  : p  r  i  n  c  e  s  s  | w  a  t  c  h  e  s  | t  h  e  | a  n  c  i  e  n  t  | f  o  r  e  s  t
+
+New mappings:
+  p→p, c→i, q→c, y→h
+
+Conflicts check: u→r ✓, j→n ✓, w→e ✓, x→s ✓, v→w ✓, d→a ✓, o→t ✓, h→f ✓, a→o ✓ — all consistent.
+
+Running σ after Demo 2:
+  a→o, b→l, c→i, d→a, g→q, h→f, j→n, o→t, p→p, q→c, s→u, u→r, v→w, w→e, x→s, y→h
+
+--- Demo 3 ---
+Cipher : o  y  w  | i  a  b  t  w  j  | d  b  c  q  w  | t  c  x  q  a  z  w  u  x
+Plain  : t  h  e  | g  o  l  d  e  n  | a  l  i  c  e  | d  i  s  c  o  v  e  r  s
+
+New mappings:
+  i→g, t→d, z→v
+
+Conflicts check: o→t ✓, y→h ✓, w→e ✓, a→o ✓, b→l ✓, j→n ✓, d→a ✓, c→i ✓, q→c ✓, x→s ✓, u→r ✓ — all consistent.
+
+Running σ after Demo 3:
+  a→o, b→l, c→i, d→a, g→q, h→f, i→g, j→n, o→t, p→p, q→c, s→u, t→d, u→r, v→w, w→e, x→s, y→h, z→v
+
+--- Demo 4 ---
+Cipher : o  w  d  q  y  w  u  | t  u  d  v  x  | c  j  | q  d  z  w
+Plain  : t  e  a  c  h  e  r  | d  r  a  w  s  | i  n  | c  a  v  e
+
+Conflicts check: o→t ✓, w→e ✓, d→a ✓, q→c ✓, y→h ✓, u→r ✓, t→d ✓, v→w ✓, x→s ✓, c→i ✓, j→n ✓, z→v ✓ — all consistent.
+
+No new mappings.
+
+--- Demo 5 ---
+Cipher : p  u  c  j  q  w  x  x  | q  u  w  d  o  w  x  | c  j  x  c  t  w  | c  x  b  d  j  t
+Plain  : p  r  i  n  c  e  s  s  | c  r  e  a  t  e  s  | i  n  s  i  d  e  | i  s  l  a  n  d
+
+Conflicts check: all mappings consistent ✓. No new mappings.
+
+=============================================================
+STEP 3: RESOLVE CONFLICTS / FILL GAPS
+=============================================================
+
+Known σ after all demos:
+  a→o, b→l, c→i, d→a, g→q, h→f, i→g, j→n, o→t, p→p,
+  q→c, s→u, t→d, u→r, v→w, w→e, x→s, y→h, z→v
+
+Missing from demos (appear in query): r, m
+
+Resolve r:
+  Query word 1: r j c i y o → ?-n-i-g-h-t
+  The pattern _night in Wonderland context → "knight" (a chess piece, very common in Wonderland).
+  Therefore r→k.
+
+Resolve m:
+  Query word 2 (partial decode so far): t-u-w-d-m-x → d-r-e-a-?-s
+  Pattern drea_s → "dreams".
+  Therefore m→m (identity mapping).
+
+No conflicts to resolve — all prior mappings remain intact.
+
+Final σ (complete):
+  a→o, b→l, c→i, d→a, g→q, h→f, i→g, j→n, m→m, o→t, p→p,
+  q→c, r→k, s→u, t→d, u→r, v→w, w→e, x→s, y→h, z→v
+
+=============================================================
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+=============================================================
+
+Demo 1: gswwj habbavx ouwdxsuw
+  g→q, s→u, w→e, w→e, j→n = "queen"
+  h→f, a→o, b→l, b→l, a→o, v→w, x→s = "follows"
+  o→t, u→r, w→e, d→a, x→s, s→u, u→r, w→e = "treasure"
+  Decrypted: "queen follows treasure" ✓
+
+Demo 2: pucjqwxx vdoqywx oyw djqcwjo hauwxo
+  p→p, u→r, c→i, j→n, q→c, w→e, x→s, x→s = "princess"
+  v→w, d→a, o→t, q→c, y→h, w→e, x→s = "watches"
+  o→t, y→h, w→e = "the"
+  d→a, j→n, q→c, c→i, w→e, j→n, o→t = "ancient"
+  h→f, a→o, u→r, w→e, x→s, o→t = "forest"
+  Decrypted: "princess watches the ancient forest" ✓
+
+Demo 3: oyw iabtwj dbcqw tcxqazwux
+  o→t, y→h, w→e = "the"
+  i→g, a→o, b→l, t→d, w→e, j→n = "golden"
+  d→a, b→l, c→i, q→c, w→e = "alice"
+  t→d, c→i, x→s, q→c, a→o, z→v, w→e, u→r, x→s = "discovers"
+  Decrypted: "the golden alice discovers" ✓
+
+Demo 4: owdqywu tudvx cj qdzw
+  o→t, w→e, d→a, q→c, y→h, w→e, u→r = "teacher"
+  t→d, u→r, d→a, v→w, x→s = "draws"
+  c→i, j→n = "in"
+  q→c, d→a, z→v, w→e = "cave"
+  Decrypted: "teacher draws in cave" ✓
+
+Demo 5: pucjqwxx quwdowx cjxctw cxbdjt
+  p→p, u→r, c→i, j→n, q→c, w→e, x→s, x→s = "princess"
+  q→c, u→r, w→e, d→a, o→t, w→e, x→s = "creates"
+  c→i, j→n, x→s, c→i, t→d, w→e = "inside"
+  c→i, x→s, b→l, d→a, j→n, t→d = "island"
+  Decrypted: "princess creates inside island" ✓
+
+All five demos verified perfectly.
+
+=============================================================
+STEP 5: APPLY σ⁻¹ TO QUERY CHAR BY CHAR
+=============================================================
+
+Query: r j c i y o  t u w d m x  c j  i d u t w j
+
+Word 1: r j c i y o
+  r → k
+  j → n
+  c → i
+  i → g
+  y → h
+  o → t
+  = "knight"
+
+Word 2: t u w d m x
+  t → d
+  u → r
+  w → e
+  d → a
+  m → m
+  x → s
+  = "dreams"
+
+Word 3: c j
+  c → i
+  j → n
+  = "in"
+
+Word 4: i d u t w j
+  i → g
+  d → a
+  u → r
+  t → d
+  w → e
+  j → n
+  = "garden"
+
+Decrypted query: "knight dreams in garden"
+
+=============================================================
+STEP 6: EMIT RESULT
+=============================================================
+
+\boxed{knight dreams in garden}

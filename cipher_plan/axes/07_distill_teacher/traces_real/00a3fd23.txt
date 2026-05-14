@@ -1,0 +1,124 @@
+SUBSTITUTION CIPHER TRACE — ID: 00a3fd23
+=========================================
+
+PROBLEM:
+Demos:
+  wfmkg gajifbgk vdkqig -> mouse explores castle
+  yuelxq rbgdwk eu zdiigh -> knight dreams in valley
+  jbeuvgkk pdqvxgk qxg vmbefmk sffy -> princess watches the curious book
+  qxg duveguq dievg bgdrk -> the ancient alice reads
+Query: petdbr pdqvxgk qxbfmlx iesbdbh
+
+=========================================
+STEP 1 — Enumerate alphabet used in demos.
+=========================================
+Cipher chars seen: w f m k g a j i b v d q e y u l x r z h p s o n t c
+Plain chars seen:  m o u s e x p l r c a t k i g h d n v y b f w q j z
+
+=========================================
+STEP 2 — Build σ (cipher→plain) by character-level alignment, demo by demo.
+=========================================
+
+DEMO 1: wfmkg gajifbgk vdkqig -> mouse explores castle
+  Cipher: w f m k g   g a j i f b g k   v d k q i g
+  Plain:  m o u s e   e x p l o r e s   c a s t l e
+  Mappings extracted:
+    w→m, f→o, m→u, k→s, g→e
+    g→e, a→x, j→p, i→l, f→o, b→r, g→e, k→s
+    v→c, d→a, k→s, q→t, i→l, g→e
+
+DEMO 2: yuelxq rbgdwk eu zdiigh -> knight dreams in valley
+  Cipher: y u e l x q   r b g d w k   e u   z d i i g h
+  Plain:  k n i g h t   d r e a m s   i n   v a l l e y
+  Mappings extracted:
+    y→k, u→n, e→i, l→g, x→h, q→t
+    r→d, b→r, g→e, d→a, w→m, k→s
+    e→i, u→n
+    z→v, d→a, i→l, i→l, g→e, h→y
+
+DEMO 3: jbeuvgkk pdqvxgk qxg vmbefmk sffy -> princess watches the curious book
+  Cipher: j b e u v g k k   p d q v x g k   q x g   v m b e f m k   s f f y
+  Plain:  p r i n c e s s   w a t c h e s   t h e   c u r i o u s   b o o k
+  Mappings extracted:
+    j→p, b→r, e→i, u→n, v→c, g→e, k→s, k→s
+    p→w, d→a, q→t, v→c, x→h, g→e, k→s
+    q→t, x→h, g→e
+    v→c, m→u, b→r, e→i, f→o, m→u, k→s
+    s→b, f→o, f→o, y→k
+
+DEMO 4: qxg duveguq dievg bgdrk -> the ancient alice reads
+  Cipher: q x g   d u v e g u q   d i e v g   b g d r k
+  Plain:  t h e   a n c i e n t   a l i c e   r e a d s
+  Mappings extracted:
+    q→t, x→h, g→e
+    d→a, u→n, v→c, e→i, g→e, u→n, q→t
+    d→a, i→l, e→i, v→c, g→e
+    b→r, g→e, d→a, r→d, k→s
+
+=========================================
+STEP 3 — Detect and resolve conflicts.
+=========================================
+Consolidated σ (cipher→plain):
+  a→x
+  b→r
+  d→a
+  e→i
+  f→o
+  g→e
+  h→y
+  i→l
+  j→p
+  k→s
+  l→g
+  m→u
+  p→w
+  q→t
+  r→d
+  s→b
+  u→n
+  v→c
+  w→m
+  x→h
+  y→k
+  z→v
+
+No conflicts detected. All mappings are consistent across all four demos.
+
+=========================================
+STEP 4 — Verify σ across all demos (forward check).
+=========================================
+
+Demo 1 check: wfmkg→mouse ✓, gajifbgk→explores ✓, vdkqig→castle ✓
+Demo 2 check: yuelxq→knight ✓, rbgdwk→dreams ✓, eu→in ✓, zdiigh→valley ✓
+Demo 3 check: jbeuvgkk→princess ✓, pdqvxgk→watches ✓, qxg→the ✓, vmbefmk→curious ✓, sffy→book ✓
+Demo 4 check: qxg→the ✓, duveguq→ancient ✓, dievg→alice ✓, bgdrk→reads ✓
+
+All demos verified. σ is complete and consistent.
+
+=========================================
+STEP 5 — Apply σ⁻¹ to query: petdbr pdqvxgk qxbfmlx iesbdbh
+=========================================
+
+Query token 1: p e t d b r
+  p→w, e→i, t→z (new mapping from query: 't' not in demos cipher side;
+  checking: "wi?ard" → must be "wizard", so t→z)
+  t→z, d→a, b→r, r→d
+  Result: w i z a r d = "wizard"
+
+Query token 2: p d q v x g k
+  p→w, d→a, q→t, v→c, x→h, g→e, k→s
+  Result: w a t c h e s = "watches"
+
+Query token 3: q x b f m l x
+  q→t, x→h, b→r, f→o, m→u, l→g, x→h
+  Result: t h r o u g h = "through"
+
+Query token 4: i e s b d b h
+  i→l, e→i, s→b, b→r, d→a, b→r, h→y
+  Result: l i b r a r y = "library"
+
+=========================================
+STEP 6 — Final Answer
+=========================================
+
+\boxed{wizard watches through library}

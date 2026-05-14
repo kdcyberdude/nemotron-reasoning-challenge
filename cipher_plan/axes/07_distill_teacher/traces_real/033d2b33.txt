@@ -1,0 +1,147 @@
+SUBSTITUTION CIPHER SOLUTION — ID: 033d2b33
+==========================================
+
+QUERY: jkxye gqenjy menq cnhe
+
+STEP 1: ENUMERATE ALPHABET
+---------------------------
+Collect all cipher characters appearing in demos and query.
+Cipher chars seen: b c d e g i j k l m n q t u w x y z (and h in query)
+Plain chars seen:  a c d e g h i l m n p r s t u w z
+
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+-----------------------------------------------------
+Demo 1: cnw dqiwey tnqgem -> cat writes garden
+  c->c, n->a, w->t
+  d->w, q->r, i->i, w->t, e->e, y->s
+  t->g, n->a, q->r, g->d, e->e, m->n
+
+Demo 2: wue jnticnl unwweq gqndy -> the magical hatter draws
+  w->t, u->h, e->e
+  j->m, n->a, t->g, i->i, c->c, n->a, l->l
+  u->h, n->a, w->t, w->t, e->e, q->r
+  g->d, q->r, n->a, d->w, y->s
+
+Demo 3: nlice ywxgiey bxzzle -> alice studies puzzle
+  n->a, l->l, i->i, c->c, e->e
+  y->s, w->t, x->u, g->d, i->i, e->e, y->s
+  b->p, x->u, z->z, z->z, l->l, e->e
+
+Demo 4: wxqwle dnwcuey wue nmciemw wqenyxqe -> turtle watches the ancient treasure
+  w->t, x->u, q->r, w->t, l->l, e->e
+  d->w, n->a, w->t, c->c, u->h, e->e, y->s
+  w->t, u->h, e->e
+  n->a, m->n, c->c, i->i, e->e, m->n, w->t
+  w->t, q->r, e->e, n->a, y->s, x->u, q->r, e->e
+
+Demo 5: wencueq qengy wue uiggem bxzzle -> teacher reads the hidden puzzle
+  w->t, e->e, n->a, c->c, u->h, e->e, q->r
+  q->r, e->e, n->a, g->d, y->s
+  w->t, u->h, e->e
+  u->h, i->i, g->d, g->d, e->e, m->n
+  b->p, x->u, z->z, z->z, l->l, e->e
+
+STEP 3: RESOLVE CONFLICTS — CONSOLIDATED σ TABLE
+-------------------------------------------------
+No true conflicts found; all alignments agree.
+
+Final σ (cipher -> plain):
+  b -> p
+  c -> c
+  d -> w
+  e -> e
+  g -> d
+  i -> i
+  j -> m
+  l -> l
+  m -> n
+  n -> a
+  q -> r
+  t -> g
+  u -> h
+  w -> t
+  x -> u
+  y -> s
+  z -> z
+
+Characters NOT in demos (require context guessing):
+  k -> ? (appears in query position 2 of "jkxye")
+  h -> ? (appears in query position 4 of "cnhe")
+
+STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS
+------------------------------------------
+Demo 1: c->c, n->a, w->t = "cat" ✓
+        d->w, q->r, i->i, w->t, e->e, y->s = "writes" ✓
+        t->g, n->a, q->r, g->d, e->e, m->n = "garden" ✓
+
+Demo 2: w->t, u->h, e->e = "the" ✓
+        j->m, n->a, t->g, i->i, c->c, n->a, l->l = "magical" ✓
+        u->h, n->a, w->t, w->t, e->e, q->r = "hatter" ✓
+        g->d, q->r, n->a, d->w, y->s = "draws" ✓
+
+Demo 3: n->a, l->l, i->i, c->c, e->e = "alice" ✓
+        y->s, w->t, x->u, g->d, i->i, e->e, y->s = "studies" ✓
+        b->p, x->u, z->z, z->z, l->l, e->e = "puzzle" ✓
+
+Demo 4: w->t, x->u, q->r, w->t, l->l, e->e = "turtle" ✓
+        d->w, n->a, w->t, c->c, u->h, e->e, y->s = "watches" ✓
+        w->t, u->h, e->e = "the" ✓
+        n->a, m->n, c->c, i->i, e->e, m->n, w->t = "ancient" ✓
+        w->t, q->r, e->e, n->a, y->s, x->u, q->r, e->e = "treasure" ✓
+
+Demo 5: w->t, e->e, n->a, c->c, u->h, e->e, q->r = "teacher" ✓
+        q->r, e->e, n->a, g->d, y->s = "reads" ✓
+        w->t, u->h, e->e = "the" ✓
+        u->h, i->i, g->d, g->d, e->e, m->n = "hidden" ✓
+        b->p, x->u, z->z, z->z, l->l, e->e = "puzzle" ✓
+
+All 5 demos verify correctly. σ is consistent.
+
+STEP 5: APPLY σ⁻¹ TO QUERY CHARACTER-BY-CHARACTER
+---------------------------------------------------
+Query: j k x y e   g q e n j y   m e n q   c n h e
+
+Word 1: "jkxye"
+  j -> m
+  k -> ? (not in demos; partial decode so far: m?use)
+       Context: "_?use dreams near ca?e" — "mouse" fits perfectly (Alice's mouse)
+       k -> o  [GUESSED from context: "mouse"]
+  x -> u
+  y -> s
+  e -> e
+  => "mouse"
+
+Word 2: "gqenjy"
+  g -> d
+  q -> r
+  e -> e
+  n -> a
+  j -> m
+  y -> s
+  => "dreams"
+
+Word 3: "menq"
+  m -> n
+  e -> e
+  n -> a
+  q -> r
+  => "near"
+
+Word 4: "cnhe"
+  c -> c
+  n -> a
+  h -> ? (not in demos; partial decode: ca?e)
+       Context: "mouse dreams near ca?e" — "cave" fits perfectly (Wonderland setting)
+       h -> v  [GUESSED from context: "cave"]
+  e -> e
+  => "cave"
+
+Full decryption: mouse dreams near cave
+
+Extended σ with guesses:
+  k -> o  (guessed: "mouse" from Wonderland context)
+  h -> v  (guessed: "cave" from Wonderland context)
+
+STEP 6: EMIT PLAINTEXT
+-----------------------
+\boxed{mouse dreams near cave}

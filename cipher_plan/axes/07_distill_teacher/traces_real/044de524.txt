@@ -1,0 +1,234 @@
+CIPHER TRACE: 044de524
+Query: iwo monxoi iaxieo sxoqum
+
+=== STEP 1: ENUMERATE ALPHABET ===
+
+Collect all unique cipher characters appearing in demos and query:
+
+Demos ciphertext characters: a d e g h i j k l m n o p q s u v w x y z
+Query characters: i w o m n x i a x i e o s x o q u m
+
+Full cipher alphabet to resolve: a d e g h i j k l m n o p q s u v w x y z
+
+=== STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO ===
+
+--- Demo 1: "nqi sxoqum qhydo kqeqno" -> "cat dreams above palace" ---
+
+Word 1: nqi -> cat
+  n → c
+  q → a
+  i → t
+
+Word 2: sxoqum -> dreams
+  s → d
+  x → r
+  o → e
+  q → a  (confirms q→a)
+  u → m
+  m → s
+
+Word 3: qhydo -> above
+  q → a  (confirms q→a)
+  h → b
+  y → o
+  d → v
+  o → e  (confirms o→e)
+
+Word 4: kqeqno -> palace
+  k → p
+  q → a  (confirms q→a)
+  e → l
+  q → a  (confirms q→a)
+  n → c  (confirms n→c)
+  o → e  (confirms o→e)
+
+Mappings after Demo 1:
+  n→c, q→a, i→t, s→d, x→r, o→e, u→m, m→s, h→b, y→o, d→v, k→p, e→l
+
+--- Demo 2: "kxgpnomm nwqmom qhydo nqdo" -> "princess chases above cave" ---
+
+Word 1: kxgpnomm -> princess
+  k → p  (confirms k→p)
+  x → r  (confirms x→r)
+  g → i  [NEW]
+  p → n  [NEW]
+  n → c  (confirms n→c)
+  o → e  (confirms o→e)
+  m → s  (confirms m→s)
+  m → s  (confirms m→s)
+
+Word 2: nwqmom -> chases
+  n → c  (confirms n→c)
+  w → h  [NEW]
+  q → a  (confirms q→a)
+  m → s  (confirms m→s)
+  o → e  (confirms o→e)
+  m → s  (confirms m→s)
+
+Word 3: qhydo -> above
+  (all confirmed: q→a, h→b, y→o, d→v, o→e)
+
+Word 4: nqdo -> cave
+  n → c  (confirms n→c)
+  q → a  (confirms q→a)
+  d → v  (confirms d→v)
+  o → e  (confirms o→e)
+
+New mappings from Demo 2: g→i, p→n, w→h
+
+--- Demo 3: "jgpl sgmnydoxm gp ynoqp" -> "king discovers in ocean" ---
+
+Word 1: jgpl -> king
+  j → k  [NEW]
+  g → i  (confirms g→i)
+  p → n  (confirms p→n)
+  l → g  [NEW]
+
+Word 2: sgmnydoxm -> discovers
+  s → d  (confirms s→d)
+  g → i  (confirms g→i)
+  m → s  (confirms m→s)
+  n → c  (confirms n→c)
+  y → o  (confirms y→o)
+  d → v  (confirms d→v)
+  o → e  (confirms o→e)
+  x → r  (confirms x→r)
+  m → s  (confirms m→s)
+
+Word 3: gp -> in
+  g → i  (confirms g→i)
+  p → n  (confirms p→n)
+
+Word 4: ynoqp -> ocean
+  y → o  (confirms y→o)
+  n → c  (confirms n→c)
+  o → e  (confirms o→e)
+  q → a  (confirms q→a)
+  p → n  (confirms p→n)
+
+New mappings from Demo 3: j→k, l→g
+
+--- Demo 4: "miasopi ozkeyxom iwo mixqplo vyxomi" -> "student explores the strange forest" ---
+
+Word 1: miasopi -> student
+  m → s  (confirms m→s)
+  i → t  (confirms i→t)
+  a → u  [NEW]
+  s → d  (confirms s→d)
+  o → e  (confirms o→e)
+  p → n  (confirms p→n)
+  i → t  (confirms i→t)
+
+Word 2: ozkeyxom -> explores
+  o → e  (confirms o→e)
+  z → x  [NEW]
+  k → p  (confirms k→p)
+  e → l  (confirms e→l)
+  y → o  (confirms y→o)
+  x → r  (confirms x→r)
+  o → e  (confirms o→e)
+  m → s  (confirms m→s)
+
+Word 3: iwo -> the
+  i → t  (confirms i→t)
+  w → h  (confirms w→h)
+  o → e  (confirms o→e)
+
+Word 4: mixqplo -> strange
+  m → s  (confirms m→s)
+  i → t  (confirms i→t)
+  x → r  (confirms x→r)
+  q → a  (confirms q→a)
+  p → n  (confirms p→n)
+  l → g  (confirms l→g)
+  o → e  (confirms o→e)
+
+Word 5: vyxomi -> forest
+  v → f  [NEW]
+  y → o  (confirms y→o)
+  x → r  (confirms x→r)
+  o → e  (confirms o→e)
+  m → s  (confirms m→s)
+  i → t  (confirms i→t)
+
+New mappings from Demo 4: a→u, z→x, v→f
+
+=== STEP 3: RESOLVE CONFLICTS ===
+
+Full σ table (cipher → plain):
+  a → u
+  d → v
+  e → l
+  g → i
+  h → b
+  i → t
+  j → k
+  k → p
+  l → g
+  m → s
+  n → c
+  o → e
+  p → n
+  q → a
+  s → d
+  u → m
+  v → f
+  w → h
+  x → r
+  y → o
+  z → x
+
+No conflicts detected. Every cipher letter maps to exactly one plain letter and every
+mapping is self-consistent across all four demos.
+
+=== STEP 4: VERIFY σ FORWARD ACROSS ALL DEMOS ===
+
+Demo 1: nqi→cat ✓  sxoqum→dreams ✓  qhydo→above ✓  kqeqno→palace ✓
+Demo 2: kxgpnomm→princess ✓  nwqmom→chases ✓  qhydo→above ✓  nqdo→cave ✓
+Demo 3: jgpl→king ✓  sgmnydoxm→discovers ✓  gp→in ✓  ynoqp→ocean ✓
+Demo 4: miasopi→student ✓  ozkeyxom→explores ✓  iwo→the ✓  mixqplo→strange ✓  vyxomi→forest ✓
+
+All 4 demos verify correctly. σ is confirmed.
+
+=== STEP 5: APPLY σ⁻¹ TO QUERY CHAR-BY-CHAR ===
+
+Query: iwo monxoi iaxieo sxoqum
+
+Word 1: i-w-o
+  i → t
+  w → h
+  o → e
+  Decoded: "the"
+
+Word 2: m-o-n-x-o-i
+  m → s
+  o → e
+  n → c
+  x → r
+  o → e
+  i → t
+  Decoded: "secret"
+
+Word 3: i-a-x-i-e-o
+  i → t
+  a → u
+  x → r
+  i → t
+  e → l
+  o → e
+  Decoded: "turtle"
+
+Word 4: s-x-o-q-u-m
+  s → d
+  x → r
+  o → e
+  q → a
+  u → m
+  m → s
+  Decoded: "dreams"
+
+Full decryption: "the secret turtle dreams"
+
+=== STEP 6: FINAL ANSWER ===
+
+\boxed{the secret turtle dreams}

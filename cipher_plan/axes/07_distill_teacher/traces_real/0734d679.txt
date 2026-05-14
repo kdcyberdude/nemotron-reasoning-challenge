@@ -1,0 +1,84 @@
+CIPHER SOLVE TRACE — 0734d679
+==============================
+
+Query: uhxfjl wezqgk uza
+
+Step 1: Enumerate alphabet
+Ciphertext chars seen: a c e f g h i j k l m o q r s t v w x y z u
+
+Step 2: Build sigma via char alignment
+
+Example 1: qvxyz weqsk lezqkoez -> alice draws treasure
+  q->a, v->l, x->i, y->c, z->e
+  w->d, e->r, q->a, s->w, k->s
+  l->t, e->r, z->e, q->a, k->s, o->u, e->r, z->e
+
+Example 2: cozzh yezqlzk kltea -> queen creates story
+  c->q, o->u, z->e, z->e, h->n
+  y->c, e->r, z->e, q->a, l->t, z->e, k->s
+  k->s, l->t, t->o, e->r, a->y
+
+Example 3: weqfth wxkytmzek ohwze ltsze -> dragon discovers under tower
+  w->d, e->r, q->a, f->g, t->o, h->n
+  w->d, x->i, k->s, y->c, t->o, m->v, z->e, e->r, k->s
+  o->u, h->n, w->d, z->e, e->r
+  l->t, t->o, s->w, z->e, e->r
+
+Example 4: cozzh yjqkzk itlxth -> queen chases potion
+  c->q, o->u, z->e, z->e, h->n
+  y->c, j->h, q->a, k->s, z->e, k->s
+  i->p, t->o, l->t, x->i, t->o, h->n
+
+Example 5: cozzh rtohw ljz sxkz gxeete -> queen found the wise mirror
+  c->q, o->u, z->e, z->e, h->n
+  r->f, t->o, o->u, h->n, w->d
+  l->t, j->h, z->e
+  s->w, x->i, k->s, z->e
+  g->m, x->i, e->r, e->r, t->o, e->r
+
+Step 3: Compiled sigma (cipher -> plain)
+  a -> y
+  c -> q
+  e -> r
+  f -> g
+  g -> m
+  h -> n
+  i -> p
+  j -> h
+  k -> s
+  l -> t
+  m -> v
+  o -> u
+  q -> a
+  r -> f
+  s -> w
+  t -> o
+  v -> l
+  w -> d
+  x -> i
+  y -> c
+  z -> e
+
+Step 4: Verify sigma forward
+  cozzh -> q,u,e,e,n = "queen" PASS
+  rtohw -> f,o,u,n,d = "found" PASS
+  ljz   -> t,h,e     = "the"   PASS
+  sxkz  -> w,i,s,e   = "wise"  PASS
+  gxeete -> m,i,r,r,o,r = "mirror" PASS
+
+Step 5: Resolve unknown letter u
+  'u' does not appear in training ciphertext.
+  Query word: uhxfjl -> ?,n,i,g,h,t
+  Context: fantasy domain (book/king/queen/dragon/wizard/knight)
+  "knight" fits: u -> k
+
+  Confirmed mapping: u -> k
+
+Step 6: Apply sigma-inverse to query
+  uhxfjl: u->k, h->n, x->i, f->g, j->h, l->t = "knight"
+  wezqgk: w->d, e->r, z->e, q->a, g->m, k->s = "dreams"
+  uza:    u->k, z->e, a->y = "key"
+
+  Plaintext: knight dreams key
+
+Result: \boxed{knight dreams key}

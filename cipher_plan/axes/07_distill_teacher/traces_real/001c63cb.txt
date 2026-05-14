@@ -1,0 +1,117 @@
+PROBLEM:
+Demos:
+  wkgqa lsrqaq wneeke -> mouse chases mirror
+  wkgqa nwrjnvaq nv brmrla -> mouse imagines in palace
+  srppae oerhq gvoae wkgvprnv -> hatter draws under mountain
+  psa qaleap hncreo onqlkzaeq -> the secret wizard discovers
+  psa hnqa xneo earoq -> the wise bird reads
+Query: hncreo learpaq qaleap
+
+STEP 1 — Enumerate alphabet used in demos
+Cipher chars: a b c e g h j k l m n o p q r s v w x z
+Plain chars:  a b c d e g h i l m n o p r s t u v w z
+
+STEP 2 — Build sigma by character-level alignment, demo by demo
+
+Demo 1: wkgqa / mouse
+  w->m, k->o, g->u, q->s, a->e
+Demo 1: lsrqaq / chases
+  l->c, s->h, r->a, q->s, a->e, q->s
+Demo 1: wneeke / mirror
+  w->m, n->i, e->r, e->r, k->o, e->r
+
+Demo 2: wkgqa / mouse  (confirms w->m, k->o, g->u, q->s, a->e)
+Demo 2: nwrjnvaq / imagines
+  n->i, w->m, r->a, j->g, n->i, v->n, a->e, q->s
+Demo 2: nv / in
+  n->i, v->n
+Demo 2: brmrla / palace
+  b->p, r->a, m->l, r->a, l->c, a->e
+
+Demo 3: srppae / hatter
+  s->h, r->a, p->t, p->t, a->e, e->r
+Demo 3: oerhq / draws
+  o->d, e->r, r->a, h->w, q->s
+Demo 3: gvoae / under
+  g->u, v->n, o->d, a->e, e->r
+Demo 3: wkgvprnv / mountain
+  w->m, k->o, g->u, v->n, p->t, r->a, n->i, v->n
+
+Demo 4: psa / the
+  p->t, s->h, a->e
+Demo 4: qaleap / secret
+  q->s, a->e, l->c, e->r, a->e, p->t
+Demo 4: hncreo / wizard
+  h->w, n->i, c->z, r->a, e->r, o->d
+Demo 4: onqlkzaeq / discovers
+  o->d, n->i, q->s, l->c, k->o, z->v, a->e, e->r, q->s
+
+Demo 5: psa / the  (confirms p->t, s->h, a->e)
+Demo 5: hnqa / wise
+  h->w, n->i, q->s, a->e
+Demo 5: xneo / bird
+  x->b, n->i, e->r, o->d
+Demo 5: earoq / reads
+  e->r, a->e, r->a, o->d, q->s
+
+FULL SIGMA (cipher -> plain):
+  a -> e
+  b -> p
+  c -> z
+  e -> r
+  g -> u
+  h -> w
+  j -> g
+  k -> o
+  l -> c
+  m -> l
+  n -> i
+  o -> d
+  p -> t
+  q -> s
+  r -> a
+  s -> h
+  v -> n
+  w -> m
+  x -> b
+  z -> v
+
+STEP 3 — Detect and resolve conflicts
+No conflicts found. Every cipher character maps consistently to exactly one plain character.
+
+STEP 4 — Verify sigma across all demos (apply forward, check match)
+  wkgqa lsrqaq wneeke -> mouse chases mirror  OK
+  wkgqa nwrjnvaq nv brmrla -> mouse imagines in palace  OK
+  srppae oerhq gvoae wkgvprnv -> hatter draws under mountain  OK
+  psa qaleap hncreo onqlkzaeq -> the secret wizard discovers  OK
+  psa hnqa xneo earoq -> the wise bird reads  OK
+All 5 demos verified correctly.
+
+STEP 5 — Apply sigma to query "hncreo learpaq qaleap" character by character
+  h -> w
+  n -> i
+  c -> z
+  r -> a
+  e -> r
+  o -> d
+  ' ' -> ' '
+  l -> c
+  e -> r
+  a -> e
+  r -> a
+  p -> t
+  a -> e
+  q -> s
+  ' ' -> ' '
+  q -> s
+  a -> e
+  l -> c
+  r -> a
+  e -> r
+  p -> t
+
+Decoded: wizard creates secret
+
+STEP 6 — Final answer
+
+\boxed{wizard creates secret}

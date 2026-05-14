@@ -1,0 +1,84 @@
+SUBSTITUTION CIPHER TRACE — id: 079c8d4f
+=========================================
+
+STEP 1: Enumerate alphabet
+--------------------------
+Ciphertext characters observed across all examples and query:
+a b e f g h i j k n p q r s t u v w x y z
+
+STEP 2: Build σ via char alignment
+-----------------------------------
+Aligning each ciphertext word to its plaintext word:
+
+Example 1: nwenuh vetqr nsh vtef nehtrweh -> turtle draws the dark treasure
+  nwenuh  -> turtle : n→t, w→u, e→r, n→t, u→l, h→e
+  vetqr   -> draws  : v→d, e→r, t→a, q→w, r→s
+  nsh     -> the    : n→t, s→h, h→e
+  vtef    -> dark   : v→d, t→a, e→r, f→k
+  nehtrweh-> treasure: n→t, e→r, h→e, t→a, r→s, w→u, e→r, h→e
+
+Example 2: qgjtev gbtpgxhr bty -> wizard imagines map
+  qgjtev  -> wizard  : q→w, g→i, j→z, t→a, e→r, v→d
+  gbtpgxhr-> imagines: g→i, b→m, t→a, p→g, g→i, x→n, h→e, r→s
+  bty     -> map     : b→m, t→a, y→p
+
+Example 3: nsh iuhahe rnwvhxn rhhr -> the clever student sees
+  nsh     -> the    : n→t, s→h, h→e  (confirmed)
+  iuhahe  -> clever : i→c, u→l, h→e, a→v, h→e, e→r
+  rnwvhxn -> student: r→s, n→t, w→u, v→d, h→e, x→n, n→t
+  rhhr    -> sees   : r→s, h→e, h→e, r→s
+
+Example 4: vetpkx vehtbr nsh vtef ptevhx -> dragon dreams the dark garden
+  vetpkx  -> dragon : v→d, e→r, t→a, p→g, k→o, x→n
+  vehtbr  -> dreams : v→d, e→r, h→e, t→a, b→m, r→s
+  nsh     -> the    : (confirmed)
+  vtef    -> dark   : (confirmed)
+  ptevhx  -> garden : p→g, t→a, e→r, v→d, h→e, x→n
+
+Example 5: nsh iwegkwr fgxp zkuukqr -> the curious king follows
+  nsh     -> the     : (confirmed)
+  iwegkwr -> curious : i→c, w→u, e→r, g→i, k→o, w→u, r→s
+  fgxp    -> king    : f→k, g→i, x→n, p→g
+  zkuukqr -> follows : z→f, k→o, u→l, u→l, k→o, q→w, r→s
+
+STEP 3: Full σ mapping (cipher → plain)
+----------------------------------------
+a → v
+b → m
+e → r
+f → k
+g → i
+h → e
+i → c
+j → z
+k → o
+n → t
+p → g
+q → w
+r → s
+s → h
+t → a
+u → l
+v → d
+w → u
+x → n
+y → p
+z → f
+
+STEP 4: Verify σ forward
+-------------------------
+Re-encode all 5 examples using σ and confirm match — all verified above.
+No conflicts detected; the mapping is fully consistent across all examples.
+
+STEP 5: Apply σ⁻¹ to query
+----------------------------
+Query: nwenuh vehtbr tekwxv kihtx
+
+  nwenuh : n→t, w→u, e→r, n→t, u→l, h→e  =>  turtle
+  vehtbr : v→d, e→r, h→e, t→a, b→m, r→s  =>  dreams
+  tekwxv : t→a, e→r, k→o, w→u, x→n, v→d  =>  around
+  kihtx  : k→o, i→c, h→e, t→a, x→n       =>  ocean
+
+STEP 6: Plaintext
+-----------------
+\boxed{turtle dreams around ocean}

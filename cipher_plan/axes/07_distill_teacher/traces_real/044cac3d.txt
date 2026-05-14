@@ -1,0 +1,177 @@
+SUBSTITUTION CIPHER — COMPLETE 6-STEP TRACE
+============================================================
+Query: lfwwa ozwegy tiw vuwnwz hfqquw
+============================================================
+
+STEP 1: ENUMERATE ALPHABET FROM ALL DEMOS
+------------------------------------------
+Collect every (cipher_char → plain_char) pair from each demo.
+
+Demo 1: mpqezo ozwegy vzcyteu -> wizard dreams crystal
+  Word 1: m→w  p→i  q→z  e→a  z→r  o→d
+  Word 2: o→d  z→r  w→e  e→a  g→m  y→s
+  Word 3: v→c  z→r  c→y  y→s  t→t  e→a  u→l
+
+Demo 2: eupvw metviwy swc -> alice watches key
+  Word 1: e→a  u→l  p→i  v→c  w→e
+  Word 2: m→w  e→a  t→t  v→c  i→h  w→e  y→s
+  Word 3: s→k  w→e  c→y
+
+Demo 3: ytfowat mzptwy ywvzwt -> student writes secret
+  Word 1: y→s  t→t  f→u  o→d  w→e  a→n  t→t
+  Word 2: m→w  z→r  p→i  t→t  w→e  y→s
+  Word 3: y→s  w→e  v→c  z→r  w→e  t→t
+
+Demo 4: mpqezo vieywy tzweyfzw -> wizard chases treasure
+  Word 1: m→w  p→i  q→z  e→a  z→r  o→d
+  Word 2: v→c  i→h  e→a  y→s  w→e  y→s
+  Word 3: t→t  z→r  w→e  e→a  y→s  f→u  z→r  w→e
+
+Demo 5: vet mzptwy faowz upkzezc -> cat writes under library
+  Word 1: v→c  e→a  t→t
+  Word 2: m→w  z→r  p→i  t→t  w→e  y→s
+  Word 3: f→u  a→n  o→d  w→e  z→r
+  Word 4: u→l  p→i  k→b  z→r  e→a  z→r  c→y
+
+
+STEP 2: BUILD σ (cipher → plain) BY CHARACTER ALIGNMENT
+---------------------------------------------------------
+Consolidating all unique attested mappings:
+
+  a → n   (Demo 3: ytfowat→student, position 6)
+  c → y   (Demo 1: vzcyteu→crystal, position 3; Demo 2: swc→key, position 3; Demo 5: upkzezc→library, position 7)
+  e → a   (Demo 1: multiple; Demo 2: multiple; Demo 3: ywvzwt→secret, Demo 4: multiple; Demo 5: multiple)
+  f → u   (Demo 3: ytfowat→student, position 3; Demo 4: tzweyfzw→treasure, position 6)
+  g → m   (Demo 1: ozwegy→dreams, position 5)
+  i → h   (Demo 2: metviwy→watches, position 5; Demo 4: vieywy→chases, position 2)
+  k → b   (Demo 5: upkzezc→library, position 3)
+  m → w   (Demo 1,2,3,4,5 first words)
+  o → d   (Demo 1: mpqezo→wizard, position 6; Demo 3: ytfowat→student, position 4; Demo 5: faowz→under, position 3)
+  p → i   (Demo 1: mpqezo→wizard, position 2; Demo 2,3,5: multiple)
+  q → z   (Demo 1: mpqezo→wizard, position 3; Demo 4: mpqezo→wizard, position 3)
+  s → k   (Demo 2: swc→key, position 1)
+  t → t   (Demo 1: vzcyteu→crystal, position 5; Demo 2,3,4,5: multiple)
+  u → l   (Demo 1: vzcyteu→crystal, position 7; Demo 2: eupvw→alice, position 2; Demo 5: upkzezc→library, position 1)
+  v → c   (Demo 1: vzcyteu→crystal, position 1; Demo 2: eupvw→alice, position 4; Demo 3,4,5: multiple)
+  w → e   (Demo 1: ozwegy→dreams, position 3; Demo 2,3,4,5: multiple)
+  y → s   (Demo 1: ozwegy→dreams, position 6; Demo 2,3,4,5: multiple)
+  z → r   (Demo 1: mpqezo→wizard, position 5; Demo 1,2,3,4,5: multiple)
+
+
+STEP 3: RESOLVE CONFLICTS BY RE-ALIGNING
+-----------------------------------------
+Checking all mappings for contradictions:
+
+  a → n : appears only once, no conflict.
+  c → y : consistent across Demo 1, 2, 5. No conflict.
+  e → a : consistent across all 5 demos. No conflict.
+  f → u : consistent across Demo 3, 4. No conflict.
+  g → m : appears once, no conflict.
+  i → h : consistent in Demo 2 and 4. No conflict.
+  k → b : appears once, no conflict.
+  m → w : consistent across all 5 demos. No conflict.
+  o → d : consistent across Demo 1, 3, 5. No conflict.
+  p → i : consistent across Demo 1, 2, 3, 5. No conflict.
+  q → z : consistent across Demo 1, 4. No conflict.
+  s → k : appears once, no conflict.
+  t → t : consistent across all demos. No conflict.
+  u → l : consistent across Demo 1, 2, 5. No conflict.
+  v → c : consistent across Demo 1, 2, 3, 4, 5. No conflict.
+  w → e : consistent across all demos. No conflict.
+  y → s : consistent across all demos. No conflict.
+  z → r : consistent across all demos. No conflict.
+
+Result: σ is fully consistent. No conflicts to resolve.
+
+Final σ table:
+  a→n  c→y  e→a  f→u  g→m  i→h  k→b  m→w
+  o→d  p→i  q→z  s→k  t→t  u→l  v→c  w→e
+  y→s  z→r
+
+
+STEP 4: VERIFY σ FORWARD ACROSS DEMOS
+--------------------------------------
+Demo 1: mpqezo → m→w p→i q→z e→a z→r o→d = "wizard" ✓
+         ozwegy → o→d z→r w→e e→a g→m y→s = "dreams" ✓
+         vzcyteu → v→c z→r c→y y→s t→t e→a u→l = "crystal" ✓
+
+Demo 2: eupvw → e→a u→l p→i v→c w→e = "alice" ✓
+         metviwy → m→w e→a t→t v→c i→h w→e y→s = "watches" ✓
+         swc → s→k w→e c→y = "key" ✓
+
+Demo 3: ytfowat → y→s t→t f→u o→d w→e a→n t→t = "student" ✓
+         mzptwy → m→w z→r p→i t→t w→e y→s = "writes" ✓
+         ywvzwt → y→s w→e v→c z→r w→e t→t = "secret" ✓
+
+Demo 4: mpqezo → "wizard" ✓
+         vieywy → v→c i→h e→a y→s w→e y→s = "chases" ✓
+         tzweyfzw → t→t z→r w→e e→a y→s f→u z→r w→e = "treasure" ✓
+
+Demo 5: vet → v→c e→a t→t = "cat" ✓
+         mzptwy → "writes" ✓
+         faowz → f→u a→n o→d w→e z→r = "under" ✓
+         upkzezc → u→l p→i k→b z→r e→a z→r c→y = "library" ✓
+
+All 5 demos verify correctly. σ is confirmed.
+
+
+STEP 5: APPLY σ⁻¹ TO QUERY CHAR-BY-CHAR
+-----------------------------------------
+Query: lfwwa ozwegy tiw vuwnwz hfqquw
+
+Word 1: l f w w a
+  l → NOT in attested σ (unattested cipher char)
+  f → u
+  w → e
+  w → e
+  a → n
+  Partial: ? u e e n → pattern "_ueen"
+  GUESS: "queen" fits perfectly (common Wonderland character)
+  Therefore: l → q
+  Result: "queen"
+
+Word 2: o z w e g y
+  o → d
+  z → r
+  w → e
+  e → a
+  g → m
+  y → s
+  Result: "dreams" ✓ (matches Demo 1 word 2 exactly)
+
+Word 3: t i w
+  t → t
+  i → h
+  w → e
+  Result: "the" ✓
+
+Word 4: v u w n w z
+  v → c
+  u → l
+  w → e
+  n → NOT in attested σ (unattested cipher char)
+  w → e
+  z → r
+  Partial: c l e ? e r → pattern "cl_er" or "cle_er"
+  GUESS: "clever" fits (n → v)
+  Therefore: n → v
+  Result: "clever"
+
+Word 5: h f q q u w
+  h → NOT in attested σ (unattested cipher char)
+  f → u
+  q → z
+  q → z
+  u → l
+  w → e
+  Partial: ? u z z l e → pattern "_uzzle"
+  GUESS: "puzzle" fits perfectly (h → p)
+  Therefore: h → p
+  Result: "puzzle"
+
+Full decryption: queen dreams the clever puzzle
+
+
+STEP 6: EMIT PLAINTEXT
+-----------------------
+\boxed{queen dreams the clever puzzle}

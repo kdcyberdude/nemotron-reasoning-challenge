@@ -1,0 +1,151 @@
+CIPHER SOLVE TRACE — ID: 0698da5a
+==================================================
+
+DEMOS:
+  [1] otkahjt nlzoho bzs -> student chases map
+  [2] qfda adzmo bfdded -> bird draws mirror
+  [3] vjfglt ohho setfej -> knight sees potion
+  [4] thznlhd dhzao setfej -> teacher reads potion
+  [5] sdfjnhoo ndhztho qhueja nzih -> princess creates beyond cave
+
+QUERY: tlh nexedykx bekoh otkafho
+
+--------------------------------------------------
+STEP 1: ENUMERATE ALPHABET
+--------------------------------------------------
+Ciphertext chars seen: o t k a h j n l z b s q f d e m v g u i
+Plaintext chars seen:  s t u d e n c h a m p b i r o w k g y v
+
+--------------------------------------------------
+STEP 2: BUILD σ BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+--------------------------------------------------
+
+Demo 1: otkahjt -> student (7 chars)
+  o->s, t->t, k->u, a->d, h->e, j->n, t->t
+
+Demo 1: nlzoho -> chases (6 chars)
+  n->c, l->h, z->a, o->s, h->e, o->s
+
+Demo 1: bzs -> map (3 chars)
+  b->m, z->a, s->p
+
+Running σ after Demo 1:
+  o=s, t=t, k=u, a=d, h=e, j=n, n=c, l=h, z=a, b=m, s=p
+
+Demo 2: qfda -> bird (4 chars)
+  q->b, f->i, d->r, a->d [confirmed]
+
+Demo 2: adzmo -> draws (5 chars)
+  a->d [conf], d->r [conf], z->a [conf], m->w, o->s [conf]
+
+Demo 2: bfdded -> mirror (6 chars)
+  b->m [conf], f->i [conf], d->r [conf], d->r, e->o, d->r
+
+New from Demo 2: q=b, f=i, m=w, e=o
+
+Demo 3: vjfglt -> knight (6 chars)
+  v->k, j->n [conf], f->i [conf], g->g, l->h [conf], t->t [conf]
+
+Demo 3: ohho -> sees (4 chars)
+  o->s [conf], h->e [conf], h->e, o->s
+
+Demo 3: setfej -> potion (6 chars)
+  s->p [conf], e->o [conf], t->t [conf], f->i [conf], e->o, j->n [conf]
+
+New from Demo 3: v=k, g=g
+
+Demo 4: thznlhd -> teacher (7 chars)
+  t->t [conf], h->e [conf], z->a [conf], n->c [conf], l->h [conf], h->e, d->r [conf]
+
+Demo 4: dhzao -> reads (5 chars)
+  d->r [conf], h->e [conf], z->a [conf], a->d [conf], o->s [conf]
+
+Demo 4: setfej -> potion (all confirmed)
+
+Demo 5: sdfjnhoo -> princess (8 chars)
+  s->p [conf], d->r [conf], f->i [conf], j->n [conf], n->c [conf], h->e [conf], o->s [conf], o->s
+
+Demo 5: ndhztho -> creates (7 chars)
+  n->c [conf], d->r [conf], h->e [conf], z->a [conf], t->t [conf], h->e, o->s [conf]
+
+Demo 5: qhueja -> beyond (6 chars)
+  q->b [conf], h->e [conf], u->y, e->o [conf], j->n [conf], a->d [conf]
+
+Demo 5: nzih -> cave (4 chars)
+  n->c [conf], z->a [conf], i->v, h->e [conf]
+
+New from Demo 5: u=y, i=v
+
+--------------------------------------------------
+STEP 3: RESOLVE CONFLICTS
+--------------------------------------------------
+Complete σ (cipher->plain):
+  a=d, b=m, d=r, e=o, f=i, g=g, h=e, i=v, j=n, k=u,
+  l=h, m=w, n=c, o=s, q=b, s=p, t=t, u=y, v=k, z=a
+
+No conflicts detected. All mappings are internally consistent
+across all five demos.
+
+--------------------------------------------------
+STEP 4: VERIFY σ FORWARD ACROSS DEMOS
+--------------------------------------------------
+Demo 1:
+  otkahjt -> s,t,u,d,e,n,t = "student" CORRECT
+  nlzoho  -> c,h,a,s,e,s   = "chases"  CORRECT
+  bzs     -> m,a,p         = "map"     CORRECT
+
+Demo 2:
+  qfda   -> b,i,r,d         = "bird"   CORRECT
+  adzmo  -> d,r,a,w,s       = "draws"  CORRECT
+  bfdded -> m,i,r,r,o,r     = "mirror" CORRECT
+
+Demo 3:
+  vjfglt -> k,n,i,g,h,t     = "knight" CORRECT
+  ohho   -> s,e,e,s         = "sees"   CORRECT
+  setfej -> p,o,t,i,o,n     = "potion" CORRECT
+
+Demo 4:
+  thznlhd -> t,e,a,c,h,e,r  = "teacher" CORRECT
+  dhzao   -> r,e,a,d,s      = "reads"   CORRECT
+  setfej  -> p,o,t,i,o,n    = "potion"  CORRECT
+
+Demo 5:
+  sdfjnhoo -> p,r,i,n,c,e,s,s = "princess" CORRECT
+  ndhztho  -> c,r,e,a,t,e,s   = "creates"  CORRECT
+  qhueja   -> b,e,y,o,n,d     = "beyond"   CORRECT
+  nzih     -> c,a,v,e         = "cave"     CORRECT
+
+All demos verify correctly. σ is confirmed valid.
+
+--------------------------------------------------
+STEP 5: APPLY σ⁻¹ TO QUERY CHAR-BY-CHAR
+--------------------------------------------------
+Query: tlh nexedykx bekoh otkafho
+
+Word 1: t-l-h
+  t->t, l->h, h->e
+  Result: "the"
+
+Word 2: n-e-x-e-d-y-k-x
+  n->c, e->o, x->?, e->o, d->r, y->?, k->u, x->?
+  Known: c,o,?,o,r,?,u,?
+  x and y not observed in demos — GUESSING from context.
+  Pattern co_or_u_ (8 letters): "colorful" fits perfectly:
+    c,o,l,o,r,f,u,l => x=l, y=f
+  This is consistent with Wonderland descriptive vocabulary.
+  Result: "colorful"
+
+Word 3: b-e-k-o-h
+  b->m, e->o, k->u, o->s, h->e
+  Result: "mouse"
+
+Word 4: o-t-k-a-f-h-o
+  o->s, t->t, k->u, a->d, f->i, h->e, o->s
+  Result: "studies"
+
+Full decryption: the colorful mouse studies
+
+--------------------------------------------------
+STEP 6: FINAL ANSWER
+--------------------------------------------------
+\boxed{the colorful mouse studies}

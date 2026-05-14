@@ -1,0 +1,144 @@
+CIPHER PUZZLE TRACE — ID: 01c5cb71
+===========================================
+
+DEMOS:
+  1: ytales ytabq qietz  -> dragon draws story
+  2: oaiift xegsy weices -> hatter found potion
+  3: arcvf fjwretfq iof qitaslf itfaqgtf -> alice explores the strange treasure
+  4: degqf ytfadq dcttet -> mouse dreams mirror
+
+QUERY: qigyfsi xerrebq peen
+
+===========================================
+STEP 1 — Enumerate alphabet used in the demos
+===========================================
+
+Cipher chars observed: a b c d e f g i j l o q r s t v w x y z
+Plain chars observed:  a c d e f g h i l m n o p r s t u w x y
+
+===========================================
+STEP 2 — Build sigma by character-level alignment, demo by demo
+===========================================
+
+Demo 1: 'ytales ytabq qietz' -> 'dragon draws story'
+  Word 1: 'ytales' -> 'dragon'  (len=6)
+    y->d, t->r, a->a, l->g, e->o, s->n
+  Word 2: 'ytabq' -> 'draws'  (len=5)
+    y->d (consistent), t->r (consistent), a->a (consistent), b->w, q->s
+  Word 3: 'qietz' -> 'story'  (len=5)
+    q->s (consistent), i->t, e->o (consistent), t->r (consistent), z->y
+
+Demo 2: 'oaiift xegsy weices' -> 'hatter found potion'
+  Word 1: 'oaiift' -> 'hatter'  (len=6)
+    o->h, a->a (consistent), i->t (consistent), i->t (consistent), f->e, t->r (consistent)
+  Word 2: 'xegsy' -> 'found'  (len=5)
+    x->f, e->o (consistent), g->u, s->n (consistent), y->d (consistent)
+  Word 3: 'weices' -> 'potion'  (len=6)
+    w->p, e->o (consistent), i->t (consistent), c->i, e->o (consistent), s->n (consistent)
+
+Demo 3: 'arcvf fjwretfq iof qitaslf itfaqgtf' -> 'alice explores the strange treasure'
+  Word 1: 'arcvf' -> 'alice'  (len=5)
+    a->a (consistent), r->l, c->i (consistent), v->c, f->e (consistent)
+  Word 2: 'fjwretfq' -> 'explores'  (len=8)
+    f->e (consistent), j->x, w->p (consistent), r->l (consistent), e->o (consistent), t->r (consistent), f->e (consistent), q->s (consistent)
+  Word 3: 'iof' -> 'the'  (len=3)
+    i->t (consistent), o->h (consistent), f->e (consistent)
+  Word 4: 'qitaslf' -> 'strange'  (len=7)
+    q->s (consistent), i->t (consistent), t->r (consistent), a->a (consistent), s->n (consistent), l->g (consistent), f->e (consistent)
+  Word 5: 'itfaqgtf' -> 'treasure'  (len=8)
+    i->t (consistent), t->r (consistent), f->e (consistent), a->a (consistent), q->s (consistent), g->u (consistent), t->r (consistent), f->e (consistent)
+
+Demo 4: 'degqf ytfadq dcttet' -> 'mouse dreams mirror'
+  Word 1: 'degqf' -> 'mouse'  (len=5)
+    d->m, e->o (consistent), g->u (consistent), q->s (consistent), f->e (consistent)
+  Word 2: 'ytfadq' -> 'dreams'  (len=6)
+    y->d (consistent), t->r (consistent), f->e (consistent), a->a (consistent), d->m (consistent), q->s (consistent)
+  Word 3: 'dcttet' -> 'mirror'  (len=6)
+    d->m (consistent), c->i (consistent), t->r (consistent), t->r (consistent), e->o (consistent), t->r (consistent)
+
+Complete sigma (cipher->plain):
+  a->a, b->w, c->i, d->m, e->o, f->e, g->u, i->t, j->x, l->g,
+  o->h, q->s, r->l, s->n, t->r, v->c, w->p, x->f, y->d, z->y
+
+===========================================
+STEP 3 — Detect and resolve conflicts
+===========================================
+
+No conflicts detected. Every cipher character maps consistently to exactly one plain character
+across all four demos. The mapping is clean and fully determined for all observed chars.
+
+Unmapped cipher chars (not appearing in demos): h, k, m, n, p, u
+Unmapped plain chars (not assigned as target):  b, j, k, q, v, z
+
+===========================================
+STEP 4 — Verify sigma across all demos
+===========================================
+
+Demo 1: 'ytales ytabq qietz'
+  Applying sigma: y->d, t->r, a->a, l->g, e->o, s->n | y->d, t->r, a->a, b->w, q->s | q->s, i->t, e->o, t->r, z->y
+  Result:   'dragon draws story'
+  Expected: 'dragon draws story'
+  MATCH: YES
+
+Demo 2: 'oaiift xegsy weices'
+  Applying sigma: o->h, a->a, i->t, i->t, f->e, t->r | x->f, e->o, g->u, s->n, y->d | w->p, e->o, i->t, c->i, e->o, s->n
+  Result:   'hatter found potion'
+  Expected: 'hatter found potion'
+  MATCH: YES
+
+Demo 3: 'arcvf fjwretfq iof qitaslf itfaqgtf'
+  Result:   'alice explores the strange treasure'
+  Expected: 'alice explores the strange treasure'
+  MATCH: YES
+
+Demo 4: 'degqf ytfadq dcttet'
+  Result:   'mouse dreams mirror'
+  Expected: 'mouse dreams mirror'
+  MATCH: YES
+
+All 4 demos verified. sigma is correct.
+
+===========================================
+STEP 5 — Apply sigma to query character by character
+===========================================
+
+Query: 'qigyfsi xerrebq peen'
+
+Word 1: 'qigyfsi'
+  q->s, i->t, g->u, y->d, f->e, s->n, i->t
+  => 'student'
+
+Word 2: 'xerrebq'
+  x->f, e->o, r->l, r->l, e->o, b->w, q->s
+  => 'follows'
+
+Word 3: 'peen'
+  p->?, e->o, e->o, n->?
+  => '?oo?'
+
+Resolving unknowns in 'peen':
+  Cipher chars 'p' and 'n' were not observed in demos.
+  Plain chars already assigned: a,c,d,e,f,g,h,i,l,m,n,o,p,r,s,t,u,w,x,y
+  Remaining plain chars (unmapped): b, j, k, q, v, z
+
+  Pattern: ?-o-o-?  (4-letter word, middle two are 'o')
+  Constraint: 'p' maps to one of {b,j,k,q,v,z}, 'n' maps to a different one of {b,j,k,q,v,z}
+
+  Common English _oo_ words with endpoints from {b,j,k,q,v,z}:
+    - 'book' (b,k): p->b, n->k  ✓ valid, common word
+    - 'kook' (k,k): would require p=n mapping to same char — violates bijection
+    - 'zoom' (z,m): 'm' already mapped (d->m) — INVALID
+    - 'boon' (b,n): 'n' already mapped (s->n) — INVALID
+    - 'noon' (n,n): 'n' already mapped — INVALID
+
+  'book' is the only valid common English word.
+  Therefore: p->b, n->k
+  'peen' -> 'book'
+
+Full decryption: 'student follows book'
+
+===========================================
+STEP 6 — Final Answer
+===========================================
+
+\boxed{student follows book}

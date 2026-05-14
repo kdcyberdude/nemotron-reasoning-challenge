@@ -1,0 +1,102 @@
+SUBSTITUTION CIPHER SOLVE — ID 022b5f8b
+Query: wks rsptsw pzw rssr
+
+========================================
+STEP 1: ENUMERATE ALPHABET
+========================================
+Cipher characters seen across all demos:
+a b d e f g h i j k l m n o p r s t u v w x y z
+(26 cipher letters, mapped to plain English alphabet)
+
+========================================
+STEP 2: BUILD SIGMA BY CHARACTER ALIGNMENT DEMO-BY-DEMO
+========================================
+
+Demo 1: wks rwtzads lvad jifao -> the strange king found
+  Word "wks"    -> "the":     w->t, k->h, s->e
+  Word "rwtzads"-> "strange": r->s, w->t, t->r, z->a, a->n, d->g, s->e
+  Word "lvad"   -> "king":    l->k, v->i, a->n, d->g
+  Word "jifao"  -> "found":   j->f, i->o, f->u, a->n, o->d
+
+Sigma after Demo 1:
+  w->t, k->h, s->e, r->s, t->r, z->a, a->n, d->g, l->k, v->i, j->f, i->o, f->u, o->d
+
+Demo 2: wks ezdvpzy nfssa shuyitsr -> the magical queen explores
+  Word "wks"     -> "the":      (already mapped)
+  Word "ezdvpzy" -> "magical":  e->m, z->a, d->g, v->i, p->c, z->a, y->l
+  Word "nfssa"   -> "queen":    n->q, f->u, s->e, s->e, a->n
+  Word "shuyitsr"-> "explores": s->e, h->x, u->p, y->l, i->o, t->r, s->e, r->s
+
+New mappings from Demo 2: e->m, p->c, y->l, n->q, h->x, u->p
+
+Demo 3: wszpkst ptszwsr ufggys -> teacher creates puzzle
+  Word "wszpkst" -> "teacher":  w->t, s->e, z->a, p->c, k->h, s->e, t->r
+  Word "ptszwsr" -> "creates":  p->c, t->r, s->e, z->a, w->t, s->e, r->s
+  Word "ufggys"  -> "puzzle":   u->p, f->u, g->z, g->z, y->l, s->e
+
+New mappings from Demo 3: g->z
+
+Demo 4: lavdkw otzxr wks mtvdkw rwitb -> knight draws the bright story
+  Word "lavdkw" -> "knight":  l->k, a->n, v->i, d->g, k->h, w->t
+  Word "otzxr"  -> "draws":   o->d, t->r, z->a, x->w, r->s
+  Word "wks"    -> "the":     (already mapped)
+  Word "mtvdkw" -> "bright":  m->b, t->r, v->i, d->g, k->h, w->t
+  Word "rwitb"  -> "story":   r->s, w->t, i->o, t->r, b->y
+
+New mappings from Demo 4: x->w, m->b, b->y
+
+========================================
+STEP 3: RESOLVE CONFLICTS
+========================================
+No conflicts found. All character alignments were consistent across all four demos.
+Every cipher character appeared with a unique and consistent plain-text mapping.
+
+========================================
+STEP 4: VERIFY SIGMA FORWARD ACROSS DEMOS
+========================================
+Full sigma (cipher -> plain):
+  a->n, b->y, d->g, e->m, f->u, g->z, h->x, i->o, j->f
+  k->h, l->k, m->b, n->q, o->d, p->c, r->s, s->e, t->r
+  u->p, v->i, w->t, x->w, y->l, z->a
+
+Verification:
+  "wks rwtzads lvad jifao"      -> "the strange king found"      [OK]
+  "wks ezdvpzy nfssa shuyitsr"  -> "the magical queen explores"  [OK]
+  "wszpkst ptszwsr ufggys"      -> "teacher creates puzzle"      [OK]
+  "lavdkw otzxr wks mtvdkw rwitb" -> "knight draws the bright story" [OK]
+
+All 4 demos verify correctly. Sigma is consistent.
+
+========================================
+STEP 5: APPLY SIGMA^-1 TO QUERY CHARACTER-BY-CHARACTER
+========================================
+Query: wks rsptsw pzw rssr
+
+  w -> t
+  k -> h
+  s -> e
+  (space)
+  r -> s
+  s -> e
+  p -> c
+  t -> r
+  s -> e
+  w -> t
+  (space)
+  p -> c
+  z -> a
+  w -> t
+  (space)
+  r -> s
+  s -> e
+  s -> e
+  r -> s
+
+Decrypted: "the secret cat sees"
+
+All characters were found in the sigma table. No guessing required.
+
+========================================
+STEP 6: ANSWER
+========================================
+\boxed{the secret cat sees}

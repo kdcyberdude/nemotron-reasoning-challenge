@@ -1,0 +1,59 @@
+SUBSTITUTION CIPHER TRACE — ID: 0771aa25
+========================================
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Ciphertext/plaintext pairs extracted from 5 examples (20 word pairs total).
+
+STEP 2: Build σ via character alignment
+----------------------------------------
+Aligning each cipher character to its plaintext character:
+
+  a -> m   (mouse)
+  b -> p   (puzzle)
+  c -> l   (castle, puzzle)
+  d -> a   (draws, dragon, garden)
+  f -> h   (through, watches)
+  g -> c   (garden, castle, chases)
+  h -> z   (puzzle)
+  j -> v   (silver)
+  k -> n   (garden, dragon)
+  l -> o   (through, door, dragon)
+  p -> t   (teacher, through, the)
+  q -> s   (draws, watches, wise, dreams, silver)
+  r -> u   (through, garden)
+  s -> e   (teacher, chases, wise, mouse)
+  t -> w   (wizard, watches, wise)
+  u -> g   (garden, dragon, imagines)
+  w -> d   (draws, dragon, door, wizard, dreams)
+  y -> i   (imagines, wizard, wise, silver)
+  z -> r   (draws, through, dragon, wizard, silver, dreams)
+
+STEP 3: Resolve conflicts
+--------------------------
+No conflicts found — all characters map consistently across all examples.
+
+STEP 4: Verify σ forward
+--------------------------
+psdgfsz wzdtq pfzlruf udzwsk -> teacher draws through garden  [OK]
+wzdulk yaduyksq pfzlruf gdqpcs -> dragon imagines through castle  [OK]
+tyhdzw tdpgfsq pfs tyqs brhhcs -> wizard watches the wise puzzle  [OK]
+alrqs gfdqsq wllz -> mouse chases door  [OK]
+pfs qycjsz wzdulk wzsdaq -> the silver dragon dreams  [OK]
+
+STEP 5: Apply σ⁻¹ to query — resolve unknowns from context
+------------------------------------------------------------
+Query: przpcs olccltq blpylk
+
+  przpcs:  p->t, r->u, z->r, p->t, c->l, s->e  => "turtle"
+  olccltq: o->?, l->o, c->l, c->l, l->o, t->w, q->s  => "_ollows"
+    'o' not seen in training. Word pattern "_ollows" => "follows", so o -> f
+  blpylk:  b->p, l->o, p->t, y->i, l->o, k->n  => "potion"
+
+Full decryption: turtle follows potion
+
+Alice in Wonderland context confirms: turtle (Mock Turtle character) follows potion — coherent.
+
+STEP 6: Answer
+--------------
+\boxed{turtle follows potion}
