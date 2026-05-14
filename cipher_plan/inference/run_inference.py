@@ -32,6 +32,30 @@ KAGGLE_PARAMS = {
     "max_model_len": 8192,
 }
 
+# Suffix appended to every prompt, matching the Kaggle inference notebook exactly.
+BOXED_SUFFIX = (
+    "\nPlease put your final answer inside `\\boxed{}`. "
+    "For example: `\\boxed{your answer}`"
+)
+
+
+def build_prompts(raw_prompts: list[str], tokenizer) -> list[str]:
+    """Apply chat template + BOXED_SUFFIX, mirroring Kaggle's build_prompts."""
+    result = []
+    for prompt in raw_prompts:
+        user_content = prompt + BOXED_SUFFIX
+        try:
+            prompt_text = tokenizer.apply_chat_template(
+                [{"role": "user", "content": user_content}],
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=True,
+            )
+        except Exception:
+            prompt_text = user_content
+        result.append(prompt_text)
+    return result
+
 
 def load_eval_set(path: Path) -> list[dict]:
     with path.open() as f:
@@ -66,9 +90,13 @@ def run(
         enable_lora=adapter_path is not None,
         max_lora_rank=32,
         max_model_len=KAGGLE_PARAMS["max_model_len"],
-        dtype="bfloat16",
+        dtype="auto",
         gpu_memory_utilization=0.85,
         tensor_parallel_size=tensor_parallel_size,
+        trust_remote_code=True,
+        enable_prefix_caching=True,
+        enable_chunked_prefill=True,
+        max_num_seqs=64,
     )
 
     sp = SamplingParams(
@@ -78,7 +106,8 @@ def run(
     )
 
     rows = load_eval_set(eval_set)
-    prompts = [r["prompt"] for r in rows]
+    tokenizer = llm.get_tokenizer()
+    prompts = build_prompts([r["prompt"] for r in rows], tokenizer)
 
     outputs = llm.generate(
         prompts,
