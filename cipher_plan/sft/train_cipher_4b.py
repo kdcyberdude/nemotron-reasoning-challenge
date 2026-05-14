@@ -94,8 +94,8 @@ def main() -> None:
     ap.add_argument("--rank", type=int, default=32)
     ap.add_argument("--alpha", type=int, default=64)
     ap.add_argument("--dropout", type=float, default=0.0)
-    ap.add_argument("--epochs", type=int, default=3)
-    ap.add_argument("--lr", type=float, default=5e-4)
+    ap.add_argument("--epochs", type=int, default=2)        # was 3 — too aggressive on 38 examples
+    ap.add_argument("--lr", type=float, default=2e-4)       # was 5e-4 — caused grad blowups
     ap.add_argument("--batch-size", type=int, default=1)
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--warmup-ratio", type=float, default=0.05)
@@ -111,11 +111,34 @@ def main() -> None:
     from transformers import (
         AutoModelForCausalLM,
         AutoTokenizer,
-        DataCollatorForLanguageModeling,
         Trainer,
         TrainingArguments,
     )
     from peft import LoraConfig, get_peft_model
+
+    # Custom collator that PRESERVES the labels we computed (HF's default
+    # DataCollatorForLanguageModeling(mlm=False) overwrites labels with
+    # input_ids.clone(), which trains the model on the prompt prefix too.)
+    class CompletionOnlyCollator:
+        def __init__(self, pad_token_id: int):
+            self.pad_token_id = pad_token_id
+
+        def __call__(self, features):
+            max_len = max(len(f["input_ids"]) for f in features)
+            input_ids, labels, attention_mask = [], [], []
+            for f in features:
+                ids = f["input_ids"]
+                lbl = f["labels"]
+                mask = f.get("attention_mask", [1] * len(ids))
+                n_pad = max_len - len(ids)
+                input_ids.append(ids + [self.pad_token_id] * n_pad)
+                labels.append(lbl + [-100] * n_pad)
+                attention_mask.append(mask + [0] * n_pad)
+            return {
+                "input_ids": torch.tensor(input_ids, dtype=torch.long),
+                "labels": torch.tensor(labels, dtype=torch.long),
+                "attention_mask": torch.tensor(attention_mask, dtype=torch.long),
+            }
 
     print(f"Model: {args.model}")
     print(f"GPU: CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES', 'all')}")
@@ -155,7 +178,7 @@ def main() -> None:
     train_ds = build_dataset(rows, tokenizer, args.max_seq)
     print(f"Built training dataset with {len(train_ds)} examples; first seq len: {len(train_ds[0]['input_ids'])}")
 
-    collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
+    collator = CompletionOnlyCollator(pad_token_id=tokenizer.pad_token_id)
 
     training_args = TrainingArguments(
         output_dir=str(args.output_dir),
@@ -166,6 +189,7 @@ def main() -> None:
         lr_scheduler_type="cosine",
         warmup_ratio=args.warmup_ratio,
         weight_decay=args.weight_decay,
+        max_grad_norm=1.0,                # NEW: gradient clipping (prev run hit grad_norm=338 → blew up LoRA)
         logging_steps=1,
         save_strategy="epoch",
         save_total_limit=1,
