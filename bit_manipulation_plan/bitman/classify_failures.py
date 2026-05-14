@@ -102,6 +102,10 @@ def classify_failures(
 
 if __name__ == "__main__":
     import argparse
+    import sys
+
+    REPO = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(REPO))
 
     p = argparse.ArgumentParser()
     p.add_argument("--failures", default="bit_manipulation_plan/eval/failures_eval.csv")
