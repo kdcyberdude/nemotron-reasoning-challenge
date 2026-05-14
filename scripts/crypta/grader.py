@@ -6,6 +6,11 @@ behaves identically to the leaderboard scorer:
   2. Fall back to "Final answer:" / "Answer:" patterns
   3. Fall back to last numeric value in the text
 Verification: numeric tolerance (rel 1e-2, abs 1e-5) OR lowercase string equality.
+
+Intentional deviations from reference:
+  - _looks_numeric rejects zero-padded integers (e.g., "01010001") so they fall
+    through to string equality instead of erroneously passing via numeric tolerance.
+  - Added "Answer:\\s*([^\\n]+)" fallback pattern; reference omits this.
 """
 from __future__ import annotations
 import math
@@ -71,8 +76,8 @@ def verify(gold: str, predicted: str) -> bool:
             return math.isclose(
                 float(gold),
                 float(predicted),
-                rel_tol=1e-2,
-                abs_tol=1e-5,
+                rel_tol=1e-2,  # Kaggle-grader-aligned relative tolerance
+                abs_tol=1e-5,  # Kaggle-grader-aligned absolute tolerance
             )
         except (ValueError, TypeError):
             pass
