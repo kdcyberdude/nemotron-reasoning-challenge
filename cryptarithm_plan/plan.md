@@ -4,27 +4,27 @@
 
 **Goal:** Build the gate-quality foundation that every cryptarithm axis experiment depends on — a Z3-backed solver, a Kaggle-aligned eval harness, a deterministic rule-family split, a synthetic puzzle generator, and 4B/30B no-LoRA baselines committed to a rolling experiments log.
 
-**Architecture:** A `scripts/crypta/` Python package with one focused module per concern (grammar, solver, grader, eval, splits, classify, synth). Each module is independently testable (pytest), CLI-runnable (argparse). Data artifacts live in `dataset/` (classified parquet, splits JSON, synth JSONL). Run artifacts live in `runs/<exp-id>/`. The rolling log lives at `docs/experiments/CRYPTARITHM_LOG.md`. Z3 is the canonical truth for "did the solver agree with the gold answer"; the eval harness mirrors Kaggle's `\boxed{}` extraction and the same `numeric tolerance OR lowercase string match` verifier that `nemotron_inference_home.py:172` already uses.
+**Architecture:** A `cryptarithm_plan/crypta/` Python package with one focused module per concern (grammar, solver, grader, eval, splits, classify, synth). Each module is independently testable (pytest), CLI-runnable (argparse). Data artifacts live in `dataset/` (classified parquet, splits JSON, synth JSONL). Run artifacts live in `cryptarithm_plan/runs/<exp-id>/`. The rolling log lives at `cryptarithm_plan/CRYPTARITHM_LOG.md`. Z3 is the canonical truth for "did the solver agree with the gold answer"; the eval harness mirrors Kaggle's `\boxed{}` extraction and the same `numeric tolerance OR lowercase string match` verifier that `nemotron_inference_home.py:172` already uses.
 
 **Tech Stack:** Python 3.11+, `uv` for dep management, `z3-solver` (Microsoft Z3 Python bindings), `transformers` / `peft` (4B inference + LoRA), `vllm` (30B inference and final scoring), `pandas` / `pyarrow` (parquet artifacts), `pytest` (tests), tmux for long-running SSH sessions to the home rig at `192.168.1.65`.
 
-**Reference spec:** [docs/superpowers/specs/2026-05-15-cryptarithm-uplift-design.md](../specs/2026-05-15-cryptarithm-uplift-design.md)
+**Reference spec:** [cryptarithm_plan/spec.md](./spec.md)
 
 ---
 
 ## Task 0: Bootstrap project scaffolding
 
 **Files:**
-- Create: `scripts/crypta/__init__.py`
-- Create: `tests/crypta/__init__.py`
+- Create: `cryptarithm_plan/crypta/__init__.py`
+- Create: `cryptarithm_plan/tests/__init__.py`
 - Modify: `pyproject.toml`
-- Create: `docs/experiments/CRYPTARITHM_LOG.md`
+- Create: `cryptarithm_plan/CRYPTARITHM_LOG.md`
 
 - [ ] **Step 1: Create empty package files**
 
 ```bash
-mkdir -p scripts/crypta tests/crypta runs docs/experiments
-touch scripts/crypta/__init__.py tests/crypta/__init__.py
+mkdir -p cryptarithm_plan/crypta cryptarithm_plan/tests cryptarithm_plan/runs cryptarithm_plan/data cryptarithm_plan/queue/{pending,approved,done}
+touch cryptarithm_plan/crypta/__init__.py cryptarithm_plan/tests/__init__.py
 ```
 
 - [ ] **Step 2: Add dependencies to `pyproject.toml`**
@@ -75,7 +75,7 @@ Expected: exit code 0, `.venv/` updated.
 
 - [ ] **Step 4: Initialize rolling experiments log**
 
-Write `docs/experiments/CRYPTARITHM_LOG.md` with this content:
+Write `cryptarithm_plan/CRYPTARITHM_LOG.md` with this content:
 
 ```markdown
 # Cryptarithm Uplift Experiments Log
@@ -91,13 +91,13 @@ See [spec §6.1](../superpowers/specs/2026-05-15-cryptarithm-uplift-design.md#61
 
 ```bash
 cd /Users/kd/Desktop/proj/kaggle/nemotron
-git add scripts/crypta/__init__.py tests/crypta/__init__.py pyproject.toml docs/experiments/CRYPTARITHM_LOG.md
+git add cryptarithm_plan/crypta/__init__.py cryptarithm_plan/tests/__init__.py pyproject.toml cryptarithm_plan/CRYPTARITHM_LOG.md
 git commit -m "$(cat <<'EOF'
 crypta: scaffold package + deps + experiments log
 
 Adds scripts/crypta and tests/crypta packages, z3-solver +
 peft/transformers/accelerate deps to pyproject, and an empty
-docs/experiments/CRYPTARITHM_LOG.md ready for append-only entries.
+cryptarithm_plan/CRYPTARITHM_LOG.md ready for append-only entries.
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 EOF
@@ -109,17 +109,17 @@ EOF
 ## Task 1: Operator grammar
 
 **Files:**
-- Create: `scripts/crypta/grammar.py`
-- Test: `tests/crypta/test_grammar.py`
+- Create: `cryptarithm_plan/crypta/grammar.py`
+- Test: `cryptarithm_plan/tests/test_grammar.py`
 
 Single source of truth for the cryptarithm operator vocabulary. Each operator is a dataclass with `name`, `arity`, `compute(operands) -> int`, and `result_transform` (`'none' | 'reverse'`). Used by solver, synth, classifier.
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_grammar.py`:
+Write `cryptarithm_plan/tests/test_grammar.py`:
 
 ```python
-from scripts.crypta.grammar import GRAMMAR, lookup, Operator
+from crypta.grammar import GRAMMAR, lookup, Operator
 
 
 def test_grammar_has_at_least_the_huikang_8():
@@ -163,14 +163,14 @@ def test_lookup_unknown_operator_raises():
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-cd /Users/kd/Desktop/proj/kaggle/nemotron && uv run pytest tests/crypta/test_grammar.py -v
+cd /Users/kd/Desktop/proj/kaggle/nemotron && uv run pytest cryptarithm_plan/tests/test_grammar.py -v
 ```
 
-Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.crypta.grammar'`
+Expected: FAIL with `ModuleNotFoundError: No module named 'crypta.grammar'`
 
 - [ ] **Step 3: Implement the grammar module**
 
-Write `scripts/crypta/grammar.py`:
+Write `cryptarithm_plan/crypta/grammar.py`:
 
 ```python
 """Cryptarithm operator grammar — single source of truth.
@@ -256,7 +256,7 @@ def operator_names() -> list[str]:
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-cd /Users/kd/Desktop/proj/kaggle/nemotron && uv run pytest tests/crypta/test_grammar.py -v
+cd /Users/kd/Desktop/proj/kaggle/nemotron && uv run pytest cryptarithm_plan/tests/test_grammar.py -v
 ```
 
 Expected: PASS all 6 tests.
@@ -264,7 +264,7 @@ Expected: PASS all 6 tests.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add scripts/crypta/grammar.py tests/crypta/test_grammar.py
+git add cryptarithm_plan/crypta/grammar.py cryptarithm_plan/tests/test_grammar.py
 git commit -m "$(cat <<'EOF'
 crypta: operator grammar — 9 base ops × {none, reverse_result}
 
@@ -283,17 +283,17 @@ EOF
 ## Task 2: Kaggle-style grader
 
 **Files:**
-- Create: `scripts/crypta/grader.py`
-- Test: `tests/crypta/test_grader.py`
+- Create: `cryptarithm_plan/crypta/grader.py`
+- Test: `cryptarithm_plan/tests/test_grader.py`
 
 Mirrors Kaggle's evaluator: prefer `\boxed{}`, fall back to "Final answer:" patterns, fall back to last numeric value. Verifies via numeric tolerance OR case-insensitive string match. Behavior matches `nemotron_inference_home.py:148-183` so we stay aligned with what scoring will see.
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_grader.py`:
+Write `cryptarithm_plan/tests/test_grader.py`:
 
 ```python
-from scripts.crypta.grader import extract_answer, verify
+from crypta.grader import extract_answer, verify
 
 
 def test_extract_prefers_boxed():
@@ -346,14 +346,14 @@ def test_verify_handles_binary_strings():
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-uv run pytest tests/crypta/test_grader.py -v
+uv run pytest cryptarithm_plan/tests/test_grader.py -v
 ```
 
-Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.crypta.grader'`
+Expected: FAIL with `ModuleNotFoundError: No module named 'crypta.grader'`
 
 - [ ] **Step 3: Implement the grader**
 
-Write `scripts/crypta/grader.py`:
+Write `cryptarithm_plan/crypta/grader.py`:
 
 ```python
 """Kaggle-aligned answer extraction + verification.
@@ -424,7 +424,7 @@ def verify(gold: str, predicted: str) -> bool:
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-uv run pytest tests/crypta/test_grader.py -v
+uv run pytest cryptarithm_plan/tests/test_grader.py -v
 ```
 
 Expected: PASS all 9 tests.
@@ -432,7 +432,7 @@ Expected: PASS all 9 tests.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add scripts/crypta/grader.py tests/crypta/test_grader.py
+git add cryptarithm_plan/crypta/grader.py cryptarithm_plan/tests/test_grader.py
 git commit -m "$(cat <<'EOF'
 crypta: Kaggle-aligned grader (\\boxed extractor + tolerant verify)
 
@@ -451,17 +451,17 @@ EOF
 ## Task 3: Z3-backed cryptarithm solver
 
 **Files:**
-- Create: `scripts/crypta/solver.py`
-- Test: `tests/crypta/test_solver.py`
+- Create: `cryptarithm_plan/crypta/solver.py`
+- Test: `cryptarithm_plan/tests/test_solver.py`
 
 For each candidate operator in `GRAMMAR`, try to find a digit↔symbol bijection (from the puzzle's distinct symbols to digits 0–9) that makes every example equation hold. Return the unique solve if exactly one operator works; otherwise return `AMBIGUOUS` (>1) or `UNKNOWN_OPERATOR` (0). This is the canonical truth used by the classifier and by the synthetic generator's filter.
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_solver.py`:
+Write `cryptarithm_plan/tests/test_solver.py`:
 
 ```python
-from scripts.crypta.solver import solve, ParsedPuzzle, Outcome, parse_examples
+from crypta.solver import solve, ParsedPuzzle, Outcome, parse_examples
 
 
 def test_parse_examples_concat_style():
@@ -529,14 +529,14 @@ def test_solve_huikang_real_example():
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-uv run pytest tests/crypta/test_solver.py -v
+uv run pytest cryptarithm_plan/tests/test_solver.py -v
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
 
 - [ ] **Step 3: Implement the solver**
 
-Write `scripts/crypta/solver.py`:
+Write `cryptarithm_plan/crypta/solver.py`:
 
 ```python
 """Cryptarithm solver — finds the unique (operator, symbol→digit map) that
@@ -764,7 +764,7 @@ def solve(
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-uv run pytest tests/crypta/test_solver.py -v
+uv run pytest cryptarithm_plan/tests/test_solver.py -v
 ```
 
 Expected: PASS all 5 tests. The huikang-real-example test only asserts well-formedness, not correctness, because the real puzzle may not be in our initial grammar.
@@ -772,7 +772,7 @@ Expected: PASS all 5 tests. The huikang-real-example test only asserts well-form
 - [ ] **Step 5: Commit**
 
 ```bash
-git add scripts/crypta/solver.py tests/crypta/test_solver.py
+git add cryptarithm_plan/crypta/solver.py cryptarithm_plan/tests/test_solver.py
 git commit -m "$(cat <<'EOF'
 crypta: solver — brute-force operator × symbol-bijection search
 
@@ -795,20 +795,20 @@ EOF
 ## Task 4: Eval harness (HF + vLLM backends)
 
 **Files:**
-- Create: `scripts/crypta/eval.py`
-- Test: `tests/crypta/test_eval.py`
+- Create: `cryptarithm_plan/crypta/eval.py`
+- Test: `cryptarithm_plan/tests/test_eval.py`
 
 Takes a model + optional adapter + dataset split → emits a structured eval.json. HF generate backend for 4B dev iteration (fast startup). vLLM backend for 30B and final scoring (matches Kaggle exactly).
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_eval.py`:
+Write `cryptarithm_plan/tests/test_eval.py`:
 
 ```python
 import json
 import pandas as pd
 from pathlib import Path
-from scripts.crypta.eval import run_eval, EvalConfig, MockBackend
+from crypta.eval import run_eval, EvalConfig, MockBackend
 
 
 def test_run_eval_with_mock_backend(tmp_path: Path):
@@ -871,14 +871,14 @@ def test_eval_records_cot_length_distribution(tmp_path: Path):
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-uv run pytest tests/crypta/test_eval.py -v
+uv run pytest cryptarithm_plan/tests/test_eval.py -v
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
 
 - [ ] **Step 3: Implement the eval harness**
 
-Write `scripts/crypta/eval.py`:
+Write `cryptarithm_plan/crypta/eval.py`:
 
 ```python
 """Cryptarithm eval harness.
@@ -1117,7 +1117,7 @@ if __name__ == "__main__":
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-uv run pytest tests/crypta/test_eval.py -v
+uv run pytest cryptarithm_plan/tests/test_eval.py -v
 ```
 
 Expected: PASS both tests.
@@ -1125,7 +1125,7 @@ Expected: PASS both tests.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add scripts/crypta/eval.py tests/crypta/test_eval.py
+git add cryptarithm_plan/crypta/eval.py cryptarithm_plan/tests/test_eval.py
 git commit -m "$(cat <<'EOF'
 crypta: eval harness w/ HF + vLLM backends + MockBackend for tests
 
@@ -1148,19 +1148,19 @@ EOF
 ## Task 5: Rule-family classifier
 
 **Files:**
-- Create: `scripts/crypta/classify.py`
-- Test: `tests/crypta/test_classify.py`
+- Create: `cryptarithm_plan/crypta/classify.py`
+- Test: `cryptarithm_plan/tests/test_classify.py`
 
-Walks `dataset/train.csv`, filters cryptarithm puzzles (by prompt regex matching the "secret set of transformation rules" preamble), runs the solver on each, emits `dataset/crypta_train_classified.parquet`.
+Walks `dataset/train.csv`, filters cryptarithm puzzles (by prompt regex matching the "secret set of transformation rules" preamble), runs the solver on each, emits `cryptarithm_plan/data/crypta_train_classified.parquet`.
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_classify.py`:
+Write `cryptarithm_plan/tests/test_classify.py`:
 
 ```python
 import pandas as pd
 from pathlib import Path
-from scripts.crypta.classify import is_cryptarithm, classify_one, extract_examples_and_query
+from crypta.classify import is_cryptarithm, classify_one, extract_examples_and_query
 
 
 CRYPTA_PROMPT = """In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
@@ -1196,14 +1196,14 @@ def test_classify_one_returns_record():
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-uv run pytest tests/crypta/test_classify.py -v
+uv run pytest cryptarithm_plan/tests/test_classify.py -v
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
 
 - [ ] **Step 3: Implement the classifier**
 
-Write `scripts/crypta/classify.py`:
+Write `cryptarithm_plan/crypta/classify.py`:
 
 ```python
 """Classify cryptarithm puzzles in train.csv via the solver."""
@@ -1289,7 +1289,7 @@ def classify_one(id: str, prompt: str, gold_answer: str, time_limit_ms: int = 10
 def _cli():
     ap = argparse.ArgumentParser()
     ap.add_argument("--train-csv", default=Path("dataset/train.csv"), type=Path)
-    ap.add_argument("--out", default=Path("dataset/crypta_train_classified.parquet"), type=Path)
+    ap.add_argument("--out", default=Path("cryptarithm_plan/data/crypta_train_classified.parquet"), type=Path)
     ap.add_argument("--time-limit-ms", type=int, default=10_000)
     args = ap.parse_args()
 
@@ -1325,7 +1325,7 @@ if __name__ == "__main__":
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-uv run pytest tests/crypta/test_classify.py -v
+uv run pytest cryptarithm_plan/tests/test_classify.py -v
 ```
 
 Expected: PASS all 4 tests.
@@ -1333,7 +1333,7 @@ Expected: PASS all 4 tests.
 - [ ] **Step 5: Run classifier on the real train set (sanity)**
 
 ```bash
-cd /Users/kd/Desktop/proj/kaggle/nemotron && uv run python -m scripts.crypta.classify --train-csv dataset/train.csv --out dataset/crypta_train_classified.parquet --time-limit-ms 5000
+cd /Users/kd/Desktop/proj/kaggle/nemotron && uv run python -m crypta.classify --train-csv dataset/train.csv --out cryptarithm_plan/data/crypta_train_classified.parquet --time-limit-ms 5000
 ```
 
 Expected: prints `Found N cryptarithm puzzles` where N is roughly in the [200, 2000] range (based on the ~918 `rule_unknown` huikang reported plus the `rule_found` cryptarithm puzzles); writes the parquet; reports subtype distribution. If solver matches gold < 5% on the `deduce` subset, our grammar is too narrow — expand `grammar.py` and re-run.
@@ -1341,8 +1341,8 @@ Expected: prints `Found N cryptarithm puzzles` where N is roughly in the [200, 2
 - [ ] **Step 6: Commit (code + parquet)**
 
 ```bash
-git add scripts/crypta/classify.py tests/crypta/test_classify.py
-git add dataset/crypta_train_classified.parquet  # may be ~1-10 MB
+git add cryptarithm_plan/crypta/classify.py cryptarithm_plan/tests/test_classify.py
+git add cryptarithm_plan/data/crypta_train_classified.parquet  # may be ~1-10 MB
 git commit -m "$(cat <<'EOF'
 crypta: classifier — runs solver on all cryptarithm puzzles in train.csv
 
@@ -1351,7 +1351,7 @@ parses 'lhs = rhs' lines and the 'determine the result for:' query.
 classify_one runs the solver and tags the puzzle with rule_signature,
 subtype (deduce/guess/ambiguous), and matches_gold.
 
-Also emits the resulting parquet to dataset/crypta_train_classified.parquet
+Also emits the resulting parquet to cryptarithm_plan/data/crypta_train_classified.parquet
 as our single source of truth for splits.
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
@@ -1364,19 +1364,19 @@ EOF
 ## Task 6: Rule-family holdout splits
 
 **Files:**
-- Create: `scripts/crypta/splits.py`
-- Test: `tests/crypta/test_splits.py`
+- Create: `cryptarithm_plan/crypta/splits.py`
+- Test: `cryptarithm_plan/tests/test_splits.py`
 
-Reads the classified parquet, splits puzzles by `rule_signature` into `train` / `holdout_seen_family_random` / `holdout_unseen_family`. Deterministic by seed. Outputs `dataset/crypta_splits.json` with id-lists per split.
+Reads the classified parquet, splits puzzles by `rule_signature` into `train` / `holdout_seen_family_random` / `holdout_unseen_family`. Deterministic by seed. Outputs `cryptarithm_plan/data/crypta_splits.json` with id-lists per split.
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_splits.py`:
+Write `cryptarithm_plan/tests/test_splits.py`:
 
 ```python
 import pandas as pd
 from pathlib import Path
-from scripts.crypta.splits import make_splits
+from crypta.splits import make_splits
 
 
 def test_splits_are_deterministic_and_disjoint(tmp_path):
@@ -1428,14 +1428,14 @@ def test_holdout_guess_stratum_is_subset(tmp_path):
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-uv run pytest tests/crypta/test_splits.py -v
+uv run pytest cryptarithm_plan/tests/test_splits.py -v
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
 
 - [ ] **Step 3: Implement splits**
 
-Write `scripts/crypta/splits.py`:
+Write `cryptarithm_plan/crypta/splits.py`:
 
 ```python
 """Rule-family holdout split generation."""
@@ -1515,8 +1515,8 @@ def materialize(splits: dict, classified_parquet: Path, split_name: str, out_pat
 
 def _cli():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--classified", default=Path("dataset/crypta_train_classified.parquet"), type=Path)
-    ap.add_argument("--out", default=Path("dataset/crypta_splits.json"), type=Path)
+    ap.add_argument("--classified", default=Path("cryptarithm_plan/data/crypta_train_classified.parquet"), type=Path)
+    ap.add_argument("--out", default=Path("cryptarithm_plan/data/crypta_splits.json"), type=Path)
     ap.add_argument("--holdout-family-frac", type=float, default=0.30)
     ap.add_argument("--seen-family-test-frac", type=float, default=0.20)
     ap.add_argument("--seed", type=int, default=42)
@@ -1554,7 +1554,7 @@ if __name__ == "__main__":
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-uv run pytest tests/crypta/test_splits.py -v
+uv run pytest cryptarithm_plan/tests/test_splits.py -v
 ```
 
 Expected: PASS both tests.
@@ -1562,18 +1562,18 @@ Expected: PASS both tests.
 - [ ] **Step 5: Run on real classified data**
 
 ```bash
-uv run python -m scripts.crypta.splits \
-  --classified dataset/crypta_train_classified.parquet \
-  --out dataset/crypta_splits.json \
-  --materialize-dir dataset/crypta_splits/
+uv run python -m crypta.splits \
+  --classified cryptarithm_plan/data/crypta_train_classified.parquet \
+  --out cryptarithm_plan/data/crypta_splits.json \
+  --materialize-dir cryptarithm_plan/data/splits/
 ```
 
-Expected: prints split sizes; emits `dataset/crypta_splits.json` + `dataset/crypta_splits/{train,holdout_*}.parquet`.
+Expected: prints split sizes; emits `cryptarithm_plan/data/crypta_splits.json` + `cryptarithm_plan/data/splits/{train,holdout_*}.parquet`.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add scripts/crypta/splits.py tests/crypta/test_splits.py dataset/crypta_splits.json dataset/crypta_splits/
+git add cryptarithm_plan/crypta/splits.py cryptarithm_plan/tests/test_splits.py cryptarithm_plan/data/crypta_splits.json cryptarithm_plan/data/splits/
 git commit -m "$(cat <<'EOF'
 crypta: rule-family holdout splits — train + seen-random + unseen-family + guess
 
@@ -1595,19 +1595,19 @@ EOF
 ## Task 7: Synthetic puzzle generator
 
 **Files:**
-- Create: `scripts/crypta/synth.py`
-- Test: `tests/crypta/test_synth.py`
+- Create: `cryptarithm_plan/crypta/synth.py`
+- Test: `cryptarithm_plan/tests/test_synth.py`
 
 Samples (operator, digit-symbol map, example operand set) → produces a puzzle the solver can re-verify uniquely. Operator-quota-controlled. Solver-filtered for uniqueness. Output: JSONL.
 
 - [ ] **Step 1: Write the failing test**
 
-Write `tests/crypta/test_synth.py`:
+Write `cryptarithm_plan/tests/test_synth.py`:
 
 ```python
 import json
 from pathlib import Path
-from scripts.crypta.synth import generate, GenerateConfig
+from crypta.synth import generate, GenerateConfig
 
 
 def test_generate_produces_uniquely_solvable_puzzles(tmp_path):
@@ -1638,14 +1638,14 @@ def test_generate_respects_operator_quota(tmp_path):
 - [ ] **Step 2: Run test to verify it fails**
 
 ```bash
-uv run pytest tests/crypta/test_synth.py -v
+uv run pytest cryptarithm_plan/tests/test_synth.py -v
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
 
 - [ ] **Step 3: Implement synth**
 
-Write `scripts/crypta/synth.py`:
+Write `cryptarithm_plan/crypta/synth.py`:
 
 ```python
 """Synthetic cryptarithm puzzle generator.
@@ -1792,7 +1792,7 @@ def _cli():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--out", type=Path, default=Path("dataset/synth_v1.jsonl"))
+    ap.add_argument("--out", type=Path, default=Path("cryptarithm_plan/data/synth_v1.jsonl"))
     ap.add_argument("--operator-quota", type=str, default=None, help='JSON dict of {op_name: weight}')
     args = ap.parse_args()
     quota = json.loads(args.operator_quota) if args.operator_quota else {n: 1.0 for n in operator_names()}
@@ -1808,7 +1808,7 @@ if __name__ == "__main__":
 - [ ] **Step 4: Run test to verify it passes**
 
 ```bash
-uv run pytest tests/crypta/test_synth.py -v
+uv run pytest cryptarithm_plan/tests/test_synth.py -v
 ```
 
 Expected: PASS both tests.
@@ -1816,7 +1816,7 @@ Expected: PASS both tests.
 - [ ] **Step 5: Generate a small smoke dataset**
 
 ```bash
-uv run python -m scripts.crypta.synth --n 200 --seed 1 --out dataset/synth_smoke.jsonl
+uv run python -m crypta.synth --n 200 --seed 1 --out cryptarithm_plan/data/synth_smoke.jsonl
 ```
 
 Expected: writes 200 rows (or close — the solver-uniqueness filter may reject some).
@@ -1824,7 +1824,7 @@ Expected: writes 200 rows (or close — the solver-uniqueness filter may reject 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add scripts/crypta/synth.py tests/crypta/test_synth.py dataset/synth_smoke.jsonl
+git add cryptarithm_plan/crypta/synth.py cryptarithm_plan/tests/test_synth.py cryptarithm_plan/data/synth_smoke.jsonl
 git commit -m "$(cat <<'EOF'
 crypta: synthetic puzzle generator — operator-quota + solver-verified
 
@@ -1845,8 +1845,8 @@ EOF
 ## Task 8: Bootstrap Nemotron-3-Nano-4B on the home rig
 
 **Files:**
-- Create: `scripts/crypta/bootstrap_4b.sh`
-- Modify: `docs/experiments/CRYPTARITHM_LOG.md` (append entry)
+- Create: `cryptarithm_plan/scripts/bootstrap_4b.sh`
+- Modify: `cryptarithm_plan/CRYPTARITHM_LOG.md` (append entry)
 
 The 4B model lives on the home server at `192.168.1.65`. This task downloads it once via SSH + tmux (using the tmux skill globally configured), then verifies a single inference smoke test.
 
@@ -1860,7 +1860,7 @@ Expected: tmux version printed; nvidia-smi shows 6 GPUs (3× RTX 5090, 3× RTX 4
 
 - [ ] **Step 2: Write bootstrap script**
 
-Write `scripts/crypta/bootstrap_4b.sh`:
+Write `cryptarithm_plan/scripts/bootstrap_4b.sh`:
 
 ```bash
 #!/usr/bin/env bash
@@ -1902,7 +1902,7 @@ PY
 Use the tmux skill (configured globally per `~/.claude/CLAUDE.md`) to:
 
 1. Open a tmux session named `bootstrap_4b` on `192.168.1.65`.
-2. `scp` `scripts/crypta/bootstrap_4b.sh` to `~/bootstrap_4b.sh` on the server.
+2. `scp` `cryptarithm_plan/scripts/bootstrap_4b.sh` to `~/bootstrap_4b.sh` on the server.
 3. In the tmux session: `chmod +x ~/bootstrap_4b.sh && ~/bootstrap_4b.sh 2>&1 | tee ~/bootstrap_4b.log`.
 4. Monitor the log; expected runtime is 10–30 min depending on bandwidth.
 5. Confirm last line is `OK: <text>`.
@@ -1911,7 +1911,7 @@ If the exact HF repo id `nvidia/Nemotron-Nano-4B-v2` doesn't exist, before kicki
 
 - [ ] **Step 4: Append entry to experiments log**
 
-Append to `docs/experiments/CRYPTARITHM_LOG.md`:
+Append to `cryptarithm_plan/CRYPTARITHM_LOG.md`:
 
 ```markdown
 ## EXP-F08 — Bootstrap 4B Nemotron — <UTC date>
@@ -1925,8 +1925,8 @@ Append to `docs/experiments/CRYPTARITHM_LOG.md`:
 - [ ] **Step 5: Commit script + log entry**
 
 ```bash
-chmod +x scripts/crypta/bootstrap_4b.sh
-git add scripts/crypta/bootstrap_4b.sh docs/experiments/CRYPTARITHM_LOG.md
+chmod +x cryptarithm_plan/scripts/bootstrap_4b.sh
+git add cryptarithm_plan/scripts/bootstrap_4b.sh cryptarithm_plan/CRYPTARITHM_LOG.md
 git commit -m "$(cat <<'EOF'
 crypta: bootstrap 4B Nemotron on home server + log smoke test
 
@@ -1945,13 +1945,13 @@ EOF
 ## Task 9: B1 baseline — 4B no-LoRA on cryptarithm holdouts
 
 **Files:**
-- Create: `scripts/crypta/run_baseline.sh`
-- Append: `docs/experiments/CRYPTARITHM_LOG.md`
-- Create: `runs/B1_4b_no_lora/eval.json` (output of the run)
+- Create: `cryptarithm_plan/scripts/run_baseline.sh`
+- Append: `cryptarithm_plan/CRYPTARITHM_LOG.md`
+- Create: `cryptarithm_plan/runs/B1_4b_no_lora/eval.json` (output of the run)
 
 - [ ] **Step 1: Write the baseline runner**
 
-Write `scripts/crypta/run_baseline.sh`:
+Write `cryptarithm_plan/scripts/run_baseline.sh`:
 
 ```bash
 #!/usr/bin/env bash
@@ -1961,13 +1961,13 @@ set -euo pipefail
 
 EXP_ID="${1:-B1_4b_no_lora}"
 MODEL_PATH="${2:-/opt/models/nemotron-4b-bf16}"
-SPLIT="${3:-dataset/crypta_splits/holdout_unseen_family.parquet}"
+SPLIT="${3:-cryptarithm_plan/data/splits/holdout_unseen_family.parquet}"
 BACKEND="${4:-hf}"
 
 OUT_DIR="runs/${EXP_ID}"
 mkdir -p "$OUT_DIR"
 
-uv run python -m scripts.crypta.eval \
+uv run python -m crypta.eval \
   --split "$SPLIT" \
   --out "${OUT_DIR}/eval.json" \
   --exp-id "$EXP_ID" \
@@ -1986,9 +1986,9 @@ python -c "import json; r = json.load(open('${OUT_DIR}/eval.json')); print('over
 In a new tmux session named `B1_eval`:
 
 ```bash
-chmod +x scripts/crypta/run_baseline.sh
+chmod +x cryptarithm_plan/scripts/run_baseline.sh
 # After scp to server:
-./scripts/crypta/run_baseline.sh B1_4b_no_lora /opt/models/nemotron-4b-bf16 dataset/crypta_splits/holdout_unseen_family.parquet hf
+./cryptarithm_plan/scripts/run_baseline.sh B1_4b_no_lora /opt/models/nemotron-4b-bf16 cryptarithm_plan/data/splits/holdout_unseen_family.parquet hf
 ```
 
 Expected runtime: ~30 min for ~200–500 puzzles at HF generate on one GPU. If it stretches >2h, switch backend to `vllm`.
@@ -2007,7 +2007,7 @@ Append a full entry per the template in spec §6.1:
 - LoRA: none
 - Backend: HF generate
 - Temperature: 0.0, max_tokens: 7680
-- Split: dataset/crypta_splits/holdout_unseen_family.parquet (n=<actual>)
+- Split: cryptarithm_plan/data/splits/holdout_unseen_family.parquet (n=<actual>)
 
 **GPU:** 1× 5090 on home server, <wall-clock>.
 
@@ -2018,7 +2018,7 @@ Append a full entry per the template in spec §6.1:
 - CoT length p95: <value>
 - Format compliance: <value>
 
-**Artifacts:** runs/B1_4b_no_lora/{eval.json, run.log}
+**Artifacts:** cryptarithm_plan/runs/B1_4b_no_lora/{eval.json, run.log}
 
 **Decision:** Baseline locked. Carry as floor for all S/D/R/I/A axes.
 ```
@@ -2026,13 +2026,13 @@ Append a full entry per the template in spec §6.1:
 - [ ] **Step 4: Commit script + log entry + eval.json**
 
 ```bash
-git add scripts/crypta/run_baseline.sh docs/experiments/CRYPTARITHM_LOG.md runs/B1_4b_no_lora/
+git add cryptarithm_plan/scripts/run_baseline.sh cryptarithm_plan/CRYPTARITHM_LOG.md cryptarithm_plan/runs/B1_4b_no_lora/
 git commit -m "$(cat <<'EOF'
 crypta: B1 baseline — 4B Nemotron no-LoRA on holdout_unseen_family
 
 EXP-B01 establishes the floor for all subsequent cryptarithm
 experiments on the 4B dev model. Eval JSON + run log committed
-under runs/B1_4b_no_lora/ for posterity.
+under cryptarithm_plan/runs/B1_4b_no_lora/ for posterity.
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 EOF
@@ -2044,8 +2044,8 @@ EOF
 ## Task 10: B2 baseline — 30B no-LoRA on cryptarithm holdouts
 
 **Files:**
-- Append: `docs/experiments/CRYPTARITHM_LOG.md`
-- Create: `runs/B2_30b_no_lora/eval.json`
+- Append: `cryptarithm_plan/CRYPTARITHM_LOG.md`
+- Create: `cryptarithm_plan/runs/B2_30b_no_lora/eval.json`
 
 Sanity check for the 4B↔30B correlation we'll rely on later. One-shot run — the result becomes the reference floor for the final 30B transfer.
 
@@ -2054,7 +2054,7 @@ Sanity check for the 4B↔30B correlation we'll rely on later. One-shot run — 
 In tmux session `B2_eval`:
 
 ```bash
-./scripts/crypta/run_baseline.sh B2_30b_no_lora /opt/models/nemotron-30b-bf16 dataset/crypta_splits/holdout_unseen_family.parquet vllm
+./cryptarithm_plan/scripts/run_baseline.sh B2_30b_no_lora /opt/models/nemotron-30b-bf16 cryptarithm_plan/data/splits/holdout_unseen_family.parquet vllm
 ```
 
 Backend is `vllm` because 30B needs sharded loading. Expected runtime: ~1–2 hours.
@@ -2066,7 +2066,7 @@ Mirror the B1 entry format. The accuracy delta between B1 and B2 is the primary 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add docs/experiments/CRYPTARITHM_LOG.md runs/B2_30b_no_lora/
+git add cryptarithm_plan/CRYPTARITHM_LOG.md cryptarithm_plan/runs/B2_30b_no_lora/
 git commit -m "$(cat <<'EOF'
 crypta: B2 baseline — 30B Nemotron no-LoRA on holdout_unseen_family
 
@@ -2084,14 +2084,14 @@ EOF
 ## Task 11: Foundation gate verification
 
 **Files:**
-- Append: `docs/experiments/CRYPTARITHM_LOG.md` (gate-pass summary)
+- Append: `cryptarithm_plan/CRYPTARITHM_LOG.md` (gate-pass summary)
 
 After Tasks 0–10 are committed, verify the foundation is gate-quality. This is a checklist, not new code.
 
 - [ ] **Step 1: Run the full unit-test suite**
 
 ```bash
-uv run pytest tests/crypta/ -v -x
+uv run pytest cryptarithm_plan/tests/ -v -x
 ```
 
 Expected: all tests pass.
@@ -2099,12 +2099,12 @@ Expected: all tests pass.
 - [ ] **Step 2: Verify all expected artifacts exist**
 
 ```bash
-test -f dataset/crypta_train_classified.parquet && \
-test -f dataset/crypta_splits.json && \
-test -f dataset/crypta_splits/holdout_unseen_family.parquet && \
-test -f dataset/synth_smoke.jsonl && \
-test -f runs/B1_4b_no_lora/eval.json && \
-test -f runs/B2_30b_no_lora/eval.json && \
+test -f cryptarithm_plan/data/crypta_train_classified.parquet && \
+test -f cryptarithm_plan/data/crypta_splits.json && \
+test -f cryptarithm_plan/data/splits/holdout_unseen_family.parquet && \
+test -f cryptarithm_plan/data/synth_smoke.jsonl && \
+test -f cryptarithm_plan/runs/B1_4b_no_lora/eval.json && \
+test -f cryptarithm_plan/runs/B2_30b_no_lora/eval.json && \
 echo "ALL ARTIFACTS PRESENT"
 ```
 
@@ -2115,7 +2115,7 @@ Expected: prints `ALL ARTIFACTS PRESENT`.
 ```bash
 uv run python -c "
 import pandas as pd
-df = pd.read_parquet('dataset/crypta_train_classified.parquet')
+df = pd.read_parquet('cryptarithm_plan/data/crypta_train_classified.parquet')
 print('Subtype breakdown:', df['subtype'].value_counts().to_dict())
 print('Solver matches gold (deduce only):', df[df['subtype']=='deduce']['matches_gold'].mean())
 "
@@ -2132,12 +2132,12 @@ Expected: ≥80% of `deduce`-tagged puzzles have `matches_gold=True`. If lower, 
 
 | Check | Status |
 |---|---|
-| pytest tests/crypta/ all pass | ✅ |
-| dataset/crypta_train_classified.parquet exists, N=<...> | ✅ |
-| dataset/crypta_splits.json has 4 splits, total=<...> | ✅ |
-| dataset/synth_smoke.jsonl exists, N=<...> | ✅ |
-| runs/B1_4b_no_lora/eval.json — overall_acc=<...> | ✅ |
-| runs/B2_30b_no_lora/eval.json — overall_acc=<...> | ✅ |
+| pytest cryptarithm_plan/tests/ all pass | ✅ |
+| cryptarithm_plan/data/crypta_train_classified.parquet exists, N=<...> | ✅ |
+| cryptarithm_plan/data/crypta_splits.json has 4 splits, total=<...> | ✅ |
+| cryptarithm_plan/data/synth_smoke.jsonl exists, N=<...> | ✅ |
+| cryptarithm_plan/runs/B1_4b_no_lora/eval.json — overall_acc=<...> | ✅ |
+| cryptarithm_plan/runs/B2_30b_no_lora/eval.json — overall_acc=<...> | ✅ |
 | Solver vs gold on deduce subset ≥ 80% | ✅ / ❌ → <action> |
 
 **4B↔30B delta:** B2 − B1 = <...pp>.
@@ -2150,7 +2150,7 @@ Expected: ≥80% of `deduce`-tagged puzzles have `matches_gold=True`. If lower, 
 - [ ] **Step 5: Commit gate-pass entry**
 
 ```bash
-git add docs/experiments/CRYPTARITHM_LOG.md
+git add cryptarithm_plan/CRYPTARITHM_LOG.md
 git commit -m "$(cat <<'EOF'
 crypta: foundation gate passed — axes are unblocked
 

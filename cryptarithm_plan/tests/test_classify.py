@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-from scripts.crypta.classify import is_cryptarithm, classify_one, extract_examples_and_query
+from crypta.classify import is_cryptarithm, classify_one, extract_examples_and_query
 
 
 CRYPTA_PROMPT = """In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:

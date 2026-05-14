@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from scripts.crypta.synth import generate, GenerateConfig
+from crypta.synth import generate, GenerateConfig
 
 
 def test_generate_produces_uniquely_solvable_puzzles(tmp_path):

@@ -1,7 +1,7 @@
 import json
 import pandas as pd
 from pathlib import Path
-from scripts.crypta.eval import run_eval, EvalConfig, MockBackend
+from crypta.eval import run_eval, EvalConfig, MockBackend
 
 
 def test_run_eval_with_mock_backend(tmp_path: Path):

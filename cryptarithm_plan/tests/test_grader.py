@@ -1,4 +1,4 @@
-from scripts.crypta.grader import extract_answer, verify
+from crypta.grader import extract_answer, verify
 
 
 def test_extract_prefers_boxed():

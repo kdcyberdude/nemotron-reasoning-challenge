@@ -1,4 +1,4 @@
-from scripts.crypta.solver import solve, ParsedPuzzle, Outcome, parse_examples
+from crypta.solver import solve, ParsedPuzzle, Outcome, parse_examples
 
 
 def test_parse_examples_concat_style():

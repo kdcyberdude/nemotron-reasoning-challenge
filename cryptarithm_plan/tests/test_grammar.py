@@ -1,4 +1,4 @@
-from scripts.crypta.grammar import GRAMMAR, lookup, Operator
+from crypta.grammar import GRAMMAR, lookup, Operator
 
 
 def test_grammar_has_at_least_the_huikang_8():

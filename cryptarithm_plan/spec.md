@@ -53,7 +53,7 @@ So cryptarithm is the unsolved frontier of this competition. Train set has ~918 
 
 This phase is the gate. No axis experiment dispatches until these artifacts exist and are committed.
 
-### 4.1 Symbolic solver — `scripts/crypta/crypta_solver.py`
+### 4.1 Symbolic solver — `cryptarithm_plan/crypta/crypta_solver.py`
 
 Z3-backed (with a Python-eval fast path for known operators). Given a list of example `(lhs, rhs)` pairs and a query LHS:
 
@@ -65,9 +65,9 @@ Z3-backed (with a Python-eval fast path for known operators). Given a list of ex
 
 Smoke test: ≥95% of huikang-classified `rule_found` cryptarithm puzzles in `train.csv` get a unique solve, ground-truth-matching.
 
-### 4.2 Classifier — `scripts/crypta/crypta_classify.py`
+### 4.2 Classifier — `cryptarithm_plan/crypta/crypta_classify.py`
 
-Walks `dataset/train.csv`, filters cryptarithm puzzles via prompt regex, runs the solver, emits `dataset/crypta_train_classified.parquet`:
+Walks `dataset/train.csv`, filters cryptarithm puzzles via prompt regex, runs the solver, emits `cryptarithm_plan/data/crypta_train_classified.parquet`:
 
 | Column | Type | Notes |
 |---|---|---|
@@ -83,12 +83,12 @@ Walks `dataset/train.csv`, filters cryptarithm puzzles via prompt regex, runs th
 
 This becomes the single source of truth for all splits.
 
-### 4.3 Eval harness — `scripts/crypta/crypta_eval.py`
+### 4.3 Eval harness — `cryptarithm_plan/crypta/crypta_eval.py`
 
 ```
 crypta_eval.py --model <hf_id_or_path> --adapter <path|none> --split <test|holdin|all> \
                --backend <vllm|hf> --n_samples <int> --temperature 0.0 --max_tokens 7680 \
-               --out runs/<exp-id>/eval.json
+               --out cryptarithm_plan/runs/<exp-id>/eval.json
 ```
 
 Output JSON shape:
@@ -110,22 +110,22 @@ Output JSON shape:
 
 Grader exactly mirrors Kaggle: prefer `\boxed{}` content, fall back to numeric heuristics, then last numeric value. Compare via exact string OR numeric tolerance (the competition's two valid match modes).
 
-### 4.4 Rule-family holdout split — `scripts/crypta/crypta_splits.py`
+### 4.4 Rule-family holdout split — `cryptarithm_plan/crypta/crypta_splits.py`
 
 1. Group puzzles by `rule_signature`.
 2. Reserve **30% of distinct rule signatures** for `holdout_unseen_family`.
 3. Within remaining 70%, do an 80/20 random split per signature into `train` / `holdout_seen_family_random`.
 4. Within both holdouts, mark the `guess` subtype rows as a `holdout_guess` stratum (overlapping).
 
-Splits are deterministic (seeded). Committed as `dataset/crypta_splits.json` (id lists per split, not the full prompts).
+Splits are deterministic (seeded). Committed as `cryptarithm_plan/data/crypta_splits.json` (id lists per split, not the full prompts).
 
-### 4.5 Synthetic puzzle generator — `scripts/crypta/crypta_synth.py`
+### 4.5 Synthetic puzzle generator — `cryptarithm_plan/crypta/crypta_synth.py`
 
 Following the Reasoning-Gym pattern (per `docs/Cryptarithm_deduce_research.md` §1.1 and §4):
 
 ```
 crypta_synth.py --n <count> --difficulty <easy|mixed|hard> --operator_quota '{"concat":0.20,...}' \
-                --seed <int> --out dataset/synth_v<N>.jsonl
+                --seed <int> --out cryptarithm_plan/data/synth_v<N>.jsonl
 ```
 
 Each generated row:
@@ -217,7 +217,7 @@ Only triggered when the SFT axis stops producing >+0.5pp lifts.
 
 ### 6.1 Rolling experiments log
 
-`docs/experiments/CRYPTARITHM_LOG.md` is append-only. One entry per experiment:
+`cryptarithm_plan/CRYPTARITHM_LOG.md` is append-only. One entry per experiment:
 
 ```markdown
 ## EXP-S03 — IDEA-style propose-verify-refine CoT — 2026-05-18 14:32 UTC
@@ -242,7 +242,7 @@ Only triggered when the SFT axis stops producing >+0.5pp lifts.
 
 **Decision:** Carry to combination. Tentative — S04 might invalidate.
 
-**Artifacts:** runs/exp-s03/{adapter, config.json, train.log, metrics.csv, eval.json}
+**Artifacts:** cryptarithm_plan/runs/exp-s03/{adapter, config.json, train.log, metrics.csv, eval.json}
 
 **Next:** Combine with S06 constrained vocab → exp-s03+s06.
 ```
@@ -253,7 +253,7 @@ Within a phase, independent experiments are dispatched as concurrent sub-agents 
 - Receives a self-contained prompt with the experiment's hypothesis, setup, dataset, success criterion, GPU budget
 - Executes the experiment (writes code, runs training, runs eval)
 - Appends a log entry
-- Saves artifacts to `runs/<exp-id>/`
+- Saves artifacts to `cryptarithm_plan/runs/<exp-id>/`
 - Returns a one-paragraph summary
 
 I (the orchestrator) read the summary, decide whether to dispatch combination experiments next.
