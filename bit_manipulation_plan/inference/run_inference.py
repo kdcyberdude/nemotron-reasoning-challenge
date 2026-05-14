@@ -62,10 +62,13 @@ def majority_vote(extracted: list[Optional[str]]) -> Optional[str]:
     return valid[0]
 
 
-def build_prompts(raw_prompts: list[str], tokenizer) -> list[str]:
+def build_prompts(
+    raw_prompts: list[str], tokenizer, prompt_suffix: Optional[str] = None
+) -> list[str]:
     result = []
+    extra = ("\n" + prompt_suffix) if prompt_suffix else ""
     for prompt in raw_prompts:
-        user_content = prompt + BOXED_SUFFIX
+        user_content = prompt + extra + BOXED_SUFFIX
         try:
             prompt_text = tokenizer.apply_chat_template(
                 [{"role": "user", "content": user_content}],
@@ -103,6 +106,7 @@ def run(
     limit: Optional[int],
     tensor_parallel_size: int = 1,
     no_score: bool = False,
+    prompt_suffix: Optional[str] = None,
 ) -> None:
     import os
 
@@ -139,7 +143,9 @@ def run(
 
     rows = load_eval_set(eval_set, limit=limit)
     tokenizer = llm.get_tokenizer()
-    prompts = build_prompts([r["prompt"] for r in rows], tokenizer)
+    prompts = build_prompts(
+        [r["prompt"] for r in rows], tokenizer, prompt_suffix=prompt_suffix
+    )
 
     outputs = llm.generate(prompts, sp, lora_request=lora_request)
     predictions = []
@@ -169,6 +175,7 @@ def run(
         "max_model_len": max_model_len,
         "n_samples": n_samples,
         "vote": vote,
+        "prompt_suffix": prompt_suffix,
     }
     result: dict = {
         "model": model_path,
@@ -215,6 +222,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--n-samples", type=int, default=1, help="Samples per prompt (axis 1.1)")
     p.add_argument("--vote", choices=["first", "majority"], default="first")
     p.add_argument("--limit", type=int, default=None, help="Process only first N rows (smoke)")
+    p.add_argument(
+        "--prompt-suffix",
+        default=None,
+        help="String appended to each user message before BOXED_SUFFIX (axis 1.2/1.5)",
+    )
     p.add_argument("--no-score", action="store_true")
     args = p.parse_args(argv)
     run(
@@ -232,6 +244,7 @@ def main(argv: list[str] | None = None) -> int:
         limit=args.limit,
         tensor_parallel_size=args.tensor_parallel_size,
         no_score=args.no_score,
+        prompt_suffix=args.prompt_suffix,
     )
     return 0
 
