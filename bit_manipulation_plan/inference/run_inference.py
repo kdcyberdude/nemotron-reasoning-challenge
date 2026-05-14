@@ -107,6 +107,9 @@ def run(
     tensor_parallel_size: int = 1,
     no_score: bool = False,
     prompt_suffix: Optional[str] = None,
+    max_num_seqs: int = 64,
+    gpu_memory_utilization: float = 0.85,
+    enable_prefix_caching: bool = True,
 ) -> None:
     import os
 
@@ -126,12 +129,12 @@ def run(
         max_lora_rank=128,
         max_model_len=max_model_len,
         dtype="auto",
-        gpu_memory_utilization=0.85,
+        gpu_memory_utilization=gpu_memory_utilization,
         tensor_parallel_size=tensor_parallel_size,
         trust_remote_code=True,
-        enable_prefix_caching=True,
+        enable_prefix_caching=enable_prefix_caching,
         enable_chunked_prefill=True,
-        max_num_seqs=64,
+        max_num_seqs=max_num_seqs,
     )
 
     sp = SamplingParams(
@@ -227,6 +230,13 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="String appended to each user message before BOXED_SUFFIX (axis 1.2/1.5)",
     )
+    p.add_argument("--max-num-seqs", type=int, default=64, help="vLLM concurrent-request cap")
+    p.add_argument("--gpu-memory-utilization", type=float, default=0.85)
+    p.add_argument(
+        "--no-prefix-caching",
+        action="store_true",
+        help="Disable prefix caching (workaround for Mamba/Nemotron-H stability)",
+    )
     p.add_argument("--no-score", action="store_true")
     args = p.parse_args(argv)
     run(
@@ -245,6 +255,9 @@ def main(argv: list[str] | None = None) -> int:
         tensor_parallel_size=args.tensor_parallel_size,
         no_score=args.no_score,
         prompt_suffix=args.prompt_suffix,
+        max_num_seqs=args.max_num_seqs,
+        gpu_memory_utilization=args.gpu_memory_utilization,
+        enable_prefix_caching=not args.no_prefix_caching,
     )
     return 0
 
