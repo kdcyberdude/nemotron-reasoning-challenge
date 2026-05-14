@@ -4,6 +4,22 @@ Newest entries on top.
 
 ---
 
+## 2026-05-15 — Huikang CoT corpus + per-bit-recipe synth + SFT trainer + axis 4.1 JOB queued
+
+- **Author**: kd + Claude (session 1, autonomous mode)
+- **What landed**:
+  - Huikang reasoner runs on all 1,602 real bit_manipulation puzzles → **1,212 train-pool traces** with reasoner-validated boxed answers, **87 of the 196 failures** also valid. 109 failures are "hard" — both model AND huikang's reasoner get them wrong (60% have only 1 bit wrong → very close misses).
+  - `bitman/per_bit.py` + tests: per-bit-recipe synth in huikang's natural family vocab (XOR / AND / OR / AND-NOT / OR-NOT / XOR-NOT + I / NOT / 0 / 1) with strided source-bit indexing.
+  - Per-mode recovery on 845 synth puzzles: **strided 100 %**, partial 59 %, mixed 3 %, unary 100 %. Confirms natural distribution is strided/partial-dominant.
+  - SFT trainer at `bit_manipulation_plan/sft/train_bitman_4b.py` (Nemotron-H configured: `use_mamba_kernels=False`, no out_proj LoRA, `use_reentrant=False`). CPU-only tests verify chat-template prefix masking is correct.
+  - `inference/run_inference.py --prompt-suffix` for axis-1.2 variants.
+  - JOB-200 (axis 4.1 SFT, r=32 α=64 3 epochs on ~1,703 traces) queued in `queue/pending/`. JOBs 100/102/104 (axis-1 inference-time) also queued; await JOB-001 baseline.
+- **Risk flag (from cipher_plan precedent)**: cipher_plan's small-corpus SFT (`sft_4b_real38_r32a64.json`) regressed from 5.05 % raw → 4.04 % SFT — overtraining + broken decode. Our corpus is 45× larger so the risk is much lower, but JOB-200 must check the regression slice carefully; early-stop if it drops > 2 pp.
+- **JOB-001 status**: running on home server 4090:5 for 25+ min; vLLM EngineCore at 98 % CPU continuously; tqdm tee output buffered, no incremental progress visible. JSON output not yet written. Background poll set up to notify when JSON lands.
+- **Next**: wait for JOB-001 → score → approve JOB-200. Meanwhile axis-2 (CoT format probes) and axis-3.4 (failure-pattern synth) prep are open work.
+
+---
+
 ## 2026-05-15 — Foundation landed; baseline JOB-001 queued; byte-DAG mismatch with real distribution
 
 - **Author**: kd + Claude (session 1)
