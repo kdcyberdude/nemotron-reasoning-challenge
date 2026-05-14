@@ -6,3 +6,7 @@ runs/
 # Keep cryptarithm_plan run artifacts tracked
 !cryptarithm_plan/runs/
 !cryptarithm_plan/runs/**
+
+# bit_manipulation_plan: raw bulk data (re-syncable via scripts/sync_from_home.sh)
+bit_manipulation_plan/data/raw/*.jsonl
+bit_manipulation_plan/data/raw/*.csv
