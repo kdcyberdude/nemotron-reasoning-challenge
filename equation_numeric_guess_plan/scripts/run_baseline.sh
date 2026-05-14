@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Phase 2 baseline launcher: 4B Nemotron no-LoRA across the three eval splits.
+# Run from the repo root: /Users/kd/Desktop/proj/kaggle/nemotron
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+
+OUT_DIR=equation_numeric_guess_plan/runs/00_baseline/exploratory
+mkdir -p "$OUT_DIR"
+
+MODEL="nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8"
+
+for split in holdout_real synthetic_seen_operator synthetic_unseen_operator_family; do
+  out="${OUT_DIR}/eval_${split}.json"
+  echo "=== Running baseline on $split (out=$out) ==="
+  uv run python -m equation_numeric_guess_plan.eqnum.eval \
+    --split "equation_numeric_guess_plan/eval/${split}.csv" \
+    --out "$out" \
+    --exp-id "B0-${split}" \
+    --backend vllm \
+    --model "$MODEL" \
+    --temperature 0.0 \
+    --max-new-tokens 1024 \
+    --tensor-parallel-size 1
+  echo "wrote $out"
+  echo
+done
+
+echo "=== Baseline done. JSONs in $OUT_DIR/ ==="
