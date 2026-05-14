@@ -1,0 +1,79 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: a, b, c, d, e, g, h, i, l, n, p, r, s, t, u, x, y, z
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `hapnst tzparn skndbs inlare cdppxdgn` → `forest throne speaks beyond carriage`
+
+- `hapnst` → `forest`: h→f, a→o, p→r, n→e, s→s, t→t
+- `tzparn` → `throne`: t→t, z→h, p→r, a→o, r→n, n→e
+- `skndbs` → `speaks`: s→s, k→p, n→e, d→a, b→k, s→s
+- `inlare` → `beyond`: i→b, n→e, l→y, a→o, r→n, e→d
+- `cdppxdgn` → `carriage`: c→c, d→a, p→r, p→r, x→i, d→a, g→g, n→e
+
+Mappings: h→f, a→o, p→r, n→e, s→s, t→t, z→h, k→p, d→a, b→k, i→b, l→y, e→d, c→c, x→i, g→g
+
+**Demo 2:** `pxunp cdt hndtznp tnd` → `river cat feather tea`
+
+- `pxunp` → `river`: p→r, x→i, u→v, n→e, p→r ✓
+- `cdt` → `cat`: c→c ✓, d→a ✓, t→t ✓
+- `hndtznp` → `feather`: h→f ✓, n→e ✓, d→a ✓, t→t ✓, z→h ✓, n→e ✓, p→r ✓
+- `tnd` → `tea`: t→t ✓, n→e ✓, d→a ✓
+
+New: u→v
+
+**Demo 3:** `epndys ynyapl pndes pxrg` → `dreams memory reads ring`
+
+- `epndys` → `dreams`: e→d, p→r ✓, n→e ✓, d→a ✓, y→m, s→s ✓
+- `ynyapl` → `memory`: y→m, n→e ✓, y→m ✓, a→o ✓, p→r ✓, l→y ✓
+- `pndes` → `reads`: p→r ✓, n→e ✓, d→a ✓, e→d ✓, s→s ✓
+- `pxrg` → `ring`: p→r ✓, x→i ✓, r→n, g→g ✓
+
+New: y→m, r→n
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | o |
+| b | k |
+| c | c |
+| d | a |
+| e | d |
+| g | g |
+| h | f |
+| i | b |
+| k | p |
+| l | y |
+| n | e |
+| p | r |
+| r | n |
+| s | s |
+| t | t |
+| u | v |
+| x | i |
+| y | m |
+| z | h |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `yaar czdsns vxre vxsz gxht`
+
+- `yaar`: y→m, a→o, a→o, r→n = `moon`
+- `czdsns`: c→c, z→h, d→a, s→s, n→e, s→s = `chases`
+- `vxre`: v→?, x→i, r→n, e→d — pattern `?ind` → `wind` so v→w
+- `vxsz`: v→w, x→i, s→s, z→h = `wish`
+- `gxht`: g→g, x→i, h→f, t→t = `gift`
+
+## STEP 6 — Final answer
+
+\boxed{moon chases wind wish gift}

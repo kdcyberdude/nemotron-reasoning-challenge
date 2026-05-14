@@ -1,0 +1,78 @@
+I'll work through this substitution cipher systematically.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: t, x, b, v, n, f, k, y, i, g, d, j, r, o, c, a, s, m, h, z, e
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `txbbvn fvknyik gtyxd` → `rabbit listens dream`
+
+- `txbbvn` → `rabbit`: t→r, x→a, b→b, b→b, v→i, n→t
+- `fvknyik` → `listens`: f→l, v→i, k→s, n→t, y→e, i→n, k→s ✓
+- `gtyxd` → `dream`: g→d, t→r, y→e, x→a, d→m
+
+From Demo 1: t→r, x→a, b→b, v→i, n→t, f→l, k→s, y→e, i→n, g→d, d→m
+
+**Demo 2:** `jvrj ocnvci sxfak` → `high potion walks`
+
+- `jvrj` → `high`: j→h, v→i ✓, r→g, j→h ✓
+- `ocnvci` → `potion`: o→p, c→o, n→t ✓, v→i ✓, c→o ✓, i→n ✓
+- `sxfak` → `walks`: s→w, x→a ✓, f→l ✓, a→k, k→s ✓
+
+New: j→h, r→g, o→p, c→o, s→w, a→k
+
+**Demo 3:** `koyff mtyxnyk svkj kdxff zceir` → `spell creates wish small young`
+
+- `koyff` → `spell`: k→s ✓, o→p ✓, y→e ✓, f→l ✓, f→l ✓
+- `mtyxnyk` → `creates`: m→c, t→r ✓, y→e ✓, x→a ✓, n→t ✓, y→e ✓, k→s ✓
+- `svkj` → `wish`: s→w ✓, v→i ✓, k→s ✓, j→h ✓
+- `kdxff` → `small`: k→s ✓, d→m ✓, x→a ✓, f→l ✓, f→l ✓
+- `zceir` → `young`: z→y, c→o ✓, e→u, i→n ✓, r→g ✓
+
+New: m→c, z→y, e→u
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | k |
+| b | b |
+| c | o |
+| d | m |
+| e | u |
+| f | l |
+| g | d |
+| i | n |
+| j | h |
+| k | s |
+| m | c |
+| n | t |
+| o | p |
+| r | g |
+| s | w |
+| t | r |
+| v | i |
+| x | a |
+| y | e |
+| z | y |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `mxigfy zceir lvigk stvnyk lctrynk`
+
+- `mxigfy`: m→c, x→a, i→n, g→d, f→l, y→e = `candle`
+- `zceir`: z→y, c→o, e→u, i→n, r→g = `young`
+- `lvigk`: l→?, v→i, i→n, g→d, k→s — pattern `?inds`. l unmapped; check `lctrynk`: l→?, c→o, t→r, r→g, y→e, n→t, k→s = `?orgets` → `forgets` so l→f. Then `lvigk` = `finds`.
+- `stvnyk`: s→w, t→r, v→i, n→t, y→e, k→s = `writes`
+- `lctrynk`: f,o,r,g,e,t,s = `forgets`
+
+## STEP 6 — Final answer
+
+\boxed{candle young finds writes forgets}

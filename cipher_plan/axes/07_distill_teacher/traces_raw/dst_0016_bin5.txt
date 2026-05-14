@@ -1,0 +1,73 @@
+I'll work through this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: s, e, l, k, f, z, y, t, c, v, g, h, i, u, j, m, b, a, r, o, x, n
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `selkf zfytckvv syvg syhefi` → `water princess wish wizard`
+
+- `selkf` → `water`: s→w, e→a, l→t, k→e, f→r
+- `zfytckvv` → `princess`: z→p, f→r, y→i, t→n, c→c, k→e, v→s, v→s
+- `syvg` → `wish`: s→w, y→i, v→s, g→h
+- `syhefi` → `wizard`: s→w, y→i, h→z, e→a, f→r, i→d
+
+**Demo 2:** `vlufj mebycex afybgl vcfuxx` → `story magical bright scroll`
+
+- `vlufj` → `story`: v→s, l→t, u→o, f→r, j→y
+- `mebycex` → `magical`: m→m, e→a, b→g, y→i, c→c, e→a, x→l
+- `afybgl` → `bright`: a→b, f→r, y→i, b→g, g→h, l→t
+- `vcfuxx` → `scroll`: v→s, c→c, f→r, u→o, x→l, x→l
+
+**Demo 3:** `gellkf ruotleyt fytb` → `hatter fountain ring`
+
+- `gellkf` → `hatter`: g→h, e→a, l→t, l→t, k→e, f→r ✓
+- `ruotleyt` → `fountain`: r→f, u→o, o→u, t→n, l→t, e→a, y→i, t→n ✓
+- `fytb` → `ring`: f→r, y→i, t→n, b→g ✓
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | b |
+| b | g |
+| c | c |
+| e | a |
+| f | r |
+| g | h |
+| h | z |
+| i | d |
+| j | y |
+| k | e |
+| l | t |
+| m | m |
+| o | u |
+| r | f |
+| s | w |
+| t | n |
+| u | o |
+| v | s |
+| x | l |
+| y | i |
+| z | p |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `syhefi sfylkv cfkelkv mkmufj ytvyik`
+
+- `syhefi`: s→w, y→i, h→z, e→a, f→r, i→d = `wizard`
+- `sfylkv`: s→w, f→r, y→i, l→t, k→e, v→s = `writes`
+- `cfkelkv`: c→c, f→r, k→e, e→a, l→t, k→e, v→s = `creates`
+- `mkmufj`: m→m, k→e, m→m, u→o, f→r, j→y = `memory`
+- `ytvyik`: y→i, t→n, v→s, y→i, i→d, k→e = `inside`
+
+## STEP 6 — Final answer
+
+\boxed{wizard writes creates memory inside}

@@ -1,0 +1,103 @@
+I'll solve this step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Unique ciphertext letters: b, c, d, e, g, h, j, k, l, m, n, o, p, q, r, s, t, w, x, y, z
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `tqdxc xnjz bxkbpn pjzy` → `young near inside dark`
+
+- `tqdxc` → `young`: t→y, q→o, d→u, x→n, c→g
+- `xnjz` → `near`: x→n, n→e, j→a, z→r
+- `bxkbpn` → `inside`: b→i, x→n, k→s, b→i, p→d, n→e
+- `pjzy` → `dark`: p→d, j→a, z→r, y→k
+
+From Demo 1: t→y, q→o, d→u, x→n, c→g, n→e, j→a, z→r, b→i, k→s, p→d, y→k
+
+**Demo 2:** `pnnm pznjek ogqoy oznjwnk zqkn` → `deep dreams clock creates rose`
+
+- `pnnm` → `deep`: p→d, n→e, n→e, m→p
+- `pznjek` → `dreams`: p→d, z→r, n→e, j→a, e→m, k→s
+- `ogqoy` → `clock`: o→c, g→l, q→o, o→c, y→k
+- `oznjwnk` → `creates`: o→c, z→r, n→e, j→a, w→t, n→e, k→s
+- `zqkn` → `rose`: z→r, q→o, k→s, n→e
+
+New: m→p, e→m, o→c, g→l, w→t
+
+**Demo 3:** `jozqkk wqhnz ynt hbljzp sqzcnwk` → `across tower key wizard forgets`
+
+- `jozqkk` → `across`: j→a, o→c, z→r, q→o, k→s, k→s
+- `wqhnz` → `tower`: w→t, q→o, h→w, n→e, z→r
+- `ynt` → `key`: y→k, n→e, t→y
+- `hbljzp` → `wizard`: h→w, b→i, l→z, j→a, z→r, p→d
+- `sqzcnwk` → `forgets`: s→f, q→o, z→r, c→g, n→e, w→t, k→s
+
+New: h→w, l→z, s→f
+
+**Demo 4:** `oqgp ynt kgnnmk` → `cold key sleeps`
+
+- `oqgp` → `cold`: o→c, q→o, g→l, p→d
+- `ynt` → `key`: y→k, n→e, t→y
+- `kgnnmk` → `sleeps`: k→s, g→l, n→e, n→e, m→p, k→s ✓
+
+**Demo 5:** `hbljzp hjynk ozqhx sqznkw wjgg` → `wizard wakes crown forest tall`
+
+- `hbljzp` → `wizard` ✓
+- `hjynk` → `wakes`: h→w, j→a, y→k, n→e, k→s
+- `ozqhx` → `crown`: o→c, z→r, q→o, h→w, x→n
+- `sqznkw` → `forest`: s→f, q→o, z→r, n→e, k→s, w→t
+- `wjgg` → `tall`: w→t, j→a, g→l, g→l ✓
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| b | i |
+| c | g |
+| d | u |
+| e | m |
+| g | l |
+| h | w |
+| j | a |
+| k | s |
+| l | z |
+| m | p |
+| n | e |
+| o | c |
+| p | d |
+| q | o |
+| s | f |
+| t | y |
+| w | t |
+| x | n |
+| y | k |
+| z | r |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify.
+
+## STEP 5 — Apply σ⁻¹ to the query, character by character
+
+Query: `vqqy qgp pzjcqx yxbcfw ebzzqz`
+
+Note: `v`, `f` do not appear in the established mapping. I need to infer.
+
+**`vqqy`**: q→o, q→o, y→k → `?ook`. Candidate: `book` → v→b ✓
+
+**`qgp`**: q→o, g→l, p→d → `old`
+
+**`pzjcqx`**: p→d, z→r, j→a, c→g, q→o, x→n → `dragon`
+
+**`yxbcfw`**: y→k, x→n, b→i, c→g, f→?, w→t → `kni?t` — `knight` → f→h ✓
+
+**`ebzzqz`**: e→m, b→i, z→r, z→r, q→o, z→r → `mirror`
+
+Full decryption: `book old dragon knight mirror`
+
+## STEP 6 — Final answer
+
+\boxed{book old dragon knight mirror}

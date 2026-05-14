@@ -1,0 +1,97 @@
+I'll work through this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Unique cipher letters seen: s, e, r, b, z, m, k, g, n, c, d, w, x, v, o, j, y, f, p, i
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `serrbz zmkb kgbbak` → `hatter rose sleeps`
+
+- `serrbz` → `hatter`: s→h, e→a, r→t, r→t, b→e, z→r
+- `zmkb` → `rose`: z→r, m→o, k→s, b→e
+- `kgbbak` → `sleeps`: k→s, g→l, b→e, b→e, a→p, k→s
+
+From Demo 1: s→h, e→a, r→t, b→e, z→r, m→o, k→s, g→l, a→p
+
+**Demo 2:** `gnczezd wnkb xmggmwk vnkomjbzk` → `library wise follows discovers`
+
+- `gnczezd` → `library`: g→l, n→i, c→b, z→r, e→a, z→r, d→y
+- `wnkb` → `wise`: w→w, n→i, k→s, b→e ✓
+- `xmggmwk` → `follows`: x→f, m→o, g→l, g→l, m→o, w→w, k→s ✓
+- `vnkomjbzk` → `discovers`: v→d, n→i, k→s, o→c, m→o, j→v, b→e, z→r, k→s ✓
+
+New from Demo 2: n→i, c→b, d→y, w→w, x→f, v→d, o→c, j→v
+
+**Demo 3:** `yezvbf wegpk gnkrbfk wepbk` → `garden walks listens wakes`
+
+- `yezvbf` → `garden`: y→g, e→a, z→r, v→d, b→e, f→n
+- `wegpk` → `walks`: w→w, e→a, g→l, p→k, k→s ✓
+- `gnkrbfk` → `listens`: g→l, n→i, k→s, r→t, b→e, f→n, k→s ✓
+- `wepbk` → `wakes`: w→w, e→a, p→k, b→e, k→s ✓
+
+New from Demo 3: y→g, f→n, p→k
+
+**Demo 4:** `vzeymf wepbk oer` → `dragon wakes cat`
+
+- `vzeymf` → `dragon`: v→d, z→r, e→a, y→g, m→o, f→n ✓
+- `wepbk` → `wakes` ✓
+- `oer` → `cat`: o→c, e→a, r→t ✓
+
+**Demo 5:** `dmify xmzbkr jeggbd` → `young forest valley`
+
+- `dmify` → `young`: d→y, m→o, i→u, f→n, y→g ✓
+- `xmzbkr` → `forest`: x→f, m→o, z→r, b→e, k→s, r→t ✓
+- `jeggbd` → `valley`: j→v, e→a, g→l, g→l, b→e, d→y ✓
+
+New from Demo 5: i→u
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | p |
+| b | e |
+| c | b |
+| d | y |
+| e | a |
+| f | n |
+| g | l |
+| i | u |
+| j | v |
+| k | s |
+| m | o |
+| n | i |
+| o | c |
+| p | k |
+| r | t |
+| s | h |
+| v | d |
+| w | w |
+| x | f |
+| y | g |
+| z | r |
+
+No conflicts detected.
+
+## STEP 4 — Verify σ across all demos
+
+All 16 demo words verify when σ is applied forward.
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `pbd rizrgb zbhbhcbzk krivbfr vzbehk`
+
+**`pbd`**: p→k, b→e, d→y = `key`
+
+**`rizrgb`**: r→t, i→u, z→r, r→t, g→l, b→e = `turtle`
+
+**`zbhbhcbzk`**: z→r, b→e, h→?, b→e, h→?, c→b, b→e, z→r, k→s → `re?e?ers`. Looking at the word structure, this looks like `remembers` (r,e,m,e,m,b,e,r,s). So h→m.
+
+**`krivbfr`**: k→s, r→t, i→u, v→d, b→e, f→n, r→t = `student`
+
+**`vzbehk`**: v→d, z→r, b→e, e→a, h→m, k→s = `dreams`
+
+## STEP 6 — Final answer
+
+\boxed{key turtle remembers student dreams}

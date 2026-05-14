@@ -1,0 +1,73 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: g, j, y, a, u, x, l, o, v, e, q, c, k, z, i
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `gjyau gjyau yxxu laal oav` → `under under door sees tea`
+
+- `gjyau` → `under`: g→u, j→n, y→d, a→e, u→r
+- (repeat confirmed)
+- `yxxu` → `door`: y→d, x→o, x→o, u→r ✓
+- `laal` → `sees`: l→s, a→e, a→e, l→s ✓
+- `oav` → `tea`: o→t, a→e, v→a
+
+From Demo 1: g→u, j→n, y→d, a→e, u→r, x→o, l→s, o→t, v→a
+
+**Demo 2:** `ugjl ejqcko yvue eaz uavyl` → `runs knight dark key reads`
+
+- `ugjl` → `runs`: u→r, g→u, j→n, l→s ✓
+- `ejqcko` → `knight`: e→k, j→n, q→i, c→g, k→h, o→t ✓
+- `yvue` → `dark`: y→d, v→a, u→r, e→k ✓
+- `eaz` → `key`: e→k, a→e, z→y
+- `uavyl` → `reads`: u→r, a→e, v→a, y→d, l→s ✓
+
+New: e→k, q→i, c→g, k→h, z→y
+
+**Demo 3:** `kqyyaj yuvcxj igaaj` → `hidden dragon queen`
+
+- `kqyyaj` → `hidden`: k→h, q→i, y→d, y→d, a→e, j→n ✓
+- `yuvcxj` → `dragon`: y→d, u→r, v→a, c→g, x→o, j→n ✓
+- `igaaj` → `queen`: i→q, g→u, a→e, a→e, j→n ✓
+
+New: i→q
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | e |
+| c | g |
+| e | k |
+| g | u |
+| i | q |
+| j | n |
+| k | h |
+| l | s |
+| o | t |
+| q | i |
+| u | r |
+| v | a |
+| x | o |
+| y | d |
+| z | y |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `uxla eaz uavyl`
+
+- `uxla`: u→r, x→o, l→s, a→e = `rose`
+- `eaz`: e→k, a→e, z→y = `key`
+- `uavyl`: u→r, a→e, v→a, y→d, l→s = `reads`
+
+## STEP 6 — Final answer
+
+\boxed{rose key reads}

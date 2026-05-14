@@ -1,0 +1,143 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Collecting all ciphertext letters that appear:
+
+From the demos, ciphertext letters seen: a, b, c, d, e, f, h, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z
+
+Plaintext letters seen: a, b, c, d, e, f, g, h, i, k, l, n, o, r, s, t, u, v, w, y
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `yxpxnm nxtfpm nwmxfmt rxwoml` → `palace castle creates garden`
+
+Align word by word:
+
+- `yxpxnm` → `palace`: y→p, x→a, p→l, x→a (consistent), n→c, m→e
+- `nxtfpm` → `castle`: n→c, x→a, t→s, f→t, p→l, m→e (consistent)
+- `nwmxfmt` → `creates`: n→c, w→r, m→e, x→a, f→t, m→e, t→s
+- `rxwoml` → `garden`: r→g, x→a, w→r, o→d, m→e, l→n
+
+Current map: y→p, x→a, p→l, n→c, m→e, t→s, f→t, w→r, r→g, o→d, l→n
+
+**Demo 2:** `uxrenxp tfcomlf fcwfpm` → `magical student turtle`
+
+- `uxrenxp` → `magical`: u→m, x→a, r→g, e→i, n→c, x→a, p→l
+- `tfcomlf` → `student`: t→s, f→t, c→u, o→d, m→e, l→n, f→t (consistent)
+- `fcwfpm` → `turtle`: f→t, c→u, w→r, f→t, p→l, m→e
+
+Current map adds: u→m, e→i, c→u
+
+**Demo 3:** `nzxtmt hmablo nzxtmt qma setm` → `chases beyond chases key wise`
+
+- `nzxtmt` → `chases`: n→c, z→h, x→a, t→s, m→e, t→s
+- `hmablo` → `beyond`: h→b, m→e, a→y, b→o, l→n, o→d
+- `nzxtmt` → `chases`: (consistent)
+- `qma` → `key`: q→k, m→e, a→y
+- `setm` → `wise`: s→w, e→i, t→s, m→e
+
+Current map adds: z→h, h→b, a→y, b→o, q→k, s→w
+
+**Demo 4:** `wmxot vbppbst tmnwmf kxppma` → `reads follows secret valley`
+
+- `wmxot` → `reads`: w→r, m→e, x→a, o→d, t→s
+- `vbppbst` → `follows`: v→f, b→o, p→l, p→l, b→o, s→w, t→s
+- `tmnwmf` → `secret`: t→s, m→e, n→c, w→r, m→e, f→t
+- `kxppma` → `valley`: k→v, x→a, p→l, p→l, m→e, a→y
+
+Current map adds: v→f, k→v
+
+**Demo 5:** `wmxot nxtfpm owxst clomw` → `reads castle draws under`
+
+- `wmxot` → `reads`: (consistent)
+- `nxtfpm` → `castle`: (consistent)
+- `owxst` → `draws`: o→d, w→r, x→a, s→w, t→s
+- `clomw` → `under`: c→u, l→n, o→d, m→e, w→r
+
+All consistent.
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings collected:
+
+| Cipher | Plain |
+|--------|-------|
+| a | y |
+| b | o |
+| c | u |
+| e | i |
+| f | t |
+| h | b |
+| k | v |
+| l | n |
+| m | e |
+| n | c |
+| o | d |
+| p | l |
+| q | k |
+| r | g |
+| s | w |
+| t | s |
+| u | m |
+| v | f |
+| w | r |
+| x | a |
+| y | p |
+| z | h |
+
+No conflicts detected. All mappings are consistent across all demos.
+
+## STEP 4 — Verify σ across all demos
+
+**Demo 1:** `yxpxnm` → p,a,l,a,c,e = `palace` ✓ | `nxtfpm` → c,a,s,t,l,e = `castle` ✓ | `nwmxfmt` → c,r,e,a,t,e,s = `creates` ✓ | `rxwoml` → g,a,r,d,e,n = `garden` ✓
+
+**Demo 2:** `uxrenxp` → m,a,g,i,c,a,l = `magical` ✓ | `tfcomlf` → s,t,u,d,e,n,t = `student` ✓ | `fcwfpm` → t,u,r,t,l,e = `turtle` ✓
+
+**Demo 3:** `nzxtmt` → c,h,a,s,e,s = `chases` ✓ | `hmablo` → b,e,y,o,n,d = `beyond` ✓ | `qma` → k,e,y = `key` ✓ | `setm` → w,i,s,e = `wise` ✓
+
+**Demo 4:** `wmxot` → r,e,a,d,s = `reads` ✓ | `vbppbst` → f,o,l,l,o,w,s = `follows` ✓ | `tmnwmf` → s,e,c,r,e,t = `secret` ✓ | `kxppma` → v,a,l,l,e,y = `valley` ✓
+
+**Demo 5:** `wmxot` → `reads` ✓ | `nxtfpm` → `castle` ✓ | `owxst` → d,r,a,w,s = `draws` ✓ | `clomw` → u,n,d,e,r = `under` ✓
+
+All demos verify perfectly.
+
+## STEP 5 — Apply σ⁻¹ to the query, character by character
+
+Query: `tfcomlf ywelnmtt wmxot`
+
+**Word 1: `tfcomlf`**
+- t → s
+- f → t
+- c → u
+- o → d
+- m → e
+- l → n
+- f → t
+
+→ `student`
+
+**Word 2: `ywelnmtt`**
+- y → p
+- w → r
+- e → i
+- l → n
+- n → c
+- m → e
+- t → s
+- t → s
+
+→ `princess`
+
+**Word 3: `wmxot`**
+- w → r
+- m → e
+- x → a
+- o → d
+- t → s
+
+→ `reads`
+
+## STEP 6 — Final answer
+
+\boxed{student princess reads}

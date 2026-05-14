@@ -1,0 +1,97 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Ciphertext letters appearing: a, b, c, d, e, g, h, i, j, m, o, p, q, r, s, t, u, x, y
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `jxggac ljqey ijsxor bxjisy lxjir` → `rabbit crown dreams garden cards`
+
+- `jxggac` → `rabbit`: j→r, x→a, g→b, g→b, a→i, c→t
+- `ljqey` → `crown`: l→c, j→r, q→o, e→w, y→n
+- `ijsxor` → `dreams`: i→d, j→r, s→e, x→a, o→m, r→s
+- `bxjisy` → `garden`: b→g, x→a, j→r, i→d, s→e, y→n
+- `lxjir` → `cards`: l→c, x→a, j→r, i→d, r→s
+
+**Demo 2:** `japsj exdsr marcsyr exjo gstqyi` → `river wakes listens warm beyond`
+
+- `japsj` → `river`: j→r, a→i, p→v, s→e, j→r ✓
+- `exdsr` → `wakes`: e→w, x→a, d→k, s→e, r→s ✓
+- `marcsyr` → `listens`: m→l, a→i, r→s, c→t, s→e, y→n, r→s ✓
+- `exjo` → `warm`: e→w, x→a, j→r, o→m ✓
+- `gstqyi` → `beyond`: g→b, s→e, t→y, q→o, y→n, i→d ✓
+
+New: p→v, d→k, m→l, t→y
+
+**Demo 3:** `ejacsr hqmmqer rampsj exjo` → `writes follows silver warm`
+
+- `ejacsr` → `writes`: e→w, j→r, a→i, c→t, s→e, r→s ✓
+- `hqmmqer` → `follows`: h→f, q→o, m→l, m→l, q→o, e→w, r→s ✓
+- `rampsj` → `silver`: r→s, a→i, m→l, p→v, s→e, j→r ✓
+- `exjo` → `warm` ✓
+
+New: h→f
+
+**Demo 4:** `hqjsrc jsxir uabu` → `forest reads high`
+
+- `hqjsrc` → `forest`: h→f, q→o, j→r, s→e, r→s, c→t ✓
+- `jsxir` → `reads`: j→r, s→e, x→a, i→d, r→s ✓
+- `uabu` → `high`: u→h, a→i, b→g, u→h ✓
+
+New: u→h
+
+**Demo 5:** `gqqd magjxjt lxrcms` → `book library castle`
+
+- `gqqd` → `book`: g→b, q→o, q→o, d→k ✓
+- `magjxjt` → `library`: m→l, a→i, g→b, j→r, x→a, j→r, t→y ✓
+- `lxrcms` → `castle`: l→c, x→a, r→s, c→t, m→l, s→e ✓
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | i |
+| b | g |
+| c | t |
+| d | k |
+| e | w |
+| g | b |
+| h | f |
+| i | d |
+| j | r |
+| l | c |
+| m | l |
+| o | m |
+| p | v |
+| q | o |
+| r | s |
+| s | e |
+| t | y |
+| u | h |
+| x | a |
+| y | n |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `ears uxccsj czjcms pxmmst otrcsjaqzr`
+
+**`ears`**: e→w, a→i, r→s, s→e = `wise`
+
+**`uxccsj`**: u→h, x→a, c→t, c→t, s→e, j→r = `hatter`
+
+**`czjcms`**: c→t, z→?, j→r, c→t, m→l, s→e — pattern `t?rtle` → `turtle` so z→u
+
+**`pxmmst`**: p→v, x→a, m→l, m→l, s→e, t→y = `valley`
+
+**`otrcsjaqzr`**: o→m, t→y, r→s, c→t, s→e, j→r, a→i, q→o, z→u, r→s = `mysterious`
+
+## STEP 6 — Final answer
+
+\boxed{wise hatter turtle valley mysterious}

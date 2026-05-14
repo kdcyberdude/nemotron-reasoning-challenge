@@ -1,0 +1,115 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Collecting all unique ciphertext letters appearing in the demos:
+
+e, j, p, i, d, r, k, m, o, w, h, x, q, s, y, z, b, l, a, t, f, v, g, u, n
+
+And plaintext letters:
+c, r, e, a, t, s, m, y, i, o, d, w, n, z, g, p, b, k, h, f, l, v, q, u
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `ejpidpr kmrdpjwhxr ojisr` → `creates mysterious draws`
+
+Align word by word:
+- `ejpidpr` → `creates`
+- `kmrdpjwhxr` → `mysterious`
+- `ojisr` → `draws`
+
+Character alignment:
+```
+e→c, j→r, p→e, i→a, d→t, r→s, (r→s confirmed)
+k→m, m→y, r→s, d→t, p→e, j→r, w→i, h→o, x→u, r→s
+o→d, j→r, i→a, s→w, r→s
+```
+
+Building σ so far:
+- e→c, j→r, p→e, i→a, d→t, r→s, k→m, m→y, w→i, h→o, x→u, o→d, s→w
+
+**Demo 2:** `wqdh ojisr swyijo ojisr kwjjhj` → `into draws wizard draws mirror`
+
+- `wqdh` → `into`: w→i, q→n, d→t, h→o ✓
+- `ojisr` → `draws`: o→d, j→r, i→a, s→w, r→s ✓
+- `swyijo` → `wizard`: s→w, w→i, y→z, i→a, j→r, o→d ✓
+- `ojisr` → `draws` ✓
+- `kwjjhj` → `mirror`: k→m, w→i, j→r, j→r, h→o, j→r ✓
+
+New additions: q→n, y→z
+
+**Demo 3:** `kmrdpjwhxr zijopq bjwqeprr wqrwop lwjo` → `mysterious garden princess inside bird`
+
+- `kmrdpjwhxr` → `mysterious` ✓
+- `zijopq` → `garden`: z→g, i→a, j→r, o→d, p→e, q→n ✓
+- `bjwqeprr` → `princess`: b→p, j→r, w→i, q→n, e→c, p→e, r→s, r→s ✓
+- `wqrwop` → `inside`: w→i, q→n, r→s, w→i, o→d, p→e ✓
+- `lwjo` → `bird`: l→b, w→i, j→r, o→d ✓
+
+New additions: z→g, b→p, l→b
+
+**Demo 4:** `lhht evirpr wqrwop` → `book chases inside`
+
+- `lhht` → `book`: l→b, h→o, h→o, t→k ✓
+- `evirpr` → `chases`: e→c, v→h, i→a, r→s, p→e, r→s ✓
+- `wqrwop` → `inside` ✓
+
+New additions: t→k, v→h
+
+**Demo 5:** `lhht giffpm bjwqeprr` → `book valley princess`
+
+- `lhht` → `book` ✓
+- `giffpm` → `valley`: g→v, i→a, f→l, f→l, p→e, m→y ✓
+- `bjwqeprr` → `princess` ✓
+
+New additions: g→v, f→l
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings:
+```
+e→c, j→r, p→e, i→a, d→t, r→s, k→m, m→y, w→i, h→o, x→u, o→d, s→w, q→n, y→z, z→g, b→p, l→b, t→k, v→h, g→v, f→l
+```
+
+No conflicts detected. Each cipher letter maps to exactly one plaintext letter consistently across all demos.
+
+## STEP 4 — Verify σ across all demos
+
+**Demo 1:** e→c, j→r, p→e, i→a, d→t, r→s = `creates`; k→m, m→y, r→s, d→t, p→e, j→r, w→i, h→o, x→u, r→s = `mysterious`; o→d, j→r, i→a, s→w, r→s = `draws` ✓
+
+**Demo 2:** w→i, q→n, d→t, h→o = `into`; ojisr = `draws` ✓; s→w, w→i, y→z, i→a, j→r, o→d = `wizard` ✓; kwjjhj = `mirror` ✓
+
+**Demo 3:** All words verified above ✓
+
+**Demo 4:** l→b, h→o, h→o, t→k = `book`; e→c, v→h, i→a, r→s, p→e, r→s = `chases` ✓
+
+**Demo 5:** g→v, i→a, f→l, f→l, p→e, m→y = `valley` ✓
+
+All demos verify correctly.
+
+## STEP 5 — Apply σ⁻¹ to the query `evirpr ojizhq`
+
+Query: `e v i r p r   o j i z h q`
+
+Applying the cipher map:
+- e → c
+- v → h
+- i → a
+- r → s
+- p → e
+- r → s
+- (space)
+- o → d
+- j → r
+- i → a
+- z → g
+- h → o
+- q → n
+
+Result: `c h a s e s   d r a g o n`
+
+→ `chases dragon`
+
+## STEP 6 — Final Answer
+
+\boxed{chases dragon}

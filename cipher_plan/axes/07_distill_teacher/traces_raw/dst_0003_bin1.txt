@@ -1,0 +1,103 @@
+I will solve this step by step.
+
+---
+
+**STEP 1 — Enumerate alphabet used in the demos**
+
+Unique ciphertext letters found across all demos: a, b, c, d, e, g, h, i, j, k, l, m, n, p, q, r, s, t, u, w, x, y
+
+**STEP 2 — Build σ by character-level alignment, demo by demo**
+
+**Demo 1:** `upwnin mwjwui qwecuwj niutiy qwecuwj` → `chases palace magical secret magical`
+
+Align word by word:
+- `upwnin` → `chases`: u→c, p→h, w→a, n→s, i→e, n→s ✓
+- `mwjwui` → `palace`: m→p, w→a, j→l, w→a, u→c, i→e ✓
+- `qwecuwj` → `magical`: q→m, w→a, e→g, c→i, u→c, w→a, j→l ✓
+- `niutiy` → `secret`: n→s, i→e, u→c, t→r, i→e, y→t ✓
+- `qwecuwj` → `magical`: (repeat, consistent) ✓
+
+Mapping so far: u→c, p→h, w→a, n→s, i→e, m→p, j→l, q→m, e→g, c→i, t→r, y→t
+
+**Demo 2:** `gctb bcnulhitn xckwtb` → `bird discovers wizard`
+
+- `gctb` → `bird`: g→b, c→i, t→r, b→d ✓ (c→i, t→r already consistent)
+- `bcnulhitn` → `discovers`: b→d, c→i, n→s, u→c, l→o, h→v, i→e, t→r, n→s ✓
+- `xckwtb` → `wizard`: x→w, c→i, k→z, w→a, t→r, b→d ✓
+
+New mappings: g→b, b→d, l→o, h→v, x→w, k→z
+
+**Demo 3:** `xckwtb uwy crncbi btwxn` → `wizard cat inside draws`
+
+- `xckwtb` → `wizard`: x→w, c→i, k→z, w→a, t→r, b→d ✓
+- `uwy` → `cat`: u→c, w→a, y→t ✓
+- `crncbi` → `inside`: c→i, r→n, n→s, c→i, b→d, i→e ✓ (new: r→n)
+- `btwxn` → `draws`: b→d, t→r, w→a, x→w, n→s ✓
+
+New mapping: r→n
+
+**Demo 4:** `mwjwui qlsrywcr cryl xcni ypi` → `palace mountain into wise the`
+
+- `mwjwui` → `palace`: m→p, w→a, j→l, w→a, u→c, i→e ✓
+- `qlsrywcr` → `mountain`: q→m, l→o, s→u, r→n, y→t, w→a, c→i, r→n ✓ (new: s→u)
+- `cryl` → `into`: c→i, r→n, y→t, l→o ✓
+- `xcni` → `wise`: x→w, c→i, n→s, i→e ✓
+- `ypi` → `the`: y→t, p→h, i→e ✓
+
+New mapping: s→u
+
+**Demo 5:** `dljjlxn ypi bcnulhitn btwelr` → `follows the discovers dragon`
+
+- `dljjlxn` → `follows`: d→f, l→o, j→l, j→l, l→o, x→w, n→s ✓ (new: d→f)
+- `ypi` → `the`: y→t, p→h, i→e ✓
+- `bcnulhitn` → `discovers`: b→d, c→i, n→s, u→c, l→o, h→v, i→e, t→r, n→s ✓
+- `btwelr` → `dragon`: b→d, t→r, w→a, e→g, l→o, r→n ✓
+
+New mapping: d→f
+
+---
+
+**STEP 3 — Detect and resolve conflicts**
+
+Full mapping σ (cipher → plain):
+- b→d, c→i, d→f, e→g, g→b, h→v, i→e, j→l, k→z, l→o, m→p, n→s, p→h, q→m, r→n, s→u, t→r, u→c, w→a, x→w, y→t
+
+No conflicts detected. All assignments are consistent across all demos.
+
+---
+
+**STEP 4 — Verify σ across all demos**
+
+Demo 1: `upwnin`→u(c)p(h)w(a)n(s)i(e)n(s) = `chases` ✓; `mwjwui`→`palace` ✓; `qwecuwj`→`magical` ✓; `niutiy`→`secret` ✓
+
+Demo 2: `gctb`→`bird` ✓; `bcnulhitn`→`discovers` ✓; `xckwtb`→`wizard` ✓
+
+Demo 3: `xckwtb`→`wizard` ✓; `uwy`→`cat` ✓; `crncbi`→`inside` ✓; `btwxn`→`draws` ✓
+
+Demo 4: `mwjwui`→`palace` ✓; `qlsrywcr`→`mountain` ✓; `cryl`→`into` ✓; `xcni`→`wise` ✓; `ypi`→`the` ✓
+
+Demo 5: `dljjlxn`→`follows` ✓; `ypi`→`the` ✓; `bcnulhitn`→`discovers` ✓; `btwelr`→`dragon` ✓
+
+All demos verified.
+
+---
+
+**STEP 5 — Apply σ⁻¹ to query `gctb riwt` character by character**
+
+- g → b
+- c → i
+- t → r
+- b → d
+- (space)
+- r → n
+- i → e
+- w → a
+- t → r
+
+Result: `bird near`
+
+---
+
+**STEP 6 — Final answer**
+
+\boxed{bird near}

@@ -1,0 +1,96 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Collecting all unique ciphertext letters from the examples:
+
+f, t, m, z, x, l, y, j, r, w, p, n, b, a, v, c, o, q, e, k, d, g, u, i, s, h
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `ftmmz xmlymj rzjw prnnmz` → `queen secret into hidden`
+
+Align word by word:
+- `ftmmz` → `queen`: f→q, t→u, m→e, m→e, z→n ✓
+- `xmlymj` → `secret`: x→s, m→e, l→c, y→r, m→e, j→t ✓
+- `rzjw` → `into`: r→i, z→n, j→t, w→o ✓
+- `prnnmz` → `hidden`: p→h, r→i, n→d, n→d, m→e, z→n ✓
+
+Mappings so far: f→q, t→u, m→e, z→n, x→s, l→c, y→r, j→t, r→i, w→o, p→h, n→d
+
+**Demo 2:** `baxjmyrwtx nyvcx xmlymj rzxrnm oryn` → `mysterious draws secret inside bird`
+
+- `baxjmyrwtx` → `mysterious`: b→m, a→y, x→s, j→t, m→e, y→r, w→o, r→i, t→u, x→s ✓
+- `nyvcx` → `draws`: n→d, y→r, v→a, c→w, x→s ✓
+- `xmlymj` → `secret`: x→s, m→e, l→c, y→r, m→e, j→t ✓
+- `rzxrnm` → `inside`: r→i, z→n, x→s, r→i, n→d, m→e ✓
+- `oryn` → `bird`: o→b, r→i, y→r, n→d ✓
+
+New mappings: b→m, a→y, v→a, c→w, o→b
+
+**Demo 3:** `nyvqwz crxm jpm bwtxm ema` → `dragon wise the mouse key`
+
+- `nyvqwz` → `dragon`: n→d, y→r, v→a, q→g, w→o, z→n ✓
+- `crxm` → `wise`: c→w, r→i, x→s, m→e ✓
+- `jpm` → `the`: j→t, p→h, m→e ✓
+- `bwtxm` → `mouse`: b→m, w→o, t→u, x→s, m→e ✓
+- `ema` → `key`: e→k, m→e, a→y ✓
+
+New mappings: q→g, e→k
+
+**Demo 4:** `ema ymvnx nwwy` → `key reads door`
+
+- `ema` → `key`: e→k, m→e, a→y ✓
+- `ymvnx` → `reads`: y→r, m→e, v→a, n→d, x→s ✓
+- `nwwy` → `door`: n→d, w→o, w→o, y→r ✓
+
+All consistent ✓
+
+**Demo 5:** `xmmx vlywxx owwe` → `sees across book`
+
+- `xmmx` → `sees`: x→s, m→e, m→e, x→s ✓
+- `vlywxx` → `across`: v→a, l→c, y→r, w→o, x→s, x→s ✓
+- `owwe` → `book`: o→b, w→o, w→o, e→k ✓
+
+All consistent ✓
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings:
+- f→q, t→u, m→e, z→n, x→s, l→c, y→r, j→t, r→i, w→o, p→h, n→d, b→m, a→y, v→a, c→w, o→b, q→g, e→k
+
+No conflicts detected. Each cipher letter maps to exactly one plaintext letter.
+
+## STEP 4 — Verify σ across all demos
+
+**Demo 1:** ftmmz xmlymj rzjw prnnmz → queen secret into hidden ✓
+
+**Demo 2:** baxjmyrwtx nyvcx xmlymj rzxrnm oryn → mysterious draws secret inside bird ✓
+
+**Demo 3:** nyvqwz crxm jpm bwtxm ema → dragon wise the mouse key ✓
+
+**Demo 4:** ema ymvnx nwwy → key reads door ✓
+
+**Demo 5:** xmmx vlywxx owwe → sees across book ✓
+
+σ is fully consistent across all demos.
+
+## STEP 5 — Apply σ⁻¹ to the query, character by character
+
+Query: `prnnmz jtyjdm ftmmz`
+
+The word `jtyjdm` has 6 letters. Applying known mappings:
+- j→t, t→u, y→r, j→t, d→?, m→e
+
+So pattern: t, u, r, t, ?, e — a 6-letter word. "turtle" fits: t,u,r,t,l,e → d→l!
+
+Now decrypt `prnnmz jtyjdm ftmmz`:
+- p→h, r→i, n→d, n→d, m→e, z→n = `hidden`
+- j→t, t→u, y→r, j→t, d→l, m→e = `turtle`
+- f→q, t→u, m→e, m→e, z→n = `queen`
+
+Result: `hidden turtle queen`
+
+## STEP 6 — Final answer
+
+\boxed{hidden turtle queen}

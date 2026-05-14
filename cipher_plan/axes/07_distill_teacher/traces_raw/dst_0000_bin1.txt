@@ -1,0 +1,156 @@
+I'll solve this step-by-step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Collecting all distinct ciphertext letters from the demo pairs:
+
+j h q b l p d g c x k r i m z n w f o a e s y t u v
+
+Let me go through each ciphertext word carefully:
+
+- jhqqhbl: j h q b l
+- bpdgcx: b p d g c x
+- pkrh: p k r h
+- ihhm: i h m
+- znglwl: z n g l w
+- ogqgzw: o g q z w
+- xplzhswcl: x p l z h s w c
+- lwzcwr: l w z c r
+- ocpkzwll: o c p k z
+- pygapkwl: p y g a k w
+- fkxwc: f k x w c
+- ypcchc: y p c h
+
+Distinct ciphertext letters found: j, h, q, b, l, p, d, g, c, x, k, r, i, m, z, n, w, o, s, y, a, f, e (from "hhl" → let me re-check), y
+
+All distinct: a, b, c, d, f, g, h, i, j, k, l, m, n, o, p, q, r, s, w, x, y, z
+
+That's 22 distinct letters found in ciphertext.
+
+## STEP 2 — Build σ by character-level alignment
+
+**Demo 1:** `jhqqhbl bpdgcx pkrh` → `follows wizard into`
+
+```
+j h q q h b l   b p d g c x   p k r h
+f o l l o w s   w i z a r d   i n t o
+```
+
+Mappings: j→f, h→o, q→l, b→w, l→s, p→i, d→z, g→a, c→r, x→d, k→n, r→t
+
+**Demo 2:** `bpdgcx ihhm znglwl` → `wizard book chases`
+
+```
+b p d g c x   i h h m   z n g l w l
+w i z a r d   b o o k   c h a s e s
+```
+
+Mappings: b→w, p→i, d→z, g→a, c→r, x→d, i→b, h→o, m→k, z→c, n→h, l→s, w→e
+
+**Demo 3:** `ogqgzw jhqqhbl xplzhswcl` → `palace follows discovers`
+
+```
+o g q g z w   j h q q h b l   x p l z h s w c l
+p a l a c e   f o l l o w s   d i s c o v e r s
+```
+
+Mappings: o→p, g→a, q→l, z→c, w→e, j→f, h→o, b→w, l→s, x→d, p→i, s→v, c→r
+
+**Demo 4:** `lwzcwr ocpkzwll pygapkwl` → `secret princess imagines`
+
+```
+l w z c w r   o c p k z w l l   p y g a p k w l
+s e c r e t   p r i n c e s s   i m a g i n e s
+```
+
+Mappings: l→s, w→e, z→c, c→r, r→t, o→p, p→i, k→n, y→m, g→a, a→g
+
+**Demo 5:** `fkxwc ypcchc pkrh` → `under mirror into`
+
+```
+f k x w c   y p c c h c   p k r h
+u n d e r   m i r r o r   i n t o
+```
+
+Mappings: f→u, k→n, x→d, w→e, c→r, y→m, p→i, h→o, r→t
+
+## STEP 3 — Detect and resolve conflicts
+
+Compiling the full mapping table:
+
+| Cipher | Plain |
+|--------|-------|
+| a | g |
+| b | w |
+| c | r |
+| d | z |
+| f | u |
+| g | a |
+| h | o |
+| i | b |
+| j | f |
+| k | n |
+| l | s |
+| m | k |
+| n | h |
+| o | p |
+| p | i |
+| q | l |
+| r | t |
+| s | v |
+| w | e |
+| x | d |
+| y | m |
+| z | c |
+
+No conflicts detected.
+
+## STEP 4 — Verify σ across all demos
+
+**Demo 1:** `jhqqhbl bpdgcx pkrh`
+- j→f, h→o, q→l, q→l, h→o, b→w, l→s = **follows**
+- b→w, p→i, d→z, g→a, c→r, x→d = **wizard**
+- p→i, k→n, r→t, h→o = **into**
+- Result: `follows wizard into` ✓
+
+**Demo 2:** `bpdgcx ihhm znglwl`
+- b→w, p→i, d→z, g→a, c→r, x→d = **wizard**
+- i→b, h→o, h→o, m→k = **book**
+- z→c, n→h, g→a, l→s, w→e, l→s = **chases**
+- Result: `wizard book chases` ✓
+
+**Demo 3:** `ogqgzw jhqqhbl xplzhswcl`
+- o→p, g→a, q→l, g→a, z→c, w→e = **palace**
+- j→f, h→o, q→l, q→l, h→o, b→w, l→s = **follows**
+- x→d, p→i, l→s, z→c, h→o, s→v, w→e, c→r, l→s = **discovers**
+- Result: `palace follows discovers` ✓
+
+**Demo 4:** `lwzcwr ocpkzwll pygapkwl`
+- l→s, w→e, z→c, c→r, w→e, r→t = **secret**
+- o→p, c→r, p→i, k→n, z→c, w→e, l→s, l→s = **princess**
+- p→i, y→m, g→a, a→g, p→i, k→n, w→e, l→s = **imagines**
+- Result: `secret princess imagines` ✓
+
+**Demo 5:** `fkxwc ypcchc pkrh`
+- f→u, k→n, x→d, w→e, c→r = **under**
+- y→m, p→i, c→r, c→r, h→o, c→r = **mirror**
+- p→i, k→n, r→t, h→o = **into**
+- Result: `under mirror into` ✓
+
+All demos pass verification.
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `xcgahk ypcchc`
+
+```
+x c g a h k   y p c c h c
+d r a g o n   m i r r o r
+```
+
+- x→d, c→r, g→a, a→g, h→o, k→n = **dragon**
+- y→m, p→i, c→r, c→r, h→o, c→r = **mirror**
+
+## STEP 6 — Final Answer
+
+\boxed{dragon mirror}

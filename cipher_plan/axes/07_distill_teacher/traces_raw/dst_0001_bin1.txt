@@ -1,0 +1,108 @@
+I'll solve this step-by-step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Ciphertext letters appearing: p, y, t, b, d, v, f, e, m, n, c, l, i, r, u, w, o, x, k, a, s, g, j, h, q, z (collecting all unique cipher letters)
+
+Plaintext letters appearing: b, o, k, d, i, s, c, e, h, t, a, l, f, w, z, r, p, u, n, g, m, y, i (all unique plain letters)
+
+---
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `pyyt bdvfyemnv clm` → `book discovers the`
+
+Align word by word:
+- `pyyt` → `book`: p→b, y→o, y→o, t→k
+- `bdvfyemnv` → `discovers`: b→d, d→i, v→s, f→c, y→o, e→v (wait, plaintext is "discovers" = d,i,s,c,o,v,e,r,s)
+
+Let me align carefully:
+- b→d, d→i, v→s, f→c, y→o, e→v, m→e, n→r, v→s ✓
+- `clm` → `the`: c→t, l→h, m→e ✓
+
+Running map so far:
+p→b, y→o, t→k, b→d, d→i, v→s, f→c, e→v, m→e, n→r, c→t, l→h
+
+**Demo 2:** `fivcrm duiwdomv fivcrm xyrrykv kdainb` → `castle imagines castle follows wizard`
+
+- `fivcrm` → `castle`: f→c, i→a, v→s, c→t, r→l, m→e ✓ (consistent)
+- `duiwdomv` → `imagines`: d→i ✓, u→m, i→a ✓, w→g, d→i ✓, o→n, m→e ✓, v→s ✓
+- `xyrrykv` → `follows`: x→f, y→o ✓, r→l ✓, r→l ✓, y→o ✓, k→w, v→s ✓
+- `kdainb` → `wizard`: k→w ✓, d→i ✓, a→z, i→a ✓, n→r ✓, b→d ✓
+
+New additions: u→m, w→g, o→n, x→f, k→w, a→z
+
+**Demo 3:** `fic bnikv jirifm gobmn` → `cat draws palace under`
+
+- `fic` → `cat`: f→c ✓, i→a ✓, c→t ✓
+- `bnikv` → `draws`: b→d ✓, n→r ✓, i→a ✓, k→w ✓, v→s ✓
+- `jirifm` → `palace`: j→p, i→a ✓, r→l ✓, i→a ✓, f→c ✓, m→e ✓
+- `gobmn` → `under`: g→u, o→n ✓, b→d ✓, m→e ✓, n→r ✓
+
+New additions: j→p, g→u
+
+**Demo 4:** `bniwyo usvcmndygv jndofmvv` → `dragon mysterious princess`
+
+- `bniwyo` → `dragon`: b→d ✓, n→r ✓, i→a ✓, w→g ✓, y→o ✓, o→n ✓
+- `usvcmndygv` → `mysterious`: u→m ✓, s→y, v→s ✓, c→t ✓, m→e ✓, n→r ✓, d→i ✓, y→o ✓, g→u ✓, v→s ✓
+- `jndofmvv` → `princess`: j→p ✓, n→r ✓, d→i ✓, o→n ✓, f→c ✓, m→e ✓, v→s ✓, v→s ✓
+
+New addition: s→y
+
+**Demo 5:** `udnnyn docy flivmv` → `mirror into chases`
+
+- `udnnyn` → `mirror`: u→m ✓, d→i ✓, n→r ✓, n→r ✓, y→o ✓, n→r ✓
+- `docy` → `into`: d→i ✓, o→n ✓, c→t ✓, y→o ✓
+- `flivmv` → `chases`: f→c ✓, l→h ✓, i→a ✓, v→s ✓, m→e ✓, v→s ✓
+
+No new additions.
+
+---
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings:
+- p→b, y→o, t→k, b→d, d→i, v→s, f→c, e→v, m→e, n→r, c→t, l→h, u→m, i→a, w→g, o→n, x→f, k→w, a→z, j→p, g→u, s→y
+
+No conflicts found — every cipher letter maps to exactly one plain letter consistently.
+
+---
+
+## STEP 4 — Verify σ across all demos
+
+**Demo 1:** p→b, y→o, y→o, t→k = `book` ✓; b→d, d→i, v→s, f→c, y→o, e→v, m→e, n→r, v→s = `discovers` ✓; c→t, l→h, m→e = `the` ✓
+
+**Demo 2:** f→c, i→a, v→s, c→t, r→l, m→e = `castle` ✓; d→i, u→m, i→a, w→g, d→i, o→n, m→e, v→s = `imagines` ✓; x→f, y→o, r→l, r→l, y→o, k→w, v→s = `follows` ✓; k→w, d→i, a→z, i→a, n→r, b→d = `wizard` ✓
+
+**Demo 3:** f→c, i→a, c→t = `cat` ✓; b→d, n→r, i→a, k→w, v→s = `draws` ✓; j→p, i→a, r→l, i→a, f→c, m→e = `palace` ✓; g→u, o→n, b→d, m→e, n→r = `under` ✓
+
+**Demo 4:** b→d, n→r, i→a, w→g, y→o, o→n = `dragon` ✓; u→m, s→y, v→s, c→t, m→e, n→r, d→i, y→o, g→u, v→s = `mysterious` ✓; j→p, n→r, d→i, o→n, f→c, m→e, v→s, v→s = `princess` ✓
+
+**Demo 5:** u→m, d→i, n→r, n→r, y→o, n→r = `mirror` ✓; d→i, o→n, c→t, y→o = `into` ✓; f→c, l→h, i→a, v→s, m→e, v→s = `chases` ✓
+
+All demos verify. σ is confirmed.
+
+---
+
+## STEP 5 — Apply σ⁻¹ to the query `clm kdvm`
+
+The cipher→plain map (σ):
+c→t, l→h, m→e, k→w, d→i, v→s
+
+Decrypt `clm kdvm` character by character:
+- c → t
+- l → h
+- m → e
+- (space)
+- k → w
+- d → i
+- v → s
+- m → e
+
+Result: `the wise`
+
+---
+
+## STEP 6 — Final answer
+
+\boxed{the wise}

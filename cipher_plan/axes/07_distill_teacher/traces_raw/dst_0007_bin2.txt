@@ -1,0 +1,73 @@
+I'll solve this step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Ciphertext letters appearing: a, c, d, e, f, g, h, i, j, k, l, m, n, o, p, r, s, t, u, z
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `esinuk tlsetkuo ozhnukz gtwsin` → `garden imagines student wizard`
+
+- `esinuk` → `garden`: e→g, s→a, i→r, n→d, u→e, k→n
+- `tlsetkuo` → `imagines`: t→i, l→m, s→a, e→g, t→i, k→n, u→e, o→s
+- `ozhnukz` → `student`: o→s, z→t, h→u, n→d, u→e, k→n, z→t
+- `gtwsin` → `wizard`: g→w, t→i, w→z, s→a, i→r, n→d
+
+From Demo 1: e→g, s→a, i→r, n→d, u→e, k→n, t→i, l→m, o→s, z→t, h→u, g→w, w→z
+
+**Demo 2:** `ouuo jfiuoz tkzf lfhkzstk` → `sees forest into mountain`
+
+- `ouuo` → `sees`: o→s, u→e, u→e, o→s ✓
+- `jfiuoz` → `forest`: j→f, f→o, i→r, u→e, o→s, z→t ✓
+- `tkzf` → `into`: t→i, k→n, z→t, f→o ✓
+- `lfhkzstk` → `mountain`: l→m, f→o, h→u, k→n, z→t, s→a, t→i, k→n ✓
+
+New: j→f, f→o
+
+**Demo 3:** `hknui nisefk ntodfpuio hknui` → `under dragon discovers under`
+
+- `hknui` → `under`: h→u, k→n, n→d, u→e, i→r ✓
+- `nisefk` → `dragon`: n→d, i→r, s→a, e→g, f→o, k→n ✓
+- `ntodfpuio` → `discovers`: n→d, t→i, o→s, d→c, f→o, p→v, u→e, i→r, o→s ✓
+- `hknui` → `under` ✓
+
+New: d→c, p→v
+
+**Demo 4:** `affm gtou cszzui` → `book wise hatter`
+
+- `affm` → `book`: a→b, f→o, f→o, m→k ✓
+- `gtou` → `wise`: g→w, t→i, o→s, u→e ✓
+- `cszzui` → `hatter`: c→h, s→a, z→t, z→t, u→e, i→r ✓
+
+New: a→b, m→k, c→h
+
+**Demo 5:** `iusno otrpui jfrrfgo` → `reads silver follows`
+
+- `iusno` → `reads`: i→r, u→e, s→a, n→d, o→s ✓
+- `otrpui` → `silver`: o→s, t→i, r→l, p→v, u→e, i→r ✓
+- `jfrrfgo` → `follows`: j→f, f→o, r→l, r→l, f→o, g→w, o→s ✓
+
+New: r→l
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings:
+- a→b, c→h, d→c, e→g, f→o, g→w, h→u, i→r, j→f, k→n, l→m, m→k, n→d, o→s, p→v, r→l, s→a, t→i, u→e, w→z, z→t
+
+No conflicts detected.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify consistent.
+
+## STEP 5 — Apply σ⁻¹ to the query, character by character
+
+Query: `gitzuo dsz kusi`
+
+- g→w, i→r, t→i, z→t, u→e, o→s, (space), d→c, s→a, z→t, (space), k→n, u→e, s→a, i→r
+
+Result: `writes cat near`
+
+## STEP 6 — Final answer
+
+\boxed{writes cat near}

@@ -1,0 +1,77 @@
+I'll solve this step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Ciphertext letters: e, a, w, k, z, v, q, t, p, b, o, u, n, r, i, h, g, y, d, j, s
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `eawkw zvk qaeeapw vbooku pnbzkw` → `loses the follows hidden writes`
+
+- `eawkw` → `loses`: e→l, a→o, w→s, k→e, w→s
+- `zvk` → `the`: z→t, v→h, k→e ✓
+- `qaeeapw` → `follows`: q→f, a→o, e→l, e→l, a→o, p→w, w→s ✓
+- `vbooku` → `hidden`: v→h, b→i, o→d, o→d, k→e, u→n ✓
+- `pnbzkw` → `writes`: p→w, n→r, b→i, z→t, k→e, w→s ✓
+
+Mappings: e→l, a→o, w→s, k→e, z→t, v→h, q→f, p→w, b→i, o→d, u→n, n→r
+
+**Demo 2:** `ikh btgybukw thwzknbasw pgeiw` → `key imagines mysterious walks`
+
+- `ikh` → `key`: i→k, k→e, h→y
+- `btgybukw` → `imagines`: b→i, t→m, g→a, y→g, b→i, u→n, k→e, w→s ✓
+- `thwzknbasw` → `mysterious`: t→m, h→y, w→s, z→t, k→e, n→r, b→i, a→o, s→u, w→s ✓
+- `pgeiw` → `walks`: p→w, g→a, e→l, i→k, w→s ✓
+
+New: i→k, h→y, t→m, g→a, y→g, s→u
+
+**Demo 3:** `dgz jgegdk dgwzek` → `cat palace castle`
+
+- `dgz` → `cat`: d→c, g→a, z→t ✓
+- `jgegdk` → `palace`: j→p, g→a, e→l, g→a, d→c, k→e ✓
+- `dgwzek` → `castle`: d→c, g→a, w→s, z→t, e→l, k→e ✓
+
+New: d→c, j→p
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | o |
+| b | i |
+| d | c |
+| e | l |
+| g | a |
+| h | y |
+| i | k |
+| j | p |
+| k | e |
+| n | r |
+| o | d |
+| p | w |
+| q | f |
+| s | u |
+| t | m |
+| u | n |
+| v | h |
+| w | s |
+| y | g |
+| z | t |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `ongpw buza zkg`
+
+- `ongpw`: o→d, n→r, g→a, p→w, w→s = `draws`
+- `buza`: b→i, u→n, z→t, a→o = `into`
+- `zkg`: z→t, k→e, g→a = `tea`
+
+## STEP 6 — Final answer
+
+\boxed{draws into tea}

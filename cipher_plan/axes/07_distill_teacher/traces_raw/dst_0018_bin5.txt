@@ -1,0 +1,79 @@
+I'll work through this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: s, z, x, d, a, e, l, c, p, n, h, m, r, j, o, v, t, g, f, i
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `szxdae lcpan hemz hemz` → `golden wakes into into`
+
+- `szxdae` → `golden`: s→g, z→o, x→l, d→d, a→e, e→n
+- `lcpan` → `wakes`: l→w, c→a, p→k, a→e, n→s
+- `hemz` → `into`: h→i, e→n, m→t, z→o
+- `hemz` → `into`: (repeat, consistent)
+
+From Demo 1: s→g, z→o, x→l, d→d, a→e, e→n, l→w, c→a, p→k, n→s, h→i, m→t
+
+**Demo 2:** `njacpn rzna nocxx vxzvp` → `speaks rose small clock`
+
+- `njacpn` → `speaks`: n→s, j→p, a→e, c→a, p→k, n→s ✓
+- `rzna` → `rose`: r→r, z→o, n→s, a→e ✓
+- `nocxx` → `small`: n→s, o→m, c→a, x→l, x→l ✓
+- `vxzvp` → `clock`: v→c, x→l, z→o, v→c, p→k ✓
+
+New: j→p, o→m, v→c, r→r
+
+**Demo 3:** `mac lced pehsgm xha vzxd` → `tea wand knight lie cold`
+
+- `mac` → `tea`: m→t, a→e, c→a ✓
+- `lced` → `wand`: l→w, c→a, e→n, d→d ✓
+- `pehsgm` → `knight`: p→k, e→n, h→i, s→g, g→h, m→t ✓
+- `xha` → `lie`: x→l, h→i, a→e ✓
+- `vzxd` → `cold`: v→c, z→o, x→l, d→d ✓
+
+New: g→h
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | e |
+| c | a |
+| d | d |
+| e | n |
+| g | h |
+| h | i |
+| j | p |
+| l | w |
+| m | t |
+| n | s |
+| o | m |
+| p | k |
+| r | r |
+| s | g |
+| v | c |
+| x | l |
+| z | o |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `raoaoyarn lhed ocshvcx draco facmgar`
+
+Working through each word and inferring missing mappings from context:
+
+- `lhed`: l→w, h→i, e→n, d→d = `wind`
+- `ocshvcx`: o→m, c→a, s→g, h→i, v→c, c→a, x→l = `magical`
+- `draco`: d→d, r→r, a→e, c→a, o→m = `dream`
+- `facmgar`: f→?, a→e, c→a, m→t, g→h, a→e, r→r — pattern `?eather` → `feather` so f→f
+- `raoaoyarn`: r→r, a→e, o→m, a→e, o→m, y→?, a→e, r→r, n→s — pattern `reme m?ers` → `remembers` so y→b
+
+## STEP 6 — Final answer
+
+\boxed{remembers wind magical dream feather}

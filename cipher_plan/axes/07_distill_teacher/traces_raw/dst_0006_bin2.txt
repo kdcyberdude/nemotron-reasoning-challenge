@@ -1,0 +1,109 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+From all ciphertext characters (ignoring spaces):
+
+t, x, b, f, j, m, u, c, s, k, g, h, q, r, w, d, p, e, a, v, n, y, z, i
+
+And from all plaintext characters:
+
+f, o, r, e, s, t, b, i, d, n, a, h, g, l, w, m, c, k, q, u, p, y, z, v
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `txbfjm ucbs kfgb mef` → `forest bird near the`
+
+- `txbfjm` → `forest`: t→f, x→o, b→r, f→e, j→s, m→t
+- `ucbs` → `bird`: u→b, c→i, b→r, s→d
+- `kfgb` → `near`: k→n, f→e, g→a, b→r
+- `mef` → `the`: m→t, e→h, f→e
+
+So from demo 1: t→f, x→o, b→r, f→e, j→s, m→t, u→b, c→i, s→d, k→n, g→a, e→h
+
+**Demo 2:** `hxqsfk txqqxwj txbfjm dcbbxb` → `golden follows forest mirror`
+
+`hxqsfk` → `golden`: h→g, x→o ✓, q→l, s→d ✓, f→e ✓, k→n ✓
+`txqqxwj` → `follows`: t→f ✓, x→o ✓, q→l ✓, q→l ✓, x→o ✓, w→w, j→s ✓
+`dcbbxb` → `mirror`: d→m, c→i ✓, b→r ✓, b→r ✓, x→o ✓, b→r ✓
+
+New: h→g, q→l, w→w, d→m
+
+**Demo 3:** `bcpfb regjfj ckmx akchem wgmrefj` → `river chases into knight watches`
+
+`bcpfb` → `river`: b→r ✓, c→i ✓, p→v, f→e ✓, b→r ✓
+`regjfj` → `chases`: r→c, e→h ✓, g→a ✓, j→s ✓, f→e ✓, j→s ✓
+`ckmx` → `into`: c→i ✓, k→n ✓, m→t ✓, x→o ✓
+`akchem` → `knight`: a→k, k→n ✓, c→i ✓, h→g ✓, e→h ✓, m→t ✓
+`wgmrefj` → `watches`: w→w ✓, g→a ✓, m→t ✓, r→c ✓, e→h ✓, f→e ✓, j→s ✓
+
+New: p→v, r→c, a→k
+
+**Demo 4:** `dxvkmgck yvffk sxxb afz txqqxwj` → `mountain queen door key follows`
+
+`dxvkmgck` → `mountain`: d→m ✓, x→o ✓, v→u, k→n ✓, m→t ✓, g→a ✓, c→i ✓, k→n ✓
+`yvffk` → `queen`: y→q, v→u ✓, f→e ✓, f→e ✓, k→n ✓
+`sxxb` → `door`: s→d ✓, x→o ✓, x→o ✓, b→r ✓
+`afz` → `key`: a→k ✓, f→e ✓, z→y
+`txqqxwj` → `follows` ✓
+
+New: v→u, y→q, z→y
+
+**Demo 5:** `sxxb rgm bfgsj` → `door cat reads`
+
+`sxxb` → `door` ✓
+`rgm` → `cat`: r→c ✓, g→a ✓, m→t ✓
+`bfgsj` → `reads`: b→r ✓, f→e ✓, g→a ✓, s→d ✓, j→s ✓
+
+All confirmed.
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings:
+
+| Cipher | Plain |
+|--------|-------|
+| a | k |
+| b | r |
+| c | i |
+| d | m |
+| e | h |
+| f | e |
+| g | a |
+| h | g |
+| j | s |
+| k | n |
+| m | t |
+| p | v |
+| q | l |
+| r | c |
+| s | d |
+| t | f |
+| u | b |
+| v | u |
+| w | w |
+| x | o |
+| y | q |
+| z | y |
+
+No conflicts detected.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify with the mapping table above.
+
+## STEP 5 — Apply σ⁻¹ to the query, character by character
+
+Query: `jffj dxvjf cdghckfj`
+
+**Word 1: `jffj`**: j→s, f→e, f→e, j→s = `sees`
+
+**Word 2: `dxvjf`**: d→m, x→o, v→u, j→s, f→e = `mouse`
+
+**Word 3: `cdghckfj`**: c→i, d→m, g→a, h→g, c→i, k→n, f→e, j→s = `imagines`
+
+Decrypted: `sees mouse imagines`
+
+## STEP 6 — Final answer
+
+\boxed{sees mouse imagines}

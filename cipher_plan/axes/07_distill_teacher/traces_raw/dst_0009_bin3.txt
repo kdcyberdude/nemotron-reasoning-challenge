@@ -1,0 +1,80 @@
+I'll work through this substitution cipher step by step.
+
+## STEP 1 — Enumerate the alphabet used in the demos
+
+Ciphertext letters appearing: a, b, d, e, f, g, h, i, l, m, n, o, p, q, r, s, t, u, v, w, x, y
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `nuwwuli qvmufp estdgsw hswsgp bpyufx` → `follows throne magical palace beyond`
+
+- `nuwwuli` → `follows`: n→f, u→o, w→l, w→l, u→o, l→w, i→s
+- `qvmufp` → `throne`: q→t, v→h, m→r, u→o, f→n, p→e
+- `estdgsw` → `magical`: e→m, s→a, t→g, d→i, g→c, s→a, w→l
+- `hswsgp` → `palace`: h→p, s→a, w→l, s→a, g→c, p→e
+- `bpyufx` → `beyond`: b→b, p→e, y→y, u→o, f→n, x→d
+
+Mappings so far: n→f, u→o, w→l, l→w, i→s, q→t, v→h, m→r, f→n, p→e, e→m, s→a, t→g, d→i, g→c, h→p, b→b, y→y, x→d
+
+**Demo 2:** `mpepebpmi ndfxi xsmo estdgsw estdgsw` → `remembers finds dark magical magical`
+
+- `mpepebpmi` → `remembers`: m→r, p→e, e→m, p→e, e→m, b→b, p→e, m→r, i→s ✓
+- `ndfxi` → `finds`: n→f, d→i, f→n, x→d, i→s ✓
+- `xsmo` → `dark`: x→d, s→a, m→r, o→k (new)
+- `estdgsw` → `magical` ✓ (twice)
+
+New: o→k
+
+**Demo 3:** `npsqvpm ihpsoi sgmuii xmstuf ndfxi` → `feather speaks across dragon finds`
+
+- `npsqvpm` → `feather`: n→f, p→e, s→a, q→t, v→h, p→e, m→r ✓
+- `ihpsoi` → `speaks`: i→s, h→p, p→e, s→a, o→k, i→s ✓
+- `sgmuii` → `across`: s→a, g→c, m→r, u→o, i→s, i→s ✓
+- `xmstuf` → `dragon`: x→d, m→r, s→a, t→g, u→o, f→n ✓
+- `ndfxi` → `finds` ✓
+
+**Demo 4:** `ipgmpq fpsm euafqsdf` → `secret near mountain`
+
+- `ipgmpq` → `secret`: i→s, p→e, g→c, m→r, p→e, q→t ✓
+- `fpsm` → `near`: f→n, p→e, s→a, m→r ✓
+- `euafqsdf` → `mountain`: e→m, u→o, a→u (new), f→n, q→t, s→a, d→i, f→n ✓
+
+New: a→u
+
+**Demo 5:** `iwpphi swdgp gvsipi ldip` → `sleeps alice chases wise`
+
+- `iwpphi` → `sleeps`: i→s, w→l, p→e, p→e, h→p, i→s ✓
+- `swdgp` → `alice`: s→a, w→l, d→i, g→c, p→e ✓
+- `gvsipi` → `chases`: g→c, v→h, s→a, i→s, p→e, i→s ✓
+- `ldip` → `wise`: l→w, d→i, i→s, p→e ✓
+
+All consistent ✓
+
+## STEP 3 — Detect and resolve conflicts
+
+Reviewing all mappings:
+- a→u, b→b, d→i, e→m, f→n, g→c, h→p, i→s, l→w, m→r, n→f, o→k, p→e, q→t, s→a, t→g, u→o, v→h, w→l, x→d, y→y
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify perfectly.
+
+## STEP 5 — Apply σ⁻¹ to the query character by character
+
+Query: `iqaxpfq xuum sgmuii euaip xmstuf`
+
+**iqaxpfq:** i→s, q→t, a→u, x→d, p→e, f→n, q→t = `student`
+
+**xuum:** x→d, u→o, u→o, m→r = `door`
+
+**sgmuii:** s→a, g→c, m→r, u→o, i→s, i→s = `across`
+
+**euaip:** e→m, u→o, a→u, i→s, p→e = `mouse`
+
+**xmstuf:** x→d, m→r, s→a, t→g, u→o, f→n = `dragon`
+
+## STEP 6 — Final answer
+
+\boxed{student door across mouse dragon}

@@ -1,0 +1,40 @@
+You are solving a substitution-cipher puzzle. The puzzle gives you several ciphertext → plaintext example pairs, then asks you to decrypt one new ciphertext.
+
+A substitution cipher maps each letter of the alphabet to exactly one other letter (a bijection on a-z). Spaces between words are preserved.
+
+Solve this problem using the following exact 6-step procedure. Show every step of your work — do not skip or compress.
+
+STEP 1 — Enumerate alphabet used in the demos.
+List every distinct lowercase letter that appears in the ciphertext sides of the demo examples. You should expect close to 26.
+
+STEP 2 — Build σ by character-level alignment.
+For each demo (ciphertext, plaintext) pair: write them on two lines, one under the other, character by character (spaces line up with spaces). For each aligned (cipher_char, plain_char) where both are letters, record the mapping cipher_char → plain_char.
+
+STEP 3 — Detect and resolve conflicts.
+After processing all demos, you should have a mapping table. If you see a conflict (the same cipher letter appears to map to two different plain letters), DO NOT abandon the substitution hypothesis. Instead, re-check your character alignment in the demos that introduced the conflict — almost always you miscounted a letter or merged two characters. Re-align and retry. The substitution hypothesis is correct; conflicts are bookkeeping errors.
+
+STEP 4 — Verify σ across all demos.
+Apply your inferred mapping forwards: for each demo plaintext, encrypt it using σ and check that it matches the demo ciphertext exactly (every character). If any demo fails verification, return to Step 2 and find the bookkeeping error. Continue until all demos pass.
+
+STEP 5 — Apply σ⁻¹ to the query.
+Invert the mapping to get σ⁻¹. Then take the query ciphertext and replace each letter with σ⁻¹(letter), keeping spaces in place.
+
+STEP 6 — Emit final answer in \boxed{}.
+Write the decrypted plaintext inside \boxed{}, on its own line at the end. Use this exact format:
+
+  \boxed{the plaintext goes here}
+
+Do NOT use \text{...}, \mathrm{...}, $$, or any other LaTeX formatting inside or around the \boxed{} — just plain text. The extractor regex is strict: any nested braces break it.
+
+Do not put anything after the \boxed{}.
+
+Important constraints:
+
+- Be precise about character alignment. Long ciphertext words have many letters; one miscount poisons σ.
+- Do NOT enter a hypothesis-flip loop where you abandon substitution and try Caesar shifts, word reversal, etc. The puzzle IS a substitution cipher. If your σ seems inconsistent, the cause is alignment error — fix the alignment.
+- Do NOT enter a repetition loop. If you find yourself writing the same check more than twice, you are stuck — return to Step 2 and re-do the alignment carefully.
+- Keep your work compact. The whole solution should fit in a few hundred lines of reasoning at most.
+
+Now here is the problem:
+
+{problem_prompt}

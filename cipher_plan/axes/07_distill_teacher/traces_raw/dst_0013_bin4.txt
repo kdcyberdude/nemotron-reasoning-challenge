@@ -1,0 +1,77 @@
+I'll work through this step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: j, r, y, d, a, c, f, s, q, z, u, g, m, t, n, o, k, i, e, v, w
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `jrry dacfdsrq dsko zru jgcfos` → `deep imagines into key dragon`
+
+- `jrry` → `deep`: j→d, r→e, r→e, y→p
+- `dacfdsrq` → `imagines`: d→i, a→m, c→a, f→g, d→i, s→n, r→e, q→s
+- `dsko` → `into`: d→i, s→n, k→t, o→o
+- `zru` → `key`: z→k, r→e, u→y
+- `jgcfos` → `dragon`: j→d, g→r, c→a, f→g, o→o, s→n
+
+**Demo 2:** `gdmrg jcgz ndtgcgu qyrczq cigoqq` → `river dark library speaks across`
+
+- `gdmrg` → `river`: g→r, d→i, m→v, r→e, g→r ✓
+- `jcgz` → `dark`: j→d, c→a, g→r, z→k ✓
+- `ndtgcgu` → `library`: n→l, d→i, t→b, g→r, c→a, g→r, u→y ✓
+- `qyrczq` → `speaks`: q→s, y→p, r→e, c→a, z→k, q→s ✓
+- `cigoqq` → `across`: c→a, i→c, g→r, o→o, q→s, q→s ✓
+
+New: m→v, n→l, t→b, i→c
+
+**Demo 3:** `kcnn vckierq truosj acfdicn` → `tall watches beyond magical`
+
+- `kcnn` → `tall`: k→t, c→a, n→l, n→l ✓
+- `vckierq` → `watches`: v→w, c→a, k→t, i→c, e→h, r→e, q→s ✓
+- `truosj` → `beyond`: t→b, r→e, u→y, o→o, s→n, j→d ✓
+- `acfdicn` → `magical`: a→m, c→a, f→g, d→i, i→c, c→a, n→l ✓
+
+New: e→h
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | m |
+| c | a |
+| d | i |
+| e | h |
+| f | g |
+| g | r |
+| i | c |
+| j | d |
+| k | t |
+| m | v |
+| n | l |
+| o | o |
+| q | s |
+| r | e |
+| s | n |
+| t | b |
+| u | y |
+| v | w |
+| y | p |
+| z | k |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `grcjq tdgj mcnnru`
+
+- `grcjq`: g→r, r→e, c→a, j→d, q→s = `reads`
+- `tdgj`: t→b, d→i, g→r, j→d = `bird`
+- `mcnnru`: m→v, c→a, n→l, n→l, r→e, u→y = `valley`
+
+## STEP 6 — Final answer
+
+\boxed{reads bird valley}

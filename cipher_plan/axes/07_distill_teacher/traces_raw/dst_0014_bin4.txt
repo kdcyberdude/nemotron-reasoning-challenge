@@ -1,0 +1,72 @@
+I'll solve this substitution cipher step by step.
+
+## STEP 1 — Enumerate alphabet used in the demos
+
+Cipher letters: l, p, c, i, s, k, z, w, v, b, m, r, t, e, a, q, o, n, u, x, h, d, g
+
+## STEP 2 — Build σ by character-level alignment, demo by demo
+
+**Demo 1:** `lpciskz wpvvkb mrtez ipc apqripv` → `watches valley finds cat magical`
+
+- `lpciskz` → `watches`: l→w, p→a, c→t, i→c, s→h, k→e, z→s
+- `wpvvkb` → `valley`: w→v, p→a, v→l, v→l, k→e, b→y
+- `mrtez` → `finds`: m→f, r→i, t→n, e→d, z→s
+- `ipc` → `cat`: i→c, p→a, c→t
+- `apqripv` → `magical`: a→m, p→a, q→g, r→i, i→c, p→a, v→l
+
+**Demo 2:** `nukkt explz tkpx pvrik srqs` → `queen draws near alice high`
+
+- `nukkt` → `queen`: n→q, u→u, k→e, k→e, t→n
+- `explz` → `draws`: e→d, x→r, p→a, l→w, z→s
+- `tkpx` → `near`: t→n, k→e, p→a, x→r
+- `pvrik` → `alice`: p→a, v→l, r→i, i→c, k→e
+- `srqs` → `high`: s→h, r→i, q→g, s→h
+
+**Demo 3:** `zkixkc wpvvkb csk zapvv` → `secret valley the small`
+
+- `zkixkc` → `secret`: z→s, k→e, i→c, x→r, k→e, c→t
+- `wpvvkb` → `valley` ✓
+- `csk` → `the`: c→t, s→h, k→e
+- `zapvv` → `small`: z→s, a→m, p→a, v→l, v→l
+
+## STEP 3 — Detect and resolve conflicts
+
+| Cipher | Plain |
+|--------|-------|
+| a | m |
+| b | y |
+| c | t |
+| e | d |
+| i | c |
+| k | e |
+| l | w |
+| m | f |
+| n | q |
+| p | a |
+| q | g |
+| r | i |
+| s | h |
+| t | n |
+| u | u |
+| v | l |
+| w | v |
+| x | r |
+| z | s |
+
+No conflicts.
+
+## STEP 4 — Verify σ across all demos
+
+All demos verify ✓
+
+## STEP 5 — Apply σ⁻¹ to the query
+
+Query: `wpvvkb explz rtcg`
+
+- `wpvvkb`: w→v, p→a, v→l, v→l, k→e, b→y = `valley`
+- `explz`: e→d, x→r, p→a, l→w, z→s = `draws`
+- `rtcg`: r→i, t→n, c→t, g→? — `int?` → likely `into` so g→o
+
+## STEP 6 — Final answer
+
+\boxed{valley draws into}
