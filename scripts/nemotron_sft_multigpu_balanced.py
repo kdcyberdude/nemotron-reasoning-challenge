@@ -215,9 +215,14 @@ def _patch_forward_cce(model: torch.nn.Module) -> None:
             if labels.device != dev:
                 labels = labels.to(dev)
             labels = labels.contiguous()
-            per_token_ce = linear_cross_entropy(
-                hidden_states, lm_weight, labels, reduction="none"
-            )
+            # Triton kernels launch on torch.cuda.current_device(); without an
+            # explicit device context the launch stream may point at cuda:0 while
+            # the tensors live on the lm_head shard (cuda:5), giving the cryptic
+            # "Pointer argument (at 0) cannot be accessed from Triton (cpu tensor?)".
+            with torch.cuda.device(dev):
+                per_token_ce = linear_cross_entropy(
+                    hidden_states, lm_weight, labels, reduction="none"
+                )
             loss = per_token_ce.mean()
         else:
             per_token_ce = None
@@ -627,8 +632,10 @@ def train(cfg: RuntimeCfg) -> None:
                 else:
                     model(input_ids=pi, attention_mask=am, labels=pt, use_cache=False)
                     pce = model._cached_per_token_ce  # type: ignore[attr-defined]
-                    wl = pce * pw
-                    ws = pw.sum()
+                    # pce lives on the lm_head shard (multi-GPU sequential); align pw to it.
+                    pw_aligned = pw.to(pce.device) if pw.device != pce.device else pw
+                    wl = pce * pw_aligned
+                    ws = pw_aligned.sum()
                     lsum = wl.sum()
                     loss = lsum / ws if ws > 0 else lsum * 0.0
             (loss / n_accum).backward()
