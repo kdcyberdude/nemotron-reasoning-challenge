@@ -10,3 +10,7 @@ runs/
 # bit_manipulation_plan: raw bulk data (re-syncable via scripts/sync_from_home.sh)
 bit_manipulation_plan/data/raw/*.jsonl
 bit_manipulation_plan/data/raw/*.csv
+
+# bit_manipulation_plan: large generated corpora (re-buildable from scripts)
+bit_manipulation_plan/data/huikang_cot_corpus.jsonl
+bit_manipulation_plan/data/synth/*.jsonl
