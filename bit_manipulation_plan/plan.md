@@ -27,7 +27,7 @@
 | 1 | Synthetic data generator + trace formatter (TDD) | No | No | Yes |
 | 2 | Data sync + splits + eval harness + inference wrapper (TDD) | No | No | Yes (mostly) |
 | 3 | Failure analysis + solver ceiling | No | No | Yes |
-| 4 | Baseline GPU jobs (4B raw, 4B + huikang, 30B + huikang) | Yes | Yes | No (queued, serial) |
+| 4 | Baseline GPU job (4B raw on held-out + synth) | Yes | Yes | No (queued) |
 | 5 | Axis 1 — inference-time experiments | Yes (short) | Per job | No (queued) |
 | 6 | Axis 2 — CoT format probes (small SFT) | Yes (short) | Per job | No (queued) |
 | 7 | Axis 3 — synthetic data corpora | No | No | Yes |
@@ -2209,71 +2209,19 @@ git commit -m "bitman: JOB-001 done — 4B raw baseline = X.X% on held-out"
 
 ---
 
-### Task 4.2: Queue JOB-002 — 4B + huikang reasoning.py
+### (Removed: JOB-002 + JOB-003)
 
-- [ ] **Step 1:** Read huikang's reasoning function for bit_manipulation.
-
-```bash
-cat dataset/huikang-upstream/reasoners/bit_manipulation.py 2>/dev/null || \
-grep -r "bit_manipulation" dataset/huikang-upstream/ | head -20
-```
-
-This will reveal the exact prompting / wrapper huikang uses for this category.
-
-- [ ] **Step 2:** Write `bit_manipulation_plan/inference/run_inference_huikang.py` — a variant that wraps each prompt with huikang's reasoning function before sending to the model.
-
-(Exact implementation depends on huikang's structure; design once you've read step 1.)
-
-- [ ] **Step 3:** Write `bit_manipulation_plan/queue/pending/JOB-002.md` mirroring JOB-001 but pointing at the huikang wrapper.
-
-- [ ] **Step 4:** Same workflow as JOB-001 from there.
-
----
-
-### Task 4.3: Queue JOB-003 — 30B + huikang local reproduction
-
-- [ ] **Step 1:** Write JOB-003 manifest.
-
-```markdown
----
-id: JOB-003
-axis: 00_foundation
-variant: 30b_huikang_reproduce_baseline
-hypothesis: "30B-A3B-BF16 + huikang reasoning.py reproduces the 87.77% benchmark on held-out within seed variance."
-model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
-gpus: "5090:0,1,2 + 4090:3,4,5 (mixed-arch dual-shard via nemotron_inference_home.py)"
-estimated_wall: 2h
-training_command: |
-  # No training — inference only
-eval_command: |
-  # Use the home-server mixed-arch dual-shard pattern (see /scripts/run_home_inference_mixed_dual.sh)
-  bash /scripts/run_home_inference_mixed_dual.sh \
-    --model nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 \
-    --eval-set bit_manipulation_plan/eval/held_out_real.csv \
-    --huikang-wrap on \
-    --output-prefix bit_manipulation_plan/eval/results/JOB-003-30b-huikang
-success_criterion: "Held-out accuracy within ±3pp of 87.77% on a held-out subset of the same distribution."
-rollback: "rm bit_manipulation_plan/eval/results/JOB-003-*"
----
-# Notes
-- Sanity check that our local eval pipeline matches the 87.77% reported number.
-- Uses mixed-architecture dual-shard pattern; merges shards before scoring.
-```
-
-- [ ] **Step 2:** Same workflow as JOB-001.
-
-> ⚠ **Note**: `/scripts/run_home_inference_mixed_dual.sh` was deleted per the git status. Need to either restore it or reconstruct from cipher_plan's variant. Verify path before queuing.
+Per user direction 2026-05-15: the bit_manipulation initiative is **4B-only**. No existing 4B adapter exists to mirror the "30B + huikang" benchmark, and no 30B reproduction is needed. JOB-001 (4B raw on held-out + synth) is the sole baseline measurement. The 87.77 % number stays as an external reference we aim to *beat* on 4B.
 
 ---
 
 ### Phase 4 Gate
 
-After JOB-001, JOB-002, JOB-003 are done:
-- JOB-001 establishes the 4B raw floor (probably 40–70 %, TBD).
-- JOB-002 measures huikang's lift on 4B.
-- JOB-003 confirms our local eval matches the public number.
+After JOB-001 is done:
+- JOB-001 establishes the 4B raw floor (likely well below 87.77 % — that's the headroom).
+- All subsequent axes (1–8) train and evaluate new 4B adapters against this floor and the 87.77 % external reference.
 
-Decision: if 4B raw ≥ 75 % (unlikely but possible), axis 1 inference-time tricks alone might push to T1 (87.77 %). If 4B raw is much lower, we lean harder on axes 3–6 (training).
+Decision: if 4B raw ≥ 75 % (unlikely), axis 1 inference-time tricks alone might push to T1 (87.77 %). If 4B raw is much lower, we lean harder on axes 3–6 (training).
 
 ---
 
@@ -2320,7 +2268,7 @@ def test_skip_none():
 id: JOB-100
 axis: 01_inference_time
 variant: self_consistency_n8
-hypothesis: "Self-consistency vote (N=8, T=0.7) lifts 4B+huikang by ≥+2pp over single-sample held-out accuracy."
+hypothesis: "Self-consistency vote (N=8, T=0.7) lifts 4B raw by ≥+2pp over single-sample held-out accuracy."
 model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
 gpus: "4090:5"
 estimated_wall: 1h
@@ -2334,7 +2282,7 @@ eval_command: |
     --n-samples 8 \
     --vote majority \
     --huikang-wrap on
-success_criterion: "Wilson lower bound > JOB-002 baseline by >= +2pp."
+success_criterion: "Wilson lower bound > JOB-001 baseline by >= +2pp."
 ---
 ```
 
@@ -2629,7 +2577,7 @@ Write `bit_manipulation_plan/FINAL_RECIPE.md`:
 - LoRA hyperparameters.
 - (Optional) GRPO schedule + reward.
 - Inference parameters at submission time.
-- Estimated 30B port cost (GPU-hours).
+- A hand-off note for the user — recipe in transferable terms (data, hyperparameters, training pseudo-schedule).
 
 ---
 

@@ -2,10 +2,10 @@
 
 **Status**: Active (kicked off 2026-05-15).
 **Scope**: bit_manipulation category only on the NVIDIA Nemotron-3-Nano Reasoning Challenge.
-**Proxy model**: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` (all experiments).
-**Final 30B training**: NOT in scope. User trains 30B independently on cloud using the validated 4B recipe.
+**Model**: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` — **the only model trained or measured here**.
+**Out of scope**: any 30B work. User will independently apply the validated 4B recipes to a 30B cloud training run after this initiative concludes.
 **Submission constraint**: Pure LM only — no Python solver, no external tool at Kaggle inference time.
-**Baseline (today)**: 30B-A3B + huikang `reasoning.py` recipe scores **87.77 %** (1,406 / 1,602) on bit_manipulation across train.csv.
+**Reference benchmark (NOT a target we reproduce)**: 30B-A3B + huikang `reasoning.py` scores **87.77 %** (1,406 / 1,602) on bit_manipulation upstream. We aim for the 4B model alone to **exceed** this number.
 
 ---
 
@@ -23,10 +23,10 @@ Discover the best 4B-validated recipe (data + training + inference) that pushes 
 
 ### What "done" looks like
 
-1. A documented final recipe (data corpus + prompt + LoRA hyperparameters + training schedule + optional GRPO step).
+1. A documented final recipe (data corpus + prompt + LoRA hyperparameters + training schedule + optional GRPO step) for the 4B model.
 2. A trained 4B LoRA adapter that hits ≥ T2 on held-out.
-3. An ablation table showing which axes contributed what marginal pp.
-4. A clean `plan.md` task graph the user can hand off to a 30B cloud run.
+3. An ablation table showing which axes contributed what marginal pp on the 4B model.
+4. A hand-off note describing the recipe in transferable terms (data, hyperparameters, training pseudo-schedule) — user will adapt to their own 30B cloud run separately.
 
 ---
 
@@ -166,11 +166,9 @@ Each axis is a self-contained experiment family. Each **variant** within an axis
 | 0.3 Build held-out split + synthetic eval bins | 200 held_out_real by id-hash; 500 synthetic across L1–L4. | No | Yes |
 | 0.4 Failure analysis (CPU) | Cluster the 196 misses by: operator-type signature, depth, # demos, presence of NOT, etc. | No | Yes |
 | 0.5 Solver-vs-failures audit | For each of the 196, run solver up to depth 6. How many are actually reachable? Sets ceiling. | No | Yes |
-| 0.6 4B raw baseline inference | Measure 4B with no recipe — single GPU, ~30 min. | Yes (1×4090) | No (queue job) |
-| 0.7 4B + huikang reasoning.py | Same model, huikang's reasoning function. Confirms huikang lifts 4B (or doesn't). | Yes (1×4090) | No (queue job) |
-| 0.8 30B + huikang local reproduction | Sanity that local eval matches 87.77 % within seed variance. | Yes (3×4090 home-inference) | No (queue job) |
+| 0.6 4B raw baseline inference | Measure 4B with no recipe — single GPU, ~30 min. The single baseline we reference everywhere downstream. | Yes (1×4090) | No (queue job) |
 
-**Gate**: axes 1–8 cannot start until 0.1–0.5 are done (CPU work, sub-agents). Axis 0 GPU jobs (0.6–0.8) run in parallel with 1.x and 2.x once approved.
+**Gate**: axes 1–8 cannot start until 0.1–0.5 are done (CPU work, sub-agents). Axis 0.6 (the single GPU baseline) can run in parallel with the axis 1.x and 2.x GPU jobs once approved.
 
 ### Axis 1 — Inference-time techniques (no training)
 
@@ -303,7 +301,7 @@ This axis is a **support axis** — its output feeds axes 3, 4, 6. It never appe
 
 - **Sub-agents in parallel**: up to ~5 concurrent. Used for: data sync, classification, synth, teacher-trace generation, eval-result parsing.
 - **GPU jobs**: serialized on the home rig by user-controlled queue. Each job lists exact GPU(s) it needs (e.g., `5090:0` or `4090:5`).
-- **Mixed-architecture inference**: when the 30B is needed (axis 0.8), use the cipher_plan/cryptarithm_plan `nemotron_inference_home.py` dual-shard pattern (3×4090 + 3×5090 as two PP=3 shards).
+- **Mixed-architecture inference**: not needed (4B fits comfortably on a single 4090 or 5090).
 
 ---
 
@@ -412,7 +410,7 @@ rollback: "rm -rf bit_manipulation_plan/axes/0X_axis_name/variant_id/run-<ts>"
 
 ## 11. Out-of-scope but flagged for the user
 
-- **30B port**: User trains 30B on cloud with the recipe in axis 8.4. We will *not* run any 30B SFT here.
+- **30B work in any form** — neither training, inference, nor reproduction. User applies the validated 4B recipe to a 30B cloud run independently.
 - **Other categories** (`equation_numeric_deduce` is also borderline at 90.77 %): not in this plan, but the recipe-discovery framework here is reusable.
 - **Architectural alternatives** (e.g., DSL fine-tuning, retrieval): explicitly out — pure LM only.
 
