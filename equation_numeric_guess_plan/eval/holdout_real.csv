@@ -1,0 +1,884 @@
+id,prompt,answer,subtype,probe_operator,k_examples,operator_family
+6f37d7be,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+84*84 = 0
+89*38 = 51
+42\83 = 8342
+Now, determine the result for: 92*91",01,deduce,*,3,<unknown_real>
+2e2d60b2,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+24*52 = 1501
+31*51 = 691
+05+52 = 67
+41+52 = 04
+Now, determine the result for: 85+11",07,deduce,+,4,<unknown_real>
+49743645,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+83-86 = 03
+72*86 = 7381
+42+25 = 67
+83+05 = 88
+71+73 = 45
+Now, determine the result for: 99*07",1396,deduce,*,5,<unknown_real>
+f2fa334a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+31*29 = 61
+89`59 = 30
+66{51 = 3365
+59`70 = `11
+98*41 = 140
+Now, determine the result for: 42{13",545,deduce,{,5,<unknown_real>
+7c72ad99,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+69*91 = 9169
+33*27 = 2733
+19*34 = 3419
+Now, determine the result for: 33*27",2733,deduce,*,3,<unknown_real>
+cc800930,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+91`57 = 9157
+25`02 = 2502
+71/78 = 401
+53`29 = 5329
+54#65 = 11
+Now, determine the result for: 59/63",131,deduce,/,5,<unknown_real>
+0cd170a0,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+22:12 = 10
+23:33 = :10
+67^30 = 6730
+71^79 = 7179
+Now, determine the result for: 98^14",9814,deduce,^,4,<unknown_real>
+2f5959c9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+88<60 = 8860
+68`49 = 3333
+42`44 = 1849
+83<27 = 8327
+35^11 = 24
+Now, determine the result for: 84`85",7141,deduce,`,5,<unknown_real>
+691f2f76,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+65+55 = 111
+15+04 = 19
+03+34 = 37
+13+44 = 57
+Now, determine the result for: 57+85",331,deduce,+,4,<unknown_real>
+9d4ae6b8,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+18)69 = 1869
+96|81 = 177
+80-13 = 67
+Now, determine the result for: 51-35",16,deduce,-,3,<unknown_real>
+45582be0,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+17/59 = 76
+73+71 = 5184
+86+75 = 6451
+15/46 = 61
+78/98 = 176
+Now, determine the result for: 68/36",104,deduce,/,5,<unknown_real>
+cd149ff8,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+45*73 = 8991
+67-54 = -13
+96+76 = 731
+04-39 = -35
+Now, determine the result for: 53+39",921,deduce,+,4,<unknown_real>
+44398869,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+09^83 = 0243
+97^26 = 8984
+37^04 = 0292
+77^69 = 2937
+67+97 = 551
+Now, determine the result for: 54^17",5913,deduce,^,5,<unknown_real>
+ca8929f5,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+77!56 = 21!
+12@29 = 311
+87$61 = 7421
+28$09 = 9737
+Now, determine the result for: 94@54",49,deduce,@,4,<unknown_real>
+eb68289b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+97+53 = 411
+54*48 = 1873
+49-99 = -5
+87+07 = 841
+Now, determine the result for: 72-55",-82,deduce,-,4,<unknown_real>
+4c6cf9d9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+58*34 = 24
+41`35 = 86
+53`27 = 801
+29*25 = 04
+Now, determine the result for: 29*65",63,deduce,*,4,<unknown_real>
+58b9492e,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+39+16 = 54
+48^42 = 2016
+95^49 = 4655
+77\31 = 15
+Now, determine the result for: 14\15",1,deduce,\,4,<unknown_real>
+e9b69bf8,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+66[34 = 8382
+92!13 = 1392
+13]87 = ]74
+24]13 = 11
+11]84 = ]73
+Now, determine the result for: 99]84",15,deduce,],5,<unknown_real>
+6c9e4485,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+85>17 = 31
+28%99 = 8118
+47%77 = 8965
+68>34 = 34>
+31%97 = 7201
+Now, determine the result for: 28%34",6253,deduce,%,5,<unknown_real>
+50c0b6f8,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+39+04 = 331
+67*67 = 6767
+21*56 = 5621
+94+28 = 131
+26-76 = 5
+Now, determine the result for: 96+06",921,deduce,+,5,<unknown_real>
+8321a400,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+98*36 = 3698
+04*82 = 8204
+26-11 = 15
+64*02 = 0264
+25+94 = 9425
+Now, determine the result for: 15*69",6915,deduce,*,5,<unknown_real>
+118889da,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+47{42 = 5
+30[47 = 3047
+46{33 = 13
+79{56 = 23
+Now, determine the result for: 66{56",10,deduce,{,4,<unknown_real>
+1f445c5e,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+58?58 = 3364
+95}49 = }46
+81?13 = 1053
+53?11 = 583
+Now, determine the result for: 34?46",1564,deduce,?,4,<unknown_real>
+2d3e809c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+68*91 = 5361
+53-67 = -14
+43-63 = -2
+51-43 = -91
+33-74 = -41
+Now, determine the result for: 25*98",9264,deduce,*,5,<unknown_real>
+759cbdde,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+18*04 = 121
+82(56 = 9181
+44'34 = 1
+Now, determine the result for: 84*46",211,deduce,*,3,<unknown_real>
+f2afd89d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+44-87 = 43
+03-38 = 35
+86+73 = 401
+79*95 = 3275
+Now, determine the result for: 84*24",6102,deduce,*,4,<unknown_real>
+31eb8247,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+37(46 = 3746
+16""59 = ""43
+48(48 = 4848
+59""63 = ""4
+Now, determine the result for: 25""13","""12",deduce,"""",4,<unknown_real>
+9b458fbc,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+84:48 = 4032
+20@34 = 2034
+12:85 = 1020
+42[50 = 8
+Now, determine the result for: 34[73",39,deduce,[,4,<unknown_real>
+9a5b6b28,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+19^37 = ^18
+16^24 = ^8
+21^48 = ^27
+Now, determine the result for: 81^59",^22,deduce,^,3,<unknown_real>
+d4483d51,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+56+14 = 601
+74-71 = 03
+91*88 = 1761
+84*27 = 5543
+76-16 = 6
+Now, determine the result for: 33*87",3752,deduce,*,5,<unknown_real>
+f3cecf2f,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+12<77 = 89
+97<58 = 461
+14:65 = 6922
+02:57 = 0051
+82:64 = 8821
+Now, determine the result for: 33<79",031,deduce,<,5,<unknown_real>
+d21c7677,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+16#56 = 4693
+05>83 = 21>
+26>28 = 02
+Now, determine the result for: 94#19",8544,deduce,#,3,<unknown_real>
+42cb233d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+81*84 = 368
+17+26 = 431
+41-94 = -53
+Now, determine the result for: 59+29",881,deduce,+,3,<unknown_real>
+21519be7,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+58@52 = 011
+31>55 = 24
+85>27 = 41
+Now, determine the result for: 82@52",35,deduce,@,3,<unknown_real>
+552e14d7,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+59+94 = 9459
+68+08 = 0868
+14+35 = 3514
+12+98 = 9812
+76'52 = 24'
+Now, determine the result for: 56+17",1756,deduce,+,5,<unknown_real>
+8158a14c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+62)75 = )13
+35(11 = 1135
+38(64 = 6438
+Now, determine the result for: 49)03",46,deduce,),3,<unknown_real>
+3580648f,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+83/40 = /43
+69/91 = /22
+87-64 = 8764
+21-13 = 2113
+25/14 = /11
+Now, determine the result for: 26-40",2640,deduce,-,5,<unknown_real>
+5bc9b870,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+92<38 = 211
+89|98 = 3278
+97-05 = 92
+87<18 = 951
+01-57 = -56
+Now, determine the result for: 24<48",621,deduce,<,5,<unknown_real>
+cb796a2b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+67}40 = 27
+84}88 = 4
+44+85 = 129
+Now, determine the result for: 23+91",114,deduce,+,3,<unknown_real>
+5c008804,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+98'21 = 101
+07)76 = 0964
+91'15 = 07
+19@84 = 34
+Now, determine the result for: 83@36",52,deduce,@,4,<unknown_real>
+81c7ba7a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+50%83 = 133
+32%13 = 45
+99%17 = 116
+19?58 = ?39
+48+29 = 1391
+Now, determine the result for: 90?76",?14,deduce,?,5,<unknown_real>
+65c52214,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+67-65 = -02
+06+31 = 37
+44*27 = 7613
+94+19 = 041
+Now, determine the result for: 67*25",1593,deduce,*,4,<unknown_real>
+9d7af57b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+37`44 = 711
+96`97 = 841
+31&82 = 463
+51&27 = 0801
+23`41 = 64
+Now, determine the result for: 33`56",89,deduce,`,5,<unknown_real>
+87711597,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+84[77 = 521
+82[77 = 501
+57!25 = 32
+Now, determine the result for: 49!82",01,deduce,!,3,<unknown_real>
+5eea60e7,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+50`92 = 4601
+51%42 = 9
+10`79 = 791
+Now, determine the result for: 79`10",791,deduce,`,3,<unknown_real>
+aa8c76a1,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+23*34 = 3423
+85+56 = 421
+53-45 = -91
+Now, determine the result for: 61*08",0861,deduce,*,3,<unknown_real>
+ec694941,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+56-89 = -33
+61*02 = 123
+74+42 = 07
+Now, determine the result for: 54*63",1261,deduce,*,3,<unknown_real>
+2bc2a65a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+88+81 = 601
+16+56 = 621
+95*19 = 1995
+51+17 = 68
+85+43 = 29
+Now, determine the result for: 14+66",701,deduce,+,5,<unknown_real>
+27cec7a9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+62!34 = 95
+17%40 = %23
+52:35 = 5235
+52%99 = %47
+90:55 = 9055
+Now, determine the result for: 33:41",3341,deduce,:,5,<unknown_real>
+3ec77e36,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+54*39 = 6814
+75+51 = 27
+73-26 = -52
+68+37 = 951
+87+28 = 061
+Now, determine the result for: 86+83",601,deduce,+,5,<unknown_real>
+26b716ed,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+78!11 = 67
+26'86 = 131
+28'68 = 961
+87'91 = 89
+84&64 = 8022
+Now, determine the result for: 03'23",36,deduce,',5,<unknown_real>
+6f1211e2,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+71*91 = 9171
+24-75 = 51
+73-16 = 42
+44+75 = 101
+Now, determine the result for: 45*67",6745,deduce,*,4,<unknown_real>
+1019ee55,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+97]07 = 1355
+31^75 = ^44
+33^72 = 6
+Now, determine the result for: 54]85",1162,deduce,],3,<unknown_real>
+c37a2a23,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+15-79 = 95
+94""45 = 4230
+73""66 = 4818
+50-90 = 141
+Now, determine the result for: 90""65",5850,deduce,"""",4,<unknown_real>
+3383d4ec,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+88-12 = 76
+32+44 = 4432
+32+72 = 7232
+Now, determine the result for: 39-72",66,deduce,-,3,<unknown_real>
+f94810f5,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+41{23 = 4123
+91/49 = 57
+12}74 = 789
+11{15 = 1115
+Now, determine the result for: 15{92",1592,deduce,{,4,<unknown_real>
+ce7138bf,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+34|42 = 75
+65[10 = 650
+78[97 = 7566
+95%35 = 25
+65[18 = 1170
+Now, determine the result for: 75%24",3,deduce,%,5,<unknown_real>
+2049f01d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+86+62 = 59
+48+71 = 201
+37-52 = 84
+29*75 = 4425
+16+11 = 37
+Now, determine the result for: 52-75",23,deduce,-,5,<unknown_real>
+3bf0875d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+38%40 = 79
+92/95 = 8741
+75%74 = 150
+62<38 = 24
+Now, determine the result for: 28/38",1065,deduce,/,4,<unknown_real>
+320d8d2b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+24`66 = 801
+98>49 = 7638
+37\41 = 95
+Now, determine the result for: 65>75",3913,deduce,>,3,<unknown_real>
+9ff6e9d2,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+18-55 = 62
+26-15 = 11
+02+03 = 05
+Now, determine the result for: 65-54",11,deduce,-,3,<unknown_real>
+1f0fbe5f,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+06*79 = 0285
+75-72 = 3
+88-32 = 91
+Now, determine the result for: 54-68",14,deduce,-,3,<unknown_real>
+66c5974c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+71-82 = 11
+37-69 = 32
+41*28 = 1148
+64*58 = 3712
+18^30 = 49
+Now, determine the result for: 55^24",80,deduce,^,5,<unknown_real>
+224efda1,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+22]67 = ]45
+39@99 = 3999
+53]91 = ]38
+Now, determine the result for: 61]54",7,deduce,],3,<unknown_real>
+a1523a63,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+77(78 = 01
+03%18 = 011
+05%08 = 921
+Now, determine the result for: 66%31",87,deduce,%,3,<unknown_real>
+74fff108,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+69-27 = 95
+58^91 = 33
+71?49 = 3479
+41?10 = 410
+26-82 = 107
+Now, determine the result for: 65^16",49,deduce,^,5,<unknown_real>
+c5b058d6,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+72)27 = 99
+26#48 = 22
+42#45 = 3
+24#14 = 10
+Now, determine the result for: 94)40",134,deduce,),4,<unknown_real>
+791056ce,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+15)47 = 521
+06{81 = 9701
+46*29 = *82
+96*02 = 94
+57)31 = 88
+Now, determine the result for: 58{72",4922,deduce,{,5,<unknown_real>
+e70d5739,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+95*89 = 3875
+99-81 = 18
+32+87 = 8732
+Now, determine the result for: 57+62",6257,deduce,+,3,<unknown_real>
+1ef51442,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+68+31 = 99
+14*54 = 4481
+28+87 = 061
+93*84 = 1781
+Now, determine the result for: 94*14",8002,deduce,*,4,<unknown_real>
+93f3ae6b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+38-25 = 13
+24-38 = -14
+42[88 = 211
+Now, determine the result for: 74[06",701,deduce,[,3,<unknown_real>
+3013265c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+94-96 = 02
+18-56 = 61
+29+41 = 601
+Now, determine the result for: 92+43",36,deduce,+,3,<unknown_real>
+dd626fd0,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+55-34 = -21
+97+96 = 841
+04+34 = 38
+84*85 = 5872
+18+14 = 221
+Now, determine the result for: 08*22",1671,deduce,*,5,<unknown_real>
+84030b0b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+86)76 = 1
+02""54 = 009
+14""39 = 3183
+84)76 = )91
+55)21 = 34
+Now, determine the result for: 36)12",24,deduce,),5,<unknown_real>
+db5a5b71,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+21*31 = 651
+54""25 = 7
+74*52 = 5711
+Now, determine the result for: 58""42",31,deduce,"""",3,<unknown_real>
+dbd0e3c9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+68*11 = 6811
+31*85 = 3185
+82`11 = 901
+46#14 = 32
+43`30 = 1289
+Now, determine the result for: 56*31",5631,deduce,*,5,<unknown_real>
+3b51288b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+19%38 = 3557
+21%22 = 462
+89+46 = +43
+12%21 = 252
+Now, determine the result for: 95%05",0592,deduce,%,4,<unknown_real>
+58c4ced1,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+29?35 = ?6
+58""50 = 5850
+87?38 = 49
+Now, determine the result for: 96?87",9,deduce,?,3,<unknown_real>
+921da788,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+47:51 = 98
+41|72 = 873
+25|07 = 0463
+86|92 = 2791
+Now, determine the result for: 53|78",5403,deduce,|,4,<unknown_real>
+620c2521,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+35-83 = -51
+63+83 = 47
+54*78 = 6193
+Now, determine the result for: 85*11",936,deduce,*,3,<unknown_real>
+1d92ba5d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+13&59 = 621
+96(82 = 14(
+97(71 = 26(
+12(45 = 33
+Now, determine the result for: 59&02",511,deduce,&,4,<unknown_real>
+330d5ef1,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+57-76 = 8
+07*33 = 0132
+26*48 = 8025
+17-76 = 4
+Now, determine the result for: 27*56",0864,deduce,*,4,<unknown_real>
+26dbd20d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+48*39 = 2187
+29+11 = 1129
+94*19 = 9544
+Now, determine the result for: 55*68",0374,deduce,*,3,<unknown_real>
+0f0536de,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+39#74 = #35
+42#56 = #14
+16}14 = 225
+64#42 = 22
+93#57 = 36
+Now, determine the result for: 25}95",2376,deduce,},5,<unknown_real>
+92471ca4,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+71+45 = 4571
+37+09 = 0937
+34-63 = 7
+Now, determine the result for: 02-38",36,deduce,-,3,<unknown_real>
+a7d582da,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+36-03 = 33
+65-07 = -41
+02*44 = 4402
+43*44 = 4443
+Now, determine the result for: 92-41",51,deduce,-,4,<unknown_real>
+26168be6,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+96+63 = 501
+08-09 = -01
+64+72 = 37
+Now, determine the result for: 23+76",99,deduce,+,3,<unknown_real>
+605e1c08,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+90""19 = 9019
+38]92 = 3497
+76+73 = 3
+Now, determine the result for: 10""20",1020,deduce,"""",3,<unknown_real>
+d6a2e332,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+29`06 = 23
+86%24 = 5582
+19%13 = 0282
+18%92 = 8432
+32`19 = `86
+Now, determine the result for: 11%62",582,deduce,%,5,<unknown_real>
+69aa57b3,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+65+83 = 8365
+62-23 = -6
+69*72 = 2952
+Now, determine the result for: 72+44",4472,deduce,+,3,<unknown_real>
+4c19c1cb,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+76?45 = 8163
+72?62 = 207
+91&14 = 9114
+Now, determine the result for: 35?09",0774,deduce,?,3,<unknown_real>
+fb623471,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+84*57 = 1063
+67-37 = 3
+77*65 = 3134
+Now, determine the result for: 08-29",-21,deduce,-,3,<unknown_real>
+c2199ff2,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+31+57 = 26
+93+42 = 51
+17+21 = 95
+78{51 = 201
+17(22 = 2651
+Now, determine the result for: 37(79",1807,deduce,(,5,<unknown_real>
+f93475e9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+42*83 = 219
+19-19 = 0
+74-29 = 54
+36+46 = 4636
+Now, determine the result for: 24*28",4443,deduce,*,4,<unknown_real>
+d1bd7478,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+89$90 = 8010
+88:77 = 11
+10|87 = 98
+41|87 = 129
+Now, determine the result for: 37:67",30,deduce,:,4,<unknown_real>
+11f62c83,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+11<18 = 198
+93<35 = 7602
+86$91 = 78
+Now, determine the result for: 98$07",951,deduce,$,3,<unknown_real>
+026106f5,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+52{43 = 9
+31*15 = 46
+37{26 = 11
+17{92 = 24
+Now, determine the result for: 75*97",631,deduce,*,4,<unknown_real>
+743a293d,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+31*58 = 5011
+81*72 = 684
+25+11 = 1125
+96-25 = 71
+25-71 = 53
+Now, determine the result for: 32+24",2432,deduce,+,5,<unknown_real>
+b193f06a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+49?74 = 74?
+41!17 = 58
+76!87 = 541
+97}56 = 9756
+Now, determine the result for: 31}82",3182,deduce,},4,<unknown_real>
+b1bc3731,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+47""22 = 25
+65)12 = 67
+02""87 = ""85
+Now, determine the result for: 07""43",63,deduce,"""",3,<unknown_real>
+5f6b6ea3,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+34+19 = 3193
+55+45 = 0792
+63+52 = 009
+Now, determine the result for: 51(63",6,guess,(,3,<unknown_real>
+4684abe0,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+06*88 = 1825
+26*35 = 7823
+61+53 = 5361
+Now, determine the result for: 74-86",-12,guess,-,3,<unknown_real>
+44a57762,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+57|64 = 121
+49|62 = 021
+77|21 = 98
+Now, determine the result for: 56[71",5011,guess,[,3,<unknown_real>
+abbb5d43,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+51^81 = 132
+90/42 = 48
+63^32 = 95
+Now, determine the result for: 86{99",8513,guess,{,3,<unknown_real>
+be5971d7,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+09+17 = 161
+11+44 = 55
+43*07 = 0743
+Now, determine the result for: 18-32",-85,guess,-,3,<unknown_real>
+c6da25af,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+65+76 = 2573
+21:89 = 68
+13+76 = 7702
+Now, determine the result for: 16}95",121,guess,},3,<unknown_real>
+078df00e,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+06+67 = 731
+45+99 = 451
+51-05 = -53
+Now, determine the result for: 56*02",1031,guess,*,3,<unknown_real>
+9ef98294,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+05!93 = 9491
+42|64 = 07
+13!75 = 6671
+58|62 = 111
+43!68 = 3292
+Now, determine the result for: 89]25",64],guess,],5,<unknown_real>
+4e840a1a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+58*93 = 152
+26*21 = 48
+56*65 = 122
+Now, determine the result for: 15+53",38,guess,+,3,<unknown_real>
+592107c3,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+70<36 = 2520
+21+95 = 2195
+69<15 = 1035
+Now, determine the result for: 75/62",/13,guess,/,3,<unknown_real>
+20f0fac9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+78]18 = 6
+95]24 = 23
+52*94 = 145
+21]91 = 7
+Now, determine the result for: 31%96",2976,guess,%,4,<unknown_real>
+d17632d2,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+41<21 = 2
+53&51 = 525
+23&09 = 0882
+25<51 = 7
+Now, determine the result for: 38\29",571,guess,\,4,<unknown_real>
+899e7ce8,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+38)66 = 9745
+83/37 = 111
+06/66 = 621
+92)35 = 8351
+52/35 = 87
+Now, determine the result for: 33@23",1@,guess,@,5,<unknown_real>
+c885e697,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+66-83 = -82
+12+59 = 611
+55-54 = -01
+79+78 = 481
+Now, determine the result for: 34*82",8234,guess,*,4,<unknown_real>
+356e927c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+18-43 = 4572
+46-34 = 2572
+49`55 = 93
+Now, determine the result for: 24#28",421,guess,#,3,<unknown_real>
+549f5220,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+12+01 = 13
+77+25 = 921
+94-82 = 12
+85+13 = 98
+32-15 = 82
+Now, determine the result for: 48*55",5548,guess,*,5,<unknown_real>
+6be00ae9,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+35*26 = 6823
+46*41 = 698
+61-26 = -64
+52*43 = 058
+07-66 = -4
+Now, determine the result for: 29+11",401,guess,+,5,<unknown_real>
+bce10d97,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+41*84 = 8441
+45+21 = 66
+95+58 = 441
+21*83 = 8321
+Now, determine the result for: 31-45",2,guess,-,4,<unknown_real>
+e7dfe7d3,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+25)26 = 650
+58)11 = 638
+19%96 = 116
+Now, determine the result for: 21+84",0,guess,+,3,<unknown_real>
+8ae8e12a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+81*71 = 603
+35+55 = 5535
+49+21 = 2149
+Now, determine the result for: 08-17",9,guess,-,3,<unknown_real>
+b075e716,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+53[16 = 68
+51[77 = 127
+70-54 = 16
+52[61 = 112
+Now, determine the result for: 30+80",2400,guess,+,4,<unknown_real>
+3bf05c35,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+28-36 = 91
+51-97 = 46
+02-01 = 01
+Now, determine the result for: 86+87",641,guess,+,3,<unknown_real>
+d809394c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+20<92 = <72
+69<83 = <14
+48<31 = 17
+Now, determine the result for: 90/99",9099,guess,/,3,<unknown_real>
+32a31236,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+63|08 = 6308
+14|62 = 1462
+61/34 = 886
+26|16 = 2616
+Now, determine the result for: 52[96",44,guess,[,4,<unknown_real>
+272bde97,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+31-55 = -24
+21-97 = -76
+47*44 = 4447
+Now, determine the result for: 14+31",55,guess,+,3,<unknown_real>
+5a0d5d2a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+27-65 = 61
+47*42 = 7771
+81-09 = -27
+Now, determine the result for: 39+94",341,guess,+,3,<unknown_real>
+c561264c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+54-34 = 2
+42-01 = 41
+86-52 = 34
+93-35 = -41
+46*72 = 7246
+Now, determine the result for: 79+02",0279,guess,+,5,<unknown_real>
+e4cc7639,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+62[83 = 5146
+99[39 = 3861
+14[53 = 742
+33[43 = 1419
+80!25 = 5
+Now, determine the result for: 48*64",113,guess,*,5,<unknown_real>
+ea6d926a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+15-77 = 62
+78*32 = 2002
+41-05 = 8
+95*11 = 056
+Now, determine the result for: 25+62",87,guess,+,4,<unknown_real>
+5541d35c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+33-12 = -21
+37+87 = 151
+32-34 = -02
+Now, determine the result for: 97*93",2803,guess,*,3,<unknown_real>
+124db55f,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+93!69 = 24
+10!94 = 4
+48!60 = 12
+47!24 = 23
+75!17 = 7
+Now, determine the result for: 44{47",4447,guess,{,5,<unknown_real>
+672029b2,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+27*77 = 4455
+18*84 = 8883
+78*99 = 3168
+Now, determine the result for: 98-83",31,guess,-,3,<unknown_real>
+a361a1b7,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+90@12 = 9012
+99@42 = 9942
+88<41 = 3609
+74<61 = 4515
+64<35 = 2241
+Now, determine the result for: 53:99",:46,guess,:,5,<unknown_real>
+fb4bc935,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+69*47 = 4017
+28+26 = 341
+14+39 = 331
+45+56 = 811
+Now, determine the result for: 64-25",-6,guess,-,4,<unknown_real>
+dcaf44c4,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+28-22 = 06
+06+41 = 4106
+09+13 = 1309
+Now, determine the result for: 24*95",8742,guess,*,3,<unknown_real>
+053f4545,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+79-12 = 67
+27-05 = 22
+65-21 = 44
+65?19 = 5905
+Now, determine the result for: 06@77",731,guess,@,4,<unknown_real>
+83f2724b,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+32:56 = 88
+92[66 = 4191
+82[23 = 698
+87[09 = 0207
+Now, determine the result for: 35>13",22,guess,>,4,<unknown_real>
+528ec0d8,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+38(96 = 3648
+13(43 = 559
+42#38 = 81
+41(94 = 3854
+Now, determine the result for: 11-50",-39,guess,-,4,<unknown_real>
+ed80cf3e,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+56-78 = -22
+34-95 = -61
+67+11 = 1167
+Now, determine the result for: 31*14",1431,guess,*,3,<unknown_real>
+e1728524,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+12&13 = 01
+57:58 = 161
+06&91 = 14&
+64:92 = 67
+87&89 = 02
+Now, determine the result for: 99/99",1089,guess,/,5,<unknown_real>
+6c402bb7,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+38>92 = 7042
+13>39 = 3882
+12`84 = 72
+43`65 = 22
+Now, determine the result for: 81-52",44,guess,-,4,<unknown_real>
+e7b87b82,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+61>72 = 133
+48>99 = 147
+71>20 = 91
+93<37 = 3440
+80>82 = 162
+Now, determine the result for: 29*39",10,guess,*,5,<unknown_real>
+707fd23a,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+37}95 = 132
+54#81 = 27
+37}24 = 61
+56}65 = 121
+Now, determine the result for: 77+42",3235,guess,+,4,<unknown_real>
+7a9711b1,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+71+77 = 148
+98+51 = 149
+56/43 = 13
+Now, determine the result for: 18}38",1838,guess,},3,<unknown_real>
+21dff465,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+30?45 = 75
+57?67 = 124
+40?37 = 77
+Now, determine the result for: 73@82",@9,guess,@,3,<unknown_real>
+7d9f6c40,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+71-81 = -1
+97-58 = -6
+06-03 = 03
+51-72 = -21
+Now, determine the result for: 98+47",461,guess,+,4,<unknown_real>
+8df3daad,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+73@78 = 7378
+60+19 = 6019
+69+97 = 6997
+Now, determine the result for: 45|11",34,guess,|,3,<unknown_real>
+be877da5,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+09+03 = 0309
+56*05 = 1523
+77*02 = 1451
+Now, determine the result for: 93-91",02,guess,-,3,<unknown_real>
+c2945f2c,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+81+79 = 511
+19-41 = 7
+58-87 = 7
+Now, determine the result for: 07*79",1976,guess,*,3,<unknown_real>
+d096a492,"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:
+23*15 = 2361
+85*01 = 085
+71*68 = 2641
+99+55 = 5599
+Now, determine the result for: 98-33",-65,guess,-,4,<unknown_real>
