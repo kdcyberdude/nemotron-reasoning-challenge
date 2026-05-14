@@ -5,7 +5,7 @@ None means "this operator cannot apply to these operands"
 (e.g., division by zero). Callers should treat None as "unsolvable under this op".
 
 For ambiguous operator chars (<, >, |, &, ^), this module exposes the chosen
-canonical semantics here PLUS candidate semantics in CANDIDATES for the F3
+canonical semantics here PLUS candidate semantics in AMBIGUOUS_CANDIDATES for the F3
 empirical resolver to evaluate.
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ def _mod(a: int, b: int) -> Optional[int]:
     return None if b == 0 else (a % b)
 
 
-def _digit_op_factory(per_digit_fn: Callable[[int, int], int]) -> Callable[[int, int], int]:
+def digit_op_factory(per_digit_fn: Callable[[int, int], int]) -> Callable[[int, int], int]:
     """Build a digit-wise operator. Operands are aligned by widening (left-pad with zeros)."""
     def f(a: int, b: int) -> int:
         sa, sb = str(a), str(b)
@@ -44,9 +44,9 @@ def _digit_op_factory(per_digit_fn: Callable[[int, int], int]) -> Callable[[int,
     return f
 
 
-_digit_or = _digit_op_factory(lambda x, y: x | y)
-_digit_and = _digit_op_factory(lambda x, y: x & y)
-_digit_xor = _digit_op_factory(lambda x, y: x ^ y)
+_digit_or = digit_op_factory(lambda x, y: x | y)
+_digit_and = digit_op_factory(lambda x, y: x & y)
+_digit_xor = digit_op_factory(lambda x, y: x ^ y)
 
 
 # Canonical semantics for `<` and `>` — picked from the spec hypothesis
@@ -95,7 +95,7 @@ AMBIGUOUS_CANDIDATES: dict[str, dict[str, Callable[[int, int], Optional[int]]]] 
         "min": lambda a, b: min(a, b),
         "max": lambda a, b: max(a, b),
         "prepend": lambda a, b: int(f"{a}{b}"),
-        "digit_lt": _digit_op_factory(lambda x, y: 1 if x < y else 0),
+        "digit_lt": digit_op_factory(lambda x, y: 1 if x < y else 0),
     },
     ">": {
         "gt_compare": _gt,
@@ -105,6 +105,6 @@ AMBIGUOUS_CANDIDATES: dict[str, dict[str, Callable[[int, int], Optional[int]]]] 
         "min": lambda a, b: min(a, b),
         "max": lambda a, b: max(a, b),
         "append_reverse": lambda a, b: int(f"{b}{a}"),
-        "digit_gt": _digit_op_factory(lambda x, y: 1 if x > y else 0),
+        "digit_gt": digit_op_factory(lambda x, y: 1 if x > y else 0),
     },
 }

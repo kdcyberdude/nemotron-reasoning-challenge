@@ -25,7 +25,7 @@ from itertools import permutations, product
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from cryptag.op_semantics import _digit_op_factory, OP_TABLE  # noqa: E402
+from cryptag.op_semantics import digit_op_factory, OP_TABLE  # noqa: E402
 
 
 OP_CHARS = set("+-*/%|&^<>")
@@ -38,7 +38,7 @@ CANDIDATES = {
         "min": lambda a, b: min(a, b),
         "max": lambda a, b: max(a, b),
         "prepend": lambda a, b: int(f"{a}{b}"),  # same as concat
-        "digit_lt": _digit_op_factory(lambda x, y: 1 if x < y else 0),
+        "digit_lt": digit_op_factory(lambda x, y: 1 if x < y else 0),
     },
     ">": {
         "gt_compare": lambda a, b: 1 if a > b else 0,
@@ -46,7 +46,7 @@ CANDIDATES = {
         "min": lambda a, b: min(a, b),
         "max": lambda a, b: max(a, b),
         "append_reverse": lambda a, b: int(f"{b}{a}"),  # reverse-concat
-        "digit_gt": _digit_op_factory(lambda x, y: 1 if x > y else 0),
+        "digit_gt": digit_op_factory(lambda x, y: 1 if x > y else 0),
     },
 }
 
@@ -228,8 +228,6 @@ def is_consistent_mixed_op(
 
     for assignment in assignment_iter:
         # assignment is a tuple of (idx, op_char) — one per example
-        # operator chars used (per example)
-        op_chars_used = [a[1] for a in assignment]
         # Cipher symbols = superset minus chars used as operator (per example)
         # Note: an op_char can appear at non-op positions in *other* examples
         # and be treated as cipher symbol there. So we cannot exclude the char
