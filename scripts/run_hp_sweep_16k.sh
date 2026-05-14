@@ -11,7 +11,13 @@ cd "$ROOT"
 : "${WALL_SEC:=1800}"
 : "${WARMUP_STEPS:=2}"
 : "${MEM:=11,11,11,11,11,11}"
-: "${GC:=none}"
+# GC=hf is required for MAX_SEQ=16000 with full lm_head LoRA: HF backward
+# pipeline keeps activations across 6 GPUs and the lm_head LoRA forward
+# alone is ~12-15 GB at this MAX_SEQ.
+: "${GC:=hf}"
+# CCE (simple_hf_loss=0) avoids materializing [seq, vocab] logits — required
+# at MAX_SEQ=16000 since the HF loss path peaks at ~28 GB on the lm_head shard.
+: "${SIMPLE_HF_LOSS:=0}"
 
 LRS=("1e-4" "2e-4" "5e-4")
 SCHEDS=("constant" "cosine")
@@ -30,7 +36,7 @@ for lr in "${LRS[@]}"; do
         LORA_R=32 LORA_ALPHA=32 LORA_DROPOUT=0.0 \
         LR="$lr" LR_SCHEDULER="$sched" WARMUP_STEPS="$WARMUP_STEPS" WEIGHT_DECAY=0.0 \
         BETA1=0.9 BETA2=0.95 OPTIMIZER="$opt" \
-        GRADIENT_CHECKPOINTING="$GC" ATTN=sdpa \
+        GRADIENT_CHECKPOINTING="$GC" ATTN=sdpa SIMPLE_HF_LOSS="$SIMPLE_HF_LOSS" \
         DEVICE_MAP=sequential MAX_MEMORY_GIB="$MEM" \
         bash scripts/run_hp_experiment.sh || echo "  (run $run_name failed; continuing)"
     done
