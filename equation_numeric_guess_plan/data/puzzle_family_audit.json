@@ -1,0 +1,75 @@
+{
+  "n_total_puzzles": 732,
+  "unique_fits_distribution": {
+    "0": 720,
+    "1": 3,
+    "2": 8,
+    "3": 1
+  },
+  "n_unsolved": 720,
+  "unsolved_first_20": [
+    "00d8b3db",
+    "01cd504a",
+    "026106f5",
+    "03f07b43",
+    "04171e29",
+    "047c4111",
+    "0505ab22",
+    "053f4545",
+    "0641ef58",
+    "065f9dea",
+    "078df00e",
+    "07aef27f",
+    "07cbed38",
+    "0819520a",
+    "08d8d7e1",
+    "09302769",
+    "094bf548",
+    "0a15c5c7",
+    "0bcffccd",
+    "0c8a8a16"
+  ],
+  "family_counts_total": {
+    "concat": 4,
+    "concat_int": 4,
+    "reverse_concat": 4,
+    "reverse_concat_int": 3,
+    "abs_diff": 2,
+    "mul": 1,
+    "add": 1,
+    "sum_concat": 1,
+    "sub": 1,
+    "pairwise_diff": 1
+  },
+  "family_counts_unique_fit": {
+    "mul": 1,
+    "abs_diff": 1,
+    "reverse_concat": 1
+  },
+  "family_counts_deduce_subtype": {
+    "reverse_concat": 3,
+    "reverse_concat_int": 3,
+    "concat": 2,
+    "concat_int": 2,
+    "mul": 1
+  },
+  "family_counts_guess_subtype": {
+    "abs_diff": 2,
+    "concat": 2,
+    "concat_int": 2,
+    "add": 1,
+    "sum_concat": 1,
+    "sub": 1,
+    "pairwise_diff": 1,
+    "reverse_concat": 1
+  },
+  "rule_signatures_top20": {
+    "concat|concat_int": 4,
+    "reverse_concat|reverse_concat_int": 3,
+    "mul": 1,
+    "abs_diff": 1,
+    "add|sum_concat": 1,
+    "abs_diff|pairwise_diff|sub": 1,
+    "reverse_concat": 1
+  }
+}

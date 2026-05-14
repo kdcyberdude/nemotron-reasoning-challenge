@@ -1,0 +1,964 @@
+{
+  "-": {
+    "n_tuples": 590,
+    "top_candidates": [
+      {
+        "family": "sub",
+        "n_match": 155,
+        "n_total": 590,
+        "match_rate": 0.2627118644067797
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 131,
+        "n_total": 590,
+        "match_rate": 0.22203389830508474
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 126,
+        "n_total": 590,
+        "match_rate": 0.2135593220338983
+      },
+      {
+        "family": "rsub",
+        "n_match": 75,
+        "n_total": 590,
+        "match_rate": 0.1271186440677966
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 50,
+        "n_total": 590,
+        "match_rate": 0.0847457627118644
+      }
+    ],
+    "best_family": "sub",
+    "best_match_rate": 0.2627118644067797
+  },
+  "*": {
+    "n_tuples": 537,
+    "top_candidates": [
+      {
+        "family": "reverse_concat",
+        "n_match": 104,
+        "n_total": 537,
+        "match_rate": 0.19366852886405958
+      },
+      {
+        "family": "reverse_concat_int",
+        "n_match": 98,
+        "n_total": 537,
+        "match_rate": 0.1824953445065177
+      },
+      {
+        "family": "concat_int",
+        "n_match": 19,
+        "n_total": 537,
+        "match_rate": 0.035381750465549346
+      },
+      {
+        "family": "concat",
+        "n_match": 18,
+        "n_total": 537,
+        "match_rate": 0.0335195530726257
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 11,
+        "n_total": 537,
+        "match_rate": 0.020484171322160148
+      }
+    ],
+    "best_family": "reverse_concat",
+    "best_match_rate": 0.19366852886405958
+  },
+  "+": {
+    "n_tuples": 527,
+    "top_candidates": [
+      {
+        "family": "reverse_concat",
+        "n_match": 101,
+        "n_total": 527,
+        "match_rate": 0.19165085388994307
+      },
+      {
+        "family": "reverse_concat_int",
+        "n_match": 90,
+        "n_total": 527,
+        "match_rate": 0.17077798861480076
+      },
+      {
+        "family": "add",
+        "n_match": 48,
+        "n_total": 527,
+        "match_rate": 0.09108159392789374
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 48,
+        "n_total": 527,
+        "match_rate": 0.09108159392789374
+      },
+      {
+        "family": "pairwise_sum",
+        "n_match": 44,
+        "n_total": 527,
+        "match_rate": 0.08349146110056926
+      }
+    ],
+    "best_family": "reverse_concat",
+    "best_match_rate": 0.19165085388994307
+  },
+  "\"": {
+    "n_tuples": 102,
+    "top_candidates": [
+      {
+        "family": "mul",
+        "n_match": 10,
+        "n_total": 102,
+        "match_rate": 0.09803921568627451
+      },
+      {
+        "family": "add",
+        "n_match": 9,
+        "n_total": 102,
+        "match_rate": 0.08823529411764706
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 9,
+        "n_total": 102,
+        "match_rate": 0.08823529411764706
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 9,
+        "n_total": 102,
+        "match_rate": 0.08823529411764706
+      },
+      {
+        "family": "concat",
+        "n_match": 8,
+        "n_total": 102,
+        "match_rate": 0.0784313725490196
+      }
+    ],
+    "best_family": "mul",
+    "best_match_rate": 0.09803921568627451
+  },
+  "/": {
+    "n_tuples": 99,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 14,
+        "n_total": 99,
+        "match_rate": 0.1414141414141414
+      },
+      {
+        "family": "add",
+        "n_match": 11,
+        "n_total": 99,
+        "match_rate": 0.1111111111111111
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 11,
+        "n_total": 99,
+        "match_rate": 0.1111111111111111
+      },
+      {
+        "family": "sub",
+        "n_match": 10,
+        "n_total": 99,
+        "match_rate": 0.10101010101010101
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 9,
+        "n_total": 99,
+        "match_rate": 0.09090909090909091
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.1414141414141414
+  },
+  "`": {
+    "n_tuples": 95,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 19,
+        "n_total": 95,
+        "match_rate": 0.2
+      },
+      {
+        "family": "sub",
+        "n_match": 13,
+        "n_total": 95,
+        "match_rate": 0.1368421052631579
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 13,
+        "n_total": 95,
+        "match_rate": 0.1368421052631579
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 7,
+        "n_total": 95,
+        "match_rate": 0.07368421052631578
+      },
+      {
+        "family": "reverse_concat",
+        "n_match": 6,
+        "n_total": 95,
+        "match_rate": 0.06315789473684211
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.2
+  },
+  "!": {
+    "n_tuples": 95,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 14,
+        "n_total": 95,
+        "match_rate": 0.14736842105263157
+      },
+      {
+        "family": "sub",
+        "n_match": 10,
+        "n_total": 95,
+        "match_rate": 0.10526315789473684
+      },
+      {
+        "family": "mul",
+        "n_match": 10,
+        "n_total": 95,
+        "match_rate": 0.10526315789473684
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 10,
+        "n_total": 95,
+        "match_rate": 0.10526315789473684
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 8,
+        "n_total": 95,
+        "match_rate": 0.08421052631578947
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.14736842105263157
+  },
+  "$": {
+    "n_tuples": 92,
+    "top_candidates": [
+      {
+        "family": "concat_int",
+        "n_match": 8,
+        "n_total": 92,
+        "match_rate": 0.08695652173913043
+      },
+      {
+        "family": "mul",
+        "n_match": 8,
+        "n_total": 92,
+        "match_rate": 0.08695652173913043
+      },
+      {
+        "family": "add",
+        "n_match": 7,
+        "n_total": 92,
+        "match_rate": 0.07608695652173914
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 7,
+        "n_total": 92,
+        "match_rate": 0.07608695652173914
+      },
+      {
+        "family": "pairwise_xor",
+        "n_match": 7,
+        "n_total": 92,
+        "match_rate": 0.07608695652173914
+      }
+    ],
+    "best_family": "concat_int",
+    "best_match_rate": 0.08695652173913043
+  },
+  "%": {
+    "n_tuples": 91,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 11,
+        "n_total": 91,
+        "match_rate": 0.12087912087912088
+      },
+      {
+        "family": "add",
+        "n_match": 8,
+        "n_total": 91,
+        "match_rate": 0.08791208791208792
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 8,
+        "n_total": 91,
+        "match_rate": 0.08791208791208792
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 8,
+        "n_total": 91,
+        "match_rate": 0.08791208791208792
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 7,
+        "n_total": 91,
+        "match_rate": 0.07692307692307693
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.12087912087912088
+  },
+  "[": {
+    "n_tuples": 91,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 16,
+        "n_total": 91,
+        "match_rate": 0.17582417582417584
+      },
+      {
+        "family": "concat",
+        "n_match": 10,
+        "n_total": 91,
+        "match_rate": 0.10989010989010989
+      },
+      {
+        "family": "concat_int",
+        "n_match": 10,
+        "n_total": 91,
+        "match_rate": 0.10989010989010989
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 10,
+        "n_total": 91,
+        "match_rate": 0.10989010989010989
+      },
+      {
+        "family": "rsub",
+        "n_match": 9,
+        "n_total": 91,
+        "match_rate": 0.0989010989010989
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.17582417582417584
+  },
+  "<": {
+    "n_tuples": 90,
+    "top_candidates": [
+      {
+        "family": "mul",
+        "n_match": 10,
+        "n_total": 90,
+        "match_rate": 0.1111111111111111
+      },
+      {
+        "family": "concat",
+        "n_match": 9,
+        "n_total": 90,
+        "match_rate": 0.1
+      },
+      {
+        "family": "add",
+        "n_match": 9,
+        "n_total": 90,
+        "match_rate": 0.1
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 9,
+        "n_total": 90,
+        "match_rate": 0.1
+      },
+      {
+        "family": "concat_int",
+        "n_match": 8,
+        "n_total": 90,
+        "match_rate": 0.08888888888888889
+      }
+    ],
+    "best_family": "mul",
+    "best_match_rate": 0.1111111111111111
+  },
+  "^": {
+    "n_tuples": 86,
+    "top_candidates": [
+      {
+        "family": "add",
+        "n_match": 13,
+        "n_total": 86,
+        "match_rate": 0.1511627906976744
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 13,
+        "n_total": 86,
+        "match_rate": 0.1511627906976744
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 9,
+        "n_total": 86,
+        "match_rate": 0.10465116279069768
+      },
+      {
+        "family": "concat",
+        "n_match": 8,
+        "n_total": 86,
+        "match_rate": 0.09302325581395349
+      },
+      {
+        "family": "concat_int",
+        "n_match": 7,
+        "n_total": 86,
+        "match_rate": 0.08139534883720931
+      }
+    ],
+    "best_family": "add",
+    "best_match_rate": 0.1511627906976744
+  },
+  "{": {
+    "n_tuples": 85,
+    "top_candidates": [
+      {
+        "family": "sub",
+        "n_match": 14,
+        "n_total": 85,
+        "match_rate": 0.16470588235294117
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 14,
+        "n_total": 85,
+        "match_rate": 0.16470588235294117
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 11,
+        "n_total": 85,
+        "match_rate": 0.12941176470588237
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 10,
+        "n_total": 85,
+        "match_rate": 0.11764705882352941
+      },
+      {
+        "family": "concat",
+        "n_match": 9,
+        "n_total": 85,
+        "match_rate": 0.10588235294117647
+      }
+    ],
+    "best_family": "sub",
+    "best_match_rate": 0.16470588235294117
+  },
+  "?": {
+    "n_tuples": 81,
+    "top_candidates": [
+      {
+        "family": "concat",
+        "n_match": 14,
+        "n_total": 81,
+        "match_rate": 0.1728395061728395
+      },
+      {
+        "family": "concat_int",
+        "n_match": 14,
+        "n_total": 81,
+        "match_rate": 0.1728395061728395
+      },
+      {
+        "family": "add",
+        "n_match": 13,
+        "n_total": 81,
+        "match_rate": 0.16049382716049382
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 13,
+        "n_total": 81,
+        "match_rate": 0.16049382716049382
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 8,
+        "n_total": 81,
+        "match_rate": 0.09876543209876543
+      }
+    ],
+    "best_family": "concat",
+    "best_match_rate": 0.1728395061728395
+  },
+  "'": {
+    "n_tuples": 79,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 11,
+        "n_total": 79,
+        "match_rate": 0.13924050632911392
+      },
+      {
+        "family": "sub",
+        "n_match": 10,
+        "n_total": 79,
+        "match_rate": 0.12658227848101267
+      },
+      {
+        "family": "add",
+        "n_match": 8,
+        "n_total": 79,
+        "match_rate": 0.10126582278481013
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 8,
+        "n_total": 79,
+        "match_rate": 0.10126582278481013
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 7,
+        "n_total": 79,
+        "match_rate": 0.08860759493670886
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.13924050632911392
+  },
+  "}": {
+    "n_tuples": 77,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 9,
+        "n_total": 77,
+        "match_rate": 0.11688311688311688
+      },
+      {
+        "family": "concat",
+        "n_match": 7,
+        "n_total": 77,
+        "match_rate": 0.09090909090909091
+      },
+      {
+        "family": "concat_int",
+        "n_match": 7,
+        "n_total": 77,
+        "match_rate": 0.09090909090909091
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 6,
+        "n_total": 77,
+        "match_rate": 0.07792207792207792
+      },
+      {
+        "family": "add",
+        "n_match": 5,
+        "n_total": 77,
+        "match_rate": 0.06493506493506493
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.11688311688311688
+  },
+  "#": {
+    "n_tuples": 76,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 15,
+        "n_total": 76,
+        "match_rate": 0.19736842105263158
+      },
+      {
+        "family": "sub",
+        "n_match": 11,
+        "n_total": 76,
+        "match_rate": 0.14473684210526316
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 11,
+        "n_total": 76,
+        "match_rate": 0.14473684210526316
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 9,
+        "n_total": 76,
+        "match_rate": 0.11842105263157894
+      },
+      {
+        "family": "concat",
+        "n_match": 7,
+        "n_total": 76,
+        "match_rate": 0.09210526315789473
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.19736842105263158
+  },
+  "\\": {
+    "n_tuples": 74,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 14,
+        "n_total": 74,
+        "match_rate": 0.1891891891891892
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 12,
+        "n_total": 74,
+        "match_rate": 0.16216216216216217
+      },
+      {
+        "family": "rsub",
+        "n_match": 9,
+        "n_total": 74,
+        "match_rate": 0.12162162162162163
+      },
+      {
+        "family": "add",
+        "n_match": 5,
+        "n_total": 74,
+        "match_rate": 0.06756756756756757
+      },
+      {
+        "family": "sub",
+        "n_match": 5,
+        "n_total": 74,
+        "match_rate": 0.06756756756756757
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.1891891891891892
+  },
+  "(": {
+    "n_tuples": 74,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 14,
+        "n_total": 74,
+        "match_rate": 0.1891891891891892
+      },
+      {
+        "family": "concat",
+        "n_match": 10,
+        "n_total": 74,
+        "match_rate": 0.13513513513513514
+      },
+      {
+        "family": "concat_int",
+        "n_match": 10,
+        "n_total": 74,
+        "match_rate": 0.13513513513513514
+      },
+      {
+        "family": "mul",
+        "n_match": 10,
+        "n_total": 74,
+        "match_rate": 0.13513513513513514
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 9,
+        "n_total": 74,
+        "match_rate": 0.12162162162162163
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.1891891891891892
+  },
+  "@": {
+    "n_tuples": 74,
+    "top_candidates": [
+      {
+        "family": "mul",
+        "n_match": 8,
+        "n_total": 74,
+        "match_rate": 0.10810810810810811
+      },
+      {
+        "family": "concat",
+        "n_match": 7,
+        "n_total": 74,
+        "match_rate": 0.0945945945945946
+      },
+      {
+        "family": "concat_int",
+        "n_match": 7,
+        "n_total": 74,
+        "match_rate": 0.0945945945945946
+      },
+      {
+        "family": "concat_reverse_a",
+        "n_match": 2,
+        "n_total": 74,
+        "match_rate": 0.02702702702702703
+      },
+      {
+        "family": "add",
+        "n_match": 2,
+        "n_total": 74,
+        "match_rate": 0.02702702702702703
+      }
+    ],
+    "best_family": "mul",
+    "best_match_rate": 0.10810810810810811
+  },
+  ":": {
+    "n_tuples": 73,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 16,
+        "n_total": 73,
+        "match_rate": 0.2191780821917808
+      },
+      {
+        "family": "rsub",
+        "n_match": 10,
+        "n_total": 73,
+        "match_rate": 0.136986301369863
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 10,
+        "n_total": 73,
+        "match_rate": 0.136986301369863
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 8,
+        "n_total": 73,
+        "match_rate": 0.1095890410958904
+      },
+      {
+        "family": "concat",
+        "n_match": 7,
+        "n_total": 73,
+        "match_rate": 0.0958904109589041
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.2191780821917808
+  },
+  ">": {
+    "n_tuples": 70,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 8,
+        "n_total": 70,
+        "match_rate": 0.11428571428571428
+      },
+      {
+        "family": "concat",
+        "n_match": 6,
+        "n_total": 70,
+        "match_rate": 0.08571428571428572
+      },
+      {
+        "family": "concat_int",
+        "n_match": 6,
+        "n_total": 70,
+        "match_rate": 0.08571428571428572
+      },
+      {
+        "family": "add",
+        "n_match": 6,
+        "n_total": 70,
+        "match_rate": 0.08571428571428572
+      },
+      {
+        "family": "sub",
+        "n_match": 6,
+        "n_total": 70,
+        "match_rate": 0.08571428571428572
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.11428571428571428
+  },
+  "]": {
+    "n_tuples": 70,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 14,
+        "n_total": 70,
+        "match_rate": 0.2
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 11,
+        "n_total": 70,
+        "match_rate": 0.15714285714285714
+      },
+      {
+        "family": "sub",
+        "n_match": 10,
+        "n_total": 70,
+        "match_rate": 0.14285714285714285
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 5,
+        "n_total": 70,
+        "match_rate": 0.07142857142857142
+      },
+      {
+        "family": "rsub",
+        "n_match": 4,
+        "n_total": 70,
+        "match_rate": 0.05714285714285714
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.2
+  },
+  ")": {
+    "n_tuples": 63,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 13,
+        "n_total": 63,
+        "match_rate": 0.20634920634920634
+      },
+      {
+        "family": "sub",
+        "n_match": 10,
+        "n_total": 63,
+        "match_rate": 0.15873015873015872
+      },
+      {
+        "family": "mul",
+        "n_match": 8,
+        "n_total": 63,
+        "match_rate": 0.12698412698412698
+      },
+      {
+        "family": "add",
+        "n_match": 7,
+        "n_total": 63,
+        "match_rate": 0.1111111111111111
+      },
+      {
+        "family": "mod_safe",
+        "n_match": 7,
+        "n_total": 63,
+        "match_rate": 0.1111111111111111
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.20634920634920634
+  },
+  "&": {
+    "n_tuples": 63,
+    "top_candidates": [
+      {
+        "family": "abs_diff",
+        "n_match": 9,
+        "n_total": 63,
+        "match_rate": 0.14285714285714285
+      },
+      {
+        "family": "sub",
+        "n_match": 7,
+        "n_total": 63,
+        "match_rate": 0.1111111111111111
+      },
+      {
+        "family": "pairwise_diff",
+        "n_match": 6,
+        "n_total": 63,
+        "match_rate": 0.09523809523809523
+      },
+      {
+        "family": "add",
+        "n_match": 5,
+        "n_total": 63,
+        "match_rate": 0.07936507936507936
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 5,
+        "n_total": 63,
+        "match_rate": 0.07936507936507936
+      }
+    ],
+    "best_family": "abs_diff",
+    "best_match_rate": 0.14285714285714285
+  },
+  "|": {
+    "n_tuples": 59,
+    "top_candidates": [
+      {
+        "family": "concat",
+        "n_match": 11,
+        "n_total": 59,
+        "match_rate": 0.1864406779661017
+      },
+      {
+        "family": "concat_int",
+        "n_match": 11,
+        "n_total": 59,
+        "match_rate": 0.1864406779661017
+      },
+      {
+        "family": "add",
+        "n_match": 7,
+        "n_total": 59,
+        "match_rate": 0.11864406779661017
+      },
+      {
+        "family": "sum_concat",
+        "n_match": 7,
+        "n_total": 59,
+        "match_rate": 0.11864406779661017
+      },
+      {
+        "family": "abs_diff",
+        "n_match": 5,
+        "n_total": 59,
+        "match_rate": 0.0847457627118644
+      }
+    ],
+    "best_family": "concat",
+    "best_match_rate": 0.1864406779661017
+  }
+}
