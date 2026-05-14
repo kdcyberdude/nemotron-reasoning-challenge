@@ -1,0 +1,175 @@
+"""Reproducible synthetic generator for equation_numeric puzzles.
+
+Generates puzzles in the same surface form as train.csv:
+- Wonderland frame header.
+- k example equations `A<op>B = RHS`.
+- Probe line `Now, determine the result for: A<op>B`.
+
+Modes:
+- "deduce": probe operator appears in at least one example.
+- "guess": probe operator never appears in the example block.
+
+The operator-family inventory comes from `grammar.gym_families()`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+from pathlib import Path
+from typing import Iterable
+
+from .grammar import FAMILIES, gym_families
+
+_FRAME = (
+    "In Alice's Wonderland, a secret set of transformation rules is applied "
+    "to equations. Below are a few examples:\n"
+)
+_DEFAULT_SYMBOLS = ["+", "-", "*", "/", "{", "}", "|", "\\", "?", "@", "!", "$", "%", "^", "&", "#"]
+
+
+def _z2(n: int) -> str:
+    return f"{n:02d}"
+
+
+def _sample_operand(rng: random.Random) -> str:
+    return _z2(rng.randint(0, 99))
+
+
+def _sample_example(rng: random.Random, symbol: str, family: str) -> dict | None:
+    """Sample one example. Returns None if the family is undefined on these operands."""
+    a, b = _sample_operand(rng), _sample_operand(rng)
+    rhs = FAMILIES[family].apply(a, b)
+    if rhs is None:
+        return None
+    return {"lhs": f"{a}{symbol}{b}", "operator": symbol, "operands": (a, b), "rhs": rhs}
+
+
+def sample_puzzle(
+    seed: int,
+    mode: str,
+    k_examples: int,
+    operator_symbol: str,
+    operator_family: str,
+    seen_symbol_pool: Iterable[str] | None = None,
+    max_resamples: int = 20,
+) -> dict:
+    """Sample one puzzle. Raises ValueError if we cannot produce k valid examples."""
+    rng = random.Random(seed)
+    if mode not in ("deduce", "guess"):
+        raise ValueError(f"unknown mode {mode!r}")
+    if operator_family not in FAMILIES:
+        raise ValueError(f"unknown family {operator_family!r}")
+
+    examples: list[dict] = []
+    attempts = 0
+    while len(examples) < k_examples and attempts < max_resamples * k_examples:
+        attempts += 1
+        if mode == "deduce":
+            sym = operator_symbol
+        else:
+            pool = list(seen_symbol_pool or [s for s in _DEFAULT_SYMBOLS if s != operator_symbol])
+            sym = rng.choice(pool)
+        ex = _sample_example(rng, sym, operator_family)
+        if ex is None:
+            continue
+        examples.append(ex)
+    if len(examples) < k_examples:
+        raise ValueError(f"could not sample {k_examples} valid examples for family {operator_family!r}")
+
+    # Sample the probe (ensure family is defined on operands)
+    for _ in range(max_resamples):
+        a, b = _sample_operand(rng), _sample_operand(rng)
+        answer = FAMILIES[operator_family].apply(a, b)
+        if answer is not None:
+            break
+    else:
+        raise ValueError(f"could not sample valid probe for family {operator_family!r}")
+
+    probe_lhs = f"{a}{operator_symbol}{b}"
+    prompt = (
+        _FRAME
+        + "\n".join(f"{ex['lhs']} = {ex['rhs']}" for ex in examples)
+        + f"\nNow, determine the result for: {probe_lhs}"
+    )
+
+    return {
+        "prompt": prompt,
+        "answer": answer,
+        "subtype": mode,
+        "k_examples": k_examples,
+        "examples": examples,
+        "probe_lhs": probe_lhs,
+        "probe_operator": operator_symbol,
+        "probe_operands": (a, b),
+        "operator_family": operator_family,
+    }
+
+
+def generate_corpus(
+    n: int,
+    out_path: str,
+    seed: int = 0,
+    families: Iterable[str] | None = None,
+    symbols: Iterable[str] | None = None,
+    guess_fraction: float = 0.2,
+    k_range: tuple[int, int] = (3, 5),
+) -> dict:
+    """Generate *n* puzzles, write JSONL, return summary stats."""
+    rng = random.Random(seed)
+    fam_pool = list(families) if families else gym_families()
+    sym_pool = list(symbols) if symbols else list(_DEFAULT_SYMBOLS)
+
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    n_written = 0
+    n_failed = 0
+    family_counter: dict[str, int] = {}
+    subtype_counter: dict[str, int] = {"deduce": 0, "guess": 0}
+
+    with open(out_path, "w") as f:
+        for i in range(n):
+            family = rng.choice(fam_pool)
+            symbol = rng.choice(sym_pool)
+            mode = "guess" if rng.random() < guess_fraction else "deduce"
+            k = rng.randint(*k_range)
+            try:
+                puzzle = sample_puzzle(
+                    seed=seed * 1_000_000 + i,
+                    mode=mode,
+                    k_examples=k,
+                    operator_symbol=symbol,
+                    operator_family=family,
+                )
+            except ValueError:
+                n_failed += 1
+                continue
+            puzzle["id"] = f"synth_{seed:04d}_{i:06d}"
+            f.write(json.dumps(puzzle) + "\n")
+            n_written += 1
+            family_counter[family] = family_counter.get(family, 0) + 1
+            subtype_counter[mode] += 1
+
+    return {
+        "n_written": n_written,
+        "n_failed": n_failed,
+        "out_path": out_path,
+        "family_counter": family_counter,
+        "subtype_counter": subtype_counter,
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=5000)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--guess-fraction", type=float, default=0.2)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    stats = generate_corpus(n=args.n, out_path=args.out, seed=args.seed, guess_fraction=args.guess_fraction)
+    print(f"wrote {stats['n_written']} puzzles to {args.out} (failed: {stats['n_failed']})")
+    print("subtype counter:", stats["subtype_counter"])
+    print("top families:", sorted(stats["family_counter"].items(), key=lambda kv: -kv[1])[:5])
+
+
+if __name__ == "__main__":
+    main()
