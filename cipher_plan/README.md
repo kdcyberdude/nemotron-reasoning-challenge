@@ -3,6 +3,7 @@
 **Goal**: raise cipher-category accuracy on the NVIDIA Nemotron-3-Nano-30B Reasoning Challenge.
 **Proxy**: Nemotron-3-Nano-4B (same tokenizer).
 **Deadline**: 2026-06-15 final submission.
+**Workflow**: all axis experiments train + eval on 4B locally (home rig). The 30B model trains only as the final combined-recipe run on cloud GPUs.
 **Spec**: [docs/superpowers/specs/2026-05-15-cipher-axes-plan-design.md](../docs/superpowers/specs/2026-05-15-cipher-axes-plan-design.md)
 **Implementation plan**: [docs/superpowers/plans/2026-05-15-cipher-axes-plan.md](../docs/superpowers/plans/2026-05-15-cipher-axes-plan.md) *(written by writing-plans next)*
 

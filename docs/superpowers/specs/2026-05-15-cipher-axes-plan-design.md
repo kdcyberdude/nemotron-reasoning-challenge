@@ -5,7 +5,7 @@
 **Deadline**: 2026-06-15 (final), ~30 days remaining
 **Scope**: Improve the model's accuracy on the `cipher` category only; no regression guard.
 **Proxy**: Nemotron-3-Nano-4B (same tokenizer family as the 30B target)
-**Hardware**: 6 GPUs at home (3×RTX 5090 32 GB + 3×RTX 4090 24 GB)
+**Hardware**: home 6-GPU rig (3×RTX 5090 32 GB + 3×RTX 4090 24 GB) **for 4B experiments only**. Final 30B combined training runs on cloud GPUs.
 **Submission**: One LoRA adapter, rank ≤ 32, evaluated by Kaggle inference (vLLM, temp=0.0)
 
 ## Goals
@@ -133,7 +133,7 @@ Two eval sets, scored by the same `\boxed{}` extractor Kaggle uses:
 **Outputs**:
 
 - 4B base accuracy on `held_out_real.csv` and `synthetic_eval.csv` (per-bin).
-- 30B base accuracy on the same (one large inference run).
+- ~~30B base accuracy on the same~~ — dropped from home experimentation. 30B anchor (if needed) comes from a single Kaggle submission of the un-adapted base model.
 - Existing adapter (if any) accuracy on the same.
 - `failure_taxonomy.md` — classify each failure on a sample of 100 errors into:
   - (a) wrong letter mapping (consistent but off)
@@ -295,22 +295,22 @@ Two eval sets, scored by the same `\boxed{}` extractor Kaggle uses:
 
 **Budget request**: I'll ask for explicit approval on API budget before kicking off teachers other than `7a`.
 
-## 4B → 30B promotion gate
+## 4B (home) → 30B (cloud) workflow
 
-A 4B variant earns a 30B confirmation run only if **all three** hold:
+**Strategic split** (per user direction):
 
-1. **Statistical**: Wilson CI lower bound > 4B baseline on `held_out_real`.
-2. **Magnitude**: ≥ +5 pp absolute over 4B baseline.
+- **Home rig**: all 4B experiments — every axis variant, every combination test, every eval run. The home GPUs are reserved for fast 4B iteration.
+- **Cloud**: a small number (1–3) of 30B training runs only, after axis insights are combined into a final recipe. The 30B is *not* trained per-axis or per-variant.
+
+**The promotion criterion is therefore not "advance to 30B confirmation"; it is "include this axis insight in the final combined 4B recipe"**:
+
+1. **Statistical**: Wilson CI lower bound > current best 4B recipe on `held_out_real`.
+2. **Magnitude**: ≥ +3 pp absolute over the current best 4B combination.
 3. **Difficulty profile**: improvement is not concentrated only on easy bins — must show win in at least one of Bins 3, 4, 5.
 
-A 30B run:
+**Combined recipe handoff to cloud**: after the 4B combination phase produces a top-2 or top-3 recipe set, we (a) document the exact training recipe, (b) generate the full synthetic SFT/RL corpus locally, (c) push to cloud for the 30B run. Each cloud run is a discrete queue-manifest approval (separate from the home queue).
 
-- Uses the existing 6-GPU sequential pipeline (`scripts/run_sft_all6.sh`).
-- Trains at r=32 α=64 (submission cap), even if 4B winner was r=64.
-- Runs on full Axis 4-winner corpus for ≥ 1 wall-clock hour (or until convergence).
-- Evaluates on `held_out_real` + sample of full-train (regression observability).
-
-**30B budget**: ~3–6 runs between now and 2026-06-15. Each is a queue manifest decision point.
+**30B budget on cloud**: ~1–3 runs total. We treat cloud 30B runs as *production submissions*, not experiments.
 
 ## Combination phase
 

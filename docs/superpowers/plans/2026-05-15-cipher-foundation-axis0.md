@@ -311,8 +311,13 @@ def invert(sigma: dict[str, str]) -> dict[str, str]:
 
 
 def verify(ciphertext: str, sigma: dict[str, str], expected_plain: str) -> bool:
-    """Decrypt ciphertext using σ⁻¹ and compare against expected_plain."""
-    return apply_substitution(ciphertext, invert(sigma)) == expected_plain
+    """Return True iff encrypting expected_plain with σ yields ciphertext.
+
+    Equivalently: decrypts ciphertext with σ⁻¹ and compares to expected_plain
+    (for bijective σ both formulations are identical; this form is always
+    well-defined even when σ is not a bijection).
+    """
+    return apply_substitution(expected_plain, sigma) == ciphertext
 ```
 
 - [ ] **Step 4: Run verifier tests, confirm pass**
@@ -1453,7 +1458,16 @@ git commit -m "cipher: Axis 0 — 4B baseline (held_out + synthetic)"
 
 ---
 
-### Task 12: 30B baseline inference
+### Task 12: ~~30B baseline inference~~ — DROPPED
+
+**Strategic change** (2026-05-15): home rig is reserved for 4B experiments only. 30B runs happen on cloud as the final combined-recipe training, not as per-axis confirmation. No 30B home inference is needed.
+
+JOB-002 was queued and rejected for this reason. The 30B anchor (if we want one for the report) will come from a Kaggle submission of the un-adapted base model — that's cheap and represents what users actually see.
+
+The rest of this section is preserved below for historical reference but is not part of the active plan.
+
+<details>
+<summary>Original Task 12 spec (not active)</summary>
 
 Same as Task 11 but uses the existing 6-GPU sequential pipeline (`nemotron_inference_home.py` already in the repo).
 
@@ -1510,6 +1524,8 @@ Same flow as JOB-001. The 30B run takes longer; monitor via tmux.
 git add cipher_plan/queue/done/JOB-002.md cipher_plan/eval/results/baseline_30b_held_out.json
 git commit -m "cipher: Axis 0 — 30B baseline on held_out_real"
 ```
+
+</details>
 
 ---
 
@@ -1661,14 +1677,7 @@ uv run python cipher_plan/scripts/classify_failures.py \
 
 Expected: prints distribution counts; file written with table.
 
-- [ ] **Step 3: Run the classifier on the 30B baseline output**
-
-```bash
-uv run python cipher_plan/scripts/classify_failures.py \
-  --predictions cipher_plan/eval/results/baseline_30b_held_out.json \
-  --output cipher_plan/axes/00_baseline/failure_taxonomy_30b.md \
-  --n 100
-```
+- [ ] **Step 3: ~~Run the classifier on the 30B baseline output~~ — DROPPED with Task 12.**
 
 - [ ] **Step 4: Manually review 20 failures and refine taxonomy**
 
