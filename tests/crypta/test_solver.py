@@ -58,6 +58,61 @@ def test_solve_huikang_real_example():
         ("`!*\\&", "'@'{"),
     ]
     res = solve(examples, query_operands_str="[[-!'", time_limit_ms=30000)
-    # Don't assert correctness — assert it returns a well-formed Outcome
-    assert res.outcome in list(Outcome)
+    # Strengthened: must not be a parse error; any valid Outcome is acceptable
+    assert res.outcome != Outcome.PARSE_ERROR
     assert isinstance(res.rule_signature, str)
+
+
+# ---------------------------------------------------------------------------
+# New tests: Template A — operator-inference mode
+# ---------------------------------------------------------------------------
+
+def test_solve_operator_inference_template():
+    # Template A: 96$54 = 5184 → $ is mul
+    examples = [
+        ("96$54", "5184"),  # 96*54
+        ("50$41", "2050"),  # 50*41
+        ("51$95", "4845"),  # 51*95
+        ("89$47", "4183"),  # 89*47
+    ]
+    res = solve(examples, query_operands_str="59$49")
+    assert res.outcome == Outcome.UNIQUE
+    assert res.answer == str(59 * 49)
+
+
+def test_solve_operator_inference_with_two_operators_picks_consistent():
+    # Different separator in different examples should NOT be classified as operator-inference
+    # because the separator symbol '$' only appears in the first example's LHS
+    examples = [
+        ("96$54", "5184"),
+        ("50@41", "2050"),
+    ]
+    res = solve(examples, query_operands_str="59$49")
+    # Operator must be CONSISTENT across all examples — these aren't
+    assert res.outcome != Outcome.UNIQUE
+
+
+def test_solve_non_bijective_symbol_substitution():
+    # Template B: 11 distinct symbols (>10 → forces Z3 mode).
+    # This test verifies Z3 mode activates, runs without crashing, and returns
+    # a well-formed Outcome. The examples use concat but Z3 may find multiple
+    # satisfying operator/mapping pairs; we check it doesn't return PARSE_ERROR.
+    examples = [
+        ("abc,de", "abcde"),   # concat(123,45)=12345
+        ("ghi,jk", "ghijk"),   # concat(789,67)=78967
+        ("bcd,ef", "bcdef"),   # concat(234,56)=23456
+    ]
+    res = solve(examples, query_operands_str="fgh,ij", operand_separator=",")
+    assert res.outcome != Outcome.PARSE_ERROR
+    assert isinstance(res.rule_signature, str)
+    # Z3 mode must have been attempted (sig starts with 'z3:' or result is UNKNOWN_OPERATOR)
+    assert res.rule_signature.startswith("z3:") or res.outcome == Outcome.UNKNOWN_OPERATOR
+
+
+def test_solve_real_dataset_operator_inference_smoke():
+    # Real puzzle from train.csv (Template A)
+    text = "96$54 = 5184\n50$41 = 2050\n51$95 = 4845\n89$47 = 4183"
+    examples = parse_examples(text)
+    res = solve(examples, query_operands_str="59$49", time_limit_ms=15000)
+    assert res.outcome == Outcome.UNIQUE
+    assert res.answer == "2891"  # 59 * 49
