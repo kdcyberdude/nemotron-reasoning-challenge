@@ -1,0 +1,79 @@
+"""Kaggle-aligned answer extraction + verification.
+
+Logic mirrors nemotron_inference_home.py:148-183 so local grading
+behaves identically to the leaderboard scorer:
+  1. Prefer content inside \\boxed{...}
+  2. Fall back to "Final answer:" / "Answer:" patterns
+  3. Fall back to last numeric value in the text
+Verification: numeric tolerance (rel 1e-2, abs 1e-5) OR lowercase string equality.
+"""
+from __future__ import annotations
+import math
+import re
+
+
+_BOXED_RE = re.compile(r"\\boxed\{([^{}]*)\}")
+_FALLBACK_PATTERNS = [
+    re.compile(r"Final answer is:\s*([^\n]+)"),
+    re.compile(r"Final answer\s*[:：]\s*([^\n]+)"),
+    re.compile(r"final answer\s*[:：]\s*([^\n]+)", re.IGNORECASE),
+    re.compile(r"Answer\s*[:：]\s*([^\n]+)"),
+]
+_NUMBER_RE = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def extract_answer(text: str) -> str:
+    """Extract a single-string answer matching Kaggle's prioritization."""
+    if not text:
+        return "NOT_FOUND"
+
+    # 1. \boxed{} wins
+    boxed = _BOXED_RE.findall(text)
+    if boxed:
+        return boxed[-1].strip()
+
+    # 2. Final-answer patterns
+    for pat in _FALLBACK_PATTERNS:
+        matches = pat.findall(text)
+        if matches:
+            return matches[-1].strip()
+
+    # 3. Last numeric value anywhere
+    numbers = _NUMBER_RE.findall(text)
+    if numbers:
+        return numbers[-1]
+
+    # 4. Last non-empty line as last resort
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    return lines[-1] if lines else "NOT_FOUND"
+
+
+_NUMERIC_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
+
+
+def _looks_numeric(s: str) -> bool:
+    """True only when s is a bare number with no leading zeros (except '0' itself)."""
+    if not _NUMERIC_RE.match(s):
+        return False
+    # Reject zero-padded integers like "01010001" — treat as strings
+    stripped = s.lstrip("-")
+    if len(stripped) > 1 and stripped.startswith("0") and "." not in stripped:
+        return False
+    return True
+
+
+def verify(gold: str, predicted: str) -> bool:
+    """Compare gold to predicted: numeric tolerance OR case-insensitive string match."""
+    gold = (gold or "").strip()
+    predicted = (predicted or "").strip()
+    if _looks_numeric(gold) and _looks_numeric(predicted):
+        try:
+            return math.isclose(
+                float(gold),
+                float(predicted),
+                rel_tol=1e-2,
+                abs_tol=1e-5,
+            )
+        except (ValueError, TypeError):
+            pass
+    return predicted.lower() == gold.lower()
