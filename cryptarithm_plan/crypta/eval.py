@@ -225,12 +225,38 @@ class VLLMBackend:
         if self.adapter_path:
             self._lora_request = LoRARequest("crypta_adapter", 1, self.adapter_path)
 
+    def _apply_chat_template(self, prompts: list[str]) -> list[str]:
+        """Wrap raw prompts in Nemotron chat template (with thinking enabled)."""
+        tokenizer = self._engine.get_tokenizer()
+        result = []
+        for p in prompts:
+            try:
+                formatted = tokenizer.apply_chat_template(
+                    [{"role": "user", "content": p}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=True,
+                )
+            except Exception:
+                # Fallback if tokenizer doesn't support enable_thinking
+                try:
+                    formatted = tokenizer.apply_chat_template(
+                        [{"role": "user", "content": p}],
+                        tokenize=False,
+                        add_generation_prompt=True,
+                    )
+                except Exception:
+                    formatted = p
+            result.append(formatted)
+        return result
+
     def generate(self, prompts: list[str], max_tokens: int, temperature: float) -> list[str]:
         from vllm import SamplingParams  # lazy
 
         self._load()
+        formatted_prompts = self._apply_chat_template(prompts)
         params = SamplingParams(temperature=temperature, top_p=1.0, max_tokens=max_tokens)
-        outs = self._engine.generate(prompts, params, lora_request=self._lora_request)
+        outs = self._engine.generate(formatted_prompts, params, lora_request=self._lora_request)
         return [o.outputs[0].text for o in outs]
 
 

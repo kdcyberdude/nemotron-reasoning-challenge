@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 runs/
+# Keep cryptarithm_plan run artifacts tracked
+!cryptarithm_plan/runs/
+!cryptarithm_plan/runs/**
