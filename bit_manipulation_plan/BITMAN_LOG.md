@@ -4,6 +4,17 @@ Newest entries on top.
 
 ---
 
+## 2026-05-15 — JOB-001 4B raw baseline = 7.30 % (held-out) — format collapse identified
+
+- **JOB-001 result**: 13 / 178 = **7.30 %** on held_out_real. Wilson 95 % CI = [4.32 %, 12.09 %]. -80.47 pp vs the 87.77 % external reference.
+- **Format collapse is the root cause**: 159 of 165 wrong predictions (96 %) produced non-8-bit output. The 4B model writes long reasoning traces that never reach `\boxed{<8-bit-binary>}` — either runs out of token budget mid-thought OR gets stuck in degenerate repetition loops ("= 0xD D = 0xD D = 0xD D ..."). It tries naive byte-level operations rather than huikang's per-bit-column analysis.
+- **Per-slice**: 0/19 on held-out failures recovered. 13/159 = 8.2 % on the "was-correct" slice — 4B raw cannot reproduce even what 30B+huikang easily handles.
+- **JOB-001 v1 crashed silently** after ~13 prompts (vLLM EngineCore OOM under KV-cache pressure when the user's Cascade-30B inference run started on the 5090s and saturated host memory). v2 ran cleanly with `max_num_seqs=16, max_model_len=6144, max_tokens=5120, gpu_memory_utilization=0.78, no prefix caching` — completed 725 s held-out. These become the default vLLM params for all 4090 inference JOBs going forward.
+- **Promoted JOB-001 to `queue/done/`**. Phase 2 (synthetic_eval) still running on 4090:5; result will be appended.
+- **Next**: JOB-200 (axis-4 SFT) is the critical intervention — inference-time tweaks alone cannot close an 80-pp gap. JOB-200 manifest updated for 4090:2 (since 5090s are busy with Cascade-30B). Awaiting GPU approval.
+
+---
+
 ## 2026-05-15 — Huikang CoT corpus + per-bit-recipe synth + SFT trainer + axis 4.1 JOB queued
 
 - **Author**: kd + Claude (session 1, autonomous mode)
