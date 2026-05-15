@@ -166,4 +166,25 @@ This is the same regression risk cipher_plan logged in commit 2b00107 ("cipher-S
 - **Artifacts**: `all_hard_categories_plan/runs/suffix_ab/{with_suffix.json,no_suffix.json,run.log}`
 - **Decision**: Suffix protocol confirmed correct. A1's failure analysis stands. Pivot to B3 self-RAFT remains the right next move; **add stop_strings + lower max_tokens** to the sampler to prevent runaway loops during the RAFT sampling pass.
 
+### Sub-finding: per-category protocol preference (loose-extract re-analysis)
+
+Re-scored both runs with a loose extractor (last `\boxed{...}` OR last line after `</think>`). Per-category preference splits cleanly:
+
+| category | with-suffix loose | no-suffix loose | preferred |
+|---|---:|---:|---|
+| bit_manipulation | 20.0% | 0.0% | **with-suffix** |
+| equation_numeric_deduce | 33.3% | 13.3% | **with-suffix** |
+| equation_numeric_guess | 6.7% | 0.0% | **with-suffix** |
+| cipher | 0.0% | **6.7%** | **no-suffix** |
+| cryptarithm_deduce | 0.0% | 0.0% | either (both fail) |
+| cryptarithm_guess | 0.0% | 0.0% | either (both fail) |
+
+Cipher prefers no-suffix because the model genuinely needs thinking budget to build the letter mapping; the suffix's premature commit short-circuits that. The successful no-suffix cipher case (`5923f138`) emitted "teacher chases garden" matching gold. Other no-suffix cipher outputs were CLOSE (1-2 words off): "rabbit discovers the" vs "rabbit discovers garden", "the clever dragon runs" vs "the clever dragon draws", "moses creates puzzle" vs "mouse creates puzzle". The model is *almost* solving cipher when given thinking budget.
+
+**But** Kaggle's inference is fixed (we control only the adapter); we can't switch protocols at test time. Two paths emerge:
+1. Accept the with-suffix protocol → self-RAFT helps bit_manip + eq_num_* (medium-baseline cats); cipher/cryptarithm remain at 0% (zero positives to harvest).
+2. Bridge the gap with **teacher distillation** on cipher + cryptarithm using one of the strong local models already on the rig: Qwen3-Next-80B-A3B-Thinking-FP8 (in use by eqnum_plan now), Nemotron-Cascade-2-30B-A3B (used by cipher_plan), or DeepSeek-R1-Distill-Qwen-32B-AWQ-4bit (used by eqnum_plan).
+
+Plan: do path 1 first (self-RAFT with current protocol) — fast win for 3 cats. Queue path 2 (teacher for cipher + cryptarithm) as a follow-up once self-RAFT validates the training infrastructure end-to-end.
+
 ---
