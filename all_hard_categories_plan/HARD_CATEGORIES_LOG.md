@@ -74,3 +74,73 @@ Entry template:
 - ⚠ Open item: the synth gap is large enough that a synth-only axis might over-fit. Recommend the FIRST Group A axis to run is A1 (real-data inclusion ratio) so we can measure transfer before committing more compute to synth-only axes.
 
 ---
+
+## EXP-A1-all3 — A1 real-data inclusion ratio (3 variants) — 2026-05-15T08:00:00Z — ❌ ALL FAIL
+
+- **Hypothesis**: Three synth/real mix points (synth_only, 50_50, 30_70) train a multi-task LoRA that lifts hard-category accuracy ≥ +5pp vs F6 baseline on both real and synth holdouts.
+- **Jobs**: JOB-AHC-A1-{synth_only, 50_50, 30_70} on GPU 2 + GPU 5 (started 2026-05-15T06:53Z). Trains succeeded; first eval pass died silently due to a vLLM gpu_memory_utilization=0.9 OOM that left no headroom for LoRA + KV-cache under 800-prompt batch on a 24 GiB 4090. **Patch**: `eval.py` now defaults to `gpu_memory_utilization=0.80` (commit 9c1eb12). All 3 evals re-ran successfully on GPU 2 with the patch.
+- **Training settings**: rank=32 all-linear α=64, lr=2e-4 cosine, dropout=0.0, weight_decay=0.0, warmup_ratio=0.05, max_grad_norm=1.0, optim=adamw_torch, gradient_checkpointing=True (use_reentrant=False), bf16, max_seq=4096, 2 epochs, bs=2 ga=4. Training format: completion-only collator masking the prompt, assistant text = `\boxed{answer}` (NO CoT in training data).
+- **Wall**: ~10 min train per variant (much faster than estimated 1.5h); ~12 min eval per phase; total ~50 min for all 3 variants on the recovery script.
+
+### Results vs F6 baseline (real 6.83%, synth 20.67%)
+
+| variant | real_acc | real_Δ | synth_acc | synth_Δ | gate |
+|---|---:|---:|---:|---:|---|
+| **A1_synth_only** | 6.02% | -0.81pp | 11.67% | -9.00pp | ❌ FAIL (0 / 0 cats ≥ +5pp) |
+| **A1_50_50** | 5.44% | -1.39pp | 16.33% | -4.33pp | ❌ FAIL (0 / 1 cats ≥ +5pp) |
+| **A1_30_70** | 5.09% | -1.74pp | 12.67% | -8.00pp | ❌ FAIL (0 / 0 cats ≥ +5pp) |
+
+### Per-category real-holdout regression (highlights)
+
+| Category | Baseline | synth_only | 50_50 | 30_70 |
+|---|---:|---:|---:|---:|
+| cipher | 0.00% | 0.00% | 0.00% | 0.00% |
+| bit_manipulation | 8.00% | **+3.00pp** | **+4.00pp** | **+3.00pp** |
+| equation_numeric_deduce | 21.91% | -6.74pp | **-10.11pp** | **-10.11pp** |
+| equation_numeric_guess | 7.50% | +0.00pp | -2.50pp | -5.00pp |
+| cryptarithm_deduce | 0.51% | -0.51pp | -0.51pp | -0.51pp |
+| cryptarithm_guess | 0.00% | 0.00% | 0.00% | 0.00% |
+
+### Output-length collapse (mean chars; smaller = less reasoning)
+
+| Category | Baseline | A1_synth_only | A1_50_50 | A1_30_70 |
+|---|---:|---:|---:|---:|
+| cipher | 331 | **81** (0.2x) | 112 (0.3x) | 2438 (7.4x) |
+| bit_manipulation | 1703 | **43** (0.0x) | 92 (0.1x) | 441 (0.3x) |
+| equation_numeric_deduce | 8855 | **33** (0.0x) | 4420 (0.5x) | 5540 (0.6x) |
+| equation_numeric_guess | 7512 | **32** (0.0x) | 2834 (0.4x) | 2167 (0.3x) |
+| cryptarithm_deduce | 9578 | **22** (0.0x) | 1137 (0.1x) | 2143 (0.2x) |
+| cryptarithm_guess | 12364 | **18** (0.0x) | 863 (0.1x) | 3005 (0.2x) |
+
+### Root cause: classic "SFT eats reasoning" failure
+
+Training on bare `prompt → \boxed{answer}` (no CoT in the assistant text) **destroyed the model's reasoning capability**. Three confirming pieces of evidence:
+
+1. **Output length collapsed catastrophically** — A1_synth_only emits 18-43 chars per response (vs baseline 1700-12000). The model learned "skip thinking, emit answer immediately."
+2. **The same wrong answers repeat**. Cipher example id `4a30dd44`: baseline emits "the hidden rabbit watches"; A1_50_50 emits THE SAME wrong answer. Training didn't fix the wrong reasoning, it just removed the reasoning.
+3. **Strongest baseline category regressed the most**. `equation_numeric_deduce` was the only category baseline could partially solve (21.91%) — because it sometimes computed simple sums correctly via CoT (e.g., `23+49=72 → 31+36=67`). After SFT, the model skips this computation and guesses, dropping to 11.80%. Categories already at zero (cipher, cryptarithm) stayed at zero.
+
+The one category that *improved* slightly on real (bit_manipulation +3-4pp) is the format-most-rigid case: 8-bit binary outputs. The LoRA learned to emit *well-formatted* 8-bit binary, even when wrong, which gives a luck-of-format lift. On synth (richer than real for bit_manip), even this category regressed by 10-14pp.
+
+This is the same regression risk cipher_plan logged in commit 2b00107 ("cipher-SFT regression risk"). The user's existing cipher_plan workflow avoids it by training on **teacher-distilled CoTs** from a stronger model (DeepSeek-R1 / Qwen-32B). My A1 workflow trained on `prompt → answer` only, with no CoT, and got destroyed.
+
+### Decision: A1 axis fails the promotion gate. PIVOT.
+
+- ❌ A1 axis result: ALL THREE VARIANTS FAIL the +5pp/+5pp gate.
+- ❌ Drop A2 (per-cat-then-merge), A3 (cold-start size), A4 (easy anchor) — they're variants of the same broken approach. No SFT recipe with `prompt → answer` only will help.
+- ❌ Drop Group C (CoT trace shape) — irrelevant if there's no CoT in training data.
+- ✅ **Pivot to RAFT-style self-distillation (axis B3)** as the next experiment:
+  1. Use the **baseline** Nemotron-3-Nano-4B (which still has its reasoning) to generate K=8-16 samples per puzzle on a large pool (real + synth).
+  2. Filter to KEEP only samples where the extracted answer matches gold (use F6 verifiers + answer comparators).
+  3. Train SFT on the kept (prompt → full_CoT_response_with_correct_boxed_answer) pairs. Use the same completion-only collator but mask only the prompt (not the CoT).
+  4. The model learns to reason AND commit correctly.
+- The baseline gets ~7% right on real and ~21% on synth, so K=8 sampling could yield ~50% recovery rate per prompt (some of K=8 samples will hit by chance). Realistic positive yield from 5000 prompts × K=8 = ~3000 (prompt, correct CoT) training rows.
+- Stretch: if RAFT plateau-s, surface the teacher-LLM API budget request to the user (DeepSeek-R1 distill, ~$50-200 per the spec).
+
+### Followups
+
+- Document this learning prominently in `docs/superpowers/specs/2026-05-15-all-hard-categories-design.md` "Findings" section so future axes account for the no-CoT trap.
+- Write `2026-05-15-all-hard-categories-axes-B-raft.md` plan as the next implementation step.
+- Move all 3 A1 manifests `approved/` → `done/` with FAIL gate noted.
+
+---

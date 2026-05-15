@@ -47,3 +47,14 @@ rollback: "rm -rf all_hard_categories_plan/runs/A1_50_50/{adapter,checkpoints,ev
 - gate: TBD
 - per_category_lift_vs_baseline: TBD
 - artifact: all_hard_categories_plan/runs/A1_50_50/
+
+# Result (filled 2026-05-15T08:02:11Z)
+
+- launched_at: 2026-05-15T06:53:49Z (initial), 2026-05-15T07:28:49Z (eval re-run)
+- finished_at: 2026-05-15T08:00:00Z (after eval recovery on GPU 2)
+- gpu_used: initially GPU 2/5 for train; then GPU 2 for eval recovery (via /tmp/ahc-A1-recover.sh)
+- training_succeeded: true (train_loss converged; adapter saved)
+- eval_first_attempt: FAILED silently — vLLM gpu_memory_utilization=0.9 OOM crash on first prefill batch under LoRA + Nemotron-H. Patched eval.py to default 0.80 (commit 9c1eb12); re-ran cleanly.
+- gate: ❌ FAIL — see HARD_CATEGORIES_LOG entry EXP-A1-all3 for full per-cat breakdown.
+- root_cause: SFT-eats-reasoning. Training on prompt→\boxed{answer} (no CoT) collapsed output lengths 2-100x and destroyed Nemotron's reasoning. Strongest baseline category eq_num_d regressed -10pp; cipher/cryptarithm stayed at 0%.
+- artifact: all_hard_categories_plan/runs/A1_50_50/{adapter,eval_real.json,eval_synth.json,train.log,eval_*.log}

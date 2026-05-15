@@ -53,7 +53,7 @@ Lift average exact-match accuracy across the 6 hard categories on a 4B Nemotron 
 | F6 — 4B baseline (no-LoRA) on 6 holdouts | ✅ done — real overall 6.83%; cipher 0%, crypta_d 0.51%, crypta_g 0%, bit_manip 8%, eq_num_d 21.91%, eq_num_g 7.5% (see HARD_CATEGORIES_LOG #EXP-F6) |
 | F7 — `train_sft.py` (TRL wrapper, single YAML config) | ✅ done |
 | F8 — `star.py` + `raft.py` rejection-sampling helpers | ✅ done |
-| Group A axes (4) — SFT data composition | 🔄 A1 (3 variants) queued — `JOB-AHC-A1-{synth_only,50_50,30_70}` await approval; A3/A4 follow A1 winner. Plan: [docs/superpowers/plans/2026-05-15-all-hard-categories-axes-A.md](../docs/superpowers/plans/2026-05-15-all-hard-categories-axes-A.md) |
+| Group A axes (4) — SFT data composition | ❌ A1 (3 variants) DONE-FAIL: all three regressed below baseline due to SFT-eats-reasoning (no CoT in training data). A2/A3/A4 dropped — same root cause would apply. See HARD_CATEGORIES_LOG entry `EXP-A1-all3`. Pivot: Group B3 (RAFT self-distillation). |
 | Group B axes (4) — synthetic data strategy | ⏸ pending |
 | Group C axes (4) — reasoning trace shape | ⏸ pending |
 | Group D axes (2) — RL escalation, test-time rerank (gated) | ⏸ pending |

@@ -47,3 +47,13 @@ rollback: "rm -rf all_hard_categories_plan/runs/A1_30_70/{adapter,checkpoints,ev
 - gate: TBD
 - per_category_lift_vs_baseline: TBD
 - artifact: all_hard_categories_plan/runs/A1_30_70/
+
+# Result (filled 2026-05-15T08:02:35Z)
+
+- launched_at: 2026-05-15T07:28:49Z (train + eval via /tmp/ahc-A1-recover.sh on GPU 2)
+- finished_at: 2026-05-15T07:56:00Z
+- gpu_used: GPU 2 (4090, 24 GiB) — sequential after 50_50 and synth_only evals on the same GPU
+- training_succeeded: true (10 min train; loss converged)
+- gate: ❌ FAIL — see HARD_CATEGORIES_LOG entry EXP-A1-all3 for full per-cat breakdown.
+- root_cause: SFT-eats-reasoning (same as the other A1 variants). Real overall regressed -1.74pp; synth -8.00pp.
+- artifact: all_hard_categories_plan/runs/A1_30_70/{adapter,eval_real.json,eval_synth.json,train.log,eval_*.log}
