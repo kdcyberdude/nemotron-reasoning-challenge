@@ -49,10 +49,39 @@ rollback: |
 - `enable_thinking=True` outputs are very long; total wall could exceed estimate. If it does, file a follow-up to lower max_tokens or disable thinking; do not block on this run.
 - Greedy at temp=0 may show small non-determinism due to vLLM kernels. If observed, document but do not block.
 
-# Result (filled when moved to done/)
+# Result
 
-- accuracy_real_per_category: TBD
-- wilson_lower_real: TBD
-- accuracy_synth_per_category: TBD
-- per_category_synth_real_gap: TBD
-- artifact: all_hard_categories_plan/runs/baseline_4b/
+- launched_at: 2026-05-15T00:29:50Z
+- finished_at: 2026-05-15T00:51:00Z (approximate; eval_synth.json mtime 06:22 local)
+- wall_real_phase: 918s (~15m for 864 prompts → ~1.06s/prompt)
+- wall_synth_phase: 363s (~6m for 300 prompts → ~1.21s/prompt)
+- gpu_actually_used: 4090 at PCI index 3 (24 GiB) — required `CUDA_DEVICE_ORDER=PCI_BUS_ID` to override vLLM's `FASTEST_FIRST` default which had picked a busy 5090
+- accuracy_real_overall: 6.83% (59/864), Wilson 95% [5.33, 8.71]
+- accuracy_real_per_category:
+    cipher: 0.00% (0/200) — Wilson [0.00, 1.88]
+    bit_manipulation: 8.00% (16/200) — Wilson [4.98, 12.60]
+    equation_numeric_deduce: 21.91% (39/178) — Wilson [16.46, 28.54]
+    equation_numeric_guess: 7.50% (3/40) — Wilson [2.58, 19.86]
+    cryptarithm_deduce: 0.51% (1/197) — Wilson [0.09, 2.82]
+    cryptarithm_guess: 0.00% (0/49) — Wilson [0.00, 7.27]
+- accuracy_synth_overall: 20.67% (62/300), Wilson 95% [16.47, 25.61]
+- accuracy_synth_per_category:
+    cipher: 2.00% (1/50)
+    bit_manipulation: 30.00% (15/50)
+    equation_numeric_deduce: 48.00% (24/50)
+    equation_numeric_guess: 6.00% (3/50)
+    cryptarithm_deduce: 24.00% (12/50)
+    cryptarithm_guess: 14.00% (7/50)
+- per_category_synth_real_gap_pp:
+    cipher: +2.00 (both ~zero)
+    bit_manipulation: +22.00 (synth easier)
+    equation_numeric_deduce: +26.09 (synth easier)
+    equation_numeric_guess: -1.50 (essentially same)
+    cryptarithm_deduce: +23.49 (synth easier)
+    cryptarithm_guess: +14.00
+- key_findings:
+    1. Cipher 0/200 on real — model decodes ZERO real cipher problems. Highest-priority lift target.
+    2. Cryptarithm essentially zero on real (0.51% deduce, 0.00% guess).
+    3. Synth-vs-real gap +22 to +26pp on bit_manip / eq_num_d / crypta_d → generators are too easy.
+- artifact: all_hard_categories_plan/runs/baseline_4b/eval_real.json + eval_synth.json + eval_real.log + eval_synth.log
+- log_entry: HARD_CATEGORIES_LOG.md → ## EXP-F6-baseline_4b

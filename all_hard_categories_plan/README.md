@@ -50,7 +50,7 @@ Lift average exact-match accuracy across the 6 hard categories on a 4B Nemotron 
 | F3 — `verifiers/` (4 modules) | ✅ done — cipher / bit_manip / eq_numeric / cryptarithm |
 | F4 — `generators/` (4 modules) | ✅ done — every generated row round-trips through verifier |
 | F5 — `eval.py` + `score.py` (HF/vLLM/Mock backends) | ✅ done |
-| F6 — 4B baseline (no-LoRA) on 6 holdouts | 🔄 awaits JOB-AHC-001 approval |
+| F6 — 4B baseline (no-LoRA) on 6 holdouts | ✅ done — real overall 6.83%; cipher 0%, crypta_d 0.51%, crypta_g 0%, bit_manip 8%, eq_num_d 21.91%, eq_num_g 7.5% (see HARD_CATEGORIES_LOG #EXP-F6) |
 | F7 — `train_sft.py` (TRL wrapper, single YAML config) | ✅ done |
 | F8 — `star.py` + `raft.py` rejection-sampling helpers | ✅ done |
 | Group A axes (4) — SFT data composition | ⏸ pending |
