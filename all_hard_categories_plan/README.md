@@ -44,15 +44,15 @@ Lift average exact-match accuracy across the 6 hard categories on a 4B Nemotron 
 
 | Phase | Status |
 |---|---|
-| F0 — Scaffold + spec + deps + JOB-TEMPLATE | 🔄 in progress |
-| F1 — `categories.py` + classifier reconciliation | ⏸ pending |
-| F2 — `splits.py` (id-hash holdouts) | ⏸ pending |
-| F3 — `verifiers/` (4 modules) | ⏸ pending |
-| F4 — `generators/` (4 modules) | ⏸ pending |
-| F5 — `eval.py` + `score.py` (HF/vLLM/Mock backends) | ⏸ pending |
-| F6 — 4B baseline (no-LoRA) on 6 holdouts | ⏸ awaits JOB-AHC-001 approval |
-| F7 — `train_sft.py` (TRL wrapper, single YAML config) | ⏸ pending |
-| F8 — `star.py` + `raft.py` rejection-sampling helpers | ⏸ pending |
+| F0 — Scaffold + spec + deps + JOB-TEMPLATE | ✅ done |
+| F1 — `categories.py` + classifier reconciliation | ✅ done — 100% hard agreement (4733/4733) |
+| F2 — `splits.py` (id-hash holdouts) | ✅ done — 864 real holdout rows across 6 cats |
+| F3 — `verifiers/` (4 modules) | ✅ done — cipher / bit_manip / eq_numeric / cryptarithm |
+| F4 — `generators/` (4 modules) | ✅ done — every generated row round-trips through verifier |
+| F5 — `eval.py` + `score.py` (HF/vLLM/Mock backends) | ✅ done |
+| F6 — 4B baseline (no-LoRA) on 6 holdouts | 🔄 awaits JOB-AHC-001 approval |
+| F7 — `train_sft.py` (TRL wrapper, single YAML config) | ✅ done |
+| F8 — `star.py` + `raft.py` rejection-sampling helpers | ✅ done |
 | Group A axes (4) — SFT data composition | ⏸ pending |
 | Group B axes (4) — synthetic data strategy | ⏸ pending |
 | Group C axes (4) — reasoning trace shape | ⏸ pending |
