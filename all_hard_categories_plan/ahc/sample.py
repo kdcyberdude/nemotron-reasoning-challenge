@@ -28,7 +28,6 @@ from .score import compare, extract_boxed
 
 
 BOXED_SUFFIX = "\nPlease put your final answer inside \\boxed{}. For example: \\boxed{your answer}"
-ASSISTANT_PREFIX = "Therefore, the final answer is \\boxed{"
 
 
 def _load_split(path: Path) -> pd.DataFrame:
@@ -78,7 +77,7 @@ def sample_corpus(
         text = tok.apply_chat_template(
             msgs, tokenize=False, add_generation_prompt=True, enable_thinking=True
         )
-        full_prompts.append(text + ASSISTANT_PREFIX)
+        full_prompts.append(text)
 
     sp = SamplingParams(
         temperature=temperature,
@@ -97,7 +96,7 @@ def sample_corpus(
     with open(output_jsonl, "w") as f:
         for i, row in df.iterrows():
             for j, s in enumerate(outs[i].outputs):
-                completion = ASSISTANT_PREFIX + s.text
+                completion = s.text
                 ext = extract_boxed(completion)
                 ok = ext is not None and compare(ext, str(row["answer"]))
                 rec = {

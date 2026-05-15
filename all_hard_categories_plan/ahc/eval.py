@@ -1,4 +1,17 @@
-"""Multi-category eval harness. HF + vLLM + Mock backends. Writes eval.json."""
+"""Multi-category eval harness. HF + vLLM + Mock backends. Writes eval.json.
+
+Protocol (corrected 2026-05-15 to match cipher_plan + Kaggle):
+  user content   = puzzle_prompt + BOXED_SUFFIX
+  chat template  = enable_thinking=True + add_generation_prompt=True
+  assistant text = generated freely by model (no suffix injection)
+  answer extraction = last `\\boxed{...}` from generated text
+
+Earlier versions of this module appended `Therefore, the final answer is
+\\boxed{` after the chat template (which ends with `<think>\\n`). That
+forced the model to commit INSIDE the open think block, short-circuiting
+reasoning. Diagnosed in EXP-suffix-AB; aligned protocol to cipher_plan/
+build_prompts in 2026-05-15 update.
+"""
 from __future__ import annotations
 
 import argparse
@@ -11,6 +24,8 @@ from typing import Protocol
 import pandas as pd
 
 from .score import compare, extract_boxed, score_split
+
+BOXED_SUFFIX = "\nPlease put your final answer inside \\boxed{}. For example: \\boxed{your answer}"
 
 
 class Backend(Protocol):
@@ -104,9 +119,8 @@ def make_hf_backend(model: str, adapter: str | None = None, device_map: str = "a
         def generate(self, prompts: list[str], max_tokens: int = 7680, temperature: float = 0.0) -> list[str]:
             outputs = []
             for p in prompts:
-                msgs = [{"role": "user", "content": p}]
+                msgs = [{"role": "user", "content": p + BOXED_SUFFIX}]
                 text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=True)
-                text = text + "Therefore, the final answer is \\boxed{"
                 inputs = tok(text, return_tensors="pt").to(mdl.device)
                 with torch.no_grad():
                     out = mdl.generate(
@@ -114,7 +128,7 @@ def make_hf_backend(model: str, adapter: str | None = None, device_map: str = "a
                         pad_token_id=tok.eos_token_id,
                     )
                 gen = tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-                outputs.append("\\boxed{" + gen)
+                outputs.append(gen)
             return outputs
 
     return HFBackend()
@@ -148,11 +162,11 @@ def make_vllm_backend(model: str, adapter: str | None = None, gpu_memory_utiliza
             tok = llm.get_tokenizer()
             full_prompts = []
             for p in prompts:
-                msgs = [{"role": "user", "content": p}]
+                msgs = [{"role": "user", "content": p + BOXED_SUFFIX}]
                 text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=True)
-                full_prompts.append(text + "Therefore, the final answer is \\boxed{")
+                full_prompts.append(text)
             outs = llm.generate(full_prompts, sp, lora_request=lora_req)
-            return ["\\boxed{" + o.outputs[0].text for o in outs]
+            return [o.outputs[0].text for o in outs]
 
     return VLLMBackend()
 
