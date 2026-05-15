@@ -67,4 +67,20 @@ Audit artifacts committed: `data/train_classified.parquet`, `data/grammar_seed.j
 
 Artifact: `runs/00_baseline/exploratory/`. JOB-001 moved to `queue/done/`.
 
+## 2026-05-15 — JOB-003 (Axis 02 CoT prompt-only) — DONE — KILL
+
+**Hypothesis:** Prepending a 4-step CoT instruction lifts holdout_real by ≥ 2 pp.
+
+**Setup:** 4B Nemotron-FP8 + a 4-step CoT prefix file (~200 tokens) prepended to every prompt. Greedy decoding, T=0, max_new_tokens=1024, vLLM 0.20.2, GPU `4090:3`. 3 splits × ~30 s = ~2 min wall.
+
+| Split | n_correct | acc | Wilson | vs baseline |
+|---|---|---|---|---|
+| holdout_real | 1/150 | 0.0067 | [0.0012, 0.0368] | **−0.66 pp** |
+| synth_seen | 6/500 | 0.0120 | [0.0055, 0.0259] | −0.20 pp |
+| synth_unseen | 0/500 | 0.0000 | [0.0000, 0.0076] | 0 pp |
+
+**Verdict: KILL.** The 4B base cannot follow a 4-step instructed structure without SFT; the long CoT prefix likely dilutes attention. Point estimates all moved DOWN, though Wilson CIs overlap (not statistically significant regression — but also clearly not improvement).
+
+**Implication for axis 02:** the deepening path is SFT-on-CoT-template, not prompt engineering. Fires only after Axis 03 lands a base SFT checkpoint (so we can SFT-on-CoT *on top of* the SFT-on-answer baseline).
+
 <!-- Future entries appended below. One per experiment: hypothesis, setup, result, conclusion. -->
