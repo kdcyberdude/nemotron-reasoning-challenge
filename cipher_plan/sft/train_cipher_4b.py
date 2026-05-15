@@ -90,14 +90,14 @@ def main() -> None:
     ap.add_argument("--output-dir", type=Path, required=True)
     ap.add_argument("--gpu-id", type=int, default=-1, help="CUDA device id; -1 to inherit env")
     ap.add_argument("--model", default="nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16")
-    ap.add_argument("--max-seq", type=int, default=8192)
+    ap.add_argument("--max-seq", type=int, default=2048)        # was 8192; our determ traces are ~1300 tok max
     ap.add_argument("--rank", type=int, default=32)
     ap.add_argument("--alpha", type=int, default=64)
     ap.add_argument("--dropout", type=float, default=0.0)
     ap.add_argument("--epochs", type=int, default=2)        # was 3 — too aggressive on 38 examples
     ap.add_argument("--lr", type=float, default=2e-4)       # was 5e-4 — caused grad blowups
-    ap.add_argument("--batch-size", type=int, default=1)
-    ap.add_argument("--grad-accum", type=int, default=8)
+    ap.add_argument("--batch-size", type=int, default=4)        # was 1; 4090 has 24GB, our seqs are ~1300 tok
+    ap.add_argument("--grad-accum", type=int, default=2)        # was 8; keeps effective batch = 8
     ap.add_argument("--warmup-ratio", type=float, default=0.05)
     ap.add_argument("--weight-decay", type=float, default=0.0)
     args = ap.parse_args()
@@ -160,7 +160,9 @@ def main() -> None:
         use_mamba_kernels=False,
     )
     model.config.use_cache = False
-    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    # gradient_checkpointing was needed for 4B at seq=8192 batch=1; with seq=2048 batch=4
+    # we have ~12 GB activations which fits in 24 GB GPU — turn it off for speed.
+    # Re-enable with --max-seq 8192 or batch_size > 4 if OOMs occur.
 
     # Per Task 10 docs: target attention QKV + O + MLP, EXCLUDE out_proj
     # (Mamba's out_proj is read as raw pointer by its CUDA kernel; LoRA wrap breaks it.)
@@ -194,7 +196,7 @@ def main() -> None:
         save_strategy="epoch",
         save_total_limit=1,
         bf16=True,
-        gradient_checkpointing=True,
+        gradient_checkpointing=False,        # disabled; we have memory at seq=2048 batch=4 (see above)
         report_to=[],
         remove_unused_columns=False,
         optim="adamw_torch",
