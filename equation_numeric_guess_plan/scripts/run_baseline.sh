@@ -8,7 +8,10 @@ cd "$(dirname "$0")/../.."
 OUT_DIR=equation_numeric_guess_plan/runs/00_baseline/exploratory
 mkdir -p "$OUT_DIR"
 
-MODEL="nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8"
+# Restrict to the one currently-free 24 GB 4090 at index 2 (5090s saturated).
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-2}"
+
+MODEL="${EQNUM_BASELINE_MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8}"
 
 for split in holdout_real synthetic_seen_operator synthetic_unseen_operator_family; do
   out="${OUT_DIR}/eval_${split}.json"
