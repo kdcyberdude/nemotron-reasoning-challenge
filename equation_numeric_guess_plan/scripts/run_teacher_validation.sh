@@ -36,7 +36,8 @@ uv run python -m equation_numeric_guess_plan.eqnum.teacher \
   --tensor-parallel-size 1 \
   --max-model-len 4096 \
   --gpu-memory-utilization 0.92 \
-  --max-num-seqs 16 \
+  --max-num-seqs 2 \
+  --chunk-size 10 \
   --temperature 0.6 \
   --max-new-tokens 2048 \
   2>&1 | tee "$LOG/teacher_validation_run.log"
