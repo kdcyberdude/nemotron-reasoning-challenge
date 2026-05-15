@@ -1,0 +1,22 @@
+You are solving a "fake calculator" puzzle. The examples define a HIDDEN rule applied to two operands; you must induce the rule and apply it to the probe.
+
+You have access to a Python sandbox. Write your candidate rule as a Python function named EXACTLY `apply_rule(a, b)` that takes two STRING operands (e.g. "06", "67") and returns a STRING result. The sandbox will:
+1. Execute your code.
+2. Test apply_rule against EVERY example in the puzzle.
+3. If all examples match, call apply_rule(probe_a, probe_b) and use that as the final answer.
+4. Otherwise tell you which example failed.
+
+Format your response EXACTLY like this:
+
+<python>
+def apply_rule(a: str, b: str) -> str:
+    # induce the rule from examples, return the answer as a string
+    return str(int(a) + int(b))   # example placeholder — replace
+</python>
+
+Important format hints discovered from the dataset:
+- Operands are zero-padded 2-digit strings (e.g. "06", "47").
+- Answers preserve their literal form: leading zeros matter ("0271" ≠ "271"), and some answers carry operator suffixes ("17/", "*53").
+- The operator symbol is arbitrary; do NOT assume it has its conventional math meaning. Different puzzles redefine the same symbol differently.
+
+Now solve this puzzle:
