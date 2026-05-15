@@ -34,9 +34,17 @@ class TeacherConfig:
 def vllm_teacher_backend(
     model_id: str = _DEFAULT_TEACHER_MODEL,
     tensor_parallel_size: int = 2,
-    gpu_memory_utilization: float = 0.85,
-    max_model_len: int | None = 8192,
+    gpu_memory_utilization: float = 0.92,
+    max_model_len: int | None = 4096,
+    max_num_seqs: int = 16,
 ):
+    """Construct a vLLM-backed teacher generator.
+
+    Defaults tuned for a single 24 GB 4090 with a 32 B INT4 model:
+    - 0.92 utilisation leaves a small safety margin after ~18 GB weights;
+    - max_model_len 4096 caps KV cache at <2 GB on 32B (puzzles are short);
+    - max_num_seqs 16 keeps concurrent generation contained.
+    """
     from vllm import LLM, SamplingParams
 
     kwargs = {
@@ -44,6 +52,7 @@ def vllm_teacher_backend(
         "tensor_parallel_size": tensor_parallel_size,
         "gpu_memory_utilization": gpu_memory_utilization,
         "trust_remote_code": True,
+        "max_num_seqs": max_num_seqs,
     }
     if max_model_len:
         kwargs["max_model_len"] = max_model_len
@@ -96,8 +105,10 @@ def main() -> None:
     ap.add_argument("--puzzles", required=True, help="JSONL with id/prompt/answer")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default=_DEFAULT_TEACHER_MODEL)
-    ap.add_argument("--tensor-parallel-size", type=int, default=2)
-    ap.add_argument("--max-model-len", type=int, default=8192)
+    ap.add_argument("--tensor-parallel-size", type=int, default=1)
+    ap.add_argument("--max-model-len", type=int, default=4096)
+    ap.add_argument("--gpu-memory-utilization", type=float, default=0.92)
+    ap.add_argument("--max-num-seqs", type=int, default=16)
     ap.add_argument("--temperature", type=float, default=0.6)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--max-new-tokens", type=int, default=2048)
@@ -110,6 +121,8 @@ def main() -> None:
         model_id=args.model,
         tensor_parallel_size=args.tensor_parallel_size,
         max_model_len=args.max_model_len,
+        gpu_memory_utilization=args.gpu_memory_utilization,
+        max_num_seqs=args.max_num_seqs,
     )
     cfg = TeacherConfig(
         max_new_tokens=args.max_new_tokens,

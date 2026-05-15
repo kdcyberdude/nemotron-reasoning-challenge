@@ -33,7 +33,9 @@ uv run python -m equation_numeric_guess_plan.eqnum.teacher \
   --out     equation_numeric_guess_plan/data/teacher_traces_validation.jsonl \
   --model   Valdemardi/DeepSeek-R1-Distill-Qwen-32B-AWQ \
   --tensor-parallel-size 1 \
-  --max-model-len 8192 \
+  --max-model-len 4096 \
+  --gpu-memory-utilization 0.92 \
+  --max-num-seqs 16 \
   --temperature 0.6 \
   --max-new-tokens 2048 \
   2>&1 | tee "$LOG/teacher_validation_run.log"
