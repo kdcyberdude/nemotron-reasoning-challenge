@@ -9,6 +9,9 @@ runs/
 # Keep all_hard_categories_plan run artifacts tracked (per-row outputs are valuable for axis diagnostics)
 !all_hard_categories_plan/runs/
 !all_hard_categories_plan/runs/**
+# Keep equation_numeric_guess_plan run artifacts tracked
+!equation_numeric_guess_plan/runs/
+!equation_numeric_guess_plan/runs/**
 
 # bit_manipulation_plan: raw bulk data (re-syncable via scripts/sync_from_home.sh)
 bit_manipulation_plan/data/raw/*.jsonl

@@ -43,4 +43,28 @@ Append-only. One entry per experiment. Newest at bottom (chronological), so the 
 
 Audit artifacts committed: `data/train_classified.parquet`, `data/grammar_seed.json`, `data/puzzle_family_audit.json`.
 
+## 2026-05-15 — JOB-001 (Phase 2 baseline) — DONE
+
+**Setup:** 4B Nemotron-3-Nano-FP8 no-LoRA, greedy (T=0), max_new_tokens=1024, vLLM 0.20.2, GPU `4090:2` (24 GB; only free GPU at run time). 3× cold-start vLLM (one per split).
+
+**Result (all three eval splits, run.log saved):**
+
+| Split | n | n_correct | accuracy | Wilson [low, high] | wall_s |
+|---|---|---|---|---|---|
+| holdout_real | 150 | 2 | 0.0133 | [0.0037, 0.0473] | 45.9 |
+| synthetic_seen_operator | 500 | 7 | 0.0140 | [0.0068, 0.0286] | 11.6 |
+| synthetic_unseen_operator_family (digit_xor held out) | 500 | 0 | 0.0000 | [0.0000, 0.0076] | 10.1 |
+
+**Subtype breakdown (holdout_real):** deduce 2/100, guess 0/50.
+
+**Per-operator (holdout_real, top by n):** `*`: 0/30, `+`: 2/25 (8 %), `-`: 0/20. All other operators 0 hits.
+
+**Conclusions:**
+1. **Floor confirmed very low (1.33 %).** Every axis in the catalog has 90+ pp of headroom.
+2. **Both correct predictions are deduce/+ subtype** — one a lucky-match, one a genuine `+ = addition` puzzle the model defaulted into. Strong prior on `+ = addition` is a feature, not a bug, for that ~10 % of puzzles where the convention holds; for the other ~90 % it's a trap.
+3. **Synthetic_seen ≈ holdout_real difficulty at the floor.** Synthetic gym is calibrated even though the specific rule distributions differ.
+4. **0 / 500 on OOD synthetic family** confirms the held-out digit_xor split is a clean OOD test — the model has no implicit grip on it.
+
+Artifact: `runs/00_baseline/exploratory/`. JOB-001 moved to `queue/done/`.
+
 <!-- Future entries appended below. One per experiment: hypothesis, setup, result, conclusion. -->

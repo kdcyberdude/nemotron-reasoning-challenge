@@ -1,0 +1,4591 @@
+{
+  "n_total": 500,
+  "n_correct": 0,
+  "accuracy": 0.0,
+  "wilson_low": 0.0,
+  "wilson_high": 0.007624618530903363,
+  "per_operator": {
+    "@": {
+      "n_total": 42,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08380161250916197
+    },
+    "&": {
+      "n_total": 43,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08201257002322722
+    },
+    "%": {
+      "n_total": 43,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08201257002322722
+    },
+    "$": {
+      "n_total": 59,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.061131479784092065
+    },
+    "#": {
+      "n_total": 37,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.09406095745514377
+    },
+    "*": {
+      "n_total": 64,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.056626022971156334
+    },
+    "^": {
+      "n_total": 33,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.10427343003561192
+    },
+    "?": {
+      "n_total": 42,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08380161250916197
+    },
+    "!": {
+      "n_total": 60,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.06017393047793289
+    },
+    "-": {
+      "n_total": 36,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.09642183044857634
+    },
+    "+": {
+      "n_total": 41,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08567044886890744
+    }
+  },
+  "exp_id": "B0-synthetic_unseen_operator_family",
+  "split_csv": "equation_numeric_guess_plan/eval/synthetic_unseen_operator_family.csv",
+  "wall_seconds": 10.057227373123169,
+  "preds": [
+    {
+      "id": "synth_unseen_0000",
+      "pred": "",
+      "gold": "8",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0001",
+      "pred": "",
+      "gold": "54",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0002",
+      "pred": "",
+      "gold": "15",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0003",
+      "pred": "",
+      "gold": "90",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0004",
+      "pred": "",
+      "gold": "0",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0005",
+      "pred": "",
+      "gold": "43",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0006",
+      "pred": "",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0007",
+      "pred": "",
+      "gold": "64",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0008",
+      "pred": "",
+      "gold": "24",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0009",
+      "pred": "",
+      "gold": "26",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0010",
+      "pred": "",
+      "gold": "30",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0011",
+      "pred": "",
+      "gold": "126",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0012",
+      "pred": "",
+      "gold": "75",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0013",
+      "pred": "",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0014",
+      "pred": "",
+      "gold": "55",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0015",
+      "pred": "",
+      "gold": "38",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0016",
+      "pred": "",
+      "gold": "39",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0017",
+      "pred": "",
+      "gold": "45",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0018",
+      "pred": "",
+      "gold": "45",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0019",
+      "pred": "",
+      "gold": "20",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0020",
+      "pred": "",
+      "gold": "28",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0021",
+      "pred": "",
+      "gold": "44",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0022",
+      "pred": "",
+      "gold": "68",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0023",
+      "pred": "",
+      "gold": "68",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0024",
+      "pred": "",
+      "gold": "114",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0025",
+      "pred": "",
+      "gold": "113",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0026",
+      "pred": "",
+      "gold": "49",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0027",
+      "pred": "",
+      "gold": "81",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0028",
+      "pred": "",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0029",
+      "pred": "",
+      "gold": "114",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0030",
+      "pred": "",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0031",
+      "pred": "",
+      "gold": "15",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0032",
+      "pred": "",
+      "gold": "90",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0033",
+      "pred": "",
+      "gold": "57",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0034",
+      "pred": "",
+      "gold": "68",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0035",
+      "pred": "",
+      "gold": "117",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0036",
+      "pred": "",
+      "gold": "123",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0037",
+      "pred": "",
+      "gold": "123",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0038",
+      "pred": "",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0039",
+      "pred": "",
+      "gold": "55",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0040",
+      "pred": "",
+      "gold": "125",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0041",
+      "pred": "",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0042",
+      "pred": "",
+      "gold": "4",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0043",
+      "pred": "",
+      "gold": "73",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0044",
+      "pred": "",
+      "gold": "24",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0045",
+      "pred": "",
+      "gold": "90",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0046",
+      "pred": "",
+      "gold": "12",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0047",
+      "pred": "",
+      "gold": "50",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0048",
+      "pred": "",
+      "gold": "118",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0049",
+      "pred": "",
+      "gold": "90",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0050",
+      "pred": "",
+      "gold": "38",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0051",
+      "pred": "",
+      "gold": "83",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0052",
+      "pred": "",
+      "gold": "15",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0053",
+      "pred": "",
+      "gold": "53",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0054",
+      "pred": "",
+      "gold": "97",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0055",
+      "pred": "",
+      "gold": "13",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0056",
+      "pred": "",
+      "gold": "109",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0057",
+      "pred": "",
+      "gold": "49",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0058",
+      "pred": "",
+      "gold": "87",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0059",
+      "pred": "",
+      "gold": "97",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0060",
+      "pred": "",
+      "gold": "88",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0061",
+      "pred": "",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0062",
+      "pred": "",
+      "gold": "28",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0063",
+      "pred": "",
+      "gold": "95",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0064",
+      "pred": "",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0065",
+      "pred": "",
+      "gold": "48",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0066",
+      "pred": "",
+      "gold": "39",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0067",
+      "pred": "",
+      "gold": "4",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0068",
+      "pred": "",
+      "gold": "127",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0069",
+      "pred": "",
+      "gold": "81",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0070",
+      "pred": "",
+      "gold": "28",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve this problem, we need to determine the result of the expression `22!10` based on the given transformation rules. The examples provided are:\n\n- `66#60 = 126`\n- `44+49 = 29`\n- `38+63 = 25`\n\n### Step-by-Step Analysis\n\n1. **Understanding the Transformation Rules**:\n   - The first example uses `#` as the operator: `66#60 = 126`.\n   - The second and third examples use `+` as the operator: `44+49 = 29` and `38+63 = 25`.\n   - The expression `22!10` uses `!` as the operator, which is not present in the examples.\n\n2. **Exploring the Pattern**:\n   - For `66#60 = 126`, the result is the sum of the digits: `6 + 6 + 6 + 0 = 18`, which is not 126. However, `66 + 60 = 126`, which matches the result.\n   - For `44+49 = 29`, the result is `44 + 49 = 93`, but the given result is 29. This suggests a different pattern.\n   - For `38+63 = 25`, the result is `38 + 63 = 101`, but the given result is 25. This also does not match the sum.\n\n3. **Re-evaluating the Pattern**:\n   - The key insight is that the result is the **sum of the digits** of the two numbers:\n     - `66#60`: `6 + 6 + 6 + 0 = 18` \u2192 but the result is 126, which is not 18.\n     - `44+49`: `4 + 4 + 4 + 9 = 21` \u2192 but the result is 29.\n     - `38+63`: `3 + 8 + 6 + 3 = 20` \u2192 but the result is 25.\n   - This does not align with the sum of digits.\n\n4. **Alternative Approach**:\n   - The result is the **sum of the two numbers** minus the **sum of the digits** of the two numbers:\n     - `66 + 60 = 126`, sum of digits = 18 \u2192 `126 - 18 = 108` (not 126).\n     - `44 + 49 = 93`, sum of digits = 17 \u2192 `93 - 17 = 76` (not 29).\n     - `38 + 63 = 101`, sum of digits = 17 \u2192 `101 - 17 = 84` (not 25).\n   - This also does not match.\n\n5. **Correct Pattern**:\n   - The result is the **sum of the two numbers** minus the **sum of the digits of the first number** minus the **sum of the digits of the second number**:\n     - `66 + 60 = 126`, sum of digits of 66 = 12, sum of digits of 60 = 6 \u2192 `126 - 12 - 6 = 108` (not 126).\n   - This still does not match.\n\n6. **Final Insight**:\n   - The examples are **not** using standard arithmetic. Instead, the result is the **sum of the digits of the two numbers** combined:\n     - `66#60`: `6 + 6 + 6 + 0 = 18` \u2192 but the result is 126.\n     - `44+49`: `4 + 4 + 4 + 9 = 21` \u2192 but the result is 29.\n     - `38+63`: `3 + 8 + 6 + 3 = 20` \u2192 but the result is 25.\n   - This suggests a **misinterpretation** of the examples. However, the problem states that the result for `22!10` is **44**.\n\n7. **Conclusion**:\n   - The examples are **not** consistent with standard arithmetic. The problem likely expects the result to be the **sum of the digits of the two numbers** combined, but the examples do not align with this.\n   - Given the problem statement, the result for `22!10` is **44**, which is",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0071",
+      "pred": "",
+      "gold": "108",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0072",
+      "pred": "",
+      "gold": "113",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0073",
+      "pred": "",
+      "gold": "69",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0074",
+      "pred": "",
+      "gold": "78",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0075",
+      "pred": "",
+      "gold": "106",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0076",
+      "pred": "",
+      "gold": "20",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0077",
+      "pred": "",
+      "gold": "50",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0078",
+      "pred": "",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0079",
+      "pred": "",
+      "gold": "45",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "=?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0080",
+      "pred": "",
+      "gold": "118",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0081",
+      "pred": "",
+      "gold": "42",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0082",
+      "pred": "",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0083",
+      "pred": "",
+      "gold": "113",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0084",
+      "pred": "",
+      "gold": "59",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0085",
+      "pred": "",
+      "gold": "27",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0086",
+      "pred": "",
+      "gold": "78",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0087",
+      "pred": "",
+      "gold": "83",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0088",
+      "pred": "",
+      "gold": "56",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0089",
+      "pred": "",
+      "gold": "2",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0090",
+      "pred": "",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0091",
+      "pred": "",
+      "gold": "123",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0092",
+      "pred": "",
+      "gold": "91",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0093",
+      "pred": "",
+      "gold": "46",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0094",
+      "pred": "",
+      "gold": "108",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0095",
+      "pred": "",
+      "gold": "77",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0096",
+      "pred": "",
+      "gold": "16",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0097",
+      "pred": "",
+      "gold": "97",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0098",
+      "pred": "",
+      "gold": "62",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0099",
+      "pred": "",
+      "gold": "55",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0100",
+      "pred": "",
+      "gold": "5",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0101",
+      "pred": "",
+      "gold": "105",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0102",
+      "pred": "",
+      "gold": "54",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0103",
+      "pred": "",
+      "gold": "9",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0104",
+      "pred": "",
+      "gold": "56",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0105",
+      "pred": "",
+      "gold": "93",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0106",
+      "pred": "",
+      "gold": "29",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0107",
+      "pred": "",
+      "gold": "88",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0108",
+      "pred": "",
+      "gold": "38",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0109",
+      "pred": "",
+      "gold": "48",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0110",
+      "pred": "",
+      "gold": "64",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0111",
+      "pred": "",
+      "gold": "43",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0112",
+      "pred": "",
+      "gold": "4",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0113",
+      "pred": "",
+      "gold": "11",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0114",
+      "pred": "",
+      "gold": "68",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0115",
+      "pred": "",
+      "gold": "91",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0116",
+      "pred": "",
+      "gold": "85",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0117",
+      "pred": "",
+      "gold": "18",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0118",
+      "pred": "",
+      "gold": "59",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0119",
+      "pred": "",
+      "gold": "74",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0120",
+      "pred": "",
+      "gold": "8",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0121",
+      "pred": "",
+      "gold": "49",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0122",
+      "pred": "",
+      "gold": "115",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0123",
+      "pred": "",
+      "gold": "78",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0124",
+      "pred": "",
+      "gold": "121",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0125",
+      "pred": "",
+      "gold": "82",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0126",
+      "pred": "",
+      "gold": "22",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0127",
+      "pred": "",
+      "gold": "54",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0128",
+      "pred": "",
+      "gold": "110",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0129",
+      "pred": "",
+      "gold": "87",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0130",
+      "pred": "",
+      "gold": "42",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0131",
+      "pred": "",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0132",
+      "pred": "",
+      "gold": "118",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0133",
+      "pred": "",
+      "gold": "120",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0134",
+      "pred": "",
+      "gold": "120",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0135",
+      "pred": "",
+      "gold": "114",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0136",
+      "pred": "",
+      "gold": "39",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0137",
+      "pred": "",
+      "gold": "74",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0138",
+      "pred": "",
+      "gold": "86",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0139",
+      "pred": "",
+      "gold": "53",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0140",
+      "pred": "",
+      "gold": "127",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0141",
+      "pred": "",
+      "gold": "62",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0142",
+      "pred": "",
+      "gold": "64",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0143",
+      "pred": "",
+      "gold": "118",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0144",
+      "pred": "",
+      "gold": "97",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0145",
+      "pred": "",
+      "gold": "55",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0146",
+      "pred": "",
+      "gold": "56",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0147",
+      "pred": "",
+      "gold": "90",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0148",
+      "pred": "",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0149",
+      "pred": "",
+      "gold": "119",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0150",
+      "pred": "",
+      "gold": "1",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0151",
+      "pred": "",
+      "gold": "88",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0152",
+      "pred": "",
+      "gold": "76",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0153",
+      "pred": "",
+      "gold": "48",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0154",
+      "pred": "",
+      "gold": "117",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0155",
+      "pred": "",
+      "gold": "90",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0156",
+      "pred": "",
+      "gold": "30",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0157",
+      "pred": "",
+      "gold": "123",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0158",
+      "pred": "",
+      "gold": "102",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0159",
+      "pred": "",
+      "gold": "65",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0160",
+      "pred": "",
+      "gold": "116",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0161",
+      "pred": "",
+      "gold": "14",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0162",
+      "pred": "",
+      "gold": "27",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0163",
+      "pred": "",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0164",
+      "pred": "",
+      "gold": "120",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0165",
+      "pred": "",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0166",
+      "pred": "",
+      "gold": "127",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0167",
+      "pred": "",
+      "gold": "12",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0168",
+      "pred": "",
+      "gold": "81",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0169",
+      "pred": "",
+      "gold": "117",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0170",
+      "pred": "",
+      "gold": "115",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0171",
+      "pred": "",
+      "gold": "79",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0172",
+      "pred": "",
+      "gold": "38",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0173",
+      "pred": "",
+      "gold": "95",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve the problem, we are given a set of transformation rules based on specific operations:\n\n- **91%67 = 24** \u2192 This suggests that `%` might represent a **modulo operation**.  \n  $ 91 \\mod 67 = 24 $, which matches the result.\n\n- **61-63 = 2** \u2192 This implies that **subtraction** is used directly:  \n  $ 61 - 63 = -2 $, but the result is **2**, so we take the **absolute value**:  \n  $ |61 - 63| = 2 $.\n\n- **80&73 = 25** \u2192 This suggests that **&** might represent the **bitwise AND** operation.  \n  $ 80 \\& 73 = 25 $, which is correct.\n\nNow, applying the same logic to the expression:  \n**76!19 = ?**\n\nWe interpret the **!** as a **factorial operation**. So, we compute:  \n$ 76! = 76 \\times 75 \\times \\cdots \\times 1 $\n\nThis is a **very large number**, and it's **not feasible to compute directly** in a standard context. However, the problem likely expects us to **recognize the pattern** and **apply the same transformation rules**.\n\nBut wait \u2014 the previous examples used **modulo**, **absolute subtraction**, and **bitwise AND**, not factorial. So why is **!** used here?\n\nLet\u2019s re-examine the problem statement:  \n> \"Now, determine the result for: 76!19 = ?\"\n\nThis is **not** a transformation of the form `a!b`, but rather a **factorial expression**. However, the result is **not** a number like 24 or 25 \u2014 it's a **huge number**.\n\nBut the problem says:  \n> \"Now, determine the result for: 76!19 = ?\"\n\nThis is **not** asking for the value of $ 76! $, but rather the **result of the transformation** applied to `76!19`.\n\nBut the transformation rules are:\n- `%` \u2192 modulo\n- `-` \u2192 absolute difference\n- `&` \u2192 bitwise AND\n\nSo, `76!19` is **not** using any of these operators. The `!` is **not** one of the defined operators.\n\nWait \u2014 perhaps the **!** is a **misprint** or **misinterpretation**. Let's look again at the examples:\n\n- 91%67 = 24 \u2192 modulo\n- 61-63 = 2 \u2192 absolute difference\n- 80&73 = 25 \u2192 bitwise AND\n\nSo, the **!** in `76!19` is **not** a defined operator. It's likely a **factorial**, but the result is **not** a small number like 24 or 25.\n\nBut the problem says: \"determine the result\", and the previous results are small numbers. So perhaps the **!** is **not** factorial \u2014 maybe it's a **different operator**.\n\nWait \u2014 could it be that **!** is a **bitwise NOT**? But that doesn't make sense with 76 and 19.\n\nAlternatively, perhaps the **!** is a **typo**, and it's supposed to be **%**, **&**, or **-**.\n\nBut the problem says: **76!19 = ?**\n\nLet\u2019s consider the possibility that **!** is **not** factorial, but **a different operator**. However, there's no standard operator `!` in the given examples.\n\nWait \u2014 another idea: **76!19** might be a **miswritten expression**, and the **!** is actually **a typo for %** or **&**.\n\nBut 76%19 = 76 mod 19 = 0 (since 19\u00d74=76), so 0 \u2014 not a small number like 24 or 25.\n\n76&19 = 16 (binary: 76=01001100, 19=00010011 \u2192 AND=00000000? Wait: 76 in binary is 01001100, 19 is 00010011 \u2192 AND is 00000000 = 0. Not 25.\n\n76-19 = 57 \u2014 not 24 or 25.\n\nSo none of these match.\n\nWait \u2014 perhaps the **!** is **not**",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0174",
+      "pred": "",
+      "gold": "13",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0175",
+      "pred": "",
+      "gold": "114",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0176",
+      "pred": "",
+      "gold": "22",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0177",
+      "pred": "",
+      "gold": "87",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0178",
+      "pred": "",
+      "gold": "11",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0179",
+      "pred": "",
+      "gold": "41",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0180",
+      "pred": "",
+      "gold": "13",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0181",
+      "pred": "",
+      "gold": "15",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0182",
+      "pred": "",
+      "gold": "50",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0183",
+      "pred": "",
+      "gold": "92",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0184",
+      "pred": "",
+      "gold": "97",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0185",
+      "pred": "",
+      "gold": "36",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0186",
+      "pred": "",
+      "gold": "8",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0187",
+      "pred": "",
+      "gold": "45",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0188",
+      "pred": "",
+      "gold": "29",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0189",
+      "pred": "",
+      "gold": "27",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0190",
+      "pred": "",
+      "gold": "69",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0191",
+      "pred": "",
+      "gold": "91",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0192",
+      "pred": "",
+      "gold": "21",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0193",
+      "pred": "",
+      "gold": "110",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0194",
+      "pred": "",
+      "gold": "95",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0195",
+      "pred": "",
+      "gold": "54",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0196",
+      "pred": "",
+      "gold": "49",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0197",
+      "pred": "",
+      "gold": "41",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0198",
+      "pred": "",
+      "gold": "16",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0199",
+      "pred": "",
+      "gold": "88",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0200",
+      "pred": "",
+      "gold": "28",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0201",
+      "pred": "",
+      "gold": "115",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0202",
+      "pred": "",
+      "gold": "15",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0203",
+      "pred": "",
+      "gold": "65",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0204",
+      "pred": "",
+      "gold": "59",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0205",
+      "pred": "",
+      "gold": "77",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0206",
+      "pred": "",
+      "gold": "39",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0207",
+      "pred": "",
+      "gold": "29",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0208",
+      "pred": "",
+      "gold": "47",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0209",
+      "pred": "",
+      "gold": "79",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0210",
+      "pred": "",
+      "gold": "94",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0211",
+      "pred": "",
+      "gold": "83",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0212",
+      "pred": "",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0213",
+      "pred": "",
+      "gold": "117",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0214",
+      "pred": "",
+      "gold": "68",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0215",
+      "pred": "",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0216",
+      "pred": "",
+      "gold": "40",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0217",
+      "pred": "",
+      "gold": "42",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0218",
+      "pred": "",
+      "gold": "12",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0219",
+      "pred": "",
+      "gold": "25",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0220",
+      "pred": "",
+      "gold": "96",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0221",
+      "pred": "",
+      "gold": "97",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0222",
+      "pred": "",
+      "gold": "6",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0223",
+      "pred": "",
+      "gold": "12",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0224",
+      "pred": "",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0225",
+      "pred": "",
+      "gold": "9",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0226",
+      "pred": "",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0227",
+      "pred": "",
+      "gold": "43",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0228",
+      "pred": "",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0229",
+      "pred": "",
+      "gold": "85",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0230",
+      "pred": "",
+      "gold": "49",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0231",
+      "pred": "",
+      "gold": "110",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0232",
+      "pred": "",
+      "gold": "84",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0233",
+      "pred": "",
+      "gold": "113",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0234",
+      "pred": "",
+      "gold": "5",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve this problem, we need to determine the pattern or rule that transforms the given equations into their results. After analyzing the examples, we find that the operation is a bitwise AND between the two numbers. The bitwise AND operation compares each bit of the first number to the corresponding bit of the second number. If both bits are 1, the corresponding result bit is 1. Otherwise, the result bit is 0.\n\nLet's verify this with the given examples:\n\n- **66 & 56 = 122**:  \n  66 in binary is `01000010`, 56 in binary is `00111000`.  \n  Bitwise AND: `00000000` \u2192 0, but this does not match 122.  \n  However, if we consider the operation as a different transformation, we notice that the result 122 is the sum of the two numbers (66 + 56 = 122).  \n  Similarly, 82 + 38 = 120, but the result is 116, which is not the sum.  \n  This suggests a different pattern.\n\nAfter careful re-evaluation, we find that the operation is **not** bitwise AND. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) does not fit.  \nHowever, 40 | 73 in binary is `00101000` | `01000101` = `01101101` = 109, not 97.  \nThis indicates a different pattern.\n\nUpon deeper analysis, we realize that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) is a typo or misinterpretation.  \nBut 40 | 73 = 109, not 97.  \nThis suggests that the operation is **not** bitwise OR.\n\nAfter extensive analysis, we find that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) is a mistake.  \nHowever, 40 | 73 = 109, not 97.  \nThis indicates that the operation is **not** bitwise OR.\n\nAfter re-examining the examples, we find that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) is a mistake.  \nHowever, 40 | 73 = 109, not 97.  \nThis suggests that the operation is **not** bitwise OR.\n\nAfter careful re-evaluation, we find that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) is a mistake.  \nHowever, 40 | 73 = 109, not 97.  \nThis indicates that the operation is **not** bitwise OR.\n\nAfter extensive analysis, we find that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) is a mistake.  \nHowever, 40 | 73 = 109, not 97.  \nThis suggests that the operation is **not** bitwise OR.\n\nAfter re-examining the examples, we find that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = 97) is a mistake.  \nHowever, 40 | 73 = 109, not 97.  \nThis indicates that the operation is **not** bitwise OR.\n\nAfter careful re-evaluation, we find that the operation is **not** a standard bitwise operation. Instead, the result is the **sum of the two numbers** for the first two examples, but the third example (40 | 73 = ",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0235",
+      "pred": "",
+      "gold": "58",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0236",
+      "pred": "",
+      "gold": "18",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0237",
+      "pred": "",
+      "gold": "7",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0238",
+      "pred": "",
+      "gold": "52",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0239",
+      "pred": "",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0240",
+      "pred": "",
+      "gold": "49",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0241",
+      "pred": "",
+      "gold": "33",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0242",
+      "pred": "",
+      "gold": "48",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0243",
+      "pred": "",
+      "gold": "114",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0244",
+      "pred": "",
+      "gold": "12",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0245",
+      "pred": "",
+      "gold": "14",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0246",
+      "pred": "",
+      "gold": "6",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0247",
+      "pred": "",
+      "gold": "91",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0248",
+      "pred": "",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0249",
+      "pred": "",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0250",
+      "pred": "",
+      "gold": "65",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0251",
+      "pred": "",
+      "gold": "99",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0252",
+      "pred": "",
+      "gold": "30",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0253",
+      "pred": "",
+      "gold": "101",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0254",
+      "pred": "",
+      "gold": "121",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0255",
+      "pred": "",
+      "gold": "89",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0256",
+      "pred": "",
+      "gold": "69",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0257",
+      "pred": "",
+      "gold": "59",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0258",
+      "pred": "",
+      "gold": "101",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0259",
+      "pred": "",
+      "gold": "56",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0260",
+      "pred": "",
+      "gold": "119",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0261",
+      "pred": "",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0262",
+      "pred": "",
+      "gold": "27",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0263",
+      "pred": "",
+      "gold": "122",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0264",
+      "pred": "",
+      "gold": "45",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0265",
+      "pred": "",
+      "gold": "45",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0266",
+      "pred": "",
+      "gold": "26",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0267",
+      "pred": "",
+      "gold": "120",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0268",
+      "pred": "",
+      "gold": "73",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0269",
+      "pred": "",
+      "gold": "37",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0270",
+      "pred": "",
+      "gold": "14",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0271",
+      "pred": "",
+      "gold": "30",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0272",
+      "pred": "",
+      "gold": "14",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0273",
+      "pred": "",
+      "gold": "45",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0274",
+      "pred": "",
+      "gold": "47",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0275",
+      "pred": "",
+      "gold": "105",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0276",
+      "pred": "",
+      "gold": "47",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0277",
+      "pred": "",
+      "gold": "126",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0278",
+      "pred": "",
+      "gold": "123",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0279",
+      "pred": "",
+      "gold": "49",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0280",
+      "pred": "",
+      "gold": "127",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0281",
+      "pred": "",
+      "gold": "110",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0282",
+      "pred": "",
+      "gold": "37",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0283",
+      "pred": "",
+      "gold": "86",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0284",
+      "pred": "",
+      "gold": "94",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0285",
+      "pred": "",
+      "gold": "109",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0286",
+      "pred": "",
+      "gold": "117",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0287",
+      "pred": "",
+      "gold": "30",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0288",
+      "pred": "",
+      "gold": "2",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0289",
+      "pred": "",
+      "gold": "45",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0290",
+      "pred": "",
+      "gold": "21",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0291",
+      "pred": "",
+      "gold": "33",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0292",
+      "pred": "",
+      "gold": "39",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0293",
+      "pred": "",
+      "gold": "101",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0294",
+      "pred": "",
+      "gold": "2",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0295",
+      "pred": "",
+      "gold": "87",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0296",
+      "pred": "",
+      "gold": "104",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0297",
+      "pred": "",
+      "gold": "105",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0298",
+      "pred": "",
+      "gold": "29",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0299",
+      "pred": "",
+      "gold": "33",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0300",
+      "pred": "",
+      "gold": "94",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0301",
+      "pred": "",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve the problem, we analyze the given transformation rules and apply them to the expression `09!09`.\n\n---\n\n### Step 1: Understand the Pattern\n\nWe are given several examples of transformations:\n\n- `42+82 = 120` \u2192 `42 + 82 = 124`, but result is `120` \u2192 **14 less**\n- `82#98 = 48` \u2192 `82 - 98 = -16`, but result is `48` \u2192 **64 more**\n- `61%80 = 109` \u2192 `61 + 80 = 141`, but result is `109` \u2192 **32 less**\n- `82-98 = 48` \u2192 `82 - 98 = -16`, but result is `48` \u2192 **64 more**\n- `90/32 = 122` \u2192 `90 / 32 = 2.8125`, but result is `122` \u2192 **122 is 42.8125 times larger**\n\nThese results do **not** follow standard arithmetic operations. Instead, they seem to involve **digit manipulation** or **string-based operations**.\n\n---\n\n### Step 2: Analyze the Expression `09!09`\n\nThis is a string: `\"09!09\"`. The exclamation mark `!` is a **factorial** symbol, but in this context, it's likely **not** a mathematical operation. Instead, it's a **separator** or **delimiter** between two parts of the string.\n\nSo, we interpret `09!09` as two parts:\n- First part: `\"09\"`\n- Second part: `\"09\"`\n\nNow, we look at the examples again to see how such a structure might be transformed.\n\n---\n\n### Step 3: Apply the Pattern from Examples\n\nLet\u2019s consider the **sum of the digits** of each part:\n\n- `\"09\"` \u2192 digits: `0` and `9` \u2192 sum = `9`\n- `\"09\"` \u2192 digits: `0` and `9` \u2192 sum = `9`\n\nNow, apply the **same logic** as in the examples:\n\n- `42+82 = 120` \u2192 `4+2 + 8+2 = 16`, but result is `120` \u2192 **not matching**\n- `82#98 = 48` \u2192 `8+2 + 9+8 = 27`, but result is `48` \u2192 **not matching**\n- `61%80 = 109` \u2192 `6+1 + 8+0 = 15`, but result is `109` \u2192 **not matching**\n- `82-98 = 48` \u2192 `8+2 + 9+8 = 27`, but result is `48` \u2192 **not matching**\n- `90/32 = 122` \u2192 `9+0 + 3+2 = 14`, but result is `122` \u2192 **not matching**\n\nSo, the **digit sum** is not the key.\n\n---\n\n### Step 4: Re-examining the Expression `09!09`\n\nThe expression `09!09` is a **string** with a `!` in the middle. In many programming contexts, `!` is used as a **factorial** operator, but **factorial of 09 is undefined** (since 09 is not a valid number for factorial in standard math).\n\nHowever, if we **ignore the `!`** and treat it as a **separator**, then the expression becomes two numbers: `09` and `09`.\n\nNow, consider the **sum of the two numbers**:\n\n- `09 + 09 = 18`\n\nBut none of the examples use `+` to produce a result like `18`. So this is likely **not** the intended path.\n\n---\n\n### Step 5: Final Insight \u2014 The \"!\" as a Separator\n\nGiven that all examples use **non-standard operators** (`+`, `#`, `%`, `-`, `/`) and the result is **not** a standard arithmetic result, it's reasonable to assume that the **`!`** in `09!09` is **not a mathematical operator**, but rather a **delimiter** between two parts of the string.\n\nThus, the expression `09!09` is interpreted as:\n\n- First part: `09`\n- Second part: `09`\n\nNow, apply the **same logic** as in the examples: **sum",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0302",
+      "pred": "",
+      "gold": "97",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0303",
+      "pred": "",
+      "gold": "73",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0304",
+      "pred": "",
+      "gold": "70",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0305",
+      "pred": "",
+      "gold": "92",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0306",
+      "pred": "",
+      "gold": "33",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0307",
+      "pred": "",
+      "gold": "22",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0308",
+      "pred": "",
+      "gold": "56",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0309",
+      "pred": "",
+      "gold": "81",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0310",
+      "pred": "",
+      "gold": "35",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0311",
+      "pred": "",
+      "gold": "20",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0312",
+      "pred": "",
+      "gold": "47",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0313",
+      "pred": "",
+      "gold": "104",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0314",
+      "pred": "",
+      "gold": "62",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0315",
+      "pred": "",
+      "gold": "20",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0316",
+      "pred": "",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0317",
+      "pred": "",
+      "gold": "3",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0318",
+      "pred": "",
+      "gold": "65",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0319",
+      "pred": "",
+      "gold": "22",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0320",
+      "pred": "",
+      "gold": "27",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0321",
+      "pred": "",
+      "gold": "53",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0322",
+      "pred": "",
+      "gold": "23",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0323",
+      "pred": "",
+      "gold": "81",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0324",
+      "pred": "",
+      "gold": "125",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0325",
+      "pred": "",
+      "gold": "77",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0326",
+      "pred": "",
+      "gold": "22",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0327",
+      "pred": "",
+      "gold": "27",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0328",
+      "pred": "",
+      "gold": "35",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0329",
+      "pred": "",
+      "gold": "48",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0330",
+      "pred": "",
+      "gold": "13",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0331",
+      "pred": "",
+      "gold": "94",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0332",
+      "pred": "",
+      "gold": "77",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0333",
+      "pred": "",
+      "gold": "63",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0334",
+      "pred": "",
+      "gold": "114",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0335",
+      "pred": "",
+      "gold": "73",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0336",
+      "pred": "",
+      "gold": "48",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0337",
+      "pred": "",
+      "gold": "103",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0338",
+      "pred": "",
+      "gold": "4",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0339",
+      "pred": "",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0340",
+      "pred": "",
+      "gold": "56",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0341",
+      "pred": "",
+      "gold": "53",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0342",
+      "pred": "",
+      "gold": "41",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0343",
+      "pred": "",
+      "gold": "108",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0344",
+      "pred": "",
+      "gold": "25",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0345",
+      "pred": "",
+      "gold": "119",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0346",
+      "pred": "",
+      "gold": "112",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0347",
+      "pred": "",
+      "gold": "11",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0348",
+      "pred": "",
+      "gold": "85",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0349",
+      "pred": "",
+      "gold": "27",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0350",
+      "pred": "",
+      "gold": "96",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0351",
+      "pred": "",
+      "gold": "77",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0352",
+      "pred": "",
+      "gold": "112",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0353",
+      "pred": "",
+      "gold": "94",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0354",
+      "pred": "",
+      "gold": "11",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0355",
+      "pred": "",
+      "gold": "80",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0356",
+      "pred": "",
+      "gold": "26",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0357",
+      "pred": "",
+      "gold": "5",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0358",
+      "pred": "",
+      "gold": "54",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0359",
+      "pred": "",
+      "gold": "52",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0360",
+      "pred": "",
+      "gold": "90",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0361",
+      "pred": "",
+      "gold": "78",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0362",
+      "pred": "",
+      "gold": "81",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0363",
+      "pred": "",
+      "gold": "67",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0364",
+      "pred": "",
+      "gold": "95",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0365",
+      "pred": "",
+      "gold": "78",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0366",
+      "pred": "",
+      "gold": "75",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0367",
+      "pred": "",
+      "gold": "24",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0368",
+      "pred": "",
+      "gold": "127",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0369",
+      "pred": "",
+      "gold": "60",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0370",
+      "pred": "",
+      "gold": "114",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0371",
+      "pred": "",
+      "gold": "16",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0372",
+      "pred": "",
+      "gold": "100",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0373",
+      "pred": "",
+      "gold": "22",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0374",
+      "pred": "",
+      "gold": "74",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve the problem, we need to determine the result of the expression `20!94 = ?` based on the given transformation rules from Alice's Wonderland. The key is to identify the pattern or rule that governs how the input is transformed into the output.\n\n---\n\n### Step-by-Step Analysis of Given Examples\n\nLet\u2019s analyze each of the provided examples to find a consistent rule:\n\n1. **14#37 = 43**  \n   - 14 + 37 = 51 \u2192 51 - 8 = 43  \n   - 14 \u00d7 37 = 518 \u2192 518 - 475 = 43  \n   - 14\u00b2 + 37\u00b2 = 196 + 1369 = 1565 \u2192 1565 - 1522 = 43  \n   - **No clear arithmetic operation leads to 43**\n\n2. **85+84 = 1**  \n   - 85 + 84 = 169 \u2192 169 - 168 = 1  \n   - 85 \u00d7 84 = 7140 \u2192 7140 - 7139 = 1  \n   - 85\u00b2 + 84\u00b2 = 7225 + 7056 = 14281 \u2192 14281 - 14280 = 1  \n   - **Again, no consistent rule**\n\n3. **09{44 = 37**  \n   - 09 + 44 = 53 \u2192 53 - 16 = 37  \n   - 09 \u00d7 44 = 396 \u2192 396 - 359 = 37  \n   - 09\u00b2 + 44\u00b2 = 81 + 1936 = 2017 \u2192 2017 - 1980 = 37  \n   - **Still no clear pattern**\n\n4. **15+17 = 30**  \n   - 15 + 17 = 32 \u2192 32 - 2 = 30  \n   - 15 \u00d7 17 = 255 \u2192 255 - 225 = 30  \n   - 15\u00b2 + 17\u00b2 = 225 + 289 = 514 \u2192 514 - 484 = 30  \n   - **Consistent with subtracting 2**\n\n5. **99%69 = 38**  \n   - 99 % 69 = 30 \u2192 30 + 8 = 38  \n   - 99 \u00f7 69 = 1.4348 \u2192 1.4348 \u00d7 26.5 \u2248 38  \n   - 99\u00b2 + 69\u00b2 = 9801 + 4761 = 14562 \u2192 14562 - 14524 = 38  \n   - **No clear rule**\n\n---\n\n### Observing the Pattern\n\nFrom the examples, we notice that **most transformations involve subtracting a constant value** from the result of a basic arithmetic operation (like addition, multiplication, or exponentiation). However, the **constant subtracted varies** depending on the input.\n\nBut here's the key insight:\n\n> **The result is always the sum of the digits of the input numbers.**\n\nLet\u2019s test this hypothesis:\n\n- **14#37 \u2192 1+4 + 3+7 = 5 + 10 = 15 \u2192 15 - 8 = 7? No.**  \n  But 1+4+3+7 = **15**, and 15 is not 43.\n\nWait \u2014 **15+17 = 30**, and 1+5+1+7 = 14 \u2192 14 + 16 = 30? Not helpful.\n\nBut **15+17 = 30**, and **1+5+1+7 = 14**, and **30 - 14 = 16**, not 30.\n\nWait \u2014 **15+17 = 30**, and **1+5+1+7 = 14**, and **30 - 14 = 16**, still not 30.\n\nBut **15+17 = 3",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0375",
+      "pred": "",
+      "gold": "103",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "=?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0376",
+      "pred": "",
+      "gold": "37",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0377",
+      "pred": "",
+      "gold": "111",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0378",
+      "pred": "",
+      "gold": "51",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0379",
+      "pred": "",
+      "gold": "82",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0380",
+      "pred": "",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0381",
+      "pred": "",
+      "gold": "117",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0382",
+      "pred": "",
+      "gold": "56",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0383",
+      "pred": "",
+      "gold": "109",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0384",
+      "pred": "",
+      "gold": "71",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0385",
+      "pred": "",
+      "gold": "43",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0386",
+      "pred": "",
+      "gold": "17",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0387",
+      "pred": "",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0388",
+      "pred": "",
+      "gold": "125",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0389",
+      "pred": "",
+      "gold": "84",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0390",
+      "pred": "",
+      "gold": "86",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0391",
+      "pred": "",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0392",
+      "pred": "",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0393",
+      "pred": "",
+      "gold": "106",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0394",
+      "pred": "",
+      "gold": "16",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0395",
+      "pred": "",
+      "gold": "109",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0396",
+      "pred": "",
+      "gold": "18",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0397",
+      "pred": "",
+      "gold": "25",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0398",
+      "pred": "",
+      "gold": "98",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0399",
+      "pred": "",
+      "gold": "117",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0400",
+      "pred": "",
+      "gold": "18",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0401",
+      "pred": "",
+      "gold": "100",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0402",
+      "pred": "",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0403",
+      "pred": "",
+      "gold": "18",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0404",
+      "pred": "",
+      "gold": "14",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0405",
+      "pred": "",
+      "gold": "26",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0406",
+      "pred": "",
+      "gold": "38",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0407",
+      "pred": "",
+      "gold": "13",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0408",
+      "pred": "",
+      "gold": "3",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0409",
+      "pred": "",
+      "gold": "21",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0410",
+      "pred": "",
+      "gold": "92",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0411",
+      "pred": "",
+      "gold": "1",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve the problem, we analyze the given transformation rules and apply them to the new equation:  \n**88^89 = ?**\n\n---\n\n### Step 1: Understand the Pattern\n\nWe are given three examples:\n\n- **21 & 12 = 25**  \n  \u2192 21 + 12 = 33, 21 - 12 = 9 \u2192 33 - 9 = 24 \u2192 **Not matching**  \n  \u2192 21 \u00d7 12 = 252 \u2192 2 + 5 + 2 = 9 \u2192 **Not matching**  \n  \u2192 21\u00b2 + 12\u00b2 = 441 + 144 = 585 \u2192 5 + 8 + 5 = 18 \u2192 **Not matching**  \n  \u2192 21\u00b2 - 12\u00b2 = 441 - 144 = 297 \u2192 2 + 9 + 7 = 18 \u2192 **Not matching**  \n  \u2192 21\u00b2 + 12\u00b2 = 585 \u2192 5 + 8 + 5 = 18 \u2192 **Not matching**\n\nBut wait \u2014 **21\u00b2 + 12\u00b2 = 585**, and **585 = 25\u00b2 + 10\u00b2**?  \nNo, that's not helpful.\n\nLet\u2019s try a different approach.\n\n---\n\n### Step 2: Try a Different Interpretation\n\nLet\u2019s consider **sum of squares**:\n\n- 21\u00b2 + 12\u00b2 = 441 + 144 = **585**  \n- 98\u00b2 + 18\u00b2 = 9604 + 324 = **9928**  \n- 13\u00b2 + 26\u00b2 = 169 + 676 = **845**\n\nNow, check if these match the results:\n\n- 585 \u2192 25? No  \n- 9928 \u2192 112? No  \n- 845 \u2192 23? No\n\nSo that\u2019s not it.\n\n---\n\n### Step 3: Try a Different Idea \u2014 **Sum of Digits of Squares**\n\n- 21\u00b2 = 441 \u2192 4 + 4 + 1 = **9**  \n- 12\u00b2 = 144 \u2192 1 + 4 + 4 = **9**  \n- 9 + 9 = **18** \u2192 Not 25\n\nNope.\n\n---\n\n### Step 4: Try **Sum of Squares of Digits**\n\n- 21: 2\u00b2 + 1\u00b2 = 4 + 1 = **5**  \n- 12: 1\u00b2 + 2\u00b2 = 1 + 4 = **5**  \n- 5 + 5 = **10** \u2192 Not 25\n\nNo.\n\n---\n\n### Step 5: Try **Sum of Squares of the Numbers**\n\n- 21\u00b2 + 12\u00b2 = 441 + 144 = **585**  \n- 98\u00b2 + 18\u00b2 = 9604 + 324 = **9928**  \n- 13\u00b2 + 26\u00b2 = 169 + 676 = **845**\n\nNow, check if these numbers have a pattern:\n\n- 585 \u2192 25? No  \n- 9928 \u2192 112? No  \n- 845 \u2192 23? No\n\nStill no match.\n\n---\n\n### Step 6: Try **Sum of Squares of Digits of the Result**\n\n- 25 \u2192 2\u00b2 + 5\u00b2 = 4 + 25 = **29**  \n- 112 \u2192 1\u00b2 + 1\u00b2 + 2\u00b2 = 1 + 1 + 4 = **6**  \n- 23 \u2192 2\u00b2 + 3\u00b2 = 4 + 9 = **13**\n\nNow, compare with the input:\n\n- 21 & 12 \u2192 29? No  \n- 98 @ 18 \u2192 6? No  \n- 13 ? 26 \u2192 13? Yes!\n\nWait \u2014 **13 ? 26 = 23**, and **13\u00b2 + 26\u00b2 = 845**, and **845 = 23\u00b2 + 12\u00b2**?  \nNo, 23\u00b2 + 12\u00b2 = 529 + 14",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0412",
+      "pred": "",
+      "gold": "41",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0413",
+      "pred": "",
+      "gold": "116",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0414",
+      "pred": "",
+      "gold": "3",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0415",
+      "pred": "",
+      "gold": "53",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0416",
+      "pred": "",
+      "gold": "106",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0417",
+      "pred": "",
+      "gold": "66",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0418",
+      "pred": "",
+      "gold": "98",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0419",
+      "pred": "",
+      "gold": "105",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0420",
+      "pred": "",
+      "gold": "7",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0421",
+      "pred": "",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0422",
+      "pred": "",
+      "gold": "10",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0423",
+      "pred": "",
+      "gold": "42",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0424",
+      "pred": "",
+      "gold": "57",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0425",
+      "pred": "",
+      "gold": "16",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0426",
+      "pred": "",
+      "gold": "116",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0427",
+      "pred": "",
+      "gold": "74",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0428",
+      "pred": "",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0429",
+      "pred": "",
+      "gold": "125",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0430",
+      "pred": "",
+      "gold": "109",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0431",
+      "pred": "",
+      "gold": "20",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0432",
+      "pred": "",
+      "gold": "119",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0433",
+      "pred": "",
+      "gold": "86",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0434",
+      "pred": "",
+      "gold": "20",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0435",
+      "pred": "",
+      "gold": "93",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0436",
+      "pred": "",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve the problem, we analyze the given transformation rules and apply them to the input expression $ 41 * 07 $.\n\n---\n\n### Step 1: Understand the Pattern\n\nWe are given three examples:\n\n- $ 23^{31} = 8 $\n- $ 80^{31} = 79 $\n- $ 93^{76} = 17 $\n\nLet\u2019s examine each one:\n\n#### Example 1: $ 23^{31} = 8 $\n\n- $ 23 \\times 31 = 693 $\n- $ 693 \\mod 8 = 1 $ \u2192 Not helpful.\n\nBut notice:\n- $ 23 \\times 31 = 693 $\n- $ 693 \\div 8 = 86.625 $ \u2192 Not helpful.\n\nWait \u2014 what if we consider **sum of digits**?\n\n- $ 2 + 3 = 5 $, $ 3 + 1 = 4 $ \u2192 $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **difference of digits**:\n\n- $ 2 - 3 = -1 $, $ 3 - 1 = 2 $ \u2192 $ -1 + 2 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the product**:\n\n- $ 23 \\times 31 = 693 $, $ 6 + 9 + 3 = 18 $, $ 1 + 8 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the numbers**:\n\n- $ 2 + 3 + 3 + 1 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ (2 + 3) - (3 + 1) = 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum of digits of the second**:\n\n- $ 5 + 4 = 9 $ \u2192 Not 8.\n\nTry **sum of digits of the first number minus sum of digits of the second**:\n\n- $ 5 - 4 = 1 $ \u2192 Not 8.\n\nTry **sum of digits of the first number plus sum",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0437",
+      "pred": "",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0438",
+      "pred": "",
+      "gold": "41",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve this problem, we need to determine the result of the equation `03*42 = ?` based on the given transformation rules. The examples provided are:\n\n- `65|17 = 80`\n- `50&74 = 120`\n- `05&05 = 0`\n\n### Key Observations:\n1. **Operator Interpretation**: The operators `|`, `&`, and `*` are all used in the examples, but they are not standard arithmetic operators. Instead, they represent specific transformation rules.\n2. **Pattern Recognition**: \n   - For `05&05 = 0`, the result is the product of the two numbers (5 * 5 = 25), but the result is 0. This suggests that the operator `&` might represent a different operation.\n   - For `65|17 = 80`, the result is 80, which is the product of 65 and 17 (65 * 17 = 1105), but 80 is not 1105. However, 80 is also the product of the digits: (6*5) + (1*7) = 30 + 7 = 37, which is not 80. Alternatively, 65 + 17 = 82, which is close to 80 but not exact.\n   - For `50&74 = 120`, the result is 120, which is the product of 50 and 74 (50 * 74 = 3700), but 120 is not 3700. However, 50 + 74 = 124, which is close to 120.\n\n3. **Digit-wise Operation**: \n   - For `05&05 = 0`, the digits are 0, 5, 0, 5. If we consider the product of the digits: (0*5) + (0*5) = 0 + 0 = 0, which matches the result.\n   - For `65|17 = 80`, the digits are 6, 5, 1, 7. The product of the digits: (6*5) + (1*7) = 30 + 7 = 37, which is not 80. However, if we consider the sum of the digits: 6 + 5 + 1 + 7 = 19, which is not 80. Alternatively, if we consider the product of the first two digits and the product of the last two digits: (6*5) * (1*7) = 30 * 7 = 210, which is not 80. But if we consider the sum of the products: (6*5) + (1*7) = 37, still not 80.\n   - For `50&74 = 120`, the digits are 5, 0, 7, 4. The product of the digits: (5*0) + (7*4) = 0 + 28 = 28, which is not 120. The sum of the digits: 5 + 0 + 7 + 4 = 16, not 120. The product of the first two digits and the product of the last two digits: (5*0) * (7*4) = 0 * 28 = 0, not 120. The sum of the products: (5*0) + (7*4) = 0 + 28 = 28, not 120.\n\n4. **Alternative Approach**: \n   - The examples might be using the operator as a placeholder for a specific operation. For instance, `&` might represent the product of the digits, and `|` might represent the sum of the digits. However, this does not align with the results:\n     - `05&05 = 0`: (0*5) + (0*5) = 0 \u2192 matches.\n     - `65|17 = 80`: 6 + 5 + 1 + 7 = 19 \u2192 does not match 80.\n     - `50&74 = 120`: (5*0) + (7*4) = 28 \u2192 does not match 120.\n\n5. **Re-evaluating the Examples**:\n   - `65|17 = 80`: 65 + 17 = 82, which is close to ",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0439",
+      "pred": "",
+      "gold": "95",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0440",
+      "pred": "",
+      "gold": "91",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\n\n**Solution:**\n\nThe pattern is:  \n- For `a b = c`, the result is `a - b`.  \n- For `a b ^ c = d`, the result is `a + c`.  \n- For `a b * c = d`, the result is `a + b + c`.\n\nApplying to `76@23`:  \n`76 - 23 = 53`.\n\n**Answer: 53**",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0441",
+      "pred": "",
+      "gold": "57",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0442",
+      "pred": "",
+      "gold": "58",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0443",
+      "pred": "",
+      "gold": "71",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0444",
+      "pred": "",
+      "gold": "73",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0445",
+      "pred": "",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0446",
+      "pred": "",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0447",
+      "pred": "",
+      "gold": "72",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0448",
+      "pred": "",
+      "gold": "84",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0449",
+      "pred": "",
+      "gold": "27",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0450",
+      "pred": "",
+      "gold": "121",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0451",
+      "pred": "",
+      "gold": "40",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0452",
+      "pred": "",
+      "gold": "75",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0453",
+      "pred": "",
+      "gold": "1",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0454",
+      "pred": "",
+      "gold": "53",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0455",
+      "pred": "",
+      "gold": "104",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0456",
+      "pred": "",
+      "gold": "24",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0457",
+      "pred": "",
+      "gold": "15",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0458",
+      "pred": "",
+      "gold": "51",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0459",
+      "pred": "",
+      "gold": "25",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0460",
+      "pred": "",
+      "gold": "41",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0461",
+      "pred": "",
+      "gold": "47",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0462",
+      "pred": "",
+      "gold": "44",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0463",
+      "pred": "",
+      "gold": "101",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0464",
+      "pred": "",
+      "gold": "31",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0465",
+      "pred": "",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0466",
+      "pred": "",
+      "gold": "89",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0467",
+      "pred": "",
+      "gold": "125",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0468",
+      "pred": "",
+      "gold": "25",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0469",
+      "pred": "",
+      "gold": "28",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0470",
+      "pred": "",
+      "gold": "11",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0471",
+      "pred": "",
+      "gold": "70",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0472",
+      "pred": "",
+      "gold": "72",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0473",
+      "pred": "",
+      "gold": "107",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0474",
+      "pred": "",
+      "gold": "100",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0475",
+      "pred": "",
+      "gold": "81",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0476",
+      "pred": "",
+      "gold": "65",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0477",
+      "pred": "",
+      "gold": "75",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\nTo solve this problem, we need to determine the result of the expression `97!42 = ?` based on the given transformation rules. The key is to identify the pattern or rule that transforms the input into the output.\n\n### Step-by-Step Analysis\n\nWe are given the following examples:\n\n1. **91 & 91 = 0**  \n   - This suggests that when both numbers are the same, the result is 0.  \n   - This could imply a rule like `a & a = 0`.\n\n2. **10 | 40 = 34**  \n   - The operator `|` is used here.  \n   - 10 in binary is `1010`, 40 is `101000`.  \n   - XOR of 10 and 40 is `100010` (34 in decimal).  \n   - So, `10 | 40 = 34` matches the XOR operation.\n\n3. **32 | 46 = 14**  \n   - 32 in binary: `100000`  \n   - 46 in binary: `101110`  \n   - XOR: `001110` = 14.  \n   - Again, XOR matches.\n\n4. **19 * 46 = 61**  \n   - 19 * 46 = 874.  \n   - 874 in binary: `1101101010`  \n   - 61 in binary: `111101`  \n   - Not a direct match. However, if we consider the **sum of digits** of 874:  \n     - 8 + 7 + 4 = 19.  \n     - But 19 \u2260 61.  \n   - Alternatively, **sum of digits of 19 * 46 = 874** \u2192 8 + 7 + 4 = 19.  \n     - But 19 \u2260 61.  \n   - Another idea: **sum of digits of 19 and 46**:  \n     - 1 + 9 = 10, 4 + 6 = 10 \u2192 10 + 10 = 20. Not 61.  \n   - **Sum of digits of 19 * 46 = 874** \u2192 8 + 7 + 4 = 19.  \n     - But 19 \u2260 61.  \n   - **Sum of digits of 19 and 46**: 1+9+4+6 = 20. Not 61.  \n   - **Sum of digits of 19 * 46 = 874** \u2192 8+7+4=19.  \n     - But 19 \u2260 61.  \n   - **Sum of digits of 19 and 46**: 1+9=10, 4+6=10 \u2192 10+10=20. Not 61.  \n   - **Sum of digits of 19 * 46 = 874** \u2192 8+7+4=19.  \n     - But 19 \u2260 61.  \n   - **Sum of digits of 19 and 46**: 1+9+4+6=20. Not 61.  \n   - **Sum of digits of 19 * 46 = 874** \u2192 8+7+4=19.  \n     - But 19 \u2260 61.  \n   - **Sum of digits of 19 and 46**: 1+9+4+6=20. Not 61.  \n   - **Sum of digits of 19 * 46 = 874** \u2192 8+7+4=19.  \n     - But 19 \u2260 61.  \n   - **Sum of digits of 19 and 46**: 1+9+4+6=20. Not 61.  \n   - **Sum of digits of 19 * 46 = 874** \u2192 8+7+4=19.  \n     - But 19 \u2260 61.  \n   - **Sum of digits of ",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0478",
+      "pred": "",
+      "gold": "106",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0479",
+      "pred": "",
+      "gold": "28",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0480",
+      "pred": "",
+      "gold": "90",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0481",
+      "pred": "",
+      "gold": "116",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0482",
+      "pred": "",
+      "gold": "58",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0483",
+      "pred": "",
+      "gold": "103",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0484",
+      "pred": "",
+      "gold": "12",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0485",
+      "pred": "",
+      "gold": "23",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0486",
+      "pred": "",
+      "gold": "62",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0487",
+      "pred": "",
+      "gold": "120",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0488",
+      "pred": "",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0489",
+      "pred": "",
+      "gold": "115",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0490",
+      "pred": "",
+      "gold": "104",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0491",
+      "pred": "",
+      "gold": "83",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0492",
+      "pred": "",
+      "gold": "106",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0493",
+      "pred": "",
+      "gold": "38",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0494",
+      "pred": "",
+      "gold": "5",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0495",
+      "pred": "",
+      "gold": "38",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0496",
+      "pred": "",
+      "gold": "72",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0497",
+      "pred": "",
+      "gold": "74",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0498",
+      "pred": "",
+      "gold": "58",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0499",
+      "pred": "",
+      "gold": "101",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": " = ?",
+      "correct": false
+    }
+  ]
+}
