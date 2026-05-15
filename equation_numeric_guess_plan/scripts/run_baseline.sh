@@ -8,8 +8,13 @@ cd "$(dirname "$0")/../.."
 OUT_DIR=equation_numeric_guess_plan/runs/00_baseline/exploratory
 mkdir -p "$OUT_DIR"
 
+# Ensure uv is on PATH when invoked over non-interactive SSH on the home rig.
+export PATH="$HOME/.local/bin:$PATH"
+
 # Restrict to the one currently-free 24 GB 4090 at index 2 (5090s saturated).
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-2}"
+# Force nvidia-smi-style GPU ordering for any PyTorch consumers.
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
 
 MODEL="${EQNUM_BASELINE_MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8}"
 

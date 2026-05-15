@@ -99,8 +99,16 @@ def main() -> None:
         "--seed", str(args.seed),
         "--metrics-csv", str(out / "metrics.csv"),
     ]
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": args.cuda_device}
+    env = {
+        **os.environ,
+        "CUDA_VISIBLE_DEVICES": args.cuda_device,
+        # PCI_BUS_ID makes PyTorch's GPU ordering match nvidia-smi.
+        # Without this, FASTEST_FIRST puts 5090s first → CUDA_VISIBLE_DEVICES=5
+        # maps to a 5090, not the index-5 4090 we want.
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    }
     print("invoking:", " ".join(cmd), flush=True)
+    print(f"env: CUDA_DEVICE_ORDER=PCI_BUS_ID  CUDA_VISIBLE_DEVICES={args.cuda_device}", flush=True)
     subprocess.check_call(cmd, env=env)
 
 

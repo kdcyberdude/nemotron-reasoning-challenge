@@ -7,6 +7,8 @@ cd "$(dirname "$0")/../.."
 
 export PATH="$HOME/.local/bin:$PATH"
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-3}"
+# Force PCI_BUS_ID GPU ordering (vLLM doesn't need this but consistent for any downstream PyTorch usage).
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
 
 OUT=equation_numeric_guess_plan/runs/02_cot_structure/cot_prompt_only_v1
 mkdir -p "$OUT"

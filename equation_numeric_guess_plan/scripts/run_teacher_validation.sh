@@ -7,6 +7,7 @@ cd "$(dirname "$0")/../.."
 
 export PATH="$HOME/.local/bin:$PATH"
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-2}"
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
 
 OUT_DIR=equation_numeric_guess_plan/data
 LOG=equation_numeric_guess_plan/runs/04_teacher_distill/exploratory

@@ -7,6 +7,9 @@ cd "$(dirname "$0")/../.."
 
 export PATH="$HOME/.local/bin:$PATH"
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-5}"
+# Force nvidia-smi-style GPU ordering (otherwise PyTorch's FASTEST_FIRST
+# default puts 5090s before 4090s, breaking CUDA_VISIBLE_DEVICES indexing).
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
 
 OUT=equation_numeric_guess_plan/runs/03_synthetic_data/synth5k_r16_e1
 mkdir -p "$OUT"
