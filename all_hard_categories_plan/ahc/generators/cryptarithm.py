@@ -80,7 +80,8 @@ def generate_one(seed: int, difficulty: int, variant: str = "deduce") -> dict:
         q_op = rng.choice(unseen)
         q_rule = _VOCAB["absdiff"]
 
-    for _attempt in range(40):
+    qr_sym = None
+    for _attempt in range(400):
         la = rng.randint(1, max_dl)
         lb = rng.randint(1, max_dl)
         qa_sym = "".join(rng.choice(syms) for _ in range(la))
@@ -94,7 +95,7 @@ def generate_one(seed: int, difficulty: int, variant: str = "deduce") -> dict:
                 break
         except Exception:
             continue
-    else:
+    if qr_sym is None:
         raise RuntimeError("could not synthesise a query for this seed")
 
     query_str = f"{qa_sym}{q_op}{qb_sym}"
@@ -120,8 +121,11 @@ def generate_one(seed: int, difficulty: int, variant: str = "deduce") -> dict:
 def generate_batch(n: int, seed: int, variant: str = "deduce", difficulty_bins: tuple[int, ...] = (1, 2, 3)) -> list[dict]:
     rng = random.Random(seed)
     rows: list[dict] = []
-    for _ in range(n):
+    while len(rows) < n:
         d = rng.choice(difficulty_bins)
         s = rng.randint(0, 2**31 - 1)
-        rows.append(generate_one(seed=s, difficulty=d, variant=variant))
+        try:
+            rows.append(generate_one(seed=s, difficulty=d, variant=variant))
+        except RuntimeError:
+            continue
     return rows
