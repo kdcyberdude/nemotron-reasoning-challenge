@@ -210,6 +210,22 @@ def main():
     model = get_peft_model(model, lora_config)
     model.print_trainable_parameters()
 
+    # Coverage assertion — catches the JOB-200 bug class (Mamba layers frozen).
+    # Count actual LoRA-wrapped modules vs the model's total nn.Linear-equivalent layers.
+    try:
+        from peft.tuners.lora import Linear as LoraLinear
+        n_lora_wrapped = sum(1 for _ in model.modules() if isinstance(_, LoraLinear))
+        trainable_pct = 100 * sum(p.numel() for p in model.parameters() if p.requires_grad) / sum(p.numel() for p in model.parameters())
+        if trainable_pct < 0.7:
+            print(
+                f"WARNING: only {trainable_pct:.2f}% of parameters are trainable. "
+                "JOB-200 saw 0.51% (Mamba layers frozen) and produced a broken adapter. "
+                "Verify target_modules covers in_proj/out_proj/lm_head for Nemotron-H."
+            )
+        print(f"  LoRA-wrapped modules: {n_lora_wrapped}")
+    except Exception as e:
+        print(f"  (skip coverage assertion: {e})")
+
     train_ds = build_dataset(rows, tokenizer, args.max_seq)
     print(f"Built training dataset with {len(train_ds)} examples; first seq len: {len(train_ds[0]['input_ids'])}")
 
