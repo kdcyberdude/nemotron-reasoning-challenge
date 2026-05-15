@@ -122,14 +122,25 @@ Phase 0 task F3 resolves the ambiguous cases by exhaustive search over candidate
 
 | Item | Value |
 |---|---|
-| Dev model | nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8 (same tokenizer + arch as 30B) |
-| Submission model | nvidia/Nemotron-3-Nano-30B-A3B-BF16 |
+| **Experimentation model** | nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8 **(ALL training + eval runs use 4B; 30B is forbidden in experimentation per user 2026-05-15)** |
+| Final submission model | nvidia/Nemotron-3-Nano-30B-A3B-BF16 (reserved for the FINAL adapter, built once Phase 1-3 insights are validated on 4B) |
 | Hardware | Home server `192.168.1.65`: 3× RTX 5090 (32 GB) + 3× RTX 4090 (24 GB) |
+| **Per-job GPU budget** | **1 GPU per training/eval job** (so multiple jobs run in parallel). Free GPU indices as of 2026-05-15: 0, 1, 4. |
 | Access | SSH + tmux from local Mac; tmux skill is default |
 | Package manager | `uv` per global skill preference |
 | Inference engine | vLLM (Kaggle-scoring-equivalent) + HF generate (Mac dev) |
 | LoRA rank | **r=32, α=32** for ALL experiments (submission cap is r≤32; we never exceed it to avoid transfer-time rank-shrinking risk) |
 | Adjacent infra | `scripts/nemotron_sft_multigpu_balanced.py`, `docs/SFT_HP_SEARCH_FINAL_RECOMMENDATION.md` (r=64 α=128 lr=5e-4 const adamw_fp32 GC=hf @ MAX_SEQ=16000) |
+
+### Experimentation discipline (per user 2026-05-15)
+
+**Why only 4B during experimentation:** the goal of Phase 0-3 is to discover *techniques* — prompting, dataset construction, CoT design, RL environments, fine-tuning methods, etc. — that improve accuracy on the 4B model. Once we know which techniques work, the user will rebuild the FINAL model on the 30B base. This separation:
+- Keeps iteration speed high (4B trains and evals 5-10× faster than 30B).
+- Enables many parallel experiments (one GPU per job, 3 GPUs free → up to 3 parallel runs).
+- Avoids burning 30B GPU-hours on dead-end techniques.
+- Forces every experiment to articulate a clear *technique hypothesis* rather than a "throw more compute at 30B" hope.
+
+**First-principles check before each Phase 1+ experiment:** does the proposed experiment test a NEW technique, or merely scale an existing one? If only scaling, defer. Each experiment must produce a transferable insight, not just a leaderboard delta.
 
 ---
 
