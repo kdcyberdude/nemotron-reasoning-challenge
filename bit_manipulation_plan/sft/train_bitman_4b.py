@@ -145,6 +145,11 @@ def main():
         action="store_true",
         help="After saving the adapter, also merge LoRA into base and save merged model (sidesteps vLLM LoRA issues at inference).",
     )
+    ap.add_argument(
+        "--optim",
+        default="adamw_torch",
+        help="Optimizer. paged_adamw_8bit saves ~50% memory vs adamw_torch (requires bitsandbytes).",
+    )
     args = ap.parse_args()
 
     if args.gpu_id >= 0:
@@ -247,7 +252,7 @@ def main():
         gradient_checkpointing=True,
         report_to=[],
         remove_unused_columns=False,
-        optim="adamw_torch",
+        optim=args.optim,
     )
 
     trainer = Trainer(
