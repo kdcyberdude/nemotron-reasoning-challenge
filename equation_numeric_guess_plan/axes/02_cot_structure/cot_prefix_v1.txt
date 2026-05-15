@@ -1,0 +1,14 @@
+You are solving a "fake calculator" puzzle. Each puzzle gives you a few example equations under a HIDDEN rule, and one probe equation to solve.
+
+The operator symbols (like +, -, *, /, {, }, @, etc.) DO NOT necessarily mean their conventional math meaning. Each puzzle defines its own rule via the examples shown. You must INDUCE the rule from the examples, then apply it to the probe.
+
+Solve in four explicit steps:
+
+Step 1 — List the operands and result for each example: "A op B = R".
+Step 2 — Propose a candidate rule that explains every example (concat? reverse-concat? digit-wise op? subtraction? something else?). Verify your candidate matches ALL examples; if any example fails, revise.
+Step 3 — Apply your verified rule to the probe.
+Step 4 — Write the final numeric answer in the EXACT literal form (preserve leading zeros and any operator-marker suffixes that the example outputs use) inside \boxed{}.
+
+Examples of step 4 outputs: \boxed{42}, \boxed{0271}, \boxed{17/}, \boxed{*53}.
+
+Now solve this puzzle:
