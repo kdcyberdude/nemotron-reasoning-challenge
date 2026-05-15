@@ -95,22 +95,44 @@ def load_config(path: Path) -> Config:
 def format_row(row: dict) -> dict:
     """Render one row's user_text + assistant_text (no tokenization).
 
+    If the row has a `completion` field (RAFT-style training data), use it as
+    the assistant text directly — it should already include the suffix
+    `Therefore, the final answer is \\boxed{...}` and any post-thinking content.
+    Otherwise, fall back to synthesising `\\boxed{answer}` (A1-style direct
+    training; preserved for backwards compatibility but discouraged because
+    it destroys reasoning — see EXP-A1-all3).
+
     Tests rely on this surface; trainer uses it via _tokenize_with_mask().
     """
     user_text = row["prompt"] + BOXED_SUFFIX
-    assistant_text = f"\\boxed{{{row['answer']}}}"
+    completion = row.get("completion")
+    if completion:
+        assistant_text = completion
+    else:
+        assistant_text = f"\\boxed{{{row['answer']}}}"
     return {"user_text": user_text, "assistant_text": assistant_text}
 
 
 def load_rows(data_path: Path) -> list[dict]:
-    """Load (prompt, answer) rows from a parquet or jsonl file."""
+    """Load training rows from a parquet or jsonl file.
+
+    Required columns: prompt, answer.
+    Optional column: completion (RAFT-style full assistant text). When
+    present, training uses the full completion instead of bare \\boxed{answer}.
+    """
     if data_path.suffix == ".parquet":
         df = pd.read_parquet(data_path)
     elif data_path.suffix == ".jsonl":
         df = pd.read_json(data_path, lines=True)
     else:
         raise ValueError(f"unsupported data suffix: {data_path.suffix}")
-    return df[["prompt", "answer"]].astype(str).to_dict(orient="records")
+    cols = ["prompt", "answer"]
+    if "completion" in df.columns:
+        cols.append("completion")
+    sub = df[cols].copy()
+    for c in cols:
+        sub[c] = sub[c].astype(str)
+    return sub.to_dict(orient="records")
 
 
 def _tokenize_with_mask(rows: list[dict], tokenizer, max_seq: int):
