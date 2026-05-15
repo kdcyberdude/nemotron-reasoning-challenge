@@ -1,0 +1,164 @@
+{"id": "01ef1e3e", "gold": "[](", "n_hits": 0, "first_hit": null}
+{"id": "02902eb3", "gold": ">/", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"-": "sub", "*": "mul", "+": "add"}, "qsem": "add-1", "mapping": {"!": 4, "$": 3, "%": 5, "&": 7, ")": 9, "/": 1, ">": 8, "]": 6, "}": 2}}}
+{"id": "02e871e4", "gold": "$'", "n_hits": 0, "first_hit": null}
+{"id": "055a8b01", "gold": "'", "n_hits": 0, "first_hit": null}
+{"id": "0bb591e6", "gold": "%?<", "n_hits": 0, "first_hit": null}
+{"id": "0c30f561", "gold": "-]", "n_hits": 0, "first_hit": null}
+{"id": "0da1841f", "gold": "(\\#%", "n_hits": 0, "first_hit": null}
+{"id": "15950a46", "skip": true, "n_syms": 11}
+{"id": "17d40290", "gold": "$:", "n_hits": 0, "first_hit": null}
+{"id": "18bce168", "gold": "@&`{", "n_hits": 0, "first_hit": null}
+{"id": "1a112a8f", "gold": ">?", "n_hits": 0, "first_hit": null}
+{"id": "1a493b13", "gold": "-]", "n_hits": 0, "first_hit": null}
+{"id": "1cce5949", "skip": true, "n_syms": 10}
+{"id": "20e6b2d1", "gold": "''", "n_hits": 0, "first_hit": null}
+{"id": "21ee162c", "skip": true, "n_syms": 11}
+{"id": "258b796b", "gold": "`]|[", "n_hits": 36, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"-": "sub", "*": "add"}, "qsem": "concat", "mapping": {"\"": 4, "$": 5, "%": 3, "&": 2, "[": 1, "]": 0, "`": 7, "|": 8, "}": 6}}}
+{"id": "25e89624", "gold": "[\"$", "n_hits": 0, "first_hit": null}
+{"id": "25ee72c3", "gold": "#\"<<", "n_hits": 4, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"-": "abs_diff", "+": "add", "*": "add"}, "qsem": "concat", "mapping": {"\"": 4, "#": 9, "$": 6, "&": 1, "'": 3, ":": 8, "<": 2, ">": 0, "@": 7, "]": 5}}}
+{"id": "2d624cab", "gold": "![)]", "n_hits": 0, "first_hit": null}
+{"id": "2db53c85", "gold": ")//:", "n_hits": 0, "first_hit": null}
+{"id": "2e8fc884", "gold": "<[$", "n_hits": 0, "first_hit": null}
+{"id": "2e9973b7", "gold": ")\\?%", "n_hits": 4, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"-": "abs_diff", "*": "mul", "+": "add"}, "qsem": "concat", "mapping": {"\"": 7, "%": 0, ")": 5, "?": 2, "[": 4, "\\": 1, "]": 8, "`": 6, "|": 3, "}": 9}}}
+{"id": "303fc16b", "gold": "'?", "n_hits": 0, "first_hit": null}
+{"id": "31678582", "skip": true, "n_syms": 11}
+{"id": "31b8db52", "skip": true, "n_syms": 11}
+{"id": "32bb8ff5", "gold": "`&", "n_hits": 0, "first_hit": null}
+{"id": "34d1d16f", "gold": "^|!", "n_hits": 0, "first_hit": null}
+{"id": "38a49ff0", "gold": "&/>?", "n_hits": 0, "first_hit": null}
+{"id": "398478f6", "gold": ":[", "n_hits": 0, "first_hit": null}
+{"id": "3b7148f6", "gold": "&&$", "n_hits": 2, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": true, "op_sem": {"-": "sub", "+": "add"}, "qsem": "add-1", "mapping": {"$": 6, "&": 1, ")": 9, "-": 0, ">": 7, "?": 5, "\\": 8, "^": 3, "}": 2}}}
+{"id": "3cc03e36", "gold": "}|(#", "n_hits": 0, "first_hit": null}
+{"id": "3f8d5299", "skip": true, "n_syms": 12}
+{"id": "40ba1b6f", "gold": "$(", "n_hits": 12, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"+": "add", "*": "concat", "-": "add"}, "qsem": "min", "mapping": {"#": 5, "$": 1, "'": 8, "(": 3, ")": 7, "@": 9, "]": 4, "`": 6, "{": 2}}}
+{"id": "48817fa0", "skip": true, "n_syms": 10}
+{"id": "4bb8c6cd", "skip": true, "n_syms": 11}
+{"id": "4f2351e5", "skip": true, "n_syms": 13}
+{"id": "51174a9d", "gold": "[/<", "n_hits": 0, "first_hit": null}
+{"id": "5128831c", "gold": "&[$", "n_hits": 0, "first_hit": null}
+{"id": "51352792", "skip": true, "n_syms": 11}
+{"id": "54e8c553", "gold": "$$<<", "n_hits": 0, "first_hit": null}
+{"id": "5501c054", "skip": true, "n_syms": 11}
+{"id": "55f4fa64", "skip": true, "n_syms": 8}
+{"id": "563bf8f9", "gold": "-'/", "n_hits": 0, "first_hit": null}
+{"id": "5998ac05", "skip": true, "n_syms": 11}
+{"id": "5b2523e6", "gold": "&&", "n_hits": 0, "first_hit": null}
+{"id": "5d35ee2e", "gold": "&/{", "n_hits": 0, "first_hit": null}
+{"id": "5e989cc5", "gold": "$$", "n_hits": 0, "first_hit": null}
+{"id": "62896e95", "skip": true, "n_syms": 12}
+{"id": "62fc7798", "gold": "}&", "n_hits": 1, "first_hit": {"rev_ops": true, "rev_res": true, "drop_lz": false, "op_sem": {"+": "add", "-": "add"}, "qsem": "sub", "mapping": {"#": 0, "&": 2, "'": 7, "(": 6, ":": 1, ">": 5, "?": 8, "]": 3, "`": 9, "}": 4}}}
+{"id": "685be3a7", "gold": ">$$", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"*": "mul", "+": "add"}, "qsem": "add+1", "mapping": {"!": 8, "$": 4, "&": 7, ":": 3, "<": 9, ">": 1, "?": 0, "[": 5, "`": 6, "|": 2}}}
+{"id": "6cc5dafb", "skip": true, "n_syms": 12}
+{"id": "6fc35fc2", "gold": "/}'", "n_hits": 0, "first_hit": null}
+{"id": "70851afe", "gold": "@\"", "n_hits": 0, "first_hit": null}
+{"id": "73e0994b", "gold": ")<'", "n_hits": 0, "first_hit": null}
+{"id": "74914eac", "skip": true, "n_syms": 12}
+{"id": "767174e8", "skip": true, "n_syms": 11}
+{"id": "76c48f67", "skip": true, "n_syms": 12}
+{"id": "7933172a", "skip": true, "n_syms": 11}
+{"id": "7cb3089e", "gold": "}%", "n_hits": 0, "first_hit": null}
+{"id": "82b32563", "gold": "^\\%\\", "n_hits": 1, "first_hit": {"rev_ops": true, "rev_res": true, "drop_lz": false, "op_sem": {"*": "mul", "+": "add"}, "qsem": "concat", "mapping": {"$": 0, "%": 7, ":": 5, "<": 4, "[": 1, "\\": 2, "^": 6, "`": 8, "}": 3}}}
+{"id": "82baf39f", "skip": true, "n_syms": 11}
+{"id": "8326116b", "gold": "{{@?", "n_hits": 0, "first_hit": null}
+{"id": "83d7dcd4", "skip": true, "n_syms": 11}
+{"id": "861cb0b2", "gold": "%", "n_hits": 0, "first_hit": null}
+{"id": "8d9a062b", "gold": "^!", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"+": "add", ">": "add"}, "qsem": "sub", "mapping": {"!": 2, "$": 5, "%": 9, ":": 4, "<": 8, "\\": 3, "^": 1, "{": 7, "}": 6}}}
+{"id": "90f00d9b", "skip": true, "n_syms": 11}
+{"id": "9243dd78", "gold": "\"<", "n_hits": 0, "first_hit": null}
+{"id": "93c9b36b", "gold": ">^[", "n_hits": 0, "first_hit": null}
+{"id": "94b3156f", "skip": true, "n_syms": 11}
+{"id": "97abca56", "gold": "`#::", "n_hits": 0, "first_hit": null}
+{"id": "9935aa11", "gold": "-`#", "n_hits": 0, "first_hit": null}
+{"id": "99b7018f", "gold": ">\\:", "n_hits": 0, "first_hit": null}
+{"id": "9dfe5ac9", "gold": "'\\%\"", "n_hits": 0, "first_hit": null}
+{"id": "9eacc9a2", "skip": true, "n_syms": 11}
+{"id": "9f1015a1", "gold": "-$\\", "n_hits": 0, "first_hit": null}
+{"id": "9ff449aa", "gold": "%\">", "n_hits": 0, "first_hit": null}
+{"id": "a40497f9", "skip": true, "n_syms": 11}
+{"id": "aa2e27a3", "gold": "$(", "n_hits": 0, "first_hit": null}
+{"id": "b16d6db2", "skip": true, "n_syms": 11}
+{"id": "b271a61c", "skip": true, "n_syms": 11}
+{"id": "b47e8621", "gold": "><<", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": true, "op_sem": {"-": "rev_sub", "*": "reverse_concat", "+": "add"}, "qsem": "add-1", "mapping": {"&": 4, "'": 5, "(": 9, "-": 0, "<": 3, ">": 1, "\\": 6, "]": 8, "|": 2, "}": 7}}}
+{"id": "b5a936a9", "gold": "-\"(", "n_hits": 0, "first_hit": null}
+{"id": "b8432f69", "skip": true, "n_syms": 11}
+{"id": "bbcd608d", "skip": true, "n_syms": 12}
+{"id": "bc1ef494", "gold": "#)]", "n_hits": 0, "first_hit": null}
+{"id": "bf2220e7", "gold": ":", "n_hits": 16, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"+": "concat", "*": "concat", "-": "add"}, "qsem": "sub", "mapping": {"\"": 0, "#": 2, "(": 3, ")": 5, ":": 6, "@": 4, "^": 7, "`": 8, "|": 1}}}
+{"id": "c24074a8", "skip": true, "n_syms": 12}
+{"id": "c32681cb", "gold": "<&", "n_hits": 0, "first_hit": null}
+{"id": "c7844441", "skip": true, "n_syms": 13}
+{"id": "c922dbb4", "gold": ">@", "n_hits": 0, "first_hit": null}
+{"id": "c9e16aff", "gold": "]:(]", "n_hits": 20, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"-": "sub", "+": "add", "*": "add"}, "qsem": "reverse_concat", "mapping": {"\"": 2, "#": 0, "$": 3, "(": 6, ":": 4, "<": 1, "?": 7, "]": 5, "{": 9, "}": 8}}}
+{"id": "ca109b5e", "gold": "?#?", "n_hits": 0, "first_hit": null}
+{"id": "ca43107b", "gold": "?", "n_hits": 0, "first_hit": null}
+{"id": "cb7bb0d0", "gold": "}!", "n_hits": 0, "first_hit": null}
+{"id": "cca64860", "gold": "(", "n_hits": 0, "first_hit": null}
+{"id": "cd1c5cc3", "gold": "!`", "n_hits": 5, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"*": "concat", "-": "add"}, "qsem": "add+1", "mapping": {"!": 6, "#": 8, ":": 9, ">": 1, "]": 2, "`": 3, "|": 7}}}
+{"id": "cef4c8a9", "gold": "]`", "n_hits": 0, "first_hit": null}
+{"id": "d407570e", "gold": ")}}&", "n_hits": 0, "first_hit": null}
+{"id": "d45dc67f", "skip": true, "n_syms": 12}
+{"id": "d6f18fc8", "gold": "-}", "n_hits": 0, "first_hit": null}
+{"id": "da10a947", "skip": true, "n_syms": 11}
+{"id": "da931308", "gold": "-(]", "n_hits": 0, "first_hit": null}
+{"id": "dad3bf21", "gold": "-}}", "n_hits": 0, "first_hit": null}
+{"id": "db564ba9", "gold": "(`#", "n_hits": 0, "first_hit": null}
+{"id": "dba045b0", "gold": "`", "n_hits": 0, "first_hit": null}
+{"id": "deed3497", "skip": true, "n_syms": 11}
+{"id": "e126a1e3", "skip": true, "n_syms": 11}
+{"id": "e38c423b", "skip": true, "n_syms": 11}
+{"id": "e4ca4f9e", "skip": true, "n_syms": 12}
+{"id": "e5d6e090", "gold": "#<@", "n_hits": 0, "first_hit": null}
+{"id": "e6af1658", "gold": ")})/", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": true, "op_sem": {"-": "abs_diff", "+": "add", "*": "add"}, "qsem": "mul-1", "mapping": {"!": 5, "\"": 3, "#": 0, "(": 4, ")": 6, "/": 1, "[": 8, "]": 9, "{": 2, "}": 7}}}
+{"id": "efc9691d", "gold": "+$(", "n_hits": 0, "first_hit": null}
+{"id": "f1680db9", "gold": ":|#>", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"-": "abs_diff", "+": "add", "*": "add"}, "qsem": "mul-1", "mapping": {"#": 3, "$": 4, "%": 9, "'": 7, ":": 1, ">": 5, "@": 6, "[": 2, "|": 8, "}": 0}}}
+{"id": "f45dd620", "gold": "-??", "n_hits": 0, "first_hit": null}
+{"id": "f4f92956", "gold": "(`))", "n_hits": 0, "first_hit": null}
+{"id": "f519ace9", "gold": "-(", "n_hits": 0, "first_hit": null}
+{"id": "f9799a68", "gold": "&:/?", "n_hits": 0, "first_hit": null}
+{"id": "fc3982df", "skip": true, "n_syms": 11}
+{"id": "07b440f0", "skip": true, "n_syms": 11}
+{"id": "303c84ea", "skip": true, "n_syms": 11}
+{"id": "305a3436", "gold": "&{'", "n_hits": 1, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": true, "op_sem": {"-": "sub", "*": "mul", "+": "add"}, "qsem": "add-1", "mapping": {"!": 5, "&": 1, "'": 9, "-": 0, "<": 2, "?": 6, "@": 8, "`": 3, "{": 7, "}": 4}}}
+{"id": "30e4b199", "skip": true, "n_syms": 11}
+{"id": "36b5df1b", "gold": "%\\/", "n_hits": 0, "first_hit": null}
+{"id": "468bf9fc", "gold": ">!%", "n_hits": 0, "first_hit": null}
+{"id": "4fd29059", "gold": "'%%[", "n_hits": 0, "first_hit": null}
+{"id": "5e0c542f", "skip": true, "n_syms": 12}
+{"id": "680b66f2", "gold": "}$", "n_hits": 0, "first_hit": null}
+{"id": "6b2e0c5a", "skip": true, "n_syms": 12}
+{"id": "6c30f260", "gold": "-\\(", "n_hits": 0, "first_hit": null}
+{"id": "715e0259", "gold": "$|?", "n_hits": 0, "first_hit": null}
+{"id": "7a65a8eb", "gold": "}'#'", "n_hits": 0, "first_hit": null}
+{"id": "82109e34", "gold": "-@>", "n_hits": 0, "first_hit": null}
+{"id": "8a0c1aab", "gold": "<", "n_hits": 1, "first_hit": {"rev_ops": true, "rev_res": true, "drop_lz": false, "op_sem": {"+": "add", "*": "mul", "-": "add"}, "qsem": "abs_diff", "mapping": {"$": 1, "&": 4, "(": 0, ":": 9, "<": 3, ">": 2, "?": 7, "[": 5, "^": 8, "}": 6}}}
+{"id": "8bd4b4c8", "gold": "??[", "n_hits": 0, "first_hit": null}
+{"id": "98eed496", "gold": "^[}`", "n_hits": 0, "first_hit": null}
+{"id": "9fdb18b7", "gold": "^}", "n_hits": 0, "first_hit": null}
+{"id": "a9d91ec1", "skip": true, "n_syms": 11}
+{"id": "af0e4262", "gold": "]{", "n_hits": 0, "first_hit": null}
+{"id": "d56a1b4c", "skip": true, "n_syms": 12}
+{"id": "da51295d", "skip": true, "n_syms": 11}
+{"id": "f7e8ca63", "skip": true, "n_syms": 11}
+{"id": "0625f633", "gold": "@@//", "n_hits": 0, "first_hit": null}
+{"id": "0c0c6320", "skip": true, "n_syms": 11}
+{"id": "0fcf912a", "gold": "|#&!", "n_hits": 0, "first_hit": null}
+{"id": "27fdca03", "gold": "@!", "n_hits": 0, "first_hit": null}
+{"id": "432b1110", "gold": "%[:?", "n_hits": 0, "first_hit": null}
+{"id": "4a02017f", "gold": "'&}", "n_hits": 0, "first_hit": null}
+{"id": "60d928d0", "skip": true, "n_syms": 11}
+{"id": "69771374", "gold": "#}(", "n_hits": 0, "first_hit": null}
+{"id": "72413b7f", "skip": true, "n_syms": 11}
+{"id": "77365caf", "gold": "$|", "n_hits": 2, "first_hit": {"rev_ops": false, "rev_res": false, "drop_lz": false, "op_sem": {"^": "add", "&": "add"}, "qsem": "mod", "mapping": {"!": 4, "\"": 9, "$": 1, "%": 7, ":": 3, "?": 0, "\\": 8, "|": 5}}}
+{"id": "7924844c", "gold": "-(", "n_hits": 0, "first_hit": null}
+{"id": "837a6ae7", "gold": "<>\\>", "n_hits": 0, "first_hit": null}
+{"id": "86088a1b", "gold": "&", "n_hits": 0, "first_hit": null}
+{"id": "8753cdcc", "gold": "'\"\"", "n_hits": 0, "first_hit": null}
+{"id": "8f1af066", "gold": "-`[", "n_hits": 0, "first_hit": null}
+{"id": "adcc6292", "gold": "-}^", "n_hits": 0, "first_hit": null}
+{"id": "b1181806", "skip": true, "n_syms": 11}
+{"id": "d8126121", "skip": true, "n_syms": 10}
+{"id": "dc93896e", "gold": "[?<", "n_hits": 0, "first_hit": null}
+{"id": "eb1a62f7", "skip": true, "n_syms": 11}
+{"id": "f3959455", "gold": ":$", "n_hits": 0, "first_hit": null}
+{"id": "f5126d48", "gold": "${&@", "n_hits": 0, "first_hit": null}
+{"id": "fa4d703a", "gold": "^^\"\"", "n_hits": 0, "first_hit": null}
