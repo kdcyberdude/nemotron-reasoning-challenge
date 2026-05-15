@@ -154,6 +154,24 @@ Reasoning:
 
 The investigation has set the ceiling for symbolic solving at ~15%. SFT can plausibly push this to 60-80%+ by memorizing per-puzzle patterns.
 
+## solver_v2 production hit rate
+
+The solver_v2.py was tested on the first 22 puzzles with a 15s/puzzle budget:
+- 2 correct (`055a8b01` via concat fallback, `0da1841f` via concat fallback)
+- 20 incorrect
+
+The reason for the gap between "oracle ceiling" (~12%) and "production hit rate" (~9%):
+- Oracle assumes: "try every q_sem until one matches gold"
+- Production must pick ONE answer without seeing gold
+- Many puzzles have multiple bijection×rule combos that give DIFFERENT predictions
+- Weighted voting picks the modal prediction, which is often NOT gold
+
+For example, puzzle `02e871e4`:
+- 36 (rule, bijection, qsem) candidates total
+- 3 match gold under specific rules (rev_ops+rev_res + qsem=sub)
+- Top prediction by vote is `"'"`(6 votes); gold `"$'"` only has 3 votes
+- Solver picks `"'"` → wrong
+
 ## Files produced
 
 - `cryptarithm_guess_plan/scripts/investigate_semantics.py` — initial rule grammar enumeration (brute force)
