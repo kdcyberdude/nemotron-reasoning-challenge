@@ -1,0 +1,1546 @@
+{
+  "n_total": 150,
+  "n_correct": 1,
+  "accuracy": 0.006666666666666667,
+  "wilson_low": 0.0011777710231334546,
+  "wilson_high": 0.036793752933975674,
+  "per_operator": {
+    "*": {
+      "n_total": 30,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.113517091390478
+    },
+    "+": {
+      "n_total": 25,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.13319649395317873
+    },
+    "{": {
+      "n_total": 6,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3903430336530645
+    },
+    "/": {
+      "n_total": 6,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3903430336530645
+    },
+    "^": {
+      "n_total": 5,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.43449149475208104
+    },
+    "`": {
+      "n_total": 3,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615060804490177
+    },
+    "-": {
+      "n_total": 20,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.16113012549493322
+    },
+    "@": {
+      "n_total": 6,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3903430336530645
+    },
+    "\\": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "]": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "%": {
+      "n_total": 6,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3903430336530645
+    },
+    "?": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "\"": {
+      "n_total": 5,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.43449149475208104
+    },
+    "[": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "<": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "#": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    ")": {
+      "n_total": 3,
+      "n_correct": 1,
+      "accuracy": 0.3333333333333333,
+      "wilson_low": 0.0614903152761605,
+      "wilson_high": 0.7923450448735121
+    },
+    "!": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    },
+    ":": {
+      "n_total": 3,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615060804490177
+    },
+    "'": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    },
+    ">": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "|": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "&": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    },
+    "}": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "(": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "$": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    }
+  },
+  "exp_id": "S02-holdout_real",
+  "split_csv": "equation_numeric_guess_plan/runs/02_cot_structure/cot_prompt_only_v1/wrapped_split.csv",
+  "wall_seconds": 9.951848268508911,
+  "preds": [
+    {
+      "id": "6f37d7be",
+      "pred": "",
+      "gold": "01",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "2e2d60b2",
+      "pred": "",
+      "gold": "07",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "49743645",
+      "pred": "",
+      "gold": "1396",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "f2fa334a",
+      "pred": "",
+      "gold": "545",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "7c72ad99",
+      "pred": "",
+      "gold": "2733",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\nWe need to solve the puzzle. Let's parse the examples.\n\nWe have three examples:\n\n69 * 91 = 9169\n33 * 27 = 2733\n19 * 34 = 3419\n\nWe need to find the result for 33 * 27 = ?. Wait, that's already given as 2733. But maybe the puzzle is to find the result for 33*27 = ?. But it's already given as 2733. That seems trivial. But maybe the puzzle is to find the result for 33*27 = ?. But the examples include 33*27 = 2733. So the answer is 2733. But maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the puzzle is to find the result for 33*27 = ?. But that's already given. So maybe the",
+      "correct": false
+    },
+    {
+      "id": "cc800930",
+      "pred": "",
+      "gold": "131",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "0cd170a0",
+      "pred": "",
+      "gold": "9814",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "2f5959c9",
+      "pred": "",
+      "gold": "7141",
+      "operator": "`",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "691f2f76",
+      "pred": "",
+      "gold": "331",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "9d4ae6b8",
+      "pred": "",
+      "gold": "16",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\nWe need to solve this puzzle. Let's parse the examples.\n\nWe have three examples:\n\n1) 18)69 = 1869\n2) 96|81 = 177\n3) 80-13 = 67\n\nWe need to find the rule that maps left side expression to right side result.\n\nFirst, note the operator symbols: ) , | , - . They are not conventional. The results are numeric strings: 1869, 177, 67.\n\nWe need to find a rule that explains all.\n\nLet's examine each.\n\nExample 1: 18)69 = 1869. The left side is \"18)69\". The result is \"1869\". So maybe the operator ) is concatenation? 18 concatenated with 69 gives 1869. That matches. So maybe ) means concatenation.\n\nExample 2: 96|81 = 177. If | means concatenation, 96 concatenated with 81 gives 9681, not 177. So not concatenation.\n\nMaybe | means something else: maybe it's subtraction? 96 - 81 = 15, not 177. Maybe it's something like 96 | 81 = 96 + 81 = 177? 96 + 81 = 177. Yes! 96 + 81 = 177. So | might mean addition.\n\nExample 3: 80-13 = 67. If - means subtraction, 80 - 13 = 67. Yes! So - is subtraction.\n\nThus the rule: operator symbols have conventional meanings: ) = concatenation, | = addition, - = subtraction.\n\nBut wait, example 1: 18)69 = 1869. That's concatenation. So ) is concatenation.\n\nExample 2: 96|81 = 177. That's addition.\n\nExample 3: 80-13 = 67. That's subtraction.\n\nThus the probe: 51-35 = ?. If - is subtraction, 51 - 35 = 16. So answer is 16.\n\nBut the problem says \"Write the final numeric answer in the EXACT literal form (preserve leading zeros and any operator-marker suffixes that the example outputs use) inside \\boxed{}.\"\n\nThe result is numeric 16, no leading zeros, no suffix. So \\boxed{16}.\n\nBut wait, maybe there is a twist: The operator symbols might be part of the rule, not just conventional. But the examples show that the operator symbols correspond to conventional operations. However, the problem says \"Each puzzle gives you a few example equations under a HIDDEN rule, and one probe equation to solve.\" The operator symbols are part of the equation, but the rule might be something else.\n\nBut the examples: 18)69 = 1869. If ) is concatenation, that's fine. 96|81 = 177 is addition. 80-13 = 67 is subtraction.\n\nThus the probe 51-35 = 16.\n\nBut maybe the rule is something else: maybe the operator symbols are not conventional but the result is formed by some transformation of the numbers.\n\nLet's think: 18)69 = 1869. Could be that the operator ) is a placeholder for concatenation. 96|81 = 177. Could be that | is a placeholder for addition. 80-13 = 67 is subtraction.\n\nThus the probe 51-35 = 16.\n\nBut maybe the rule is that the operator symbols are replaced by their conventional meaning, and the result is computed accordingly.\n\nThus answer is 16.\n\nBut the problem says \"Write the final numeric answer in the EXACT literal form (preserve leading zeros and any operator-marker suffixes that the example outputs use) inside \\boxed{}.\"\n\nThe example outputs: 1869, 177, 67. They are numeric strings. So answer is 16.\n\nBut maybe there is a twist: The operator symbols might be part of the rule, like the operator ) means something else, not concatenation. Let's test.\n\nSuppose the rule is: The operator is a placeholder for a digit that is inserted between the numbers. For example, 18)69 = 1869: the operator ) is replaced by 6? No, 18)69 = 1869:",
+      "correct": false
+    },
+    {
+      "id": "45582be0",
+      "pred": "",
+      "gold": "104",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "cd149ff8",
+      "pred": "",
+      "gold": "921",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "44398869",
+      "pred": "",
+      "gold": "5913",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "ca8929f5",
+      "pred": "",
+      "gold": "49",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "eb68289b",
+      "pred": "",
+      "gold": "-82",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "4c6cf9d9",
+      "pred": "",
+      "gold": "63",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "58b9492e",
+      "pred": "",
+      "gold": "1",
+      "operator": "\\",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "e9b69bf8",
+      "pred": "",
+      "gold": "15",
+      "operator": "]",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "6c9e4485",
+      "pred": "",
+      "gold": "6253",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "50c0b6f8",
+      "pred": "",
+      "gold": "921",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "8321a400",
+      "pred": "",
+      "gold": "6915",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "118889da",
+      "pred": "",
+      "gold": "10",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "1f445c5e",
+      "pred": "",
+      "gold": "1564",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "2d3e809c",
+      "pred": "",
+      "gold": "9264",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "759cbdde",
+      "pred": "",
+      "gold": "211",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "f2afd89d",
+      "pred": "",
+      "gold": "6102",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "31eb8247",
+      "pred": "",
+      "gold": "\"12",
+      "operator": "\"",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "9b458fbc",
+      "pred": "",
+      "gold": "39",
+      "operator": "[",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "9a5b6b28",
+      "pred": "",
+      "gold": "^22",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d4483d51",
+      "pred": "",
+      "gold": "3752",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "f3cecf2f",
+      "pred": "",
+      "gold": "031",
+      "operator": "<",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d21c7677",
+      "pred": "",
+      "gold": "8544",
+      "operator": "#",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "42cb233d",
+      "pred": "",
+      "gold": "881",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "21519be7",
+      "pred": "",
+      "gold": "35",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "552e14d7",
+      "pred": "",
+      "gold": "1756",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "8158a14c",
+      "pred": "",
+      "gold": "46",
+      "operator": ")",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "3580648f",
+      "pred": "",
+      "gold": "2640",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "5bc9b870",
+      "pred": "",
+      "gold": "621",
+      "operator": "<",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "cb796a2b",
+      "pred": "",
+      "gold": "114",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "5c008804",
+      "pred": "",
+      "gold": "52",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "81c7ba7a",
+      "pred": "",
+      "gold": "?14",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": " = ??",
+      "correct": false
+    },
+    {
+      "id": "65c52214",
+      "pred": "",
+      "gold": "1593",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "9d7af57b",
+      "pred": "",
+      "gold": "89",
+      "operator": "`",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "87711597",
+      "pred": "",
+      "gold": "01",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "5eea60e7",
+      "pred": "",
+      "gold": "791",
+      "operator": "`",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "aa8c76a1",
+      "pred": "",
+      "gold": "0861",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "ec694941",
+      "pred": "",
+      "gold": "1261",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "2bc2a65a",
+      "pred": "",
+      "gold": "701",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "27cec7a9",
+      "pred": "",
+      "gold": "3341",
+      "operator": ":",
+      "subtype": "deduce",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "3ec77e36",
+      "pred": "",
+      "gold": "601",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "26b716ed",
+      "pred": "",
+      "gold": "36",
+      "operator": "'",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "6f1211e2",
+      "pred": "",
+      "gold": "6745",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "1019ee55",
+      "pred": "",
+      "gold": "1162",
+      "operator": "]",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c37a2a23",
+      "pred": "",
+      "gold": "5850",
+      "operator": "\"",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "3383d4ec",
+      "pred": "",
+      "gold": "66",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "f94810f5",
+      "pred": "",
+      "gold": "1592",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "ce7138bf",
+      "pred": "",
+      "gold": "3",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "2049f01d",
+      "pred": "",
+      "gold": "23",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "3bf0875d",
+      "pred": "",
+      "gold": "1065",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "320d8d2b",
+      "pred": "",
+      "gold": "3913",
+      "operator": ">",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\nWe need to deduce the rule.\n\nLet's parse examples:\n\nExample 1: 24`66 = 801\n\nOperands: 24 and 66, operator is ` (backtick). Result: 801.\n\nExample 2: 98>49 = 7638\n\nOperands: 98 and 49, operator >, result 7638.\n\nExample 3: 37\\41 = 95\n\nOperands: 37 and 41, operator \\, result 95.\n\nGoal: 65>75 = ?\n\nWe need to find rule.\n\nLet's examine each.\n\nFirst, maybe the operator is used to combine digits? 24`66 = 801. 24 and 66 concatenated? 2466? Not 801.\n\nMaybe operator indicates something like bitwise? 24 ` 66 = 801. 24 in binary 11000, 66 binary 1000010. Not.\n\nMaybe operator is a function that takes two numbers and returns a number formed by some operation.\n\nLet's see digits: 24`66 = 801. 801 digits: 8,0,1. Could be 2+4=6? Not 8. 2*4=8, 6+6=12? Not.\n\nMaybe 24`66 = (2*4) (6+6) (2*4*6?) Not.\n\nLet's compute: 2*4=8, 6+6=12, 2*4*6=48? Not 801.\n\nMaybe 24`66 = 2^4=16, 6^6=46656? Not.\n\nMaybe operator is a concatenation of results of some operation on each operand: For 24`66 = 801, maybe 24 -> 8, 66 -> 01? 8 and 01 => 801. That matches: 24 -> 8, 66 -> 01. How to get 8 from 24? 2+4=6, 2*4=8. So 2*4=8. Good. 66 -> 01: maybe 6-6=0, 6/6=1? Or 6/6=1, 6-6=0 => 01. So result 801 = 8 (from 24) and 01 (from 66). That seems plausible.\n\nCheck second example: 98>49 = 7638. Operands 98 and 49. 98 -> 76? 49 -> 38? Let's see: 98 -> 76: maybe 9-8=1, 9*8=72? Not 76. 9+8=17, 9*8=72. 76 maybe 9*8=72, plus 4? Not.\n\nMaybe 98 -> 76: 9-8=1, 9*8=72 => 721? Not.\n\nMaybe 98 -> 76: 9*8=72, 9-8=1 => 721? Not 76.\n\nMaybe 98 -> 76: 9+8=17, 9*8=72 => 1772? Not.\n\nMaybe 98 -> 76: 9*8=72, 9-8=1 => 721? Not.\n\nMaybe 98 -> 76: 9*8=72, 9/8=1.125? Not.\n\nMaybe 98 -> 76: 9*8=72, 9-8=1 => 721? Not.\n\nMaybe 98 -> 76: 9*8=72, 9+8=17 => 7217? Not.\n\nMaybe 98 -> 76: 9*8=72, 9-8=1 => 721? Not.\n\nMaybe 98 -> 76: 9*8=72, 9/8=1.125 => 721.125? Not.\n\nMaybe 98 -> 76: 9*8=72, 9-8=1 => 721? Not.\n\nMaybe",
+      "correct": false
+    },
+    {
+      "id": "9ff6e9d2",
+      "pred": "",
+      "gold": "11",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "1f0fbe5f",
+      "pred": "",
+      "gold": "14",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "66c5974c",
+      "pred": "",
+      "gold": "80",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "224efda1",
+      "pred": "]7",
+      "gold": "7",
+      "operator": "]",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\nWe need to parse the examples. The format is \"A op B = R\". The operator is a symbol like ] or @. The operands are numbers (maybe with digits). The result is a number or maybe with operator suffix? In examples: \"22]67 = ]45\". So A=22, op=], B=67, result=]45. So result includes a leading ] and then digits 45. So result is a string starting with ] then digits. Similarly \"39@99 = 3999\". Here op=@, result is 3999 (no operator marker). \"53]91 = ]38\". So result is ]38.\n\nSo the result may include the operator symbol at the beginning? In first and third examples, result starts with ]; second example result is just digits.\n\nMaybe the rule: For operator = ], result = ] (some transformation of B?) Or maybe result = ] (B - A?) Let's compute: 22]67 = ]45. B=67, A=22. 67 - 22 = 45. Yes! So result = ]45. So for operator = ], result = ] (B - A). Good.\n\nCheck third: 53]91 = ]38. B=91, A=53. 91 - 53 = 38. Yes! So result = ]38. Good.\n\nNow second: 39@99 = 3999. Operator = @. B=99, A=39. B - A = 60. But result is 3999, not 60. So not subtraction.\n\nMaybe operator @ means concatenation? 39 @ 99 = 3999. Yes, concatenation of A and B: 39 + 99 = 3999. That matches.\n\nBut for operator = ], maybe it's something else: maybe it's B - A, but with a leading ] marker. So rule: For operator = ], result = ] (B - A). For operator = @, result = concatenation of A and B.\n\nBut is there any other operator? Only two operators shown: ] and @.\n\nNow probe: 61]54 = ?. Operator = ]. So result = ] (B - A) = ] (54 - 61) = ] (-7). But result is negative? The examples gave positive results. 54 - 61 = -7. But maybe they treat subtraction as absolute? Or maybe the order is reversed? Let's check: In examples, A op B = R. For operator = ], we have A=22, B=67, result = ]45. That's B - A = 45. So A op B = B - A. So for 61]54, A=61, B=54, result = ] (54 - 61) = ] (-7). But maybe they want the absolute value? Or maybe they want the result as ]7? But the examples didn't have negative.\n\nMaybe the rule is A op B = |B - A|? Let's test: 22]67 => |67-22| = 45 => ]45. Good. 53]91 => |91-53| = 38 => ]38. Good. So absolute difference.\n\nNow 61]54 => |54-61| = 7 => ]7. But the result would be ]7. However, the examples have two-digit results: 45, 38. Could be single digit is okay.\n\nBut maybe they want the result as ]07? Not sure.\n\nBut the probe is 61]54 = ?. If result is ]7, then answer is \\boxed{]7}. But the examples have result as ]45, ]38. So they include the operator marker at the beginning. So answer should be ]7.\n\nBut maybe they want the result as 7? The examples: \"22]67 = ]45\". So the result includes the operator marker. So answer should be ]7.\n\nBut maybe the rule is something else: maybe operator = ] means concatenation of B and A? 22]67 = ]45? That doesn't make sense.\n\nMaybe operator = ] means something like B - A but with a leading ] and maybe the result is always two digits? 54-61 = -7, absolute 7, but maybe they pad with leading zero: 07. So result = ]07. That would be consistent with",
+      "correct": false
+    },
+    {
+      "id": "a1523a63",
+      "pred": "",
+      "gold": "87",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "74fff108",
+      "pred": "",
+      "gold": "49",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c5b058d6",
+      "pred": "134",
+      "gold": "134",
+      "operator": ")",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\nWe need to solve this puzzle. Let's parse the examples.\n\nWe have examples:\n\n72)27 = 99\n26#48 = 22\n42#45 = 3\n24#14 = 10\n\nWe need to find rule for \"94)40 = ?\"\n\nFirst, note the operator symbols: ) and #. Possibly they are not standard. The examples show \"72)27 = 99\". So left operand 72, operator \")\", right operand 27, result 99.\n\nSimilarly \"26#48 = 22\". \"42#45 = 3\". \"24#14 = 10\".\n\nWe need to find rule that maps (left, operator, right) to result.\n\nLet's list operands and result:\n\nExample 1: A=72, op=\")\", B=27, R=99\nExample 2: A=26, op=\"#\", B=48, R=22\nExample 3: A=42, op=\"#\", B=45, R=3\nExample 4: A=24, op=\"#\", B=14, R=10\n\nNow, we need to find rule.\n\nObservations: The result seems to be something like difference? 72 - 27 = 45, not 99. 72 + 27 = 99! Indeed 72 + 27 = 99. So for example 1, result = sum of operands. But check others: 26 + 48 = 74, not 22. 42 + 45 = 87, not 3. 24 + 14 = 38, not 10. So not sum.\n\nMaybe result = difference? 72 - 27 = 45, not 99. 26 - 48 = -22, absolute 22? That matches example 2: 26#48 = 22. Indeed 26 - 48 = -22, absolute value 22. Example 3: 42 - 45 = -3, absolute 3, matches. Example 4: 24 - 14 = 10, matches. So rule: For operator #, result = absolute difference (absolute value) of left minus right? Actually 26 - 48 = -22, absolute 22. 42 - 45 = -3, absolute 3. 24 - 14 = 10, absolute 10. So result = |A - B|.\n\nNow for operator \")\" maybe something else: 72)27 = 99. Could be sum? 72 + 27 = 99. Yes. So maybe operator \")\" means sum, operator \"#\" means absolute difference.\n\nBut need to verify if any other examples with \")\" exist? Only one. So rule: For \")\" operator, result = A + B. For \"#\" operator, result = |A - B|.\n\nNow apply to probe: 94)40 = ?\n\nOperator is \")\", so result = 94 + 40 = 134.\n\nBut need to check if any other nuance: The result is numeric 134. Should we output \\boxed{134}? The examples of step 4 outputs include \\boxed{42}, \\boxed{0271}, \\boxed{17/}, \\boxed{*53}. So they preserve any operator-marker suffixes that the example outputs use. In our case, result is numeric 134, no suffix. So output \\boxed{134}.\n\nBut wait, maybe there is a twist: The operator \")\" might be something else. Let's double-check.\n\nExample 1: 72)27 = 99. Could also be concatenation? 72 and 27 concatenated = 7227, not 99. Reverse concatenation? 2772, not 99. Digit-wise operation? 7-2=5, 2-7=-5? Not 99.\n\nMaybe \")\" means something like \"72)27\" = 72 - 27 = 45, but result is 99. So not.\n\nMaybe \")\" means \"72)27\" = 72 + 27 = 99. Yes.\n\nNow, is there any other example with \")\"? No.\n\nThus rule seems plausible.\n\nBut maybe",
+      "correct": true
+    },
+    {
+      "id": "791056ce",
+      "pred": "",
+      "gold": "4922",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "e70d5739",
+      "pred": "",
+      "gold": "6257",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "1ef51442",
+      "pred": "",
+      "gold": "8002",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "93f3ae6b",
+      "pred": "",
+      "gold": "701",
+      "operator": "[",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "3013265c",
+      "pred": "",
+      "gold": "36",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "dd626fd0",
+      "pred": "",
+      "gold": "1671",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "84030b0b",
+      "pred": "",
+      "gold": "24",
+      "operator": ")",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\nWe need to solve this puzzle. Let's parse the examples.\n\nWe have equations of the form \"A op B = R\". The operator is something like \")\", \" \", \"\". Actually the examples:\n\n86)76 = 1\n02\"54 = 009\n14\"39 = 3183\n84)76 = )91\n55)21 = 34\n\nSo the operator is a symbol before the second operand? Actually the format is \"A op B = R\". The op is a symbol that appears between A and B? Let's see:\n\n86)76 = 1: A=86, op=\")\", B=76, result=1.\n\n02\"54 = 009: A=02, op=\"\", B=54? Actually \"54\" is B? The string is \"02\"54 = 009. So A=02, op=\"\", B=54, result=009.\n\n14\"39 = 3183: A=14, op=\"\", B=39, result=3183.\n\n84)76 = )91: A=84, op=\")\", B=76, result=)91.\n\n55)21 = 34: A=55, op=\")\", B=21, result=34.\n\nSo the operator is a symbol that appears before the second operand. The result may include that operator as part of the output? For example, 84)76 = )91: result is )91, which includes the operator \")\" at the beginning. Similarly, 86)76 = 1: result is 1, no operator. 02\"54 = 009: result is 009, no operator. 14\"39 = 3183: result is 3183, no operator. 55)21 = 34: result is 34, no operator.\n\nSo the operator may appear in the result sometimes.\n\nWe need to find a rule that maps A op B to R.\n\nLet's list each:\n\n1. 86)76 = 1\n2. 02\"54 = 009\n3. 14\"39 = 3183\n4. 84)76 = )91\n5. 55)21 = 34\n\nWe need to find a transformation.\n\nObservation: The operator is a symbol that appears before B. The result may include that symbol at the beginning (like )91). So maybe the rule is: take A, then apply some operation with B, then prepend the operator to the result? For example, 84)76 = )91: result is )91, which is operator \")\" followed by 91. So maybe the result is operator + some number derived from A and B.\n\nSimilarly, 86)76 = 1: result is 1, no operator. So maybe the operator is not always prepended.\n\nMaybe the rule is: compute something, then if the result is less than something, output just the number; if something else, output operator + number.\n\nBut 84)76 = )91: result is )91, which is operator \")\" plus 91. So maybe the result is operator + (some number). For 86)76 = 1: maybe the result is just 1, not operator + something.\n\nLet's compute something: maybe the result is the difference between A and B? 86 - 76 = 10, but result is 1. Not 10.\n\nMaybe result is the sum of digits? 8+6=14, 7+6=13, difference 1? 14-13=1. That matches 86)76 = 1. Let's test others.\n\n02\"54 = 009: A=02, B=54. Sum of digits of A: 0+2=2. Sum of digits of B: 5+4=9. Difference: 2-9 = -7, not 009. Maybe absolute difference: 7, but result is 009 (9). Could be 9 with leading zeros. 009 = 9. So maybe result is absolute difference of digit sums: |(sum digits A) - (sum digits B)| = 7? But result is 009 = 9. Not 7.\n\nMaybe result is concatenation of something: 0",
+      "correct": false
+    },
+    {
+      "id": "db5a5b71",
+      "pred": "",
+      "gold": "31",
+      "operator": "\"",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "dbd0e3c9",
+      "pred": "",
+      "gold": "5631",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "3b51288b",
+      "pred": "",
+      "gold": "0592",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "58c4ced1",
+      "pred": "",
+      "gold": "9",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": " = ?",
+      "correct": false
+    },
+    {
+      "id": "921da788",
+      "pred": "",
+      "gold": "5403",
+      "operator": "|",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "620c2521",
+      "pred": "",
+      "gold": "936",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "1d92ba5d",
+      "pred": "",
+      "gold": "511",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "330d5ef1",
+      "pred": "",
+      "gold": "0864",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "26dbd20d",
+      "pred": "",
+      "gold": "0374",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "0f0536de",
+      "pred": "",
+      "gold": "2376",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "92471ca4",
+      "pred": "",
+      "gold": "36",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "a7d582da",
+      "pred": "",
+      "gold": "51",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "26168be6",
+      "pred": "",
+      "gold": "99",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "605e1c08",
+      "pred": "",
+      "gold": "1020",
+      "operator": "\"",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d6a2e332",
+      "pred": "",
+      "gold": "582",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "69aa57b3",
+      "pred": "",
+      "gold": "4472",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "4c19c1cb",
+      "pred": "",
+      "gold": "0774",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "fb623471",
+      "pred": "",
+      "gold": "-21",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c2199ff2",
+      "pred": "",
+      "gold": "1807",
+      "operator": "(",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "f93475e9",
+      "pred": "",
+      "gold": "4443",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d1bd7478",
+      "pred": "",
+      "gold": "30",
+      "operator": ":",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "11f62c83",
+      "pred": "",
+      "gold": "951",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "026106f5",
+      "pred": "",
+      "gold": "631",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "",
+      "correct": false
+    },
+    {
+      "id": "743a293d",
+      "pred": "",
+      "gold": "2432",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "b193f06a",
+      "pred": "",
+      "gold": "3182",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "b1bc3731",
+      "pred": "",
+      "gold": "63",
+      "operator": "\"",
+      "subtype": "deduce",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "5f6b6ea3",
+      "pred": "",
+      "gold": "6",
+      "operator": "(",
+      "subtype": "guess",
+      "completion": ") = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "4684abe0",
+      "pred": "",
+      "gold": "-12",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "44a57762",
+      "pred": "",
+      "gold": "5011",
+      "operator": "[",
+      "subtype": "guess",
+      "completion": "] = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "abbb5d43",
+      "pred": "",
+      "gold": "8513",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "} = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "be5971d7",
+      "pred": "",
+      "gold": "-85",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c6da25af",
+      "pred": "",
+      "gold": "121",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "078df00e",
+      "pred": "",
+      "gold": "1031",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "9ef98294",
+      "pred": "",
+      "gold": "64]",
+      "operator": "]",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "4e840a1a",
+      "pred": "",
+      "gold": "38",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "592107c3",
+      "pred": "",
+      "gold": "/13",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "20f0fac9",
+      "pred": "",
+      "gold": "2976",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d17632d2",
+      "pred": "",
+      "gold": "571",
+      "operator": "\\",
+      "subtype": "guess",
+      "completion": " = ?\n\n\nWe need to solve this puzzle. Let's parse the examples:\n\nExamples:\n\n1. 41<21 = 2\n2. 53&51 = 525\n3. 23&09 = 0882\n4. 25<51 = 7\n\nProbe: 38\\29 = ?\n\nWe need to find a rule that maps left operand, operator, right operand to result.\n\nObservations:\n\nOperators: <, &, \\, maybe others.\n\nResults: 2, 525, 0882, 7.\n\nLet's examine each.\n\nExample 1: 41<21 = 2. Left: 41, right: 21, operator <, result 2.\n\nExample 2: 53&51 = 525. Left: 53, right: 51, operator &, result 525.\n\nExample 3: 23&09 = 0882. Left: 23, right: 09, operator &, result 0882.\n\nExample 4: 25<51 = 7. Left: 25, right: 51, operator <, result 7.\n\nProbe: 38\\29 = ?. Operator \\.\n\nWe need to find pattern.\n\nLet's see if result is concatenation of something.\n\nExample 2: 53&51 = 525. Could be 5 2 5? Maybe 5 from left's first digit? 53 -> 5? 51 -> 25? Not sure.\n\nExample 3: 23&09 = 0882. That's 0 8 8 2. Could be 0 from left's first digit? 23 -> 2? 09 -> 0882? Hmm.\n\nMaybe result is left concatenated with right? 53&51 = 5351? No, result is 525.\n\nMaybe result is left's digits reversed? 53 -> 35? 51 -> 15? 35 15? Not 525.\n\nMaybe result is left's digits plus right's digits with some transformation.\n\nLet's examine 23&09 = 0882. That's 0 8 8 2. Could be 0 from left's first digit? 23 -> 2? 09 -> 0882? Not.\n\nMaybe result is left's digits reversed concatenated with right's digits reversed? 23 reversed = 32, 09 reversed = 90, concatenated = 3290? Not 0882.\n\nMaybe result is left's digits reversed concatenated with right's digits? 23 reversed = 32, 09 = 09, concatenated = 3209? Not 0882.\n\nMaybe result is left's digits reversed concatenated with right's digits reversed? 23 reversed = 32, 09 reversed = 90, concatenated = 3290? Not.\n\nMaybe result is left's digits reversed concatenated with right's digits reversed but with some operation.\n\nLet's see 53&51 = 525. 53 reversed = 35, 51 reversed = 15, concatenated = 3515? Not 525.\n\nMaybe result is left's digits reversed concatenated with right's digits reversed but with some digit transformation.\n\nLet's examine 41<21 = 2. 41 reversed = 14, 21 reversed = 12, concatenated = 1412? Not 2.\n\nMaybe result is something like difference of digits? 4-1=3, 2-1=1, maybe 31? Not 2.\n\nMaybe result is something like left's digits minus right's digits? 41 - 21 = 20? Not 2.\n\nMaybe result is something like left's digits concatenated with right's digits but with some operation.\n\nLet's see 25<51 = 7. 25 - 51 = -26? Not 7.\n\nMaybe result is something like left's digits reversed minus right's digits reversed? 25 reversed = 52, 51 reversed = 15, 52 - 15 = 37? Not 7.\n\nMaybe result is something like left's digits reversed concatenated with right's digits reversed but then some operation.\n\nLet's see 53&51 = 525.",
+      "correct": false
+    },
+    {
+      "id": "899e7ce8",
+      "pred": "",
+      "gold": "1@",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c885e697",
+      "pred": "",
+      "gold": "8234",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "356e927c",
+      "pred": "",
+      "gold": "421",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "549f5220",
+      "pred": "",
+      "gold": "5548",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "6be00ae9",
+      "pred": "",
+      "gold": "401",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "bce10d97",
+      "pred": "",
+      "gold": "2",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "e7dfe7d3",
+      "pred": "",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "8ae8e12a",
+      "pred": "",
+      "gold": "9",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "b075e716",
+      "pred": "",
+      "gold": "2400",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "3bf05c35",
+      "pred": "",
+      "gold": "641",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d809394c",
+      "pred": "",
+      "gold": "9099",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "32a31236",
+      "pred": "",
+      "gold": "44",
+      "operator": "[",
+      "subtype": "guess",
+      "completion": "] = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "272bde97",
+      "pred": "",
+      "gold": "55",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\nWe need to solve this puzzle. Let's parse the examples.\n\nWe have three examples:\n\n1. 31 - 55 = -24\n2. 21 - 97 = -76\n3. 47 * 44 = 4447\n\nWe need to find rule for operator '-' and '*'.\n\nGoal: compute 14 + 31 = ?\n\nBut we have no example for '+'. So we need to deduce rule for '-' and '*' from examples, then maybe infer rule for '+'? Or maybe the rule is same for all operators? Or maybe '+' is defined similarly? The puzzle says \"a secret set of transformation rules is applied to equations.\" So each operator may have its own rule? Or maybe the rule is based on the numbers and operator.\n\nLet's examine examples.\n\nFirst two are subtraction: 31 - 55 = -24. 21 - 97 = -76.\n\nIf we compute conventional subtraction: 31 - 55 = -24 (that's correct). 21 - 97 = -76 (also correct). So subtraction is conventional? But then 47 * 44 = 4447. Conventional multiplication: 47*44 = 2068. Not 4447. So multiplication is not conventional.\n\nMaybe the rule for subtraction is conventional, but multiplication is something else. But then why would they give subtraction examples that are conventional? Could be a trick: maybe the rule is \"subtract the second number from the first, then reverse the result\"? Let's test: 31 - 55 = -24. Reverse -24 is 42-? Not -24. Or maybe \"subtract the second number from the first, then reverse the digits\"? -24 reversed is 42-? Not -24.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and change sign\"? Not.\n\nLet's compute 31 - 55 = -24. If we reverse the numbers: 31 and 55 reversed digits? 13 and 55? Not.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and then subtract something\"? Not.\n\nLet's examine 47 * 44 = 4447. That's interesting: 44 47? Actually 44 47 is 4447. So maybe the rule for multiplication is \"concatenate the second number with the first number\"? 47 * 44 = 44 47 = 4447. That matches. So maybe for multiplication, the result is the concatenation of the second operand and the first operand. Let's test: 47 * 44 = 44 47 = 4447. Yes.\n\nNow for subtraction: maybe the rule is \"subtract the second number from the first, then reverse the result\"? Let's test: 31 - 55 = -24. Reverse -24 is 42-? Not -24. Or maybe \"subtract the second number from the first, then reverse the digits of the absolute value and change sign\"? -24 reversed digits is 42, but sign? Not.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and then subtract something\"? Not.\n\nLet's compute 21 - 97 = -76. Reverse -76 is 67-? Not -76.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and then subtract 0\"? Not.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and then subtract the first number\"? Not.\n\nLet's think: 31 - 55 = -24. If we reverse the numbers: 13 - 55 = -42? Not -24.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and then subtract the first number\"? Let's test: 31 - 55 = -24. Reverse -24 is 42-? Actually reverse digits: -24 -> 42-? The sign maybe stays? 42-? Not.\n\nMaybe the rule is \"subtract the second number from the first, then reverse the result and then subtract the second number\"? Not.\n\nLet's compute 31 - 55 = -24. If we reverse the result -24 -> 42-? Actually 42-? Not.\n\nMaybe the rule is \"subtract the second number from the first, then",
+      "correct": false
+    },
+    {
+      "id": "5a0d5d2a",
+      "pred": "",
+      "gold": "341",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c561264c",
+      "pred": "",
+      "gold": "0279",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "e4cc7639",
+      "pred": "",
+      "gold": "113",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "ea6d926a",
+      "pred": "",
+      "gold": "87",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "5541d35c",
+      "pred": "",
+      "gold": "2803",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "124db55f",
+      "pred": "",
+      "gold": "4447",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "} = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "672029b2",
+      "pred": "",
+      "gold": "31",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "a361a1b7",
+      "pred": "",
+      "gold": ":46",
+      "operator": ":",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "fb4bc935",
+      "pred": "",
+      "gold": "-6",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "dcaf44c4",
+      "pred": "",
+      "gold": "8742",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "053f4545",
+      "pred": "",
+      "gold": "731",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "83f2724b",
+      "pred": "",
+      "gold": "22",
+      "operator": ">",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "528ec0d8",
+      "pred": "",
+      "gold": "-39",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "ed80cf3e",
+      "pred": "",
+      "gold": "1431",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "e1728524",
+      "pred": "",
+      "gold": "1089",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "6c402bb7",
+      "pred": "",
+      "gold": "44",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "e7b87b82",
+      "pred": "",
+      "gold": "10",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "707fd23a",
+      "pred": "",
+      "gold": "3235",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "7a9711b1",
+      "pred": "",
+      "gold": "1838",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "21dff465",
+      "pred": "",
+      "gold": "@9",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "7d9f6c40",
+      "pred": "",
+      "gold": "461",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "8df3daad",
+      "pred": "",
+      "gold": "34",
+      "operator": "|",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "be877da5",
+      "pred": "",
+      "gold": "02",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "c2945f2c",
+      "pred": "",
+      "gold": "1976",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n\n",
+      "correct": false
+    },
+    {
+      "id": "d096a492",
+      "pred": "",
+      "gold": "-65",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": " = ?\n\n\n",
+      "correct": false
+    }
+  ]
+}
