@@ -70,3 +70,42 @@ See [spec §6.1](spec.md#61-rolling-experiments-log) for the entry template.
 **Artifacts:** `cryptarithm_plan/runs/B1_4b_no_lora/{eval.json, run.log}`
 
 **Decision:** Baseline locked at 12.4%. This is the floor for all S/D/R/I/A axis experiments. The model already does something non-trivial on these puzzles without any fine-tuning — the uplift target from LoRA SFT should be measured relative to this floor.
+
+## EXP-S01 — 4B Nemotron LoRA-SFT on huikang verified-correct traces — 2026-05-15T15:05 UTC
+
+**Hypothesis:** SFT on 428 verified-correct huikang traces lifts cryptarithm holdout_test accuracy above the 12.4% no-LoRA baseline (EXP-B01).
+
+**Setup:**
+- Base: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+- LoRA: r=32, α=64, dropout=0.0, target_modules=k_proj,o_proj,in_proj,q_proj,up_proj,v_proj,down_proj,out_proj,lm_head
+- Trainable %: 1.136% (45,671,424 / 4,019,228,256)
+- Optimizer: AdamW (torch), lr=2e-4, cosine schedule, warmup_ratio=0.05
+- Effective batch: 16 (per_device=1 × grad_accum=16)
+- Epochs: 3, max_seq=4096
+- Train data: cryptarithm_plan/data/sft/huikang_verified_train.jsonl (n=428; 389 truncated at max_seq, 39 under)
+- GPU: GPU 2 (RTX 4090) on home server
+- Wall-clock: ~21.4 min training + ~7.3 min eval = ~29 min total
+
+**Pre-flight issues fixed:**
+- Server repo had no remote configured; synced via rsync rather than git pull.
+- `sft_train.py` bug: `_build_train_dataset` stored both `"text"` (str) and `"input_ids"` (list) columns. `DataCollatorForLanguageModeling` with `remove_unused_columns=False` tried to tensorize the raw string column, raising `ValueError: too many dimensions 'str'`. Fix: removed `"text"` from the row dict (only `"input_ids"` kept).
+- Two OOM attempts on GPU 2 (24 GiB): PID 92152 (19.99 GiB) was squatting on the GPU from a prior run. It exited naturally; third launch succeeded.
+
+**Boxed-smoke @ step 50:** skipped — `AttributeError` in callback (model not passed via `kwargs["model"]` in this Trainer version). Training continued; no abort.
+
+**Eval result (vLLM on holdout_test, n=233):**
+- overall_acc: **0.1245** (29/233)  vs EXP-B01 12.45% (delta: **0.00 pp**)
+- subtype_acc.guess: 0.1233 (n=227)
+- subtype_acc.deduce: 0.25 (n=4)
+- subtype_acc.ambiguous: 0.0 (n=2)
+- CoT length p50: 2207, p95: 5664, max: 7526
+- Format compliance: not reported by eval script (all prior runs showed 1.000)
+
+**Notable findings:**
+- Identical accuracy to B01 (29/233 correct in both). SFT on 428 huikang traces produced zero net lift on holdout_test at r=32, 3 epochs.
+- CoT length distribution is identical to B01 (p50=2207, p95=5664, max=7526) — the model's generation style is unchanged, suggesting the LoRA adapter had minimal influence on the actual inference behavior.
+- Possible causes: (a) max_seq=4096 truncated 389/428 traces (91%), meaning most training examples were seen only partially; (b) r=32 with 1.14% trainable may be too small for Mamba-hybrid architecture; (c) 428 examples may be insufficient signal for this task distribution.
+
+**Artifacts:** cryptarithm_plan/runs/S01_huikang_verified/{train.log}, cryptarithm_plan/runs/S01_huikang_verified_eval/{eval.json}; adapter at server-side cryptarithm_plan/runs/S01_huikang_verified/adapter_final/.
+
+**Decision:** FLAT — S01 does not lift above B01. Carry B01 (12.45%) as the S-axis baseline. Before retrying: (1) increase max_seq to 8192 or 16384 to avoid 91% truncation; (2) consider increasing rank (r=64) and epochs; (3) investigate whether the huikang trace format matches the holdout_test prompt format exactly.

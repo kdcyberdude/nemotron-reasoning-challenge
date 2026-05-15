@@ -1,0 +1,2368 @@
+{
+  "exp_id": "S01_huikang_verified_eval",
+  "split": "cryptarithm_plan/data/splits/holdout_test.parquet",
+  "n_total": 233,
+  "n_correct": 29,
+  "overall_acc": 0.12446351931330472,
+  "per_rule_family_acc": {
+    "UNKNOWN_OPERATOR": 0.12334801762114538,
+    "z3:add": 0.0,
+    "concat": 0.0,
+    "infer:reverse_concat": 1.0,
+    "abs_diff": 0.0
+  },
+  "per_rule_family_n": {
+    "UNKNOWN_OPERATOR": 227,
+    "z3:add": 3,
+    "concat": 1,
+    "infer:reverse_concat": 1,
+    "abs_diff": 1
+  },
+  "subtype_acc": {
+    "guess": 0.12334801762114538,
+    "deduce": 0.25,
+    "ambiguous": 0.0
+  },
+  "subtype_n": {
+    "guess": 227,
+    "deduce": 4,
+    "ambiguous": 2
+  },
+  "cot_length_distribution": {
+    "p50": 2207,
+    "p95": 5664,
+    "max": 7526
+  },
+  "samples": [
+    {
+      "id": "00457d26",
+      "predicted": "94",
+      "gold": "@&",
+      "correct": false,
+      "cot_word_len": 4803,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n`!*[{ = '\"[`\n\\'*'> = ![@\n\\'-!` = \\\\\n`!*\\& = '@'{\n\nWe need to map some pattern? Let's parse.\n\nFirst line: `!*[{ = '\"[`\n\nProbably left side is expression, right side is result? The line shows `!*[{ = '\"[`. So maybe transformation: `!*[{` tra"
+    },
+    {
+      "id": "0133bcec",
+      "predicted": "[#",
+      "gold": "\\([#",
+      "correct": false,
+      "cot_word_len": 2854,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. The examples show mapping of some strings to other strings. Let's list them:\n\n1. %|*\"| = %|\"|\n2. \\(*[^ = \\([^\n3. (%+[@ = (%[@\n4. |[*([ = |[([\n5. [^-[( = -^\n\nWe need to find mapping for \\(*[#.\n\nProbably each line is a transformation: left side equals ri"
+    },
+    {
+      "id": "01b2aa67",
+      "predicted": "@@",
+      "gold": "+}",
+      "correct": false,
+      "cot_word_len": 1652,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\":|+>\\ = {]  \n|}&{> = \"\"@]  \n@:^]] = {|  \n|{&{{ = \"{:@\n\nWe need to map input string to output string via some substitution? Let's list pairs:\n\nInput: \":|+>\\ \" => Output: \"{]\"\n\nInput: \"|}&{>\" => Output: \"\"@]   (note output is \"\"@]? Actually"
+    },
+    {
+      "id": "02664ad5",
+      "predicted": "[",
+      "gold": ":}'",
+      "correct": false,
+      "cot_word_len": 1377,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples:\n\n`[-^[ = `(\n:'-') = (#\n}#+'} = [}\nNow, determine the result for: !}-(!\n\nWe need to map symbols using these rules.\n\nFirst, parse the given examples:\n\n1. `[-^[ = `(\n   :'-') = (#\n   So the left side is `[-^[ = `(\n   The right side is (#\n   S"
+    },
+    {
+      "id": "02902eb3",
+      "predicted": "",
+      "gold": ">/",
+      "correct": false,
+      "cot_word_len": 1526,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples. We have mapping of left side expression to right side expression. Possibly each character maps to another character? Let's list pairs:\n\n! & * % % = } % > %\n% & / > = $ )\n$ * ] & & = } && }\n\nWe need to map each character to something? Let's see map"
+    },
+    {
+      "id": "02e871e4",
+      "predicted": "^?^'",
+      "gold": "$'",
+      "correct": false,
+      "cot_word_len": 3141,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. Given examples:\n\n1. $?+?# = ^#'$\n2. >^+/^ = >#\n3. '#*]< = ]</$\n4. ]\\+<> = ^]'\n\nWe need to find mapping for expression \\]-]#.\n\nWe need to understand transformation: maybe each symbol transforms to another based on some rule? The examples show left side expre"
+    },
+    {
+      "id": "03a3437f",
+      "predicted": "3",
+      "gold": "-!",
+      "correct": false,
+      "cot_word_len": 4700,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\"/>-|/ = ':'  \n\">+/! = '>/!  \n}!-'` = >'  \n\nWe need to map input string to output string.\n\nLet's write them:\n\n1. Input: \"/>-|/\"  Output: ':'  \n2. Input: \">+/!\"  Output: '>/!  \n3. Input: \"!-'`\"  Output: >'  \n\nWe need to find transformation "
+    },
+    {
+      "id": "042f1e53",
+      "predicted": "&&-&?",
+      "gold": "-}",
+      "correct": false,
+      "cot_word_len": 1358,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\"/%*\"} = /%}\"\n[/+}\" = /%\n&<-[} = [|\n//*<< = //<<\n\nWe need to map input expression to output expression.\n\nLet's list each:\n\n1. Input: \"/%*\"} = Output: \"/%}\"\nSo input string \"/%*\"} transforms to \"/%}\". That is, maybe remove the last characte"
+    },
+    {
+      "id": "0625f633",
+      "predicted": "",
+      "gold": "@@//",
+      "correct": false,
+      "cot_word_len": 1082,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. '-\\^ = ^$\n2. :$+// = @^\n3. ()+$ = ^'\n4. !+/( = /'\n\nWe need to map input string to output string via some substitution? Possibly each character maps to another? Let's list pairs:\n\nExample 1: Input: '-\\^ (maybe characters: ' , -, ^) Outpu"
+    },
+    {
+      "id": "0641ef58",
+      "predicted": "36",
+      "gold": "-35",
+      "correct": false,
+      "cot_word_len": 3206,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list given:\n\n76 - 68 = -91\n16 - 61 = -54\n39 - 02 = -37\n36 + 88 = 151\n85 + 12 = 97\n\nWe need 54 - 89 = ?\n\nObservations: maybe treat numbers as strings, reverse? Let's compute.\n\nFirst: 76 - 68 = -91. 76-68 = 8. But result -91. Not simple.\n\nMaybe treat as concatenation: 76"
+    },
+    {
+      "id": "08111d57",
+      "predicted": "????",
+      "gold": ")\"",
+      "correct": false,
+      "cot_word_len": 3504,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples:\n\n1. \"*>^ = &(:^\"\nSo left side \"*>^\" maps to right side \"&(:^\". So transformation: \"*>^\" -> \"&(:^\". Let's note characters.\n\n2. \"::+$\" = \"]^^\"\nSo \"::+$\" maps to \"]^^\".\n\n3. \"?*\"( = \"?:(:\"? Wait example: \"?\"*\"( = ?:(:\"? Actually given: \"?\"*\"( = ?:(:\"? Let's"
+    },
+    {
+      "id": "0a2b9109",
+      "predicted": "???",
+      "gold": "-?:",
+      "correct": false,
+      "cot_word_len": 1304,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples: \n\n|:*%( = ^^\n#|-|# = -?$\n?%)|( = (^^\n|?*(| = ?:!\n\nWe have left side expression equals right side expression. Need to map symbols to something? Probably each expression is a transformation rule: left side expression transforms to right side expression. So "
+    },
+    {
+      "id": "0a3ee7c7",
+      "predicted": "@",
+      "gold": "\\@)]",
+      "correct": false,
+      "cot_word_len": 1519,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We have a puzzle: \"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[\"+[@ = \")\n][*!% = \\\\\\@\n]\"-\"% = @\n[}[\\ = -`@\nNow, determine the result for: }\\*%]\"\n\nWe need to find mapping? Looks like each line is a transformation rule: left side equa"
+    },
+    {
+      "id": "0b0a3643",
+      "predicted": "-?/",
+      "gold": "\"\"",
+      "correct": false,
+      "cot_word_len": 3136,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n#/-\\@ = -@#\n\"\"+#) = )/\n'#+/# = %\"\n\\)-)@ = -''\n\nWe need to map input to output. Let's list pairs:\n\nInput: \"#/-\\@\" -> Output: \"-@#\"\nInput: \"\"+#)\" -> Output: \")/\"\nInput: \"'#+/#\" -> Output: \"%\"\"\nInput: \"\\)-)@\" -> Output: \"-''\"\n\nWe need to find"
+    },
+    {
+      "id": "0cdb0aae",
+      "predicted": "123",
+      "gold": ":::",
+      "correct": false,
+      "cot_word_len": 7142,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples:\n\n>:-^| = -:(\n(?-^/ = -/?\n|(->? = $$\n^:+`^ = /(\n:/+:` = $::\n\nWe need to map left side expression to right side result.\n\nLet's list pairs:\n\n1. >:-^|  ->  -:(\n2. (?-^/  ->  -/?\n3. |(->?  ->  $$\n4. ^:+`^  ->  /(\n5. :/+:`  ->  $::\n\nNow we need to find rule: "
+    },
+    {
+      "id": "0d90736f",
+      "predicted": "5",
+      "gold": ":",
+      "correct": false,
+      "cot_word_len": 5348,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples:\n\n[|*|` = \\$()\n!|-$) = )/\n/$+|/ = :\\\n\\/+): = [`\n`$*|! = `[|`\n\nWe need to map input string to output string. Input includes characters: [|*|` etc. Output includes $ (dollar sign) etc.\n\nLet's list pairs:\n\n1. Input: [|*|`  Output: \\$()\n2. Input: !|-$)  Output"
+    },
+    {
+      "id": "0df82d52",
+      "predicted": "3",
+      "gold": "\"!!",
+      "correct": false,
+      "cot_word_len": 5936,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n/]@}% = /]}%\n%<@)! = %<)!\n//'%` = )/?\n?!')/ = ]#\n]!\"?/ = #\n\nWe need to map input to output. Let's list pairs:\n\nInput: /]@}% \u2192 Output: /]}%\nInput: %<@)! \u2192 Output: %<)!\nInput: //'%` \u2192 Output: )/?\nInput: !!')/ \u2192 Output: ]#\nInput: ]!\"?/ \u2192 Outp"
+    },
+    {
+      "id": "0f01cece",
+      "predicted": "::?",
+      "gold": "@^",
+      "correct": false,
+      "cot_word_len": 489,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nExamples:\n\n1. \"@%+`` = :^(\"\n2. \":+{ = :?{\"\n3. \"(*)% = (:%)\"\n\nWe need to map input string to output string.\n\nLet's write them:\n\nInput: \"@%+``\" -> Output: \":^(\"\n\nInput: \":+{ \" -> Output: \":?{\"\n\nInput: \"(*)%\" -> Output: \"(:%)\"\n\nWe need to find trans"
+    },
+    {
+      "id": "0f0536de",
+      "predicted": "2",
+      "gold": "2376",
+      "correct": false,
+      "cot_word_len": 2457,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list transformations:\n\n39#74 = #35\n42#56 = #14\n16}14 = 225\n64#42 = 22\n93#57 = 36\n\nSymbols: #, }, maybe meaning something. Let's interpret each as operation on two numbers producing result maybe with symbol.\n\nFirst: 39#74 = #35. So result is #35. So output includes # sy"
+    },
+    {
+      "id": "0fe53bac",
+      "predicted": "?(@?)",
+      "gold": "(\"",
+      "correct": false,
+      "cot_word_len": 1511,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. Given examples:\n\n1. (@+!| = @\"\n2. }(-^} = }}\n3. ?(+): = ()@\n4. @@-\"@ = -)\n\nWe need to map input expression to output expression using some substitution? Let's list each:\n\nExample 1: Input: (@+!|   Output: @\"\nSo mapping: (@+!| -> @\"\n\nExample 2: Input: }(-^} "
+    },
+    {
+      "id": "11e77bf9",
+      "predicted": "\\^&",
+      "gold": "@'",
+      "correct": false,
+      "cot_word_len": 2354,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. :!*\\& = '\\^&\n2. \\#*@& = %#%:\n3. @#+%: = #'\n4. \\@-:% = !:\n\nWe need to map input string to output string via some substitution? Let's examine.\n\nFirst: Input \":!*\\&\" output \"\\^&\". Wait output is \"\\^&\"? Actually given: :!*\\& = '\\^&. So outp"
+    },
+    {
+      "id": "11f62c83",
+      "predicted": "3",
+      "gold": "951",
+      "correct": false,
+      "cot_word_len": 4640,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules.\n\nExamples:\n\n1) 11<18 = 198\n2) 93<35 = 7602\n3) 86$91 = 78\n\nWe need to find rule for 98$07.\n\nObservations: The symbols < and $ maybe indicate something like concatenation or operation.\n\nFirst: 11<18 = 198. Could be 11 < 18 => 1 9 8? Maybe 11 < 18 => 1 9 8 = "
+    },
+    {
+      "id": "1322241b",
+      "predicted": "-60",
+      "gold": "61",
+      "correct": false,
+      "cot_word_len": 3079,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n93'85 = 178\n72&34 = 2447\n17-77 = 9\n41'71 = 112\n\nSymbols: ' , &, - . Possibly each symbol indicates operation.\n\nLet's examine 93'85 = 178. 93 and 85 maybe concatenated? 93 85 = 9385? Not 178. Maybe 93'85 means 93 - 85 = 8? No 178.\n\nMaybe treat as 9 3 ' 8 5 =>"
+    },
+    {
+      "id": "1450fbc4",
+      "predicted": "96",
+      "gold": "96",
+      "correct": true,
+      "cot_word_len": 354,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given pairs: \"77\"48 = 124. So left side is \"77\"48? Actually expression: 77\"48 = 124. So maybe treat as concatenation? 77\"48 maybe means 77, then quote, then 48? Or maybe \" is a separator? Let's list:\n\n1) 77\"48 = 124\n2) 59[35 = 24\n3) 26[84 = 58\n4) 29\"60 = 88\n5) 48\"62 = 109\n\nW"
+    },
+    {
+      "id": "1526c35d",
+      "predicted": "2475",
+      "gold": "2475",
+      "correct": true,
+      "cot_word_len": 121,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules. Examples:\n\n76]52 = 24\n47]42 = 5\n47\"83 = 3901\n\nWe need to find rule mapping left side expression to result.\n\nObservations: The left side includes digits and symbols: maybe operator between two numbers? 76]52: maybe 76 and 52 with operator ']'? 47]42: 47 and"
+    },
+    {
+      "id": "157228d7",
+      "predicted": "*35",
+      "gold": "35",
+      "correct": false,
+      "cot_word_len": 1186,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode transformation rules. Examples:\n\n28<40 = 69\n82<68 = 151\n28*78 = *50\n\nWe need to find mapping: maybe treat numbers as strings, apply some operation? 28<40 = 69. 28<40 maybe concatenation? 28<40 yields 2840? No 69. Maybe 28<40 means 28 less than 40? 28<40 = 69? 28 less than 40 is 12?"
+    },
+    {
+      "id": "15950a46",
+      "predicted": "<$*>&",
+      "gold": "}@<[",
+      "correct": false,
+      "cot_word_len": 2194,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. The examples:\n\n1. ['+|[ = |[['\n2. <\"+}( = }(<\"\n3. <\"-@& = -['\n\nWe need to map input to output? The examples show something like: input string equals output string? Let's parse.\n\nFirst example: ['+|[ = |[['\nLeft side: ['+|[ = |[['\nRight side: |[[\n\nBut m"
+    },
+    {
+      "id": "164b3241",
+      "predicted": "52",
+      "gold": "52",
+      "correct": true,
+      "cot_word_len": 126,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples:\n\n83 & 85 = 167\n27 + 90 = 2790\n15 & 83 = 97\n\nWe need 12 & 41 = ?\n\nObservations: & maybe concatenation? 83 & 85 = 167. 83 concatenated with 85 is 8385, not 167. Maybe sum? 83+85=168, but result 167 (one less). 27+90=117, but result 2790 (concatenation of 27 and 90). 15"
+    },
+    {
+      "id": "1a112a8f",
+      "predicted": "??",
+      "gold": ">?",
+      "correct": false,
+      "cot_word_len": 1864,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples:\n\n&$<]? = \"]\"\n[\"!$? = \"&??\n\\?<\\> = \"||\n\nWe have left side expression equals right side result.\n\nFirst: \"&$<]?\" equals \"]\". So mapping of that string to \"]\". Second: \"[\"!$?\" equals \"&??\". Third: \"\\?<\\>\" equals \"||\".\n\nWe need to apply transformation to \"?)"
+    },
+    {
+      "id": "1ab54795",
+      "predicted": "1",
+      "gold": "%",
+      "correct": false,
+      "cot_word_len": 2939,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n//-:( = -\\\n':-'% = -'|\n||*|/ = |/||\n(/-'| = (%\n({*'# = '#({\n\nWe need to map input string to output string via some substitution? Let's list pairs:\n\nInput: //-:(   Output: -\\\nInput: ':-'%   Output: -'|\nInput: ||*|/   Output: |/||\nInput: (/-"
+    },
+    {
+      "id": "1b3beb8f",
+      "predicted": "-17",
+      "gold": "108",
+      "correct": false,
+      "cot_word_len": 3830,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule from examples.\n\nGiven format: \"80[32 = 16\". So left side is \"80[32\" equals 16. Similarly \"49[33 = 16\". \"82[20 = 2\". \"76*52 = 3952\". \"61*24 = 1464\". Need result for \"87|22\". So pattern: expression with some operator? The first three use [ as operator? \"80[32 = 16\". So 80 [ 32 = "
+    },
+    {
+      "id": "1d10ccaf",
+      "predicted": "2",
+      "gold": "<({&",
+      "correct": false,
+      "cot_word_len": 6944,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n[!*`| = [!`|\n'<-{( = !'\n!!-?? = [[\n\nWe need to map input to output? The examples show left side equals right side? Actually they show transformation: left side transforms to right side? Let's parse.\n\nFirst: [!*`| = [!`|\nLeft: [!*`|, Right:"
+    },
+    {
+      "id": "1d6c587d",
+      "predicted": "6163",
+      "gold": "6163",
+      "correct": true,
+      "cot_word_len": 334,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode transformation rules. Examples:\n\n38`65 = 27\n19`68 = 49\n50`36 = 14\n70<39 = 2731\n\nGoal: 78<79 = ?\n\nObservations: The operator seems to be either ` or <. In first three, operator is ` (backtick). In fourth, operator is <.\n\nMaybe transformation is concatenation of something? Let's exam"
+    },
+    {
+      "id": "1d92ba5d",
+      "predicted": "57",
+      "gold": "511",
+      "correct": false,
+      "cot_word_len": 1204,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Given examples:\n\n13&59 = 621\n96(82 = 14(\n97(71 = 26(\n12(45 = 33\n\nWe need to find rule mapping left side expression to result.\n\nObservations: The left side includes numbers and symbols &, (, = maybe. The result is a number.\n\nFirst: 13&59 = 621. So 13 & 59 yields 621.\n\nSecon"
+    },
+    {
+      "id": "209c43f0",
+      "predicted": "101",
+      "gold": "101",
+      "correct": true,
+      "cot_word_len": 724,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 10^12 = 21\n\n2) 92!90 = 8280\n\n3) 98^33 = 130\n\n4) 48:26 = 22\n\nGoal: 18^84 = ?\n\nWe need to find pattern.\n\nLet's examine each.\n\nFirst: 10^12 = 21. Could be concatenation of something? 10^12 = 1000000000000. 21 maybe sum of digits? 1+0+.."
+    },
+    {
+      "id": "212e792d",
+      "predicted": "! : : ?",
+      "gold": ")//",
+      "correct": false,
+      "cot_word_len": 1733,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples: \"[`)?[ = )%&\". So left side expression \"[`)?[ \" maps to right side \" )%&\". Next: \"?\\$?: = `[`\". So \"?\\$?:\" maps to \"`[`\". Next: \"?$[& = ?\". So \"?$[&\" maps to \"?\". Need to find mapping for \"%$:!\"? Wait expression \"%$:!\"? Actually given: \"%$:!\"? The problem"
+    },
+    {
+      "id": "239771fb",
+      "predicted": "$",
+      "gold": "|)}",
+      "correct": false,
+      "cot_word_len": 3190,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. Given examples:\n\n1) }$} = $}\n2) >?#' = |/\n3) #|}$> = ))\n4) '|?#$ = ${\n5) $#\\#> = $#)>\n\nWe need to find mapping for \"'}|\". Probably each expression maps to something else. Let's list pairs:\n\nLeft side -> Right side.\n\n1) Left: }$} ; Right: $}\n2) Left: >?#' ; "
+    },
+    {
+      "id": "23b0eb54",
+      "predicted": "1",
+      "gold": "]/:)",
+      "correct": false,
+      "cot_word_len": 4956,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. \" */| = ](/|\" ??? Actually first example: \" */| = ](/|\". Let's parse: Left side: \" */|\" maybe string? Right side: \"](/|\". So transformation maps \" */|\" to \"](/|\". But maybe it's mapping each character? Let's list:\n\nExample 1: \" */| = ]("
+    },
+    {
+      "id": "26e48e98",
+      "predicted": "2",
+      "gold": "){|",
+      "correct": false,
+      "cot_word_len": 5093,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples: \"%]`]< = ]\"<%\". So input string \"%]`]<\" maps to output \"]\"<%\". Let's parse.\n\nInput: \"%]`]<\" (including quotes? maybe the string is \"%]`<\" with quotes around? The example shows \"%]`]< = ]\"<%\". So left side is \"%]`<\" and right side is \"]\"<%\"."
+    },
+    {
+      "id": "2a5e45a4",
+      "predicted": "5",
+      "gold": "`@}",
+      "correct": false,
+      "cot_word_len": 5332,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples:\n\n1. (\\@| = [[\n2. [}*|! = `!@\n3. }(-|< = :\n4. `:-(} = :}\n5. !}\\}< = :(\nWe need to map input string to output string.\n\nLet's list each:\n\nExample 1: Input: (\\@|   Output: [[\nSo mapping: (\\@| -> [[\n\nExample 2: Input: [}*|! = `!@\nOutput: `!@\nSo mapping: [}*|! "
+    },
+    {
+      "id": "2afebbc3",
+      "predicted": "34",
+      "gold": "16",
+      "correct": false,
+      "cot_word_len": 156,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples: 85#34 = 8534 (concatenation). 57#26 = 5726 (concatenation). 67#85 = 6785 (concatenation). So # is concatenation.\n\n20/37 = 17. That's not concatenation. 20/37 = 0.54054... maybe something else. 20/37 = 0.54054... maybe they take fraction simplified? 20/37 is already s"
+    },
+    {
+      "id": "2affe39c",
+      "predicted": "<:':",
+      "gold": "(]",
+      "correct": false,
+      "cot_word_len": 1069,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. Given examples:\n\n`-\"' = !`\n`<*:` = (`<?\n`?`+`! = (:'\n\nWe need to determine result for `:+\"?`.\n\nWe need to find mapping of strings to other strings? Possibly each expression maps to something else. Let's parse.\n\nFirst: `\"-\"` = `!`. So the string `\"-\"` ma"
+    },
+    {
+      "id": "2e2d60b2",
+      "predicted": "1071",
+      "gold": "07",
+      "correct": false,
+      "cot_word_len": 5100,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n24*52 = 1501\n31*51 = 691\n05+52 = 67\n41+52 = 04\n\nWe need 85+11 = ?\n\nObservations: maybe treat numbers as strings? 24*52 = 1501. 24 * 52 = 1248 normally, but result 1501. 31*51 = 1581 normally, result 691. 05+52 = 57 normally, result 67. 41+52 = 93 normally, r"
+    },
+    {
+      "id": "2e9b1b9d",
+      "predicted": "1",
+      "gold": "<)",
+      "correct": false,
+      "cot_word_len": 5447,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples: \"$+>\" = \":\" ; \"\"*[\" = \"?@?\" ; @\"+![ = >?! ; [:*\": = \"@!$\". So each left-hand side expression maps to a right-hand side string.\n\nWe need to find mapping for \")>+!\" . Let's see pattern.\n\nFirst: \"$+>\" -> \":\" . So left side characters: $, +, > produce colon.\n"
+    },
+    {
+      "id": "2ee39f5f",
+      "predicted": "9",
+      "gold": "0621",
+      "correct": false,
+      "cot_word_len": 2906,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rule. Examples:\n\n56+67 = 6756. So concatenation? 56+67 = 6756. That's just concatenating 67 then 56? Actually 56+67 = 6756: first part 67 then 56. So maybe rule: a+b = b a (concatenated). For 93+76 = 7693: 93+76 = 7693, yes concatenate 76 then 93.\n\nNow multiplica"
+    },
+    {
+      "id": "2f485a40",
+      "predicted": "1867",
+      "gold": "1867",
+      "correct": true,
+      "cot_word_len": 91,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand pattern. Examples:\n\n20+44 = 2044. So concatenation of 20 and 44? Yes 20+44 = 2044. Similarly 82+31 = 8231. So plus concatenates numbers.\n\n15}39 = 1539. That's 15 and 39 concatenated, but there is a curly brace between? 15}39 = 1539. So maybe the operator is + or }? Actually 15}"
+    },
+    {
+      "id": "303fc16b",
+      "predicted": "?'",
+      "gold": "'?",
+      "correct": false,
+      "cot_word_len": 1235,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples:\n\n`(|`! = }}`\n}\\{`} = '}\"\n\"?{}\" = \"&}\"\n`(|`\\ = }}?\n!\"{[! = \"[\"\\\nNow, determine the result for: (\"<\n\nWe need to map input string to output using some substitution? Let's list pairs:\n\n1. Input: `(|`!  (maybe characters: backtick, (, |, `, !) "
+    },
+    {
+      "id": "30ac5c8e",
+      "predicted": "1",
+      "gold": ")#?",
+      "correct": false,
+      "cot_word_len": 6487,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples. Let's list mapping:\n\nGiven left side expression, result is some string.\n\nExamples:\n\n1. \"&}-@) = -\\@\"\nLeft: \"&}-@)\" result: \"-@\"\n\n2. \":/*/} = #/&?\"\nLeft: \":/*/}\" result: \"#/&?\"\n\n3. \"}&*#\" = \"#&\\}\"\nLeft: \"}&*#\" result: \"#&\\}\"\n\n4. \"}*)@ = &&#?\"\nLeft: "
+    },
+    {
+      "id": "31b8db52",
+      "predicted": "3",
+      "gold": "<{|?",
+      "correct": false,
+      "cot_word_len": 7474,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode mapping. Given examples:\n\n)%-?? = -{:\n{'+<: = [%\n|)+[% = ([\n\nWe need to map symbols to something? Probably each expression maps to result. The left side is some expression with symbols, equals result. Need to find rule to transform left to right.\n\nLet's list pairs:\n\n1) Left: )%-?? "
+    },
+    {
+      "id": "324f918b",
+      "predicted": "68",
+      "gold": "108",
+      "correct": false,
+      "cot_word_len": 3573,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. 61'64 = '3\n2. 68-18 = 85\n3. 63>41 = 6341\n4. 62'14 = 48\n5. 53'81 = '28\n\nWe need to find pattern: maybe treat symbols as operations? ' maybe concatenation? > maybe something else.\n\nLet's list:\n\n61'64 = '3\nInterpret: 61 ' 64 = '3. So re"
+    },
+    {
+      "id": "32a812cd",
+      "predicted": "39",
+      "gold": "444",
+      "correct": false,
+      "cot_word_len": 2201,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n66-27 = 1782\n94{67 = {27\n58{17 = {41\n\nWe need to map expression to result.\n\nFirst expression: \"66-27 = 1782\". So left side \"66-27\" yields 1782.\n\nSecond: \"94{67 = {27\". That's weird: \"94{67 = {27\". Probably \"94{67 = {27\" yields something? The result maybe \"?\""
+    },
+    {
+      "id": "340321c8",
+      "predicted": "1",
+      "gold": "-!:",
+      "correct": false,
+      "cot_word_len": 5871,
+      "rule_signature": "z3:add",
+      "subtype": "deduce",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n&`-}& = ->$\n}$-`> = -&!\n:>-]% = -$&\n\nWe need to map input string to output string via some substitution? Let's list each:\n\n1. Input: \"&`-}&\" (characters: &, -, `, }, )? Actually string: &`-}& . Output: ->$ (characters: -, >, $). So mapping"
+    },
+    {
+      "id": "348d6225",
+      "predicted": "37",
+      "gold": "98",
+      "correct": false,
+      "cot_word_len": 3250,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 48+09 = 471\n2) 35>98 = 6174\n3) 26+11 = 37\n\nWe need to map expression to result.\n\nFirst, note that 48+09 = 471. 48+09 = 57? Actually 48+09 = 57. But result is 471. Maybe concatenation of something? 48+09 = 471: maybe 48-09 = 39? No.\n\n"
+    },
+    {
+      "id": "34d1d16f",
+      "predicted": "@?@",
+      "gold": "^|!",
+      "correct": false,
+      "cot_word_len": 2235,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode mapping. Given examples:\n\n\"+[\" = ||:?\n?@+@? = @\"|?\n/[}?: = @|[\nWe need to find mapping of each character to something? Possibly each expression maps to a string.\n\nLet's list left side tokens and right side strings.\n\n1. \"+[\" maps to \"||:?\" (string of 4 characters). So mapping: \"+[\" "
+    },
+    {
+      "id": "3687b4bb",
+      "predicted": "42",
+      "gold": "4602",
+      "correct": false,
+      "cot_word_len": 3150,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Observations: Use symbols ` and #. Input: 24`28 = 3443. So left part 24, symbol `, right part 28 => output 3443.\n\n65#51 = 17. Input 65 # 51 => output 17.\n\n87`61 = 7421. Input 87 ` 61 => output 7421.\n\n52`01 = 942. Input 52 ` 01 => output 942.\n\n14#57 = 611. Input 14 # 57 => "
+    },
+    {
+      "id": "372bb422",
+      "predicted": "7560",
+      "gold": "7560",
+      "correct": true,
+      "cot_word_len": 279,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n74<46 = <28\n43(81 = 4381\n61<12 = <49\n\nWe need to find rule mapping left expression to result.\n\nFirst: 74<46 = <28. So input \"74<46\" yields output \"<28\". So maybe concatenate digits? 74<46 -> maybe 74 and 46 with < between. Output <28. 28 is difference? 74-46=28."
+    },
+    {
+      "id": "38e98135",
+      "predicted": "5017",
+      "gold": "5017",
+      "correct": true,
+      "cot_word_len": 1175,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n39^23 = 898\n92!33 = 59\n50`47 = 98\n\nWe need to map expression to result.\n\nObservations: Use symbols ^, !, ` maybe representing operations.\n\n39^23 = 898. 39^23 is huge. 898 maybe sum of digits? 39^23 =? Not.\n\nMaybe result is concatenation"
+    },
+    {
+      "id": "3acfa7a4",
+      "predicted": "44",
+      "gold": "6651",
+      "correct": false,
+      "cot_word_len": 2364,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 19-22 = 96\n2) 81}78 = 7881\n3) 44%92 = 6721\n4) 38-04 = 34\n\nWe need result for 45%92.\n\nObservations: The symbols: -, }, %, maybe indicate operation? Let's see.\n\n19-22 = 96. 19 minus 22 = -3? Not 96. Maybe concatenation? 19 and 22 rever"
+    },
+    {
+      "id": "3b51288b",
+      "predicted": "3",
+      "gold": "0592",
+      "correct": false,
+      "cot_word_len": 1939,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples:\n\n19%38 = 3557\n21%22 = 462\n89+46 = +43\n12%21 = 252\n\nWe need 95%05.\n\nObservations: % maybe concatenation? 19%38 => 19 and 38 => 3557? That's 35 57? 19 and 38 maybe reversed? 19 reversed 91, 38 reversed 83 => 9183 not 3557. 3557 maybe 35 and 57? 35 is 19+? 19+? 35? 19+?"
+    },
+    {
+      "id": "3d40a271",
+      "predicted": "2",
+      "gold": ":/>{",
+      "correct": false,
+      "cot_word_len": 3907,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n'@+[: = :@@\n:{*`[ = :}'@\n\"@*>` = '`'@\n\nWe need to map input string to output string.\n\nLet's parse each:\n\n1. Input: '@+[:' output: ':@@'\n\n2. Input: ':{*`[' output: ':}'@\n\n3. Input: \"@*>`\" output: '`'@\n\nWe need to find transformation rule: m"
+    },
+    {
+      "id": "3e42c4f9",
+      "predicted": "2",
+      "gold": "2",
+      "correct": true,
+      "cot_word_len": 2792,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list given equations:\n\n1) 34 - 44 = 1\n2) 85 - 53 = 32\n3) 51 - 38 = 8\n4) 33 - 96 = 3\n5) 45 + 32 = 77\n\nWe need 45 - 65 = ?\n\nObservations: maybe treat numbers as concatenated digits? 34-44 = 1. 34 minus 44 = -10, absolute? 1? Not.\n\nMaybe operation is digitwise subtraction"
+    },
+    {
+      "id": "3e5c7d9b",
+      "predicted": "\\boxed{(\\text{?})? No just \"(\".",
+      "gold": "-(|",
+      "correct": false,
+      "cot_word_len": 3119,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples: \"?<*]( = (\"\" maybe? Let's parse.\n\nFirst example: \"?<*]( = (\"\" ??? Actually given: \"?<*]( = (\"\" maybe they wrote: \"?<*]( = (\"\" meaning left side \"?<*](\" equals right side \"(\"? Wait they wrote: \"?<*]( = (\"\" maybe missing quotes. Let's list:\n\nExamples:\n?<*]("
+    },
+    {
+      "id": "41554020",
+      "predicted": "3",
+      "gold": "?:",
+      "correct": false,
+      "cot_word_len": 3344,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules mapping strings to symbols. Given examples:\n\n1. \"'\"\" = |##}\nInterpret: Input string \"'\"\" = output \"|##}\". So mapping: input \"'\"\" yields output \"|##}\". Let's parse: input characters: single quote, double quote, double quote? Actually \"'\"\"' is three character"
+    },
+    {
+      "id": "420d5352",
+      "predicted": ") ](",
+      "gold": "&?",
+      "correct": false,
+      "cot_word_len": 4000,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n'*'] = )])\n''`#] = ]#\n#>{>( = |)>)\n}?{') = >(#>\n\nWe need to map input string to output string using some substitution? Let's list pairs:\n\nInput: '*']' -> Output: ')])'\n\nInput: ''`#]' -> Output: ']#'\n\nInput: '#>{>( ' -> Output: '|)>)\n\nInput"
+    },
+    {
+      "id": "434ca68a",
+      "predicted": ")]$",
+      "gold": "%&&",
+      "correct": false,
+      "cot_word_len": 1309,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. Given examples:\n\n1. [<@<$ = %(<\n2. (|>> = <]}(\n3. :])}% = ][\n4. [%|:> = <<&>\n5. %>):] = )]$\n\nWe need to map input expression to output expression using these rules.\n\nGoal: compute result for ]%@>%\n\nWe need to understand mapping.\n\nLet's list each rule as"
+    },
+    {
+      "id": "43837c5b",
+      "predicted": "4572",
+      "gold": "4572",
+      "correct": true,
+      "cot_word_len": 2410,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 90^36 = 18\n\n2) 19*32 = 1932\n\n3) 15<45 = 675\n\n4) 54^25 = 4\n\nWe need to find rule that maps expression to result.\n\nObservations:\n\n- 19*32 = 1932: concatenation? 19 and 32 concatenated = 1932. So maybe * means concatenation.\n\n- 15<45 = "
+    },
+    {
+      "id": "43ac121f",
+      "predicted": "!",
+      "gold": "-!]",
+      "correct": false,
+      "cot_word_len": 1802,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. \")(-|) = -''\"\nSo input string \")(-|)\" maps to output \"-''\". Let's parse: input characters: ')', '(', '-', '|', ')'. Output: '-''' which is dash then two single quotes? Actually \"-''\" is dash followed by two single quotes? Might be dash "
+    },
+    {
+      "id": "4530aff6",
+      "predicted": "111",
+      "gold": "111",
+      "correct": true,
+      "cot_word_len": 248,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list:\n\n50:68 = 18\n67&89 = 156\n25:32 = 7\n16`47 = 753\n41:76 = 35\n\nSymbols: colon, ampersand, backtick. Possibly each expression yields a number formed by concatenating something.\n\nLet's examine 50:68 = 18. 50 and 68 maybe digits 5 0 and 6 8. 18 is 1 8. Maybe take differe"
+    },
+    {
+      "id": "45582be0",
+      "predicted": "1003",
+      "gold": "104",
+      "correct": false,
+      "cot_word_len": 1497,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n17/59 = 76\n73+71 = 5184\n86+75 = 6451\n15/46 = 61\n78/98 = 176\n\nWe need 68/36 = ?\n\nLet's analyze.\n\nFirst, 17/59 = 76. Maybe take digits: 17 and 59. 17 reversed is 71? 59 reversed is 95? Not 76.\n\nMaybe compute 17*59 = 1003? 1003? Not 76.\n\nMaybe 17/59 = 0.288... "
+    },
+    {
+      "id": "4612258e",
+      "predicted": "1",
+      "gold": "-[!",
+      "correct": false,
+      "cot_word_len": 2393,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. \"!*)! = }!)!\"  \n2. \">{+:) = {!\"  \n3. \">>*@{ = >>@{\"  \n4. \"@}->/ = -[}\"  \n5. \"#*}[ = {#}[\n\nWe need to map input expression to output expression using some transformation.\n\nLet's list each:\n\nInput: !*)!   Output: }!)!\n\nInput: >{+:)   Outp"
+    },
+    {
+      "id": "4626d641",
+      "predicted": "!@/&@",
+      "gold": "@>\")",
+      "correct": false,
+      "cot_word_len": 1348,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\")[@? = ?@\n$/%&$ = \"@\n)>{\"! = !&/&\n/?[@) = @@@\n\nWe need to map input expression to output expression? Probably each line is a transformation: left side expression equals right side expression. So we have mapping: \")\"@? maps to ?@. \"$/%&$ m"
+    },
+    {
+      "id": "46c0e367",
+      "predicted": "2",
+      "gold": "##[",
+      "correct": false,
+      "cot_word_len": 3294,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer mapping from examples. Let's list given transformations:\n\n1. >-#@ = }&\n2. ??+}# = }#&\n3. [\\*)) = #]@[\n4. #)+?& = #@\n\nWe need to map input string to output string. Likely each character maps to another character, maybe via some substitution cipher. Let's list pairs:\n\nInput: > - # @  "
+    },
+    {
+      "id": "48817fa0",
+      "predicted": "?[?",
+      "gold": "##:%",
+      "correct": false,
+      "cot_word_len": 1134,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\\#]\\\\ = :[\n@[]#& = !#\n@%-%} = }\\\n&}]\\[ = %[\n\nWe need to map input to output? Probably each line shows transformation: left side equals right side. So mapping of symbols? Let's list pairs:\n\nInput: \\#]\\\\  Output: :[\nInput: @[]#&  Output: !#\n"
+    },
+    {
+      "id": "4aeed935",
+      "predicted": "1455",
+      "gold": "1455",
+      "correct": true,
+      "cot_word_len": 114,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand pattern. Examples:\n\n24*74 = 7424. So concatenation reversed? 24*74 => 7424 which is 74 then 24. So result is second operand then first operand concatenated.\n\n75+78 = 7875 => 78 then 75. So plus also concatenates second then first.\n\n31+96 = 9631 => 96 then 31. So plus also.\n\n07-"
+    },
+    {
+      "id": "4cb5e927",
+      "predicted": "20",
+      "gold": "-20",
+      "correct": false,
+      "cot_word_len": 950,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n37/18 = 665\n88:71 = 159\n25-97 = -72\n\nWe need to map 69-49 to something.\n\nLook at pattern: maybe concatenation of results of some operation? Let's examine.\n\n37/18 = 665. 37 divided by 18 = 2.055... Not 665.\n\nMaybe treat numbers as digits"
+    },
+    {
+      "id": "4d92de08",
+      "predicted": "4868",
+      "gold": "819",
+      "correct": false,
+      "cot_word_len": 2695,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list examples:\n\n03]36 = 39\n13#44 = 4631\n57]28 = 751\n04<42 = 61\n\nWe need to map input string to output string.\n\nObservations: Input includes digits and symbols: 03]36, 13#44, 57]28, 04<42.\n\nMaybe each symbol corresponds to something: ] maybe is \"]\"? # is \"#\"? < is \"<\". "
+    },
+    {
+      "id": "4fd29059",
+      "predicted": "-\\%",
+      "gold": "'%%[",
+      "correct": false,
+      "cot_word_len": 630,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples:\n\n[[+'% = [{\n%%-'% = -%\n}:-!{ = -(%\n{(-:] = -%(\nNow, determine the result for: :[*] \n\nWe need to map expression :[*] using these rules.\n\nLet's parse the given mapping lines:\n\n1. [[+'% = [{\n%%-'% = -%\n}:-!{ = -(%\n2. {(-:] = -%(\n3. ??? maybe "
+    },
+    {
+      "id": "4ff92c73",
+      "predicted": "403",
+      "gold": "62",
+      "correct": false,
+      "cot_word_len": 3404,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 33 - 91 = 41\n2) 32 - 33 = 01\n3) 31 * 13 = 204\n4) 82 * 28 = 5922\n\nGoal: 75 - 38 = ?\n\nWe need to find mapping.\n\nLet's examine first: 33 - 91 = 41. Subtract? 33 - 91 = -58. Not 41. Maybe concatenation? 33 and 91 produce 41? 33 and 91 ma"
+    },
+    {
+      "id": "50630ad8",
+      "predicted": "14",
+      "gold": "$85",
+      "correct": false,
+      "cot_word_len": 422,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nExamples:\n\n1. 49`94 = 9449. So input \"49`94\" yields \"9449\". So maybe swapping the two numbers? 49 and 94 swapped gives 94 49 => 9449. Yes.\n\n2. 67`98 = 9867. Swap 67 and 98 => 98 67 => 9867. Yes.\n\n3. 03$01 = 02. Input \"03$01\" yields \"02\". Hmm not "
+    },
+    {
+      "id": "50c0b6f8",
+      "predicted": "9",
+      "gold": "921",
+      "correct": false,
+      "cot_word_len": 4244,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples:\n\n39+04 = 331\n67*67 = 6767\n21*56 = 5621\n94+28 = 131\n26-76 = 5\n\nWe need 96+06 = ?\n\nLet's analyze pattern.\n\nFirst, 39+04 = 331. Input: 39 + 04 = 331. Maybe concatenate something? 39 and 04 produce 331. Could be 3 3 1? 39 -> 3 9, 04 -> 0 4. Output 331: maybe first digit "
+    },
+    {
+      "id": "528ec0d8",
+      "predicted": "42",
+      "gold": "-39",
+      "correct": false,
+      "cot_word_len": 3449,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n38(96 = 3648\n13(43 = 559\n42#38 = 81\n41(94 = 3854\n\nWe need to map expression to result.\n\nFirst: \"38(96 = 3648\". Probably means 38 (96 = 3648). So input 38, 96, result 3648.\n\nSecond: \"13(43 = 559\". Input 13, 43, result 559.\n\nThird: \"42#38"
+    },
+    {
+      "id": "5501c054",
+      "predicted": "^>",
+      "gold": "[#>#",
+      "correct": false,
+      "cot_word_len": 1804,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules mapping strings to other strings. Given examples:\n\n'){^' = #[\n\"!{#^ = ^>\n[#}\\\" = #>\n!&}\"\" = ^[\"\n#)}'\\ = ^!>\n\nWe need to determine result for: !#$#^\n\nProbably each rule is a mapping of a pattern to output. Need to infer mapping.\n\nLet's list each rule:\n\n1. ')"
+    },
+    {
+      "id": "55f19327",
+      "predicted": "39",
+      "gold": "1",
+      "correct": false,
+      "cot_word_len": 730,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. 47-84 = 131\n2. 72\\97 = 6983\n3. 72-20 = 92\n4. 20:20 = 0\n5. 44\\21 = 923\n\nGoal: 77:38 = ?\n\nWe need to decode pattern.\n\nObservations: Use symbols: hyphen (-), backslash (\\), colon (:). Possibly each operation yields concatenation of some"
+    },
+    {
+      "id": "5690981d",
+      "predicted": "||",
+      "gold": "-](",
+      "correct": false,
+      "cot_word_len": 1773,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples given are strings mapping to something? Let's list them:\n\n1. $-(% = ||  \n2. !|+($ = |((  \n3. &|+&< = `|(  \n4. ^]*|] = ($&|\n\nWe need to determine result for: (`-&%\n\nProbably each left side is a string of symbols, right side is result. Need t"
+    },
+    {
+      "id": "592107c3",
+      "predicted": "113",
+      "gold": "/13",
+      "correct": false,
+      "cot_word_len": 589,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule from examples.\n\nExamples:\n\n70<36 = 2520\n21+95 = 2195\n69<15 = 1035\n\nWe need to find pattern: maybe concatenation of something? 70<36 = 2520. 70 and 36 maybe 70-36=34? Not 2520. 70*36=2520! Yes 70*36 = 2520. So < maybe means multiplication? 70<36 = 2520 (70*36). Good.\n\n21+95 = 21"
+    },
+    {
+      "id": "5a0d5d2a",
+      "predicted": "-2",
+      "gold": "341",
+      "correct": false,
+      "cot_word_len": 2354,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n27 - 65 = 61\n47 * 42 = 7771\n81 - 09 = -27\n\nWe need to compute 39 + 94.\n\nWe need to find mapping: operation between two numbers yields result.\n\nLet's examine each.\n\nFirst: 27 - 65 = 61.\n\nCompute 27 - 65 = -38. But result is 61. Not simpl"
+    },
+    {
+      "id": "5bd9919c",
+      "predicted": "]] )]",
+      "gold": "]']`",
+      "correct": false,
+      "cot_word_len": 5664,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. `/`|)` = {/]\nInterpret: left side string \"/`|)` equals right side \" {/]\"? Actually they wrote \"/`|)` = {/]\" meaning transformation of left side yields right side.\n\n2. `/]<)] = /])]` meaning left side \"/]<)]\" transforms to \"/])]\".\n\n3. `'"
+    },
+    {
+      "id": "5d89a09c",
+      "predicted": "59",
+      "gold": "0",
+      "correct": false,
+      "cot_word_len": 3064,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Given examples:\n\n49*28 = 7077\n32*02 = 954\n46+78 = 151\n48*91 = 5951\n28*01 = 918\n\nWe need 78-78 result.\n\nObservations: maybe concatenation of something? Let's parse.\n\n49*28 = 7077. 49*28 = 1372 normally. Not that. 7077 maybe 7 0 7 7. Could be 49 reversed 94? 28 reversed 82? 94+8"
+    },
+    {
+      "id": "5e95a417",
+      "predicted": "?&?",
+      "gold": "](>?",
+      "correct": false,
+      "cot_word_len": 904,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule mapping from examples. Given pairs: left side expression equals right side expression. Need to map each character? Probably each character transforms to another character based on some rule. Let's list examples:\n\n1. \"||:]? = ]$?&\"\nLeft: ||:]? ; Right: ]$?&\n\nSo ma"
+    },
+    {
+      "id": "610bf536",
+      "predicted": "? - ? ^",
+      "gold": "^",
+      "correct": false,
+      "cot_word_len": 1494,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\\^+|| = &|)\n^\\+&# = \"&\n&}-&& = &\n^%+\\@ = &@\\\n|%+\\@ = &^\\\n\nWe need to map input string to output string. Likely each character transforms according to some rule? Let's list pairs:\n\nInput: \\^+||  Output: &|)\nInput: ^\\+&#  Output: &\nInput: &}"
+    },
+    {
+      "id": "61766c6f",
+      "predicted": "13",
+      "gold": "2572",
+      "correct": false,
+      "cot_word_len": 2807,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n98[13 = 9572\n33\\41 = 74\n23\\23 = 46\n\nWe need to find rule mapping left side expression to result.\n\nFirst: 98[13 = 9572. Expression: 98[13 = 9572. So left side \"98[13\" equals 9572? Or maybe \"98[13\" is input, output 9572.\n\nSecond: 33\\41 = 74. Input \"33\\41\" output 7"
+    },
+    {
+      "id": "6183bab7",
+      "predicted": "4",
+      "gold": "@@",
+      "correct": false,
+      "cot_word_len": 4061,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. Given examples:\n\n\"/^+^[ = :/%\"\n\"^]-/] = []\"\n\"/^+\"@ = [/\"\n\nWe need to map input to output? The examples show left side equals right side? Let's parse.\n\nFirst: \"/^+^[ = :/%\". So input \"/^+^[\" maps to output \":/%\". Or maybe the whole expression \"/^+^[ = :"
+    },
+    {
+      "id": "620c2521",
+      "predicted": "271",
+      "gold": "936",
+      "correct": false,
+      "cot_word_len": 2147,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n35 - 83 = -51\n63 + 83 = 47\n54 * 78 = 6193\n\nWe need 85 * 11 = ?\n\nLet's analyze.\n\nFirst, 35 - 83 = -51. Compute 35 - 83 = -48. But result is -51, which is -48 -3? Or maybe sum of digits? 35-83 = -48, result -51 is -48 -3. Or maybe result is (35 - 83) - (3+5?) "
+    },
+    {
+      "id": "62fc7798",
+      "predicted": "4",
+      "gold": "}&",
+      "correct": false,
+      "cot_word_len": 5101,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n> (`& = }   (maybe mapping: > ( + & = }? Actually line: > (`& = }` . Hard to parse.\n\nSecond: >>+}? = `:]   (maybe mapping: >>+}? = `:] . Third: ''+#} = ::\n\nFourth: ``+#' = `(:\n\nWe need to determine result for: ((-&}\n\nProbably each line is "
+    },
+    {
+      "id": "6402d0ee",
+      "predicted": "74",
+      "gold": "\\93",
+      "correct": false,
+      "cot_word_len": 2724,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Examples:\n\n03|85 = 88\n74|97 = 621\n17\\27 = \\1\n94\\21 = 73\n\nWe need to interpret symbols: | maybe concatenation? 03|85 = 88. So 03 and 85 combine to 88? 03|85 = 88. Maybe take digits: 0 3 | 8 5 => result 8 8. So maybe result is the middle digit repeated? 0 3 8 5 => middle digit"
+    },
+    {
+      "id": "64b2cbb6",
+      "predicted": "2",
+      "gold": "*^#",
+      "correct": false,
+      "cot_word_len": 5627,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show pairs: left side expression = right side expression. Probably each expression is transformed via some substitution? Let's list:\n\n1. :@&(( = ?<#(\n2. :<\"}# = :?\n3. @(*@$ = }^\n4. ?|*}^ = ?(\n5. #^\"}< = #:\n\nWe need to map each expression to result. Possibl"
+    },
+    {
+      "id": "65add53a",
+      "predicted": "?^![%]",
+      "gold": "]}%",
+      "correct": false,
+      "cot_word_len": 740,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode transformation rules. Given examples:\n\n[?*?\\ = !\\!]\n]%+&& = %[]\n%}+}& = [?\n\nWe need to find mapping? Possibly each expression transforms to another expression using some substitution? Let's parse.\n\nFirst: [?*?\\ = !\\!] Means left side \" [?*?\\ \" transforms to \" !\\! \". So maybe replac"
+    },
+    {
+      "id": "66a0856f",
+      "predicted": "7436",
+      "gold": "38",
+      "correct": false,
+      "cot_word_len": 101,
+      "rule_signature": "concat",
+      "subtype": "ambiguous",
+      "raw_completion_preview": "We need to understand transformation rule. Examples: \"70-75 = 7075\". So input \"70-75\" yields \"7075\". Similarly \"60-87 = 6087\". \"53-49 = 5349\". So rule: concatenate the two numbers? But \"70-75\" concatenated is \"7075\". Yes. \"60-87\" => \"6087\". \"53-49\" => \"5349\". So rule: given \"a-b\" produce \"ab\". So fo"
+    },
+    {
+      "id": "67f1bc8a",
+      "predicted": "2",
+      "gold": "1321",
+      "correct": false,
+      "cot_word_len": 3349,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules. Examples:\n\n1. 72-79 = 8162\n2. 69?68 = 01?\n3. 35?88 = 53\n4. 31?46 = 15\n5. 76>64 = 311\n\nWe need to find pattern: maybe each expression yields a number formed by some operation on digits? The symbols: -, ?, > maybe indicate something.\n\nLet's examine each:\n\n72"
+    },
+    {
+      "id": "680f19b3",
+      "predicted": "9756",
+      "gold": "9756",
+      "correct": true,
+      "cot_word_len": 255,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n28@11 = 308\n76?18 = 7618\n53)50 = )3\n31?65 = 3165\n\nWe need to find rule mapping left operand, operator, right operand to result.\n\nObservations:\n\nFirst: 28 @ 11 = 308. So maybe concatenate something? 28 and 11 produce 308. Could be 28 + 11 = 39? No 308. 28*11=308!"
+    },
+    {
+      "id": "6848a4e8",
+      "predicted": "4",
+      "gold": "\\$",
+      "correct": false,
+      "cot_word_len": 4479,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples:\n\n\\^*\\[ = '<%<\n<%*%% = \"$\\'\n\"%*\"\\ = \"\"^|\n|\\+<$ = $['\n\nWe need to map input string to output string. Let's list each example:\n\n1. Input: \\^*\\[ (maybe characters: backslash, asterisk, backslash, backslash? Actually \\^*\\[ includes backslash, asterisk, backs"
+    },
+    {
+      "id": "68b9b9a8",
+      "predicted": "73",
+      "gold": "4734",
+      "correct": false,
+      "cot_word_len": 1572,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n73*37 = 1072\n16*82 = 8071\n84*78 = 6714\n11+42 = 63\n71+39 = 111\n\nWe need to find rule for both multiplication and addition.\n\nLet's examine multiplication examples:\n\n73 * 37 = 1072. Compute actual product: 73*37 = 2701. But result is 1072. Not simple.\n\nMaybe th"
+    },
+    {
+      "id": "69fe4b0d",
+      "predicted": "59",
+      "gold": "59",
+      "correct": true,
+      "cot_word_len": 528,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nWe have operations: # and ^ and -. Need to map 70-11 to something.\n\nExamples:\n\n90#96 = 8639\n63^42 = 105\n61#74 = 4513\n31#74 = 2293\n58^68 = 126\n\nWe need to find pattern.\n\nLet's examine # operation: 90#96 = 8639. 90 and 96. Maybe concatenate somethi"
+    },
+    {
+      "id": "6cd73bdd",
+      "predicted": "5",
+      "gold": "6895",
+      "correct": false,
+      "cot_word_len": 3636,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n29{89 = 6109\n49#54 = 931\n58{62 = 0122\n03#77 = 701\n44#82 = 27\n\nWe need result for 37{28.\n\nObservations: format: \"ab{cde} = ...\"? Actually first example: 29{89 = 6109. So left side: 29{89 = 6109. Means maybe operation on 29 and 89 yields 6109. Similarly 49#54 = 93"
+    },
+    {
+      "id": "6d3b9da4",
+      "predicted": "41",
+      "gold": "99",
+      "correct": false,
+      "cot_word_len": 3142,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Let's list examples:\n\n1. 58[99 = 4148\n2. 26'22 = 04'\n3. 74<53 = 28\n4. 02'83 = 81\n5. 93'61 = 32'\n\nWe need to find rule mapping left side expression to result.\n\nObservations: The left side includes two digits, an operator (maybe [ , ' , < ) and two digits. So pattern: AB[CD]"
+    },
+    {
+      "id": "6da9eb9a",
+      "predicted": "101",
+      "gold": "2664",
+      "correct": false,
+      "cot_word_len": 7526,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n72\"37 = 101\n71&76 = 9311\n47&05 = 0073\n06\"29 = 351\n37\"41 = 88\n\nWe have two operators: \" and &. Possibly each operator corresponds to some operation.\n\nLet's examine first: 72\"37 = 101. So input \"72\"37 yields 101. Maybe concatenate 72 and 37? 7237? Not 101. Maybe t"
+    },
+    {
+      "id": "6e56b39a",
+      "predicted": "3",
+      "gold": "-/#",
+      "correct": false,
+      "cot_word_len": 5104,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\">>-]] = -#/\"\n\"]&-%^ = -]>\"\n\"[!-]) = -]/\"\n\"!>-%/ = -[]\"\n\nWe need to map input string to output string via some transformation.\n\nLet's list them:\n\n1. Input: \">>-]]\" Output: \"-#/\"\n2. Input: \"]&-%^\" Output: \"-]>\"\n3. Input: \"[!-])\" Output: \"-]"
+    },
+    {
+      "id": "6eb85496",
+      "predicted": "/>%+",
+      "gold": ">^]",
+      "correct": false,
+      "cot_word_len": 2690,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n:<-:# = -%:\n@/+'< = /@]\n##+]: = #^]\n:#+'@ = >:\n%@-'> = -':\nWe need to map input expression to output expression? Probably each line is a transformation: left side expression equals right side expression after applying some substitution? Le"
+    },
+    {
+      "id": "707fd23a",
+      "predicted": "119",
+      "gold": "3235",
+      "correct": false,
+      "cot_word_len": 242,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n37}95 = 132\n54#81 = 27\n37}24 = 61\n56}65 = 121\n\nSymbols: {} and #. Possibly operations: {} maybe concatenation? Let's examine.\n\nFirst: 37}95 = 132. Could be 37 and 95 produce 132. Maybe 37 + 95 = 132? 37+95=132 indeed! So {} maybe addition. So 37}95 = 37 + 95"
+    },
+    {
+      "id": "71d91445",
+      "predicted": "92",
+      "gold": "}",
+      "correct": false,
+      "cot_word_len": 684,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show some transformation: left side expression equals right side expression. Need to find mapping for \"/@|.\n\nGiven examples:\n\n/>} = @\\\n\\%/`} = ((/\n|(#\"% = `(\n}(#`% = |((\n>\\/(( = %@/\n\nWe need to map each left expression to right expression. Possibly each ch"
+    },
+    {
+      "id": "747dd795",
+      "predicted": "",
+      "gold": "?}{",
+      "correct": false,
+      "cot_word_len": 585,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We have a puzzle: \"In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n(!`(> = ?(@\n$%|/> = ?/@(\n}(`@$ = ?{?\n}@`/{ = ?$@\nNow, determine the result for: >!`!$\n\nPlease put your final answer inside \\boxed{}.\"\n\nWe need to decode mapping. The exam"
+    },
+    {
+      "id": "75032b65",
+      "predicted": "27",
+      "gold": "27",
+      "correct": true,
+      "cot_word_len": 141,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Given examples:\n\n64&31 = 33\n28'15 = 419\n40'85 = 3399\n54&29 = 25\n\nWe need 52&25 = ?\n\nSymbols: & and ' maybe different operations. Let's see.\n\nFirst: 64 & 31 = 33. Could be concatenation of something? 64 & 31 maybe 64-31=33? Yes 64-31=33. So result is difference.\n\nSecond: 28"
+    },
+    {
+      "id": "750adc0c",
+      "predicted": "3",
+      "gold": "^/",
+      "correct": false,
+      "cot_word_len": 271,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. Given mapping: \n{'%@ = ({|[\n%@&:% = %(\n[|/%! = !@\n:!':| = ::^[\nNow, determine the result for: ((/!@\n\nWe have a set of transformation rules: each left side equals right side. Probably these are substitution rules for characters? Let's list:\n\n1. %@ = ({|[\n2. "
+    },
+    {
+      "id": "758308ea",
+      "predicted": "5",
+      "gold": "(",
+      "correct": false,
+      "cot_word_len": 164,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show pairs: left side expression = right side result.\n\nExamples:\n<$@(} = /'\n?(\\}: = (%'<\n:<#%( = [[\n}$#%' = }}\n:}@<% = %(\nWe need to map <(#<$ to something.\n\nWe need to find rule: maybe each character maps to something? Let's list mapping pairs:\n\nLeft: <$@"
+    },
+    {
+      "id": "75eaf687",
+      "predicted": "82",
+      "gold": "96",
+      "correct": false,
+      "cot_word_len": 75,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n57'86 = 7\n77?09 = 1396\n56*96 = 431\n54'72 = 81\n\nWe need to map symbols: ' maybe means something, ? maybe something else, * maybe something else.\n\nLet's list:\n\n1) 57'86 = 7\n2) 77?09 = 1396\n3) 56*96 = 431\n4) 54'72 = 81\n\nGoal: 79'82 = ?\n\nWe need to decode transf"
+    },
+    {
+      "id": "7660ac93",
+      "predicted": "2",
+      "gold": "{&",
+      "correct": false,
+      "cot_word_len": 4811,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show pairs: left side expression equals right side expression. Probably each expression is a string of symbols, and there is a transformation rule mapping each symbol to another? Let's list:\n\n1. ((*%\" = {@\nLeft: ((*%\" ; Right: {@\n\n2. !(|@> = |(&\nLeft: !(|@"
+    },
+    {
+      "id": "76d2ee64",
+      "predicted": "9402",
+      "gold": "9402",
+      "correct": true,
+      "cot_word_len": 790,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Let's list examples:\n\n1. 82 - 66 = -83\n2. 97 - 87 = -1\n3. 04 * 03 = 0021\n4. 61 * 04 = 046\n5. 06 + 39 = 3906\n\nWe need 02 + 94 = ?\n\nObservations: For subtraction: 82-66 = -83. 82-66 = 16, but result -83. 97-87 = 10, result -1. So maybe result = -(concatenation of digits?) 82-66 "
+    },
+    {
+      "id": "7a17137f",
+      "predicted": "? > ?.",
+      "gold": "{{&",
+      "correct": false,
+      "cot_word_len": 3419,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode transformation rules. Given examples:\n\n##+#@ = `%\\\n?{-\\` = @>\n%`*'? = {\\>\\\n%`->` = ->\n\nWe need to find mapping from left side expression to right side expression. Probably each character maps to another character? Let's list pairs:\n\nLeft: \"##+#@\" -> Right: \"%\\\"\nLeft: \"?{-\\`\" -> Rig"
+    },
+    {
+      "id": "7c0e238e",
+      "predicted": "b ( \\&",
+      "gold": "*^:",
+      "correct": false,
+      "cot_word_len": 2207,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n%@*^| = :@\n@$<%@ = [@[\n\"%{[@ = \"%[@\n\nWe need to map input string to output string via some transformation.\n\nLet's list pairs:\n\nInput: \"%@*^|\" output: \":@\"\nInput: \"@$<%@\" output: \"[@[\"\nInput: \"%{[@\" output: \"%[@\"\n\nWe need to find rule.\n\nMay"
+    },
+    {
+      "id": "7c6fce02",
+      "predicted": "3",
+      "gold": ":<",
+      "correct": false,
+      "cot_word_len": 5684,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n>!-^& = :%%!\n!&#!& = {\n'<\":^ = !'\n!'->% = }}<:\n\nWe have input strings mapping to output strings. Need to find transformation rule.\n\nLet's list them:\n\n1. Input: >!-^&  Output: :%%!\n2. Input: !&#!&  Output: {\n'<\":^ = !'\n3. Input: '!->% = }}<"
+    },
+    {
+      "id": "7c72ad99",
+      "predicted": "2733",
+      "gold": "2733",
+      "correct": true,
+      "cot_word_len": 68,
+      "rule_signature": "infer:reverse_concat",
+      "subtype": "deduce",
+      "raw_completion_preview": "We need to understand the transformation rule. Examples: 69*91 = 9169. So concatenating the two numbers reversed? 69*91 => 9169 which is 91 then 69. So result is second number then first number concatenated. 33*27 = 2733 => 27 then 33. 19*34 = 3419 => 34 then 19. So rule: a*b = b a (concatenated). S"
+    },
+    {
+      "id": "7d8f22b1",
+      "predicted": "#*|",
+      "gold": "#)>|",
+      "correct": false,
+      "cot_word_len": 2170,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples. Let's list:\n\n1. !>*}> = !>}>\nSo input \"!>*}>\" maps to same output \"!>}>\". So identity? maybe some pattern.\n\n2. ]+!] = //! \nInput: \"]+!]\" maps to \"//!\".\n\n3. !%-}! = }#\nInput: \"!%-}!\" maps to \"}#\".\n\n4. >)-{{ = -!{\nInput: \">)-{{\" maps to \"-!{\".\n\nWe n"
+    },
+    {
+      "id": "7f4fc924",
+      "predicted": ">>+#(",
+      "gold": "+[`",
+      "correct": false,
+      "cot_word_len": 822,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n`}#` = [>#]\n(`\\]@ = [::\n[#+]# = +:\n\nWe need to map input string to output string? Probably each left side maps to right side.\n\nFirst: `}#` maps to `[>#]`. So input \"}#\" becomes output \"[>#]\". That's weird: output includes brackets and >.\n\n"
+    },
+    {
+      "id": "8011cb24",
+      "predicted": ":64",
+      "gold": ":64",
+      "correct": true,
+      "cot_word_len": 194,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 79-69 = 7969. So input \"79-69\" yields \"7969\". That is concatenating 79 and 69? Actually 79-69 = 7969. So maybe rule: replace '-' with nothing? 79-69 becomes 7969 (just concatenate numbers). So 79-69 => 7969.\n\n2) 19-49 = 1949. Same pa"
+    },
+    {
+      "id": "806eba07",
+      "predicted": "3",
+      "gold": "321",
+      "correct": false,
+      "cot_word_len": 3564,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules. Let's list examples:\n\n1. 72$08 = 35\n2. 28$47 = 8\n3. 92*36 = 7281\n4. 17$14 = 03\n5. 28:08 = 261\n\nGoal: 93:48 = ?\n\nSymbols: $, *, : maybe indicate operations? Let's see.\n\nFirst: 72$08 = 35. Could be concatenation of something? 72 and 08 maybe produce 35. 72 -"
+    },
+    {
+      "id": "808a8f62",
+      "predicted": "4",
+      "gold": "62",
+      "correct": false,
+      "cot_word_len": 3517,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to figure pattern. Examples:\n\n91 - 81 = 1\n69 + 89 = 591\n76 - 26 = 5\n17 - 02 = 15\n\nWe need 35 - 72 = ?\n\nLet's analyze.\n\nFirst: 91 - 81 = 1. 91 minus 81 = 10 normally, but result 1. Maybe subtract digits? 9-8=1, 1-1=0 => 10? Not 1.\n\nMaybe result is concatenation of something? 91-81 = 1. Could "
+    },
+    {
+      "id": "80c4ae05",
+      "predicted": ">>$>",
+      "gold": "}$\"",
+      "correct": false,
+      "cot_word_len": 3117,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to figure mapping from left side to right side. Given examples:\n\n1. \"'}%% = '@\nLeft: \"'}%%\" (maybe characters: ' , } , % , %). Right: '@'\n\n2. ^^-%^ = ^<[\nLeft: ^^-%^ ( ^ ^ - % ^ ) Right: ^<[\n\n3. [\"}') = }$%\nLeft: [\"}') ( maybe characters: [ \" } ' ) ]? Actually string: [\"}') = }$% . So left: "
+    },
+    {
+      "id": "812c12cb",
+      "predicted": "141",
+      "gold": "-1",
+      "correct": false,
+      "cot_word_len": 5280,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list given equations:\n\n1) 96 - 73 = -23\n2) 21 + 77 = 98\n3) 75 * 55 = 6313\n4) 72 + 69 = 321\n5) 36 + 82 = 19\n\nWe need 09 - 19 = ?\n\nObservations: maybe operation is concatenation of something? Let's compute each.\n\nFirst: 96 - 73 = -23. 96-73 = 23. But result is -23. So ma"
+    },
+    {
+      "id": "836d6c4a",
+      "predicted": "98",
+      "gold": "5643",
+      "correct": false,
+      "cot_word_len": 2863,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules. Let's list examples:\n\n1. 31*08 = *76\n2. 22>88 = 6391\n3. 98>24 = 8373\n4. 23*63 = *4\n5. 09<86 = 751\n\nWe need to find mapping from left expression to right result.\n\nObservations: The left side includes digits, operators: *, >, <. The result is a number (maybe"
+    },
+    {
+      "id": "8395d060",
+      "predicted": "??&?|",
+      "gold": "?'@!",
+      "correct": false,
+      "cot_word_len": 1578,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. \"/@*?& = ?@&|\"\nLeft side: \"/@*?&\" maps to \"?@&|\". So transformation: replace each character? Let's see mapping: characters: / @ * ? & -> ? @ & |. So order changed? Let's write positions: original: 1:/ 2:@ 3:* 4:? 5:&. Result: 1:? 2:@"
+    },
+    {
+      "id": "861cb154",
+      "predicted": "24!",
+      "gold": "2271",
+      "correct": false,
+      "cot_word_len": 1511,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Examples:\n\n69(06 = 63(\n77`94 = 621\n76(36 = 4(\n\nWe need to map input to output.\n\nFirst: \"69(06 = 63(\" => output \"63(\"? Actually expression: 69(06 = 63( . So input \"69(06 = 63(\" output \"63(\"? That seems weird.\n\nSecond: \"77`94 = 621\". Input \"77`94 = 621\". Out"
+    },
+    {
+      "id": "87711597",
+      "predicted": "82",
+      "gold": "01",
+      "correct": false,
+      "cot_word_len": 634,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n84[77 = 521\n82[77 = 501\n57!25 = 32\n\nWe need to find rule mapping left side expression to result.\n\nFirst: \"84[77 = 521\". So left side \"84[77\" equals 521? Or \"84[77 = 521\"? Probably expression \"84[77 = 521\". Means 84[77 = 521. So maybe 84[77 = 521. So result 521.\n"
+    },
+    {
+      "id": "8962872b",
+      "predicted": "]^\\?",
+      "gold": "%`&",
+      "correct": false,
+      "cot_word_len": 3834,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\":?$) = `$])\"\n\"^$}%] = $^\"\n\")?\\] = `^%)\"\n\nWe need to map input string to output string via some transformation.\n\nLet's write them:\n\n1. Input: \":?$) \" (maybe includes spaces?) Actually given as \":?$) = `$])\". So input string is \":?$)\"? Wait"
+    },
+    {
+      "id": "8a800607",
+      "predicted": "2",
+      "gold": "2",
+      "correct": true,
+      "cot_word_len": 494,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n76-71 = 5396\n80]69 = 11\n14-53 = 742\n21-27 = 567\n67]82 = 15\n\nWe need 65]67 = ?\n\nObservations: The left side is expression with digits and maybe operators. Right side is some number.\n\nLet's parse each:\n\n1) 76-71 = 5396. Left: \"76-71\". Could be concatenation of two"
+    },
+    {
+      "id": "8b7c2ea4",
+      "predicted": "]]",
+      "gold": "][@",
+      "correct": false,
+      "cot_word_len": 4237,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to figure mapping from input string to output string based on given examples. Let's list them:\n\n1. {]\\][ = <{\n2. %%'}% = '{)\n3. {}\\\"] = ])@\n4. <`'%% = [<\n5. `)$[) = ]\")\n\nWe need to map input \"@\\{}\"? Actually given: {@\\}@ . That's a string: \"@\\{}\"? Wait characters: @ \\{ } @? Actually string: "
+    },
+    {
+      "id": "8bebef83",
+      "predicted": "3388",
+      "gold": "3388",
+      "correct": true,
+      "cot_word_len": 1568,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. 55{76 = 4180\n2. 75{33 = 2475\n3. 95*43 = 9\n4. 73/97 = 169\n\nWe need to find result for 44{77.\n\nObservations: The left side includes digits and maybe an operator? First two examples have curly braces {}. Third uses *, fourth uses /. So "
+    },
+    {
+      "id": "8df3daad",
+      "predicted": "4511",
+      "gold": "34",
+      "correct": false,
+      "cot_word_len": 92,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule. Examples:\n\n73@78 = 7378. So concatenation? 73 and 78 concatenated = 7378. So @ maybe just concatenation.\n\n60+19 = 6019. Concatenation of 60 and 19 = 6019. So + also concatenation.\n\n69+97 = 6997. Concatenation of 69 and 97 = 6997. So + is concatenation.\n\nNow 45|1"
+    },
+    {
+      "id": "8e6d01f1",
+      "predicted": "?>?>>>",
+      "gold": "{}",
+      "correct": false,
+      "cot_word_len": 1470,
+      "rule_signature": "z3:add",
+      "subtype": "deduce",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nExamples:\n\n1. '!^} = >>\"\nSo left side: '!^} maps to >>\". So transformation: '!^} -> >>\"\n\n2. ^^)^: = '?\\>\nLeft: ^^): maps to '?\\>\n3. ^\"-]? = ->{\nLeft: ^\"-]? maps to ->{\n\nWe need to find mapping for ^:!>\n\nObserve pattern: maybe each character maps "
+    },
+    {
+      "id": "8ff1151c",
+      "predicted": "(%)",
+      "gold": "&(\"&",
+      "correct": false,
+      "cot_word_len": 924,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n&'})( = %(\n^@}%> = @(\n>&|{) = (&'%\n{^})@ = \"\"\n\nWe have input strings and output strings. Need mapping? Possibly each character maps to another? Let's list pairs:\n\nInput: \"&'})(\" output: \"%(\"\nInput: \"^@}%>\" output: \"@(\"\nInput: \">&|{)\" outpu"
+    },
+    {
+      "id": "9081e954",
+      "predicted": "your answer",
+      "gold": "}{#",
+      "correct": false,
+      "cot_word_len": 1421,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show transformation rules: left side expression maps to right side expression. Need to find mapping for \"%{}(@\" ?\n\nLet's list given pairs:\n\n1. :%!:| = :%:|\n2. `(!(# = `((#\n3. '{}'\" = \"\n4. `#>({ = (@(#\n5. |%}:# = }'\n\nWe need to map \"%{}(@\" to something.\n\nFi"
+    },
+    {
+      "id": "90d57388",
+      "predicted": "2615",
+      "gold": "2615",
+      "correct": true,
+      "cot_word_len": 1645,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples:\n\n26-88 = 62\n15*16 = 1113\n09-54 = 0\n61+78 = 7861\n02-98 = 9\n\nWe need 15+26 = ?\n\nLet's see pattern: maybe concatenation of results? For 26-88 = 62. 26-88 = -62? Actually 26-88 = -62, but result is 62 (positive). So maybe absolute difference? 26-88 = -62, absolute 62. Ye"
+    },
+    {
+      "id": "90feb0c5",
+      "predicted": "''' >",
+      "gold": ":<]",
+      "correct": false,
+      "cot_word_len": 1211,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. \\}+)` = \\})`\nLeft side: \\}+)` ; right side: \\})`\n\n2. :>'>} = :``\nLeft: :>'>} ; right: :``\n\n3. ])+)\\ = ]))\\\nLeft: ])+)\\ ; right: ]))\\\n\nWe need to map each character? Possibly each character transforms to another based on position? Let"
+    },
+    {
+      "id": "9250a0a8",
+      "predicted": "49",
+      "gold": "3",
+      "correct": false,
+      "cot_word_len": 434,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list:\n\n63?39 = 103\n50?12 = 63\n37#85 = 3145\n21@77 = 14\n88?10 = 99\n\nSymbols: ?, #, @. Possibly each symbol corresponds to operation.\n\nFirst: 63?39 = 103. 63 and 39. 63?39 = 103. Maybe concatenate digits? 63 and 39 -> 6339? Not 103. Maybe 63 - 39 = 24, not 103. 63 + 39 = "
+    },
+    {
+      "id": "93d1c7eb",
+      "predicted": "027",
+      "gold": "0154",
+      "correct": false,
+      "cot_word_len": 1695,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n29[22 = 07\n24[68 = [44\n54`61 = 027\n\nWe need to find rule mapping left side expression to right side result.\n\nLet's parse each:\n\nFirst: \"29[22 = 07\". Left side maybe \"29[22\". Right side \"07\". So transformation yields \"07\". So 29[22 -> 07.\n\nSecond: \"24[68 = [44\". "
+    },
+    {
+      "id": "94367b1d",
+      "predicted": "\\boxed{[{[}]. However need proper formatting: \\boxed{[{[}]. But that's weird.",
+      "gold": "|'",
+      "correct": false,
+      "cot_word_len": 1682,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. \"):* = /``/\"\nInterpretation: Input \"):*\" maps to output \"/``/\". So transformation: \"):*\" -> \"/``/\". That's weird.\n\n2. \"'[+|) = [{[\"\nInput \"'[+|)\" maps to \"[{[\"? Wait output is \"[{[\"? Actually given: ' [+|) = [{[. So input \"'[+|)\" output"
+    },
+    {
+      "id": "9461b22b",
+      "predicted": "43",
+      "gold": "3",
+      "correct": false,
+      "cot_word_len": 327,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n36)32 = 4\n33{82 = 2705\n79)80 = 1\n\nWe need to compute 83)40 = ?\n\nSymbols: ) and { maybe indicate something like concatenation? Let's parse.\n\nFirst: 36)32 = 4. So left part \"36)32\" yields 4. Maybe treat as 36 and 32 with operator )? Could be something like 36 "
+    },
+    {
+      "id": "94bf323a",
+      "predicted": "2",
+      "gold": "671",
+      "correct": false,
+      "cot_word_len": 3708,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples:\n\n78*97 = 9778. So concatenation? 78*97 yields 9778. That's 97 then 78? Actually 97 78 = 9778. So maybe operation * swaps numbers? 78*97 = 9778 = 97 78. So * operation concatenates second then first? 78*97 => 97 78.\n\n91+36 = 28. That's not concatenation. 91+36 = 28. M"
+    },
+    {
+      "id": "95def4c4",
+      "predicted": "2",
+      "gold": "\\|",
+      "correct": false,
+      "cot_word_len": 6780,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n>?->@ = @\n`&-|\\ = >\\\n\\'+@& = '@?\n>{-'{ = '?\n`'*`& = !'!\n\nWe need to map input string to output string via some transformation.\n\nLet's list each example:\n\n1. Input: >?->@   Output: @\n2. Input: `&-|\\   Output: >\\\n3. Input: \\'+@&   Output: '@"
+    },
+    {
+      "id": "9760032a",
+      "predicted": "9372",
+      "gold": "9372",
+      "correct": true,
+      "cot_word_len": 101,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule. Examples:\n\n32+98 = 9832. So concatenation reversed? 32+98 = 98 32 => 9832. So result is concatenation of second operand then first operand.\n\n51-63 = -12. 51 - 63 = -12. That's just arithmetic: 51 - 63 = -12. So rule maybe: if plus, concatenate reversed? If minus"
+    },
+    {
+      "id": "99cc2e07",
+      "predicted": "/37",
+      "gold": "/92",
+      "correct": false,
+      "cot_word_len": 1443,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n43^12 = 1243\n\n06/67 = /61\n\n63/47 = /83\n\nGoal: 22/15 = ?\n\nWe need to see pattern.\n\nFirst: 43^12 = 1243. Input: 43 ^ 12 (maybe ^ is exponent). Output: 1243. That's concatenation of 12 and 43? Actually 1243 = 12 43. So output is \"12\" then "
+    },
+    {
+      "id": "99e2cf41",
+      "predicted": "2",
+      "gold": "4415",
+      "correct": false,
+      "cot_word_len": 3128,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n09+62 = 6209\n32*63 = 828\n83+45 = 4583\n42*87 = 2781\n\nWe need 15+44 = ?\n\nObservations: For addition, seems concatenation reversed? 09+62 => 6209. That's 62 then 09. So result is second operand then first operand. 83+45 => 4583: second operand 45 then first 83."
+    },
+    {
+      "id": "9afe43b4",
+      "predicted": "^%^^",
+      "gold": "//(}",
+      "correct": false,
+      "cot_word_len": 3637,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule mapping from examples. Let's list given:\n\n1. (%)@%% = )<  \n2. ((!#} = <^)/  \n3. )%@)< = ^)  \n4. (^!<) = //%^  \n\nWe need to map input string to output string. Likely each character transforms individually? Let's see.\n\nFirst: Input: (%)@%% \nOutput: )<\n\nLength misma"
+    },
+    {
+      "id": "9b1ea308",
+      "predicted": "-3",
+      "gold": "261",
+      "correct": false,
+      "cot_word_len": 3179,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. \"37\\35 = 02\"\n2. \"03|42 = 45\"\n3. \"81:87 = 8781\"\n4. \"18\\91 = 26\"\n\nWe need to find mapping for \"99|36 = ?\"\n\nObservations: Use symbols \\ , |, : maybe indicate operation.\n\nLet's parse each:\n\n37\\35 = 02. So input \"37\\35\" yields \"02\". Maybe"
+    },
+    {
+      "id": "9b820b4e",
+      "predicted": "4419",
+      "gold": "4419",
+      "correct": true,
+      "cot_word_len": 553,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list examples:\n\n1. 29|97 = |68\n2. 99*46 = 146\n3. 20|32 = |12\n4. 11}22 = 241\n5. 13}43 = 558\n\nWe need to map expression to result.\n\nObservations: Use symbols: |, *, }, maybe representing operations.\n\nFirst: 29|97 = |68. So expression \"29|97\" yields \"|68\". That is result "
+    },
+    {
+      "id": "9d575da5",
+      "predicted": "8",
+      "gold": "111",
+      "correct": false,
+      "cot_word_len": 3202,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list examples:\n\n1. 78 - 42 = 36\n2. 27 * 08 = 1675\n3. 61 - 86 = 25\n4. 03 + 68 = 611\n\nWe need 32 + 88 = ?\n\nWe need to find rule mapping numbers to result.\n\nLet's examine each.\n\nFirst: 78 - 42 = 36. Compute 78 - 42 = 36. That's straightforward subtraction. So maybe result"
+    },
+    {
+      "id": "9dd8adaa",
+      "predicted": "69",
+      "gold": "4308",
+      "correct": false,
+      "cot_word_len": 3757,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Examples:\n\n05+69 = 641\n98+28 = 171\n49*19 = 1949\n02*83 = 8302\n\nWe need 08*43 = ?\n\nLet's analyze.\n\nFirst, 05+69 = 641. 05 + 69 = 74. But result 641. Maybe concatenation of something: 6 4 1. Could be 6 4 1 = 641. How derived? 05 and 69 reversed? 05 reversed 50, 69 reversed 96, "
+    },
+    {
+      "id": "9f1015a1",
+      "predicted": "3",
+      "gold": "-$\\",
+      "correct": false,
+      "cot_word_len": 3558,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples:\n\n#:+$# = #))\n\\#*(\\ = :\\(&\n&^+&` = )#\n\nWe need to map input string to output string. Possibly each character maps to another character? Let's list pairs:\n\nInput: \"#:+$#\" -> Output: \"#))\"\nBut length mismatch: input 5 chars, output 3 chars. Maybe transform"
+    },
+    {
+      "id": "9f8fda8a",
+      "predicted": "5",
+      "gold": "\\#",
+      "correct": false,
+      "cot_word_len": 4902,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples:\n\n|[-\\[ = -|\n\\\\)## = !<<\n\"|)\"\\ = !![\n(\"+(' = \\\"\"'\n(:+\\# = \\''|\n\nWe need to map input string to output string.\n\nLet's list each mapping:\n\n1. Input: |[-\\[ = -|\nSo input string: \"|[-\\[\". Output: \"-\". So mapping: \"|[-\\[\" -> \"-\".\n\n2. Input: \\\\)## = !<<\nInput: \""
+    },
+    {
+      "id": "9fbd6a44",
+      "predicted": "$$*>",
+      "gold": "::''",
+      "correct": false,
+      "cot_word_len": 1740,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. The examples show mapping of some expression to another? Let's list:\n\n1. [[+>( = >([[\n2. @'-'[ = -@$\n3. >#->@ = /:\n4. \\[*'( = '[$'\n5. \\#-'[ = ($\n\nWe need to determine result for: $$*>\n\nProbably we need to apply transformation to input expression $$*>? The o"
+    },
+    {
+      "id": "9fc69c17",
+      "predicted": "##:&",
+      "gold": "#':@",
+      "correct": false,
+      "cot_word_len": 1096,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nExamples:\n\n1. \"/$-/[ = $\"\nSo input \"/$-/[\"? Actually expression: \"/$-/[ = $\". Probably mapping of some pattern to output \"$\". Let's parse: Input string \"/$-/[\"? Wait there is \"/$-/[\". That's characters: / - $ / [. Output \"$\". So mapping of that p"
+    },
+    {
+      "id": "9ff6e9d2",
+      "predicted": "11",
+      "gold": "11",
+      "correct": true,
+      "cot_word_len": 266,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Examples:\n\n18 - 55 = 62\n26 - 15 = 11\n02 + 03 = 05\n\nWe need 65 - 54 = ?\n\nInterpretation: maybe treat numbers as strings? 18-55 = 62. 18 minus 55 gives -37, not 62. Maybe concatenation? 18-55 = 62: maybe 18 reversed is 81, 55 reversed 55, 81-55=26? Not 62.\n\nMaybe operation is "
+    },
+    {
+      "id": "a1230047",
+      "predicted": ">! ?&",
+      "gold": "%&",
+      "correct": false,
+      "cot_word_len": 3550,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\"\"-\"& = :&\n\"\"+\"{ = :>\n[$*$$ = [!![\n\nWe need to map input string to output string.\n\nLet's parse each example:\n\nFirst: \"\"-\"& = :&\n\nInput: \"\"-\"& . That's maybe characters: double quotes? Actually \"\" is empty? The string is \"\"-\"& . So characte"
+    },
+    {
+      "id": "a12f00f4",
+      "predicted": "]<]",
+      "gold": "$:[",
+      "correct": false,
+      "cot_word_len": 1854,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples:\n\n\"+<] = '<[\"\n\"]\"-[] = -))\n\\<*]< = $`$$\n)\\-$$ = [`\n\nWe need to map input string to output string. Let's list pairs:\n\nInput: \"+<]\" -> Output: \"<[\"\nInput: \"]\"-[] -> Output: -))\nInput: \"\\<*]<\" -> Output: $`$$\nInput: \")\\-$$\" -> Output: [`\n\nWe need to find tr"
+    },
+    {
+      "id": "a2ca3aae",
+      "predicted": "1",
+      "gold": "\\<?/",
+      "correct": false,
+      "cot_word_len": 5552,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\"/)-?< = )/\"\n\"?/+<) = )[[\"\n?:*>[ = [?:\n\\?+>) = \\/[\nWe need to map input expression to output expression.\n\nLet's list them:\n\n1. Input: \"/)-?<\" output: \" )/\"\n2. Input: \"?/+<)\" output: \" )[[\"\n3. Input: \"?:*>[\" output: \"[?:\" (note output is \"["
+    },
+    {
+      "id": "a361a1b7",
+      "predicted": "5399",
+      "gold": ":46",
+      "correct": false,
+      "cot_word_len": 229,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Examples:\n\n90@12 = 9012. So @ concatenates? 90@12 => 9012 (just concatenation). 99@42 => 9942 (concatenation). So @ is just concatenation.\n\nNow < examples: 88<41 = 3609. 74<61 = 4515. 64<35 = 2241.\n\nWe need to find rule for <.\n\nLet's examine 88<41 => 3609."
+    },
+    {
+      "id": "a40497f9",
+      "predicted": "-<",
+      "gold": "%]\\<",
+      "correct": false,
+      "cot_word_len": 4418,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n`} - <` = $}\n`%) - #` = -<`\n`/-]# = -#\\\n#<+}` = \\$#\n$/-}/ = -%\n\nWe need to map input string to output string via some transformation.\n\nLet's list each example:\n\n1. Input: `} - <` (maybe characters: } - <) equals $}\nSo output: $}\nInput: } -"
+    },
+    {
+      "id": "a5124cb4",
+      "predicted": "-24",
+      "gold": "-24",
+      "correct": true,
+      "cot_word_len": 663,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules. Let's list given:\n\n1. 89-80 = 9\n2. 84(16 = 101\n3. 95(69 = 165\n4. 15-40 = -25\n5. 80?13 = 1039\n\nWe need to find pattern: maybe each expression yields a number. The symbols: '-' maybe subtraction? But 89-80 = 9 (actual subtraction 9). So maybe just normal sub"
+    },
+    {
+      "id": "a610040a",
+      "predicted": "&?|?|",
+      "gold": ":(|:",
+      "correct": false,
+      "cot_word_len": 3057,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples. Let's list:\n\n1. \"@&-&? = ?:\" So input \"@&-&?\" maps to \"?:\"? Actually output \"?:\" maybe? The equation: \"@&-&? = ?:\" So left side is \"@&-&?\" and right side is \"?:\" . So transformation yields \"?:\" . So mapping: \"@&-&?\" -> \"?:\" . Interesting.\n\n2. \"<&*>"
+    },
+    {
+      "id": "a8323497",
+      "predicted": "Maybe the mapping is that each character maps to the next character in some sequence? Let's list output characters: `, /, $, <, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $",
+      "gold": "$`",
+      "correct": false,
+      "cot_word_len": 4013,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show left side (some string) maps to right side (some string). Probably each character maps to another character? Let's list:\n\n/&#:` = '`\nLeft: \"/&#:`\" (maybe characters: / , & , # , ` ) equals '` (single quote? Actually '` is backtick). Right side: '` (ba"
+    },
+    {
+      "id": "a85864a9",
+      "predicted": "()|/-",
+      "gold": "(\\}:",
+      "correct": false,
+      "cot_word_len": 3166,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n[}+[} = [}[}\n:)*}/ = :)}/\n)}-%` = -/[\n%\\-:| = )\\\n(%*%/ = (%%/\n\nWe need to map each left side to right side. Possibly each character transforms individually? Let's see.\n\nFirst example: \"[}+[}\" maps to \"[}[}\". Let's compare characters positi"
+    },
+    {
+      "id": "a8e5eca1",
+      "predicted": "7",
+      "gold": "4274",
+      "correct": false,
+      "cot_word_len": 2325,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule. Examples:\n\n44+54 = 98\n75-06 = -3\n93*77 = 7793\n\nWe need to compute 74*42.\n\nObservations: For addition: 44+54 = 98. 44+54 = 98 normally 98. So maybe just normal addition? 44+54 = 98 correct. So addition is normal.\n\nSubtraction: 75-06 = -3. 75-6 = 69, not -3. So ma"
+    },
+    {
+      "id": "a928ad6e",
+      "predicted": "3763",
+      "gold": "611",
+      "correct": false,
+      "cot_word_len": 3850,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list examples:\n\n66+17 = 631\n33*65 = 8481\n48-08 = 4\n55-18 = 62\n05+64 = 59\n\nWe need 13+68 = ?\n\nObservations: maybe concatenation of something: For 66+17 = 631. 66+17 = 83? No. 66+17 = 83. But result 631. Maybe 66-17 = 49? Not 631.\n\nMaybe operation: a op b = (a - b) conca"
+    },
+    {
+      "id": "abbb5d43",
+      "predicted": "8699",
+      "gold": "8513",
+      "correct": false,
+      "cot_word_len": 532,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nGiven \"51^81 = 132\". So input \"51^81\" yields 132. \"90/42 = 48\". \"63^32 = 95\". Need to compute \"86{99\". The pattern: maybe operation is concatenation? 51^81 => 51 and 81 produce 132. 90/42 => 90 and 42 produce 48. 63^32 => 63 and 32 produce 95.\n\nMa"
+    },
+    {
+      "id": "adcc6292",
+      "predicted": "@?/?^",
+      "gold": "-}^",
+      "correct": false,
+      "cot_word_len": 3961,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples. Let's list mapping:\n\nGiven left side expression, right side result.\n\nExamples:\n\n1. \"*!} = [@:!\"\nLeft: \"*!}\" (three characters) maps to \"[@:!\" (four characters). Hmm.\n\n2. \"/%+^^ = /%^^\"\nLeft: \"/%+^^\" maps to \"/%^^\". So transformation maybe removes s"
+    },
+    {
+      "id": "ae4aef23",
+      "predicted": "!?<",
+      "gold": "%<<",
+      "correct": false,
+      "cot_word_len": 1468,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. We have mapping of some strings to results. Let's list:\n\n#<+`[ = `#<\n%[+<| = ?!<\n!&+!^ = ?[\n[[+#& = [?<\n?^-!% = -&^\n\nWe need to find result for: `|+&?` (string). Probably similar pattern: some expression yields a result.\n\nWe need to deduce mapping.\n\nLet"
+    },
+    {
+      "id": "afa9a53b",
+      "predicted": "!!",
+      "gold": "&%|",
+      "correct": false,
+      "cot_word_len": 1738,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode mapping. Given examples:\n\n@|&>| = &!\n^\"&@! = ![\n:|`': = :>%:\n\nWe need to find transformation rule: input string maps to output string.\n\nLet's list pairs:\n\nInput: @|&>|   Output: &!\n\nInput: ^\"&@!   Output: ![\nInput: :|`':   Output: :>%:\n\nGoal: ^^&:@ -> ?\n\nWe need to see pattern: may"
+    },
+    {
+      "id": "afdb7326",
+      "predicted": "%^@",
+      "gold": "%\\",
+      "correct": false,
+      "cot_word_len": 673,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples:\n\n1. (\\-:< = $:^\n2. (>-$> = ((\n3. (\\%)( = %^@\n\nWe need to map symbols? Possibly each line is a transformation: left side expression equals right side expression after applying some rule? Or maybe it's a substitution: each pattern maps to so"
+    },
+    {
+      "id": "b193f06a",
+      "predicted": "1",
+      "gold": "3182",
+      "correct": false,
+      "cot_word_len": 2683,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n49?74 = 74?\n41!17 = 58\n76!87 = 541\n97}56 = 9756\n\nWe need to find rule mapping left side expression to result.\n\nObservations: The left side includes two numbers concatenated with a symbol: e.g., 49?74. Result is 74? (i.e., second number then symbol then first num"
+    },
+    {
+      "id": "b1b10e83",
+      "predicted": "Let's list all characters appearing: +, #, |, !, \\, *, \", $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $, $",
+      "gold": "|\"#$",
+      "correct": false,
+      "cot_word_len": 3906,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n\"+#| = \"#|\"\n\"#!+#\\ = #!#\\\n#\"*#\" = #){|\n$\\*)\" = ${$#\n)\\`# = )\\`#\n\nWe need to map input string to output string via some transformation.\n\nLet's list pairs:\n\nInput: \"+#|\" -> Output: \"#|\"\nInput: \"#!+#\\\" (note backslash) -> Output: \"#!#\\\"\nInput"
+    },
+    {
+      "id": "b4a15ca6",
+      "predicted": "-81",
+      "gold": "301",
+      "correct": false,
+      "cot_word_len": 2216,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n44 - 81 = 62\n66 + 58 = 051\n98 - 47 = 51\n\nWe need 16 + 34 = ?\n\nLet's analyze.\n\nFirst, 44 - 81 = 62. Compute 44 - 81 = -37. Not 62. Maybe concatenation? 44 and 81 reversed? 44-81 = 62 maybe 44-81 = 44-81 = 44-81 = 44-81 = 44-81 = 44-81 = 44-81 = 44-81 = 44-81 "
+    },
+    {
+      "id": "b69391b8",
+      "predicted": "56",
+      "gold": "66",
+      "correct": false,
+      "cot_word_len": 1639,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Given examples: \"30{78 = 2339\". So input \"30{78\" maps to output \"2339\". Similarly \"66'98 = 164\". Input \"66'98\" maps to \"164\". \"96{56 = 5375\". Input \"96{56\" maps to \"5375\". \"87{88 = 7655\". Input \"87{88\" maps to \"7655\". Need result for \"52'14\". So input \"52'14\" maps to somet"
+    },
+    {
+      "id": "b69d2e78",
+      "predicted": "4",
+      "gold": "|)\\",
+      "correct": false,
+      "cot_word_len": 5675,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nExamples:\n\n`+|| = \\`\\\n`[`+## = ?/\n`|\\-@@ = |\n`\\\\+@) = ?#\n\nWe need to map input string to output string.\n\nLet's write them clearly:\n\n1. Input: `+||` (maybe characters: +, |, |) Output: `\\` (backslash). So `+||` maps to `\\`.\n\n2. Input: `] + ##` (ma"
+    },
+    {
+      "id": "b7b1d1a8",
+      "predicted": "57",
+      "gold": "57",
+      "correct": true,
+      "cot_word_len": 784,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list given equations:\n\n41\"98 = \"57\n47]64 = 3009\n58-87 = 144\n91-84 = 174\n16-30 = 45\n\nWe need to interpret symbols: maybe \" is concatenation? 41\"98 maybe 41 98? equals \"57 (string). 47]64 = 3009. 58-87 = 144. 91-84 = 174. 16-30 = 45.\n\nMaybe each equation transforms two n"
+    },
+    {
+      "id": "b989c740",
+      "predicted": "8618",
+      "gold": "8618",
+      "correct": true,
+      "cot_word_len": 130,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand pattern. Examples:\n\n13*63 = 6313. So concatenation of 63 and 13? Actually 13*63 = 6313. That's 63 then 13. So maybe operation * swaps order? 13*63 => 63 13.\n\n03+21 = 2103. That's 21 then 03. So + also swaps? 03+21 => 21 03.\n\n56*85 = 8556 => 85 56.\n\n56+74 = 7456 => 74 56.\n\n66*17"
+    },
+    {
+      "id": "bb9dd0ad",
+      "predicted": "1",
+      "gold": "/^//",
+      "correct": false,
+      "cot_word_len": 3257,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. Given examples:\n\n%?*%/ = *>\n>%*`] = *`%\n\\?#\"} = \"]\\`\n\\%$?] = `>%\n//*\"} = *?>\nWe need to map input string to output string.\n\nLet's list pairs:\n\nInput: \"%?*%/\" -> Output: \"*>\"\nInput: \">%*`]\" -> Output: \"*`%\"\nInput: \"\\?#\\\"\" -> Output: \"]\\`\"\nInput: \"%\\%$?]"
+    },
+    {
+      "id": "bbcd608d",
+      "predicted": "\\%",
+      "gold": "''[",
+      "correct": false,
+      "cot_word_len": 1157,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n&]:)) = \\\n'(#%` = '])[\n{[#%) = &(%)\n&`:`[ = ')'\n\nWe have input strings and output strings. Need to map each character? Probably each character transforms according to some substitution? Let's list pairs:\n\nInput: \"&]:))\" output: \"\\\"\nSo mapp"
+    },
+    {
+      "id": "bd4c584a",
+      "predicted": "87",
+      "gold": "0491",
+      "correct": false,
+      "cot_word_len": 2860,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list:\n\n33$77 = 1452\n97|76 = 21|\n67|91 = 75|\n42|97 = 55|\n87$95 = 2064\n\nWe need 02$79 = ?\n\nSymbols: $ and |. Possibly operations: $ maybe concatenation? 33$77 = 1452. 33 and 77 produce 1452. 33 and 77 maybe 33*? 33*? = 1452? 1452/33 = 44. So 33*44 = 1452. 44 maybe 77-33?"
+    },
+    {
+      "id": "be5971d7",
+      "predicted": "09",
+      "gold": "-85",
+      "correct": false,
+      "cot_word_len": 2256,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n09+17 = 161\n11+44 = 55\n43*07 = 0743\n\nWe need to find result for 18-32.\n\nObservations: 09+17 = 161. 09 is 9, 17 is 17. 9+17=26. But result 161. Maybe concatenation of something? 09+17 = 161: maybe 09 reversed is 90, 17 reversed is 71, 90"
+    },
+    {
+      "id": "be7a9eb1",
+      "predicted": ">:\\",
+      "gold": "[]`'",
+      "correct": false,
+      "cot_word_len": 1201,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to figure pattern. Given examples:\n\n1. '@&%] = %:'?  \n2. '][\"]> = %?'  \n3. '%`\\]> = ]'?  \n\nWe need to map left side to right side.\n\nLet's write them clearly:\n\n1. Left: '@&%]' ; Right: '%:'?  \n2. Left: '][\"]>' ; Right: '%?'  \n3. Left: '%`\\]>' ; Right: ']?'  \n\nObservations: Right side seems to"
+    },
+    {
+      "id": "c2945f2c",
+      "predicted": "36",
+      "gold": "1976",
+      "correct": false,
+      "cot_word_len": 2184,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nGiven equations:\n\n81+79 = 511\n19-41 = 7\n58-87 = 7\n\nWe need to compute 07*79.\n\nWe need to find pattern: maybe concatenation of results? 81+79 = 511: 81+79 = 160, but result 511. 511 maybe 5 1 1? 81+79 = 160, digits 1 6 0? Not 511.\n\nMaybe operation "
+    },
+    {
+      "id": "c5bf415c",
+      "predicted": ">>",
+      "gold": ">:[",
+      "correct": false,
+      "cot_word_len": 2291,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples mapping strings to strings. Need to find rule: maybe each character maps to something? Let's list examples:\n\n1. \"|>+<< = <^[\". Input: \"|>+<<\" output: \"<^[\".\n\n2. \"|<*^^ = |>>\" input: \"|<*^^\" output: \"> >>\"? Actually output: \"> >>\"? The line: "
+    },
+    {
+      "id": "c6e60b82",
+      "predicted": ":>",
+      "gold": "@)",
+      "correct": false,
+      "cot_word_len": 1530,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. #[<#| = :>\n2. ()%\\} = #\\\n3. )#%:} = )@\n\nWe need to map input expression to output expression.\n\nLet's write them:\n\nExample 1: Input: #[<#|   Output: :>\n\nExample 2: Input: ()%\\}   Output: #\\\nExample 3: Input: )#%:}   Output: )@\n\nWe need t"
+    },
+    {
+      "id": "c7420a23",
+      "predicted": "34",
+      "gold": "33",
+      "correct": false,
+      "cot_word_len": 1762,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n34]17 = 578\n78^63 = 142\n16$83 = 67\n39$17 = 22\n84^62 = 147\n\nWe need 42$75 = ?\n\nObservations: The symbols are maybe operators: ] maybe something, ^ maybe something, $ maybe something. The numbers are two-digit? 34]17 = 578. So left side is \"34]17\". Right side "
+    },
+    {
+      "id": "c81411a2",
+      "predicted": "6",
+      "gold": "05",
+      "correct": false,
+      "cot_word_len": 3392,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Let's list given equations:\n\n31+49 = 701\n15*38 = 4324\n59-88 = -7\n37-03 = -34\n82+88 = 611\n\nWe need to find rule mapping left side expression to result.\n\nObservations: 31+49 = 701. 31+49 = 80? Actually 31+49 = 80. But result 701. Maybe concatenation of something: 7 0 1? 701 ma"
+    },
+    {
+      "id": "cc735e46",
+      "predicted": "126",
+      "gold": "4482",
+      "correct": false,
+      "cot_word_len": 431,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Examples:\n\n65(87 = (22\n71(58 = (13\n51`93 = 144\n\nWe need to find rule mapping input to output.\n\nFirst line: \"65(87 = (22\". Probably means 65 (87 = (22? maybe output 22? The line ends with \"22\". So maybe result is 22.\n\nSecond: \"71(58 = (13\" result 13.\n\nThird: \"51`93 = 144\" r"
+    },
+    {
+      "id": "cd9d50e2",
+      "predicted": "-1",
+      "gold": "5293",
+      "correct": false,
+      "cot_word_len": 4128,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nGiven \"61-79 = -18\". So expression \"61-79\" yields -18. Let's compute 61-79 = -18 directly. So maybe it's just normal arithmetic? But then 92+76 = 7692. Normal sum is 168, not 7692. So rule is different.\n\n53-24 = -7. Normal 53-24 = 29, not -7. So n"
+    },
+    {
+      "id": "cf4c04c0",
+      "predicted": "1",
+      "gold": "-[",
+      "correct": false,
+      "cot_word_len": 6014,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show pairs: ${*#{ = '@@{   So left side is a string with symbols: ${*#? Wait: \"${*#{ = '@@{\". Let's parse: left side: ${*#? Actually string: ${*#? The left side is \"${*#\"? The right side is '@@{\". So mapping: \"${*#\" -> \"@@{\". Next: '{*[[ = $:/[\". Left: '{*"
+    },
+    {
+      "id": "cfd312b1",
+      "predicted": "\\boxed{?(*{?}.",
+      "gold": "{[\\?",
+      "correct": false,
+      "cot_word_len": 889,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. They are given as pairs: left side expression maps to right side expression? Let's list:\n\n&'-[$ = -:{\n:?*/: = {\\&[\n'$*&' = &:[:\n$(-?[ = -&{\n\nSo each left side is a string, equals right side string. Probably these are substitution rules: replace left sid"
+    },
+    {
+      "id": "d23f4166",
+      "predicted": ")]",
+      "gold": "{|)@",
+      "correct": false,
+      "cot_word_len": 2643,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. Given examples:\n\n{]-{{ = )\n}@*>> = })]|\n)>->] = {@\n\nWe need to map input string to output string? Let's list pairs:\n\nInput: {]-{{ \nOutput: =)\n\nInput: }@*>> \nOutput: })]|\n\nInput: )>->] \nOutput: {@\n\nSo transformation is some mapping of characters? Possib"
+    },
+    {
+      "id": "d56a1b4c",
+      "predicted": "??//",
+      "gold": "{/\"",
+      "correct": false,
+      "cot_word_len": 1628,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. Given examples:\n\n&&]{> = \":]\n>&*%| = &/{{\n$!]$& = /$\n\nWe need to map input string to output string? Let's list pairs:\n\nInput: &&]{> \nOutput: \":]\n\nInput: &> *%| \nOutput: &/{{\n\nInput: $!]$& \nOutput: /$\n\nWe need to find mapping for %&#$>\n\nWe need to see patter"
+    },
+    {
+      "id": "d67cbe5f",
+      "predicted": "3",
+      "gold": "'@",
+      "correct": false,
+      "cot_word_len": 6041,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret transformation rules. Given examples mapping strings to other strings. Need to find mapping for \"?)-)@\". Let's list given:\n\n1. ^*(' = >(?@\nSo left side \"^*('\" maps to \"> (?@\" (maybe \"?>?@\"?). Actually string: ^*(' = >(?@. So mapping: \"^*('\" -> \"> (?@\" (maybe \"?>?@\"?). Let's writ"
+    },
+    {
+      "id": "d6f18fc8",
+      "predicted": "??`|",
+      "gold": "-}",
+      "correct": false,
+      "cot_word_len": 1925,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. The examples:\n\n1. [!*[! = [>}[\n2. [(*`! = `[`(\n3. &!*}[ = ??`|\n4. |}*|? = }!&[\n\nWe need to map input to output? Probably each line is a transformation: left side expression equals right side expression? Or maybe it's a mapping of symbols? Let's parse.\n"
+    },
+    {
+      "id": "d7aec90d",
+      "predicted": ":^\\%",
+      "gold": "^>\\",
+      "correct": false,
+      "cot_word_len": 2832,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n1. ^^+&! = \\^\\\n2. !*!: = <^::\n3. %\\*<$ = %\\#\\\n\nWe need to map input expression to output expression.\n\nLet's write them:\n\nExample 1: Input: ^^+&! ; Output: \\^\\\nExample 2: Input: !*!: ; Output: <^::\nExample 3: Input: %\\*<$ ; Output: %\\#\\\n\nWe"
+    },
+    {
+      "id": "da3f727d",
+      "predicted": "-14",
+      "gold": "/14",
+      "correct": false,
+      "cot_word_len": 469,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern: given expression with digits and operator (prime? maybe concatenation). Example: 72'53 = 124. So expression \"72'53\" yields 124. Similarly 12$15 = 179. 48/25 = 23. 32$28 = 895. 26$57 = 1481.\n\nWe need to map each expression to result.\n\nObservations: maybe each expression is a "
+    },
+    {
+      "id": "dafd11de",
+      "predicted": "??|",
+      "gold": "('",
+      "correct": false,
+      "cot_word_len": 3197,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode mapping. The examples:\n\n1. \"^+&: = ?|(\"\nSo input \"^+&:\" maps to output \"?|(\"\n\n2. \"^^+\"@ = ??\"\nInput \"^^+\"@ maps to \"??\"\n\n3. \"(!+\"| = ?:^\nInput \"(!+\"| maps to \"?:\"^\n\n4. \"|@*\"^ = |&\":\nInput \"|@*\"^ maps to \"|&\"\n\nGoal: \"??+:'\" input? Actually \"??+:'\" (two question marks, plus, colon, a"
+    },
+    {
+      "id": "dc7a5e7b",
+      "predicted": "36",
+      "gold": "4445",
+      "correct": false,
+      "cot_word_len": 3323,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nExamples:\n\n1. \"97?96 = 01?\"  \n2. \"36!09 = 351\"  \n3. \"73@82 = 7382\"\n\nWe need to find pattern: left side expression with symbols ?, !, @, equals result.\n\nGoal: 44@45 = ?\n\nObservations:\n\nFirst: 97?96 = 01?  \nLeft side: 97 ? 96 = 01?  \nResult is \"01?"
+    },
+    {
+      "id": "deed3497",
+      "predicted": "???",
+      "gold": "\\^]]",
+      "correct": false,
+      "cot_word_len": 1789,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples show input strings mapping to output strings. Let's list:\n\n1. \"|&\"\" = /\"#\nInput: \"|&\"\" (maybe characters: |, &, \"\", =? Actually \" = \" maybe equals sign? The notation: (|&\"\" = /\"#. So left side is \"|&\"\" and right side is /\"#. So mapping: \"|&\"\" -> /\"#.\n\n2. \""
+    },
+    {
+      "id": "e07fffa6",
+      "predicted": "08",
+      "gold": "04",
+      "correct": false,
+      "cot_word_len": 3281,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n08*89 = 9387\n42-88 = -46\n92+62 = 65\n\nWe need to map expression to result.\n\nLet's parse: \"08*89 = 9387\". Expression: 08 * 89 = 9387. Maybe concatenation? 08*89 = 08 89? 08 89 = 0889? Not 9387.\n\nMaybe operation is: take digits, reverse? 0"
+    },
+    {
+      "id": "e102a09d",
+      "predicted": "2",
+      "gold": "-02",
+      "correct": false,
+      "cot_word_len": 531,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule. Examples:\n\n43*33 = 3343. So multiplication yields concatenation reversed? 43*33 = 3343. That's 33 then 43. So result is second operand then first operand? 43*33 => 33 43 => 3343. Yes.\n\n78-45 = 33. Subtraction yields 33. 78-45 = 33. That's difference 33. So result is difference"
+    },
+    {
+      "id": "e126a1e3",
+      "predicted": "5",
+      "gold": "<\":",
+      "correct": false,
+      "cot_word_len": 5370,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. The examples:\n\n{($<( = <<\\:\n?<%!\\ = %\\?\n\\\\%?@ = ]\n?@$\\( = ::(\n@@%!? = %:\n\nWe have left side expression equals right side expression? Probably mapping of some pattern? Let's list:\n\n1. {($<( = <<\\:\nLeft: {($<   maybe? Actually expression: {($<( = <<\\:\nRi"
+    },
+    {
+      "id": "e1c0ae13",
+      "predicted": "4968",
+      "gold": "4968",
+      "correct": true,
+      "cot_word_len": 367,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 18`29 = 522\n\n2) 97+36 = 134\n\n3) 79+75 = 155\n\n4) 52-33 = -19\n\nGoal: 92`54 = ?\n\nObservations: The operator is maybe concatenation? 18`29 maybe means something like 18 and 29 combined? 522 is 5 2 2. Could be sum of digits? 1+8=9, 2+9=11"
+    },
+    {
+      "id": "e307429d",
+      "predicted": "29",
+      "gold": "6523",
+      "correct": false,
+      "cot_word_len": 2396,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. \"42\\92 = 5\\\"\nInterpretation: maybe operation between two numbers yields something. 42\\92 = 5\\? The result is \"5\\\" maybe meaning 5? The trailing \"\\\" maybe part of notation? Could be that result is 5? So 42\\92 = 5.\n\n2. \"34/94 = 29\". So"
+    },
+    {
+      "id": "e582df31",
+      "predicted": "4",
+      "gold": "}@",
+      "correct": false,
+      "cot_word_len": 4239,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1. \"}#[\"' = :@}'\nSo input: \"}#[\"' = :@'? Wait the string: \"}#[\"' = :@'}\"? Actually given: }#[\"' = :@}'\nInterpretation: left side: \"}#[\"' = :@'}\"? The equals sign separates left and right? Probably transformation: left side maps to right"
+    },
+    {
+      "id": "e7b87b82",
+      "predicted": "1131",
+      "gold": "10",
+      "correct": false,
+      "cot_word_len": 512,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer rule from examples. Let's list:\n\n61>72 = 133\n48>99 = 147\n71>20 = 91\n93<37 = 3440\n80>82 = 162\n\nSymbols: >, <, *? The last is 29*39.\n\nWe need mapping: maybe operation is concatenation of something? Let's see 61>72 = 133. 61 and 72 maybe produce 133. 61+72=133! Indeed 61+72=133. So > m"
+    },
+    {
+      "id": "e8de8b47",
+      "predicted": "48",
+      "gold": "1",
+      "correct": false,
+      "cot_word_len": 3209,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to find pattern. Given examples:\n\n99\\73 = 171\n28}55 = 1540\n96\\90 = 185\n48$12 = 0\n\nSymbols: \\ , }, $ maybe indicate operations.\n\nLet's decode.\n\nFirst: 99\\73 = 171. Could be concatenation? 99 and 73 produce 171. Maybe 99 - 73 = 26? Not 171. 99 + 73 = 172 close to 171. 99 + 73 = 172, minus 1 = "
+    },
+    {
+      "id": "e9aece37",
+      "predicted": "??",
+      "gold": "[`\"`",
+      "correct": false,
+      "cot_word_len": 1750,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand the transformation rules. Given examples:\n\n\"(*\"` = \\#` \n#}+'( = ?? \n}\"-%` = '}\n\nWe need to map input string to output string via some transformation.\n\nFirst example: Input: \"(*\"` (maybe includes quotes? The string is \"(*\"`? Actually they wrote \"(*\"` = \\#` . So input is \"(*\"` an"
+    },
+    {
+      "id": "ea6d926a",
+      "predicted": "1",
+      "gold": "87",
+      "correct": false,
+      "cot_word_len": 2437,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nExamples:\n\n1) 15 - 77 = 62\n2) 78 * 32 = 2002\n3) 41 - 05 = 8\n4) 95 * 11 = 056\n\nWe need to find pattern.\n\nLet's examine each.\n\nFirst: 15 - 77 = 62. Subtract? 15 - 77 = -62. But result is 62 (positive). Maybe absolute value? |15-77| = 62. Yes that ma"
+    },
+    {
+      "id": "ea829b32",
+      "predicted": "43",
+      "gold": "151",
+      "correct": false,
+      "cot_word_len": 238,
+      "rule_signature": "abs_diff",
+      "subtype": "ambiguous",
+      "raw_completion_preview": "We need to find pattern. Given examples: \"85]82 = ]3\". So left side is \"85]82\" maybe two numbers with a bracket? Actually format: \"85]82 = ]3\". So left side is \"85]82\" maybe meaning 85 and 82? Result is \"]3\". So output is \"]3\". Similarly \"33]83 = ]50\". So left side \"33]83\" yields \"]50\". \"98]60 = ]38"
+    },
+    {
+      "id": "eb0dcb97",
+      "predicted": "-@[",
+      "gold": "${",
+      "correct": false,
+      "cot_word_len": 879,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. We have mapping of strings to strings? Let's list given:\n\n1. \"#@+{$ = )\"[\"\nSo left side \"#@+{$\" maps to \")\"\"[\". Wait the equals sign maybe indicates mapping? The pattern: \"#@+{$ = )\"[\". So input \"#@+{$\" outputs \")\"\"[\". So mapping: \"#@+{$\" -> \")\"\"[\". Goo"
+    },
+    {
+      "id": "ed561f79",
+      "predicted": "-36",
+      "gold": "38",
+      "correct": false,
+      "cot_word_len": 3194,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to figure transformation rule. Let's list examples:\n\n06*46 = 4606\n91+67 = 59\n87+24 = 021\n67+67 = 251\n85-97 = -12\n\nGoal: 41+96 = ?\n\nWe need to find pattern.\n\nFirst, 06*46 = 4606. That's concatenation? 06*46 maybe means 06 * 46 = 276? Not 4606. But result 4606 is 46 06 reversed? Actually 46 06"
+    },
+    {
+      "id": "edb43422",
+      "predicted": "3",
+      "gold": "@^$",
+      "correct": false,
+      "cot_word_len": 2472,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples. Let's list:\n\n1. @!*:' = /`@\n2. :@*/` = :`{`\n3. #$*:' = {$#\n4. #@+$# = /:$\n\nWe need to map input string to output string. Possibly each character transforms individually? Let's see.\n\nInput: @!*:' -> output: /`@\n\nLet's map each character:\n\nInput cha"
+    },
+    {
+      "id": "efa7edc3",
+      "predicted": "([])",
+      "gold": "//:}",
+      "correct": false,
+      "cot_word_len": 1727,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. Given examples: \"[)|(> = ([]/\". So left side \"[)|(>\" maps to right side \"([]/\". So transformation rule: each character maps to another? Let's list mapping pairs:\n\nFrom \"[)|(> = ([]/\"\n\nLeft: [ ) | ( > \nRight: ( [ ] /\n\nSo mapping:\n[ -> (\n) -> [\n| -> ]\n( -> /\n> -> ?\n\nBut "
+    },
+    {
+      "id": "efc9691d",
+      "predicted": "+#/",
+      "gold": "+$(",
+      "correct": false,
+      "cot_word_len": 2023,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples mapping strings to strings. Let's list them:\n\n1. \"[!# = [)\"   (maybe left side = right side? Actually \"[!# = [)\" maybe means \"[!#\" transforms to \"[)\"? The pattern: \"[!# = [)\" maybe means \"[!#\" maps to \"[)\"? The \"=\" is separator? So mapping: "
+    },
+    {
+      "id": "f06547b1",
+      "predicted": "90",
+      "gold": "[%\"",
+      "correct": false,
+      "cot_word_len": 5201,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand mapping. The examples: \"%](]< = (\\\n%@{][ = )%@@\n]<!%) = [[\\\n%%()% = ><\n@'{)] = )\\@>\n\nWe have left side expression, right side result. Need to map symbols? Possibly each expression is a transformation rule: left side maps to right side. So we need to apply to \">!'%\". Let's see p"
+    },
+    {
+      "id": "f09672d3",
+      "predicted": "@'!",
+      "gold": "@]",
+      "correct": false,
+      "cot_word_len": 1607,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples:\n\n\">>-[! = '\n/@+'! = /@'!\n]]+>\\ = ]]>\\\nNow, determine the result for: /[-}/\n\nWe need to find mapping? Looks like some substitution? Let's parse.\n\nFirst line: \">>-[! = '\". Maybe mapping: \">>-\" maps to \"'>\"? Not sure.\n\nSecond: \"/@+'! = /@'!\" "
+    },
+    {
+      "id": "f463ee16",
+      "predicted": "9",
+      "gold": "78",
+      "correct": false,
+      "cot_word_len": 2967,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples.\n\nWe have equations with symbols: !, $, #. Possibly each symbol corresponds to some operation.\n\nExamples:\n\n1) 38!44 = 621\n2) 26!84 = 901\n3) 74$58 = 5993\n4) 81#11 = 7\n5) 81#27 = #45\n\nGoal: 75!13 = ?\n\nWe need to find mapping.\n\nLet's analyze each.\n\nFi"
+    },
+    {
+      "id": "f624f57c",
+      "predicted": "? : ?",
+      "gold": "[",
+      "correct": false,
+      "cot_word_len": 1074,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to interpret the transformation rules. The examples:\n\n[[>[| = @@|\n$(>'/ = ']/\n/(:(@ = ]$\n?]>$@ = `|'@\n\nWe have mapping of some strings to others? Looks like each line is a transformation: left side equals right side. For instance \"[[>[| = @@|\" meaning \"[[>[|] maps to \"@@|\"? Or maybe each lin"
+    },
+    {
+      "id": "f66f0fe0",
+      "predicted": "77",
+      "gold": "7793",
+      "correct": false,
+      "cot_word_len": 2206,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode pattern. Given examples:\n\n77{76 = 9515\n65{91 = 4601\n42{71 = 804\n\nInterpretation: left side \"77{76\" equals \"9515\". So maybe operation: take two numbers? 77 and 76 produce 9515. Similarly 65{91 = 4601. 42{71 = 804.\n\nWe need to find rule.\n\nLet's write pairs: (77,76) -> 9515. (65,91) -"
+    },
+    {
+      "id": "f8d6abd1",
+      "predicted": "3",
+      "gold": "5543",
+      "correct": false,
+      "cot_word_len": 2233,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rule from examples.\n\nGiven \"36:34 = 1223\". So input \"36:34\" yields output \"1223\". Similarly \"59:82 = 4837\". \"34%21 = 55\". Need to find rule.\n\nMaybe treat numbers as concatenated? 36:34 => 36 and 34. Output 1223. Could be difference? 36-34=2, 34-36=-2? Not.\n\nMaybe tran"
+    },
+    {
+      "id": "f9983eb7",
+      "predicted": "1983",
+      "gold": "1983",
+      "correct": true,
+      "cot_word_len": 892,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to decode the transformation rules. Examples:\n\n44?27 = 1187\n51<63 = 115\n66>11 = 55\n50<16 = 67\n67>74 = >7\n\nWe need to find pattern: maybe operation between two numbers yields a new number formed by something.\n\nLet's parse each:\n\n1) 44?27 = 1187. Operand: 44 ? 27 => result 1187. Maybe concaten"
+    },
+    {
+      "id": "fa4d703a",
+      "predicted": "?&&",
+      "gold": "^^\"\"",
+      "correct": false,
+      "cot_word_len": 1124,
+      "rule_signature": "z3:add",
+      "subtype": "deduce",
+      "raw_completion_preview": "We need to decode mapping. Given examples: {)/\") = &?& ; @\":@[ = :<> ; {/[@ = \"<&\n\nWe need to map each character to something? Probably each pair? Let's list mapping:\n\nFirst line: {)/\") = &?&\n\nLeft side: characters: { / ) \" ) ? & ?\n\nWait left side is {)/\")? Actually expression: {)/\") = &?&\n\nSo left "
+    },
+    {
+      "id": "fa5dfa46",
+      "predicted": "40",
+      "gold": "-^}",
+      "correct": false,
+      "cot_word_len": 5406,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to infer transformation rules from examples. Let's list them:\n\n1. <*&@ = &$@\\\n2. }->@ = -!$\n3. >+@< = !}}\n4. \\@*@@ = &<>$\n\nWe need to map left side expression to right side expression. Likely each character transforms to another character based on some rule. Let's examine mapping of characte"
+    },
+    {
+      "id": "fc3982df",
+      "predicted": "2",
+      "gold": "#\\[\"",
+      "correct": false,
+      "cot_word_len": 5229,
+      "rule_signature": "UNKNOWN_OPERATOR",
+      "subtype": "guess",
+      "raw_completion_preview": "We need to understand transformation rules. Given examples:\n\n^:+#[ = \"#\n#:-(\\ = -[:\n\"/+)> = \"\"\n:\\-^\\ = ->\n\\\"+:: = \"[>\n\nWe have input strings and output strings. Need to map each character? Let's list mapping:\n\nInput: ^ : + : # = \"#\nSo characters: ^ maps to ?, + maps to ?, # maps to ?, = maps to ?. O"
+    }
+  ]
+}

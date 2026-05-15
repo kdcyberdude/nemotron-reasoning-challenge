@@ -99,7 +99,7 @@ def _build_train_dataset(jsonl_path: Path, tokenizer, max_seq_len: int):
             ids = tokenizer(text, truncation=True, max_length=max_seq_len)["input_ids"]
             if len(ids) >= max_seq_len:
                 n_truncated += 1
-            rows.append({"text": text, "input_ids": ids})
+            rows.append({"input_ids": ids})
             n_kept += 1
 
     print(f"[dataset] kept={n_kept} truncated_at_max_seq={n_truncated} max_seq_len={max_seq_len}")
