@@ -1,0 +1,51 @@
+SUBSTITUTION CIPHER TRACE — id: 0b632ea3
+
+=== Step 1: Enumerate alphabet ===
+Collect all example pairs (ciphertext word → plaintext word).
+
+=== Step 2: Build σ via character alignment ===
+cxppld → rabbit     : c→r, x→a, p→b, l→i, d→t
+writgcwo → explores : w→e, r→x, i→p, t→l, g→o, c→r, o→s
+uwe → key           : u→k, w→e, e→y
+dvcdtw → turtle     : d→t, v→u, c→r, t→l, w→e
+acxso → draws       : a→d, c→r, x→a, s→w, o→s
+xcgvya → around     : x→a, c→r, g→o, v→u, y→n, a→d
+ozfggt → school     : o→s, z→c, f→h, g→o, t→l
+odvawyd → student   : o→s, d→t, v→u, a→d, w→e, y→n
+sxdzfwo → watches   : s→w, x→a, d→t, z→c, f→h, w→e, o→s
+xpgjw → above       : x→a, p→b, g→o, j→v, w→e
+sgyawctxya→wonderland: s→w, g→o, y→n, a→d, w→e, c→r, t→l, x→a
+kvwwy → queen       : k→q, v→u, w→e, y→n
+cwxao → reads       : c→r, w→e, x→a, a→d, o→s
+igdlgy → potion     : i→p, g→o, d→t, l→i, y→n
+odvalwo → studies   : o→s, d→t, v→u, a→d, l→i, w→e
+mwooxhw → message   : m→m, w→e, o→s, x→a, h→g
+
+=== Step 3: Consolidated σ (cipher → plain) ===
+a→d, c→r, d→t, e→y, f→h, g→o, h→g, i→p, j→v, k→q,
+l→i, m→m, o→s, p→b, r→x, s→w, t→l, u→k, v→u, w→e,
+x→a, y→n, z→c
+
+=== Step 4: Verify σ forward ===
+kvwwy: k→q, v→u, w→e, w→e, y→n = "queen" ✓
+sgyawctxya: s→w,g→o,y→n,a→d,w→e,c→r,t→l,x→a,y→n,a→d = "wonderland" ✓
+
+=== Step 5: Apply σ⁻¹ to query ===
+Query: ulyh cwxao xcgvya sgyawctxya
+
+ulyh:
+  u→k, l→i, y→n, h→g  =>  "king"
+
+cwxao:
+  c→r, w→e, x→a, a→d, o→s  =>  "reads"
+
+xcgvya:
+  x→a, c→r, g→o, v→u, y→n, a→d  =>  "around"
+
+sgyawctxya:
+  s→w, g→o, y→n, a→d, w→e, c→r, t→l, x→a, y→n, a→d  =>  "wonderland"
+
+Plaintext: king reads around wonderland
+
+=== Step 6: Result ===
+\boxed{king reads around wonderland}

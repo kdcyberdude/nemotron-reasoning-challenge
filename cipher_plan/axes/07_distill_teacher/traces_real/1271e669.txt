@@ -1,0 +1,89 @@
+SUBSTITUTION CIPHER TRACE — id: 1271e669
+
+=== STEP 1: Enumerate alphabet from examples ===
+
+Ciphertext → Plaintext word pairs:
+  svr       → the
+  nmlo      → dark
+  eqdmln    → wizard
+  nlmeh     → draws
+  alqcvs    → bright
+  aqln      → bird
+  hrrh      → sees
+  rbxpzlrh  → explores
+  nzzl      → door
+  oqfc      → king
+  nlrmth    → dreams
+  mfuqrfs   → ancient
+  azzo      → book
+  xlqfurhh  → princess
+  lrmnh     → reads
+
+=== STEP 2: Build σ via character alignment ===
+
+svr → the:        s→t, v→h, r→e
+nmlo → dark:      n→d, m→a, l→r, o→k
+eqdmln → wizard:  e→w, q→i, d→z, m→a, l→r, n→d
+nlmeh → draws:    n→d, l→r, m→a, e→w, h→s
+alqcvs → bright:  a→b, l→r, q→i, c→g, v→h, s→t
+aqln → bird:      a→b, q→i, l→r, n→d
+hrrh → sees:      h→s, r→e, r→e, h→s
+rbxpzlrh → explores: r→e, b→x, x→p, p→l, z→o, l→r, r→e, h→s
+nzzl → door:      n→d, z→o, z→o, l→r
+oqfc → king:      o→k, q→i, f→n, c→g
+nlrmth → dreams:  n→d, l→r, r→e, m→a, t→m, h→s
+mfuqrfs → ancient: m→a, f→n, u→c, q→i, r→e, f→n, s→t
+azzo → book:      a→b, z→o, z→o, o→k
+xlqfurhh → princess: x→p, l→r, q→i, f→n, u→c, r→e, h→s, h→s
+lrmnh → reads:    l→r, r→e, m→a, n→d, h→s
+
+=== STEP 3: Resolve conflicts — compiled σ (cipher→plain) ===
+
+  a → b
+  b → x
+  c → g
+  d → z
+  e → w
+  f → n
+  h → s
+  l → r
+  m → a
+  n → d
+  o → k
+  p → l
+  q → i
+  r → e
+  s → t
+  t → m
+  u → c
+  v → h
+  w → v  (inferred from context: "clever")
+  x → p
+  z → o
+
+No conflicts detected across all example pairs.
+
+=== STEP 4: Verify σ forward ===
+
+  svr      → t,h,e       = "the"      ✓
+  eqdmln   → w,i,z,a,r,d = "wizard"   ✓
+  alqcvs   → b,r,i,g,h,t = "bright"   ✓
+  nlrmth   → d,r,e,a,m,s = "dreams"   ✓
+  mfuqrfs  → a,n,c,i,e,n,t = "ancient" ✓
+
+=== STEP 5: Apply σ⁻¹ to query ===
+
+Query: svr uprwrl nlmczf ulrmsrh
+
+  svr:      s→t, v→h, r→e           = "the"
+  uprwrl:   u→c, p→l, r→e, w→v, r→e, l→r = "clever"
+  nlmczf:   n→d, l→r, m→a, c→g, z→o, f→n = "dragon"
+  ulrmsrh:  u→c, l→r, r→e, m→a, s→t, r→e, h→s = "creates"
+
+Decrypted: the clever dragon creates
+
+=== STEP 6: Verify ===
+
+"the clever dragon creates" — grammatically well-formed, consistent with Alice's Wonderland fantasy register. All cipher mappings confirmed consistent with training examples.
+
+\boxed{the clever dragon creates}

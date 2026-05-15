@@ -1,0 +1,77 @@
+SUBSTITUTION CIPHER TRACE — id: 095b3eab
+=========================================
+
+STEP 1: ENUMERATE ALPHABET (collect word pairs from examples)
+--------------------------------------------------------------
+imwwlx -> hatter
+hxlmfg -> dreams
+fsxxax -> mirror
+mrsvl  -> alice
+xlmhg  -> reads
+scgshl -> inside
+rszxmxe -> library
+clmx   -> near
+umrrle -> valley
+fangl  -> mouse
+panch  -> found
+wil    -> the
+gwxmckl -> strange
+zaab   -> book
+gwnhlcw -> student
+dawsac -> potion
+
+STEP 2: BUILD σ (cipher→plain) VIA CHARACTER ALIGNMENT
+--------------------------------------------------------
+imwwlx / hatter : i→h  m→a  w→t  w→t  l→e  x→r
+hxlmfg / dreams : h→d  x→r  l→e  m→a  f→m  g→s
+fsxxax / mirror : f→m  s→i  x→r  x→r  a→o  x→r
+mrsvl  / alice  : m→a  r→l  s→i  v→c  l→e
+xlmhg  / reads  : x→r  l→e  m→a  h→d  g→s
+scgshl / inside : s→i  c→n  g→s  s→i  h→d  l→e
+rszxmxe / library : r→l  s→i  z→b  x→r  m→a  x→r  e→y
+clmx   / near   : c→n  l→e  m→a  x→r
+umrrle / valley : u→v  m→a  r→l  r→l  l→e  e→y
+fangl  / mouse  : f→m  a→o  n→u  g→s  l→e
+panch  / found  : p→f  a→o  n→u  c→n  h→d
+wil    / the    : w→t  i→h  l→e
+gwxmckl / strange : g→s  w→t  x→r  m→a  c→n  k→g  l→e
+zaab   / book   : z→b  a→o  a→o  b→k
+gwnhlcw / student : g→s  w→t  n→u  h→d  l→e  c→n  w→t
+dawsac / potion : d→p  a→o  w→t  s→i  a→o  c→n
+
+STEP 3: RESOLVE CONFLICTS
+--------------------------
+No conflicts detected. All mappings are consistent across all examples.
+
+STEP 4: VERIFY σ FORWARD (consolidated cipher→plain table)
+------------------------------------------------------------
+a→o  b→k  c→n  d→p  e→y  f→m  g→s  h→d  i→h
+k→g  l→e  m→a  n→u  p→f  r→l  s→i  u→v  v→c
+w→t  x→r  z→b
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+----------------------------
+Query: bcskiw hxmjg wil vnxsang dawsac
+
+bcskiw:
+  b→k  c→n  s→i  k→g  i→h  w→t  =  "knight"
+
+hxmjg:
+  h→d  x→r  m→a  j→w  g→s  =  "draws"
+  (j→w inferred from context: "knight ___ the curious potion" in Wonderland;
+   j appears nowhere in training examples so mapped from context)
+
+wil:
+  w→t  i→h  l→e  =  "the"
+
+vnxsang:
+  v→c  n→u  x→r  s→i  a→o  n→u  g→s  =  "curious"
+
+dawsac:
+  d→p  a→o  w→t  s→i  a→o  c→n  =  "potion"
+
+Full decryption: knight draws the curious potion
+
+STEP 6: RESULT
+--------------
+\boxed{knight draws the curious potion}

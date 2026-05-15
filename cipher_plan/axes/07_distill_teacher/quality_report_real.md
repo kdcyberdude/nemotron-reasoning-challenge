@@ -8,9 +8,9 @@
 ## Overall
 
 - Total problems in dataset: 100
-- Traces produced (file exists): 40
-- Correct (boxed answer matches ground truth): 38/40 = 95.0%
-- Mean correct trace length: 4030 chars
+- Traces produced (file exists): 100
+- Correct (boxed answer matches ground truth): 97/100 = 97.0%
+- Mean correct trace length: 2912 chars
 
 ## Failures (boxed answer != ground truth)
 
@@ -18,6 +18,7 @@
 |---|---|---|
 | 00189f6a | cat imagines book | cat imagines hook |
 | 005ad22a | king chases castle | bing chases castle |
+| 0c93ecfc | king follows the secret map | wing follows the secret map |
 
 ## Per-problem summary
 
@@ -63,63 +64,63 @@
 | 07c09384 | ✓ | cat imagines the bright potion | cat imagines the bright potion |
 | 07faa7e3 | ✓ | the secret bird follows | the secret bird follows |
 | 08324468 | ✓ | turtle found above wonderland | turtle found above wonderland |
-| 0858c338 | ✗ | king dreams around tower |  |
-| 08705b5e | ✗ | alice creates under ocean |  |
-| 08b0ee54 | ✗ | alice found under mountain |  |
-| 091e3793 | ✗ | king studies the wise treasure |  |
-| 0925e4c0 | ✗ | teacher draws above forest |  |
-| 093da3ad | ✗ | dragon imagines under mountain |  |
-| 0956453a | ✗ | the mysterious alice draws |  |
-| 095b3eab | ✗ | knight draws the curious potion |  |
-| 098c2ba5 | ✗ | teacher watches under wonderland |  |
-| 099cb6bf | ✗ | hatter dreams the clever message |  |
-| 09bb197a | ✗ | wizard dreams the curious potion |  |
-| 0a41eb96 | ✗ | the bright king reads |  |
-| 0ac6606b | ✗ | hatter chases through forest |  |
-| 0af037a5 | ✗ | student studies near valley |  |
-| 0b2e6a46 | ✗ | princess discovers castle |  |
-| 0b32a4fc | ✗ | turtle dreams story |  |
-| 0b632ea3 | ✗ | king reads around wonderland |  |
-| 0b701abd | ✗ | rabbit writes the clever mirror |  |
-| 0b7cf346 | ✗ | wizard chases the bright book |  |
-| 0ba75bf1 | ✗ | rabbit studies the silver puzzle |  |
-| 0c0adfe3 | ✗ | wizard discovers through village |  |
-| 0c1ce16d | ✗ | teacher draws around school |  |
-| 0c2243ff | ✗ | bird writes inside garden |  |
-| 0c93ecfc | ✗ | king follows the secret map |  |
-| 0ca688d9 | ✗ | king studies around palace |  |
-| 0cb16796 | ✗ | mouse explores beyond school |  |
-| 0cbdf547 | ✗ | alice watches the bright door |  |
-| 0d55039a | ✗ | knight found under forest |  |
-| 0d6d428a | ✗ | the clever princess dreams |  |
-| 0d7269a5 | ✗ | dragon chases the magical map |  |
-| 0da71d35 | ✗ | dragon draws the hidden crystal |  |
-| 0dad87bf | ✗ | the dark princess imagines |  |
-| 0dc5fa8a | ✗ | turtle imagines the hidden castle |  |
-| 0de6c2ae | ✗ | knight draws the strange door |  |
-| 0e0b13ac | ✗ | king creates above island |  |
-| 0e25b790 | ✗ | the secret king follows |  |
-| 0e865577 | ✗ | teacher found the silver garden |  |
-| 0f2fa7dd | ✗ | mouse draws through mountain |  |
-| 0fa2efa8 | ✗ | queen follows the dark key |  |
-| 0ff72554 | ✗ | student follows the clever book |  |
-| 10899bee | ✗ | bird writes potion |  |
-| 10a7cc36 | ✗ | the clever dragon draws |  |
-| 10cac3bd | ✗ | bird studies book |  |
-| 10f1809a | ✗ | cat draws key |  |
-| 10f9fc82 | ✗ | the clever turtle imagines |  |
-| 11084f88 | ✗ | turtle draws story |  |
-| 1111a663 | ✗ | the secret dragon draws |  |
-| 111e5397 | ✗ | the golden alice discovers |  |
-| 11324eed | ✗ | alice discovers above palace |  |
-| 1135c3bb | ✗ | bird creates above castle |  |
-| 1149ec8f | ✗ | mouse chases forest |  |
-| 11538779 | ✗ | turtle watches the colorful story |  |
-| 115de3e2 | ✗ | the colorful princess discovers |  |
-| 11b7435d | ✗ | the clever cat follows |  |
-| 11bfb329 | ✗ | the magical alice discovers |  |
-| 11d16271 | ✗ | queen creates under school |  |
-| 11d6c32f | ✗ | student sees book |  |
-| 121ab697 | ✗ | king studies door |  |
-| 12470e5a | ✗ | wizard explores the bright secret |  |
-| 1271e669 | ✗ | the clever dragon creates |  |
+| 0858c338 | ✓ | king dreams around tower | king dreams around tower |
+| 08705b5e | ✓ | alice creates under ocean | alice creates under ocean |
+| 08b0ee54 | ✓ | alice found under mountain | alice found under mountain |
+| 091e3793 | ✓ | king studies the wise treasure | king studies the wise treasure |
+| 0925e4c0 | ✓ | teacher draws above forest | teacher draws above forest |
+| 093da3ad | ✓ | dragon imagines under mountain | dragon imagines under mountain |
+| 0956453a | ✓ | the mysterious alice draws | the mysterious alice draws |
+| 095b3eab | ✓ | knight draws the curious potion | knight draws the curious potion |
+| 098c2ba5 | ✓ | teacher watches under wonderland | teacher watches under wonderland |
+| 099cb6bf | ✓ | hatter dreams the clever message | hatter dreams the clever message |
+| 09bb197a | ✓ | wizard dreams the curious potion | wizard dreams the curious potion |
+| 0a41eb96 | ✓ | the bright king reads | the bright king reads |
+| 0ac6606b | ✓ | hatter chases through forest | hatter chases through forest |
+| 0af037a5 | ✓ | student studies near valley | student studies near valley |
+| 0b2e6a46 | ✓ | princess discovers castle | princess discovers castle |
+| 0b32a4fc | ✓ | turtle dreams story | turtle dreams story |
+| 0b632ea3 | ✓ | king reads around wonderland | king reads around wonderland |
+| 0b701abd | ✓ | rabbit writes the clever mirror | rabbit writes the clever mirror |
+| 0b7cf346 | ✓ | wizard chases the bright book | wizard chases the bright book |
+| 0ba75bf1 | ✓ | rabbit studies the silver puzzle | rabbit studies the silver puzzle |
+| 0c0adfe3 | ✓ | wizard discovers through village | wizard discovers through village |
+| 0c1ce16d | ✓ | teacher draws around school | teacher draws around school |
+| 0c2243ff | ✓ | bird writes inside garden | bird writes inside garden |
+| 0c93ecfc | ✗ | king follows the secret map | wing follows the secret map |
+| 0ca688d9 | ✓ | king studies around palace | king studies around palace |
+| 0cb16796 | ✓ | mouse explores beyond school | mouse explores beyond school |
+| 0cbdf547 | ✓ | alice watches the bright door | alice watches the bright door |
+| 0d55039a | ✓ | knight found under forest | knight found under forest |
+| 0d6d428a | ✓ | the clever princess dreams | the clever princess dreams |
+| 0d7269a5 | ✓ | dragon chases the magical map | dragon chases the magical map |
+| 0da71d35 | ✓ | dragon draws the hidden crystal | dragon draws the hidden crystal |
+| 0dad87bf | ✓ | the dark princess imagines | the dark princess imagines |
+| 0dc5fa8a | ✓ | turtle imagines the hidden castle | turtle imagines the hidden castle |
+| 0de6c2ae | ✓ | knight draws the strange door | knight draws the strange door |
+| 0e0b13ac | ✓ | king creates above island | king creates above island |
+| 0e25b790 | ✓ | the secret king follows | the secret king follows |
+| 0e865577 | ✓ | teacher found the silver garden | teacher found the silver garden |
+| 0f2fa7dd | ✓ | mouse draws through mountain | mouse draws through mountain |
+| 0fa2efa8 | ✓ | queen follows the dark key | queen follows the dark key |
+| 0ff72554 | ✓ | student follows the clever book | student follows the clever book |
+| 10899bee | ✓ | bird writes potion | bird writes potion |
+| 10a7cc36 | ✓ | the clever dragon draws | the clever dragon draws |
+| 10cac3bd | ✓ | bird studies book | bird studies book |
+| 10f1809a | ✓ | cat draws key | cat draws key |
+| 10f9fc82 | ✓ | the clever turtle imagines | the clever turtle imagines |
+| 11084f88 | ✓ | turtle draws story | turtle draws story |
+| 1111a663 | ✓ | the secret dragon draws | the secret dragon draws |
+| 111e5397 | ✓ | the golden alice discovers | the golden alice discovers |
+| 11324eed | ✓ | alice discovers above palace | alice discovers above palace |
+| 1135c3bb | ✓ | bird creates above castle | bird creates above castle |
+| 1149ec8f | ✓ | mouse chases forest | mouse chases forest |
+| 11538779 | ✓ | turtle watches the colorful story | turtle watches the colorful story |
+| 115de3e2 | ✓ | the colorful princess discovers | the colorful princess discovers |
+| 11b7435d | ✓ | the clever cat follows | the clever cat follows |
+| 11bfb329 | ✓ | the magical alice discovers | the magical alice discovers |
+| 11d16271 | ✓ | queen creates under school | queen creates under school |
+| 11d6c32f | ✓ | student sees book | student sees book |
+| 121ab697 | ✓ | king studies door | king studies door |
+| 12470e5a | ✓ | wizard explores the bright secret | wizard explores the bright secret |
+| 1271e669 | ✓ | the clever dragon creates | the clever dragon creates |

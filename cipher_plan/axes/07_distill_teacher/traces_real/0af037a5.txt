@@ -1,0 +1,87 @@
+SUBSTITUTION CIPHER TRACE — id: 0af037a5
+=========================================
+
+STEP 1: Enumerate alphabet
+  Ciphertext chars observed across all examples and query.
+
+STEP 2: Build sigma (cipher->plain) via character alignment
+
+  Examples aligned word-by-word, char-by-char:
+    "htnjmz bineve fiv iahhvz hmmt" -> "dragon chases the hidden door"
+    "fiv hnts wmdev awnjazve"        -> "the dark mouse imagines"
+    "htnjmz bineve fitmdji kmzhvtpnzh" -> "dragon chases through wonderland"
+    "gtazbvee efdhave ntmdzh aepnzh" -> "princess studies around island"
+    "kaxnth cmppmke fiv bpvuvt gdxxpv" -> "wizard follows the clever puzzle"
+
+  sigma (cipher -> plain):
+    a -> i
+    b -> c
+    c -> f
+    d -> u
+    e -> s
+    f -> t
+    g -> p
+    h -> d
+    i -> h
+    j -> g
+    k -> w
+    m -> o
+    n -> a
+    p -> l
+    s -> k
+    t -> r
+    u -> v
+    v -> e
+    w -> m
+    x -> z
+    z -> n
+
+STEP 3: Resolve conflicts
+  No conflicts found. All mappings consistent across all examples.
+
+STEP 4: Verify sigma forward
+  [OK] "htnjmz bineve fiv iahhvz hmmt"       -> "dragon chases the hidden door"
+  [OK] "fiv hnts wmdev awnjazve"              -> "the dark mouse imagines"
+  [OK] "htnjmz bineve fitmdji kmzhvtpnzh"    -> "dragon chases through wonderland"
+  [OK] "gtazbvee efdhave ntmdzh aepnzh"      -> "princess studies around island"
+  [OK] "kaxnth cmppmke fiv bpvuvt gdxxpv"    -> "wizard follows the clever puzzle"
+
+STEP 5: Apply sigma-inverse to query
+  Query: "efdhvzf efdhave zvnt unppvy"
+
+  e -> s
+  f -> t
+  d -> u
+  h -> d
+  v -> e
+  z -> n
+  f -> t
+    = "student"
+
+  e -> s
+  f -> t
+  d -> u
+  h -> d
+  a -> i
+  v -> e
+  e -> s
+    = "studies"
+
+  z -> n
+  v -> e
+  n -> a
+  t -> r
+    = "near"
+
+  u -> v
+  n -> a
+  p -> l
+  p -> l
+  v -> e
+  y -> y  (unknown; inferred from context: "valley" is the only English word fitting "valle_")
+    = "valley"
+
+  Full decryption: "student studies near valley"
+
+STEP 6: Result
+  \boxed{student studies near valley}

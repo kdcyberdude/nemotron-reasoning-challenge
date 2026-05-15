@@ -1,0 +1,102 @@
+SUBSTITUTION CIPHER TRACE — id: 08b0ee54
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples provided:
+  baydt iegkyti ent hmaktw dfsieba -> alice studies the golden crystal
+  etbdntf iegkyti gwktf emxtf     -> teacher studies under tower
+  oyfk iegkyti ent iyaltf dfsieba -> bird studies the silver crystal
+  egfeat dnbiti ztiibht           -> turtle chases message
+  nbeetf xbednti gwktf hbfktw     -> hatter watches under garden
+
+STEP 2: BUILD σ VIA CHAR ALIGNMENT
+------------------------------------
+Aligning cipher → plain character by character:
+
+From example 1 (baydt->alice, iegkyti->studies, ent->the, hmaktw->golden, dfsieba->crystal):
+  b→a, a→l, y→i, d→c, t→e
+  i→s, e→t, g→u, k→d, y→i, t→e, i→s
+  e→t, n→h, t→e
+  h→g, m→o, a→l, k→d, t→e, w→n
+  d→c, f→r, s→y, i→s, e→t, b→a, a→l
+
+From example 2 (etbdntf->teacher, iegkyti->studies, gwktf->under, emxtf->tower):
+  e→t, t→e, b→a, d→c, n→h, t→e, f→r
+  i→s, e→t, g→u, k→d, y→i, t→e, i→s
+  g→u, w→n, k→d, t→e, f→r
+  e→t, m→o, x→w, t→e, f→r
+
+From example 3 (oyfk->bird, iegkyti->studies, ent->the, iyaltf->silver, dfsieba->crystal):
+  o→b, y→i, f→r, k→d
+  i→s, e→t, g→u, k→d, y→i, t→e, i→s
+  e→t, n→h, t→e
+  i→s, y→i, a→l, l→v, t→e, f→r
+  d→c, f→r, s→y, i→s, e→t, b→a, a→l
+
+From example 4 (egfeat->turtle, dnbiti->chases, ztiibht->message):
+  e→t, g→u, f→r, e→t, a→l, t→e
+  d→c, n→h, b→a, i→s, t→e, i→s
+  z→m, t→e, i→s, i→s, b→a, h→g, t→e
+
+From example 5 (nbeetf->hatter, xbednti->watches, gwktf->under, hbfktw->garden):
+  n→h, b→a, e→t, e→t, t→e, f→r
+  x→w, b→a, e→t, d→c, n→h, t→e, i→s
+  g→u, w→n, k→d, t→e, f→r
+  h→g, b→a, f→r, k→d, t→e, w→n
+
+STEP 3: RESOLVE CONFLICTS
+--------------------------
+Consolidated σ (cipher letter → plain letter):
+  a→l
+  b→a
+  d→c
+  e→t
+  f→r
+  g→u
+  h→g
+  i→s
+  k→d
+  l→v
+  m→o
+  n→h
+  o→b
+  s→y
+  t→e
+  w→n
+  x→w
+  y→i
+  z→m
+
+No conflicts detected — all mappings are consistent across examples.
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+Verify example 1, word 1: baydt → b=a, a=l, y=i, d=c, t=e → "alice" ✓
+Verify example 2, word 3: gwktf → g=u, w=n, k=d, t=e, f=r → "under" ✓
+Verify example 4, word 3: ztiibht → z=m, t=e, i=s, i=s, b=a, h=g, t=e → "message" ✓
+Verify example 5, word 4: hbfktw → h=g, b=a, f=r, k=d, t=e, w=n → "garden" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: baydt vmgwk gwktf zmgwebyw
+
+Token 1: b-a-y-d-t
+  b→a, a→l, y→i, d→c, t→e → "alice"
+
+Token 2: v-m-g-w-k
+  v→?, m→o, g→u, w→n, k→d → "_ound"
+  'v' not yet mapped; context clue: "_ound" after "alice" in a Wonderland context → "found"
+  Infer: v→f
+
+Token 3: g-w-k-t-f
+  g→u, w→n, k→d, t→e, f→r → "under"
+
+Token 4: z-m-g-w-e-b-y-w
+  z→m, m→o, g→u, w→n, e→t, b→a, y→i, w→n → "mountain"
+
+Decoded query: alice found under mountain
+
+STEP 6: RESULT
+--------------
+\boxed{alice found under mountain}

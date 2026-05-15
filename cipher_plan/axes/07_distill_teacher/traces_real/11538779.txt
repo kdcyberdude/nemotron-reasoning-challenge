@@ -1,0 +1,50 @@
+SUBSTITUTION CIPHER SOLVE — id: 11538779
+
+=== Step 1: Enumerate alphabet from examples ===
+
+Examples provided:
+  gln mgvorsn iutmn yutra   -> the strange mouse found
+  fwrs wioswrnm cvdmgoq     -> king imagines crystal
+  gln suqanr cog yuqqupm    -> the golden cat follows
+  avosur mgtawnm gln lwaanr jtxxqn -> dragon studies the hidden puzzle
+
+=== Step 2: Build σ (cipher -> plain) via character alignment ===
+
+From "gln" -> "the":          g->t, l->h, n->e
+From "mgvorsn" -> "strange":  m->s, g->t, v->r, o->a, r->n, s->g, n->e
+From "iutmn" -> "mouse":      i->m, u->o, t->u, m->s, n->e
+From "yutra" -> "found":      y->f, u->o, t->u, r->n, a->d
+From "fwrs" -> "king":        f->k, w->i, r->n, s->g
+From "wioswrnm" -> "imagines":w->i, i->m, o->a, s->g, w->i, r->n, n->e, m->s
+From "cvdmgoq" -> "crystal":  c->c, v->r, d->y, m->s, g->t, o->a, q->l
+From "suqanr" -> "golden":    s->g, u->o, q->l, a->d, n->e, r->n
+From "cog" -> "cat":          c->c, o->a, g->t
+From "yuqqupm" -> "follows":  y->f, u->o, q->l, q->l, u->o, p->w, m->s
+From "avosur" -> "dragon":    a->d, v->r, o->a, s->g, u->o, r->n
+From "mgtawnm" -> "studies":  m->s, g->t, t->u, a->d, w->i, n->e, m->s
+From "lwaanr" -> "hidden":    l->h, w->i, a->d, a->d, n->e, r->n
+From "jtxxqn" -> "puzzle":    j->p, t->u, x->z, x->z, q->l, n->e
+
+=== Step 3: σ table (no conflicts) ===
+
+g->t  l->h  n->e  m->s  v->r  o->a  r->n  s->g
+i->m  u->o  t->u  y->f  a->d  f->k  w->i  c->c
+d->y  q->l  p->w  j->p  x->z
+
+=== Step 4: Verify σ forward on known examples ===
+
+"gln" -> t,h,e = "the" ✓
+"iutmn" -> m,o,u,s,e = "mouse" ✓
+"cvdmgoq" -> c,r,y,s,t,a,l = "crystal" ✓
+
+=== Step 5: Apply σ⁻¹ to query: gtvgqn pogclnm gln cuquvytq mguvd ===
+
+gtvgqn:   g->t, t->u, v->r, g->t, q->l, n->e  =  "turtle"
+pogclnm:  p->w, o->a, g->t, c->c, l->h, n->e, m->s  =  "watches"
+gln:      g->t, l->h, n->e  =  "the"
+cuquvytq: c->c, u->o, q->l, u->o, v->r, y->f, t->u, q->l  =  "colorful"
+mguvd:    m->s, g->t, u->o, v->r, d->y  =  "story"
+
+=== Step 6: Result ===
+
+\boxed{turtle watches the colorful story}

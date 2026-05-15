@@ -1,0 +1,91 @@
+CIPHER SOLVE TRACE — id: 0e0b13ac
+==================================================
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Examples provided:
+  aql wcmxle ocdf kcwygxlew -> the silver king discovers
+  sblld kcwygxlew olj -> queen discovers key
+  abeaml igbdk aql qckkld uzt -> turtle found the hidden map
+  odcfqa cuzfcdlw igelwa -> knight imagines forest
+  ocdf kezrw pljgdk wyqggm -> king draws beyond school
+
+STEP 2: Build σ via character alignment
+-----------------------------------------
+Word-level alignments:
+
+  aql      -> the      : a=t, q=h, l=e
+  wcmxle   -> silver   : w=s, c=i, m=l, x=v, l=e, e=r
+  ocdf     -> king     : o=k, c=i, d=n, f=g
+  kcwygxlew-> discovers: k=d, c=i, w=s, y=c, g=o, x=v, l=e, e=r, w=s
+  sblld    -> queen    : s=q, b=u, l=e, l=e, d=n
+  olj      -> key      : o=k, l=e, j=y
+  abeaml   -> turtle   : a=t, b=u, e=r, a=t, m=l, l=e
+  igbdk    -> found    : i=f, g=o, b=u, d=n, k=d
+  qckkld   -> hidden   : q=h, c=i, k=d, k=d, l=e, d=n
+  uzt      -> map      : u=m, z=a, t=p
+  odcfqa   -> knight   : o=k, d=n, c=i, f=g, q=h, a=t
+  cuzfcdlw -> imagines : c=i, u=m, z=a, f=g, c=i, d=n, l=e, w=s
+  igelwa   -> forest   : i=f, g=o, e=r, l=e, w=s, a=t
+  kezrw    -> draws    : k=d, e=r, z=a, r=w, w=s
+  pljgdk   -> beyond   : p=b, l=e, j=y, g=o, d=n, k=d
+  wyqggm   -> school   : w=s, y=c, q=h, g=o, g=o, m=l
+
+STEP 3: Consolidated cipher -> plain mapping (σ)
+--------------------------------------------------
+  a -> t
+  b -> u
+  c -> i
+  d -> n
+  e -> r
+  f -> g
+  g -> o
+  i -> f
+  j -> y
+  k -> d
+  l -> e
+  m -> l
+  o -> k
+  p -> b
+  q -> h
+  r -> w
+  s -> q
+  t -> p
+  u -> m
+  w -> s
+  x -> v
+  y -> c
+  z -> a
+
+STEP 4: Verify σ forward
+--------------------------
+  ocdf   : o=k c=i d=n f=g -> "king"     EXPECTED: king     PASS
+  aql    : a=t q=h l=e     -> "the"      EXPECTED: the      PASS
+  wcmxle : w=s c=i m=l x=v l=e e=r -> "silver"  EXPECTED: silver   PASS
+  wyqggm : w=s y=c q=h g=o g=o m=l -> "school"  EXPECTED: school   PASS
+
+STEP 5: Apply σ⁻¹ to query
+----------------------------
+Query: ocdf yelzalw zpgxl cwmzdk
+
+  ocdf:
+    o->k, c->i, d->n, f->g
+    = "king"
+
+  yelzalw:
+    y->c, e->r, l->e, z->a, a->t, l->e, w->s
+    = "creates"
+
+  zpgxl:
+    z->a, p->b, g->o, x->v, l->e
+    = "above"
+
+  cwmzdk:
+    c->i, w->s, m->l, z->a, d->n, k->d
+    = "island"
+
+STEP 6: Result
+--------------
+Plaintext: king creates above island
+
+\boxed{king creates above island}

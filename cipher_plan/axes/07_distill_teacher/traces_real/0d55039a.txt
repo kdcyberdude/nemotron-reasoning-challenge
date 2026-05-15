@@ -1,0 +1,100 @@
+SUBSTITUTION CIPHER TRACE — ID: 0d55039a
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples:
+  [A] rxyefwoo owwo ujxbwe -> princess sees garden
+  [B] iwjfcwx xwjbo icw fpwvwx zmxwoi -> teacher reads the clever forest
+  [C] kyxb ygjuyewo icw ayow ujxbwe -> bird imagines the wise garden
+
+STEP 2: BUILD σ (cipher->plain) VIA CHAR ALIGNMENT
+----------------------------------------------------
+From [A] word 1: rxyefwoo -> princess
+  r->p, x->r, y->i, e->n, f->c, w->e, o->s
+
+From [A] word 2: owwo -> sees
+  o->s, w->e  (consistent)
+
+From [A] word 3: ujxbwe -> garden
+  u->g, j->a, x->r, b->d, w->e, e->n  (consistent)
+
+From [B] word 1: iwjfcwx -> teacher
+  i->t, w->e, j->a, f->c, c->h, w->e, x->r  (consistent)
+
+From [B] word 3: icw -> the
+  i->t, c->h, w->e  (consistent)
+
+From [B] word 4: fpwvwx -> clever
+  f->c, p->l, w->e, v->v, w->e, x->r  (new: p->l, v->v)
+
+From [B] word 5: zmxwoi -> forest
+  z->f, m->o, x->r, w->e, o->s, i->t  (new: z->f, m->o)
+
+From [C] word 1: kyxb -> bird
+  k->b, y->i, x->r, b->d  (new: k->b)
+
+From [C] word 2: ygjuyewo -> imagines
+  y->i, g->m, j->a, u->g, y->i, e->n, w->e, o->s  (new: g->m)
+
+From [C] word 4: ayow -> wise
+  a->w, y->i, o->s, w->e  (new: a->w)
+
+STEP 3: CONSOLIDATED σ TABLE
+------------------------------
+  a -> w
+  b -> d
+  c -> h
+  e -> n
+  f -> c
+  g -> m
+  i -> t
+  j -> a
+  k -> b
+  m -> o
+  o -> s
+  p -> l
+  r -> p
+  u -> g
+  v -> v
+  w -> e
+  x -> r
+  y -> i
+  z -> f
+
+STEP 4: VERIFY σ FORWARD (spot-check)
+---------------------------------------
+  "rxyefwoo" -> p,r,i,n,c,e,s,s -> "princess" PASS
+  "zmxwoi"   -> f,o,r,e,s,t     -> "forest"   PASS
+  "icw"      -> t,h,e           -> "the"       PASS
+  "ayow"     -> w,i,s,e         -> "wise"      PASS
+
+STEP 5: RESOLVE UNKNOWN — cipher letter 't'
+--------------------------------------------
+  't' does not appear in any example ciphertext.
+  Query word 1: t-e-y-u-c-i -> ?-n-i-g-h-t
+  Pattern "_night" (6 letters). Only common English word: "knight" (k,n,i,g,h,t).
+  Therefore: t -> k  (inferred from context)
+
+  Query word 3: q-e-b-w-x -> ?-n-d-e-r
+  Pattern "_nder" -> "under" (u,n,d,e,r). Therefore: q -> u  (inferred from context)
+
+STEP 6: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: teyuci zmqeb qebwx zmxwoi
+
+  teyuci:
+    t->k, e->n, y->i, u->g, c->h, i->t  =>  "knight"
+
+  zmqeb:
+    z->f, m->o, q->u, e->n, b->d  =>  "found"
+
+  qebwx:
+    q->u, e->n, b->d, w->e, x->r  =>  "under"
+
+  zmxwoi:
+    z->f, m->o, x->r, w->e, o->s, i->t  =>  "forest"
+
+RESULT: knight found under forest
+
+\boxed{knight found under forest}

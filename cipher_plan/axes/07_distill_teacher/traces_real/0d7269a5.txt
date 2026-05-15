@@ -1,0 +1,65 @@
+SUBSTITUTION CIPHER SOLVE TRACE — id: 0d7269a5
+=======================================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given:
+  E1: fycjso fsyrxq mjqrnx        -> wizard writes castle
+  E2: qrgoxkr oyqmauxsq rvx esybvr zyssas -> student discovers the bright mirror
+  E3: qrgoxkr msxjrxq yk nyesjsp  -> student creates in library
+
+STEP 2: BUILD σ (CIPHER->PLAIN) VIA CHAR ALIGNMENT
+----------------------------------------------------
+E1 word-by-word:
+  fycjso   -> wizard  : f->w, y->i, c->z, j->a, s->r, o->d
+  fsyrxq   -> writes  : f->w, s->r, y->i, r->t, x->e, q->s
+  mjqrnx   -> castle  : m->c, j->a, q->s, r->t, n->l, x->e
+
+E2 word-by-word:
+  qrgoxkr  -> student  : q->s, r->t, g->u, o->d, x->e, k->n, r->t
+  oyqmauxsq-> discovers: o->d, y->i, q->s, m->c, a->o, u->v, x->e, s->r, q->s
+  rvx      -> the      : r->t, v->h, x->e
+  esybvr   -> bright   : e->b, s->r, y->i, b->g, v->h, r->t
+  zyssas   -> mirror   : z->m, y->i, s->r, s->r, a->o, s->r
+
+E3 word-by-word:
+  qrgoxkr  -> student  : q->s, r->t, g->u, o->d, x->e, k->n, r->t
+  msxjrxq  -> creates  : m->c, s->r, x->e, j->a, r->t, x->e, q->s
+  yk       -> in       : y->i, k->n
+  nyesjsp  -> library  : n->l, y->i, e->b, s->r, j->a, s->r, p->y
+
+STEP 3: RESOLVE CONFLICTS & COMPILE FULL MAPPING
+-------------------------------------------------
+All assignments are consistent across examples. Final σ (cipher->plain):
+  a->o, b->g, c->z, e->b, f->w, g->u, j->a, k->n,
+  m->c, n->l, o->d, p->y, q->s, r->t, s->r, u->v,
+  v->h, x->e, y->i, z->m
+
+STEP 4: VERIFY σ FORWARD (spot-check)
+--------------------------------------
+  fycjso  : w-i-z-a-r-d = "wizard"  ✓
+  fsyrxq  : w-r-i-t-e-s = "writes"  ✓
+  mjqrnx  : c-a-s-t-l-e = "castle"  ✓
+  qrgoxkr : s-t-u-d-e-n-t = "student" ✓
+  rvx     : t-h-e = "the"  ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+----------------------------
+Query: osjbak mvjqxq rvx zjbymjn zji
+
+  osjbak  : o->d, s->r, j->a, b->g, a->o, k->n  => "dragon"
+  mvjqxq  : m->c, v->h, j->a, q->s, x->e, q->s  => "chases"
+  rvx     : r->t, v->h, x->e                     => "the"
+  zjbymjn : z->m, j->a, b->g, y->i, m->c, j->a, n->l => "magical"
+  zji     : z->m, j->a, i->?                     => "ma?"
+
+  Letter 'i' not seen in training examples. Context: "dragon chases the magical ma?"
+  Candidate completions: "map", "mat", "man", "may" — "map" fits a fairy-tale/fantasy theme best.
+  Inferring i->p (consistent with unused cipher letter).
+  zji => "map"
+
+STEP 6: PLAINTEXT
+-----------------
+dragon chases the magical map
+
+\boxed{dragon chases the magical map}

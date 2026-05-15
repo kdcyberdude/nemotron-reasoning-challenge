@@ -1,0 +1,88 @@
+SUBSTITUTION CIPHER TRACE — ID: 08705b5e
+========================================
+
+QUERY: hoqly lxyhmyn wpfyx klyhp
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples provided:
+  fxhjkp dxqmyn nmkxb   -> dragon writes story
+  fxhjkp tkwpf lxbnmho  -> dragon found crystal
+  cqxf tkwpf mvy ehjqlho eqxxkx -> bird found the magical mirror
+  mvy nqouyx nmwfypm lvhnyn -> the silver student chases
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+-----------------------------------------
+Word-by-word alignments:
+  fxhjkp   -> dragon    : f=d x=r h=a j=g k=o p=n
+  dxqmyn   -> writes    : d=w x=r q=i m=t y=e n=s
+  nmkxb    -> story     : n=s m=t k=o x=r b=y
+  tkwpf    -> found     : t=f k=o w=u p=n f=d
+  lxbnmho  -> crystal   : l=c x=r b=y n=s m=t h=a o=l
+  cqxf     -> bird      : c=b q=i x=r f=d
+  mvy      -> the       : m=t v=h y=e
+  ehjqlho  -> magical   : e=m h=a j=g q=i l=c h=a o=l
+  eqxxkx   -> mirror    : e=m q=i x=r x=r k=o x=r
+  nqouyx   -> silver    : n=s q=i o=l u=v y=e x=r
+  nmwfypm  -> student   : n=s m=t w=u f=d y=e p=n m=t
+  lvhnyn   -> chases    : l=c v=h h=a n=s y=e n=s
+
+STEP 3: RESOLVE CONFLICTS — CONSOLIDATED σ (cipher -> plain)
+--------------------------------------------------------------
+  b -> y
+  c -> b
+  d -> w
+  e -> m
+  f -> d
+  h -> a
+  j -> g
+  k -> o
+  l -> c
+  m -> t
+  n -> s
+  o -> l
+  p -> n
+  q -> i
+  t -> f
+  u -> v
+  v -> h
+  w -> u
+  x -> r
+  y -> e
+
+No conflicts found — all mappings are consistent across examples.
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+  fxhjkp  -> f=d,x=r,h=a,j=g,k=o,p=n -> "dragon" CORRECT
+  mvy     -> m=t,v=h,y=e              -> "the"    CORRECT
+  eqxxkx  -> e=m,q=i,x=r,x=r,k=o,x=r -> "mirror" CORRECT
+  lvhnyn  -> l=c,v=h,h=a,n=s,y=e,n=s -> "chases" CORRECT
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+  hoqly:
+    h->a, o->l, q->i, l->c, y->e
+    = "alice"
+
+  lxyhmyn:
+    l->c, x->r, y->e, h->a, m->t, y->e, n->s
+    = "creates"
+
+  wpfyx:
+    w->u, p->n, f->d, y->e, x->r
+    = "under"
+
+  klyhp:
+    k->o, l->c, y->e, h->a, p->n
+    = "ocean"
+
+  Full plaintext: "alice creates under ocean"
+
+STEP 6: RESULT
+--------------
+Context check: "alice" fits Alice's Wonderland theme perfectly.
+"alice creates under ocean" — Alice creating something beneath the ocean,
+consistent with Wonderland's fantastical underwater settings.
+
+\boxed{alice creates under ocean}

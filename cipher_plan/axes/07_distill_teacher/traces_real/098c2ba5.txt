@@ -1,0 +1,66 @@
+SUBSTITUTION CIPHER TRACE — id: 098c2ba5
+========================================
+
+STEP 1: ENUMERATE ALPHABET (word-level pairs from examples)
+------------------------------------------------------------
+aibmeji   -> student
+eytqknea  -> explores
+ionkbso   -> through
+srnmej    -> garden
+pwnm      -> bird
+zoraea    -> chases
+wjawme    -> inside
+hkbjirwj  -> mountain
+ioe       -> the
+mrnu      -> dark
+mnerha    -> dreams
+lwxrnm    -> wizard
+inerabne  -> treasure
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+-----------------------------------------
+aibmeji / student  : a=s  i=t  b=u  m=d  e=e  j=n  i=t
+eytqknea / explores: e=e  y=x  t=p  q=l  k=o  n=r  e=e  a=s
+ionkbso / through  : i=t  o=h  n=r  k=o  b=u  s=g  o=h
+srnmej / garden    : s=g  r=a  n=r  m=d  e=e  j=n
+pwnm / bird        : p=b  w=i  n=r  m=d
+zoraea / chases    : z=c  o=h  r=a  a=s  e=e  a=s
+wjawme / inside    : w=i  j=n  a=s  w=i  m=d  e=e
+hkbjirwj / mountain: h=m  k=o  b=u  j=n  i=t  r=a  w=i  j=n
+ioe / the          : i=t  o=h  e=e
+mrnu / dark        : m=d  r=a  n=r  u=k
+lwxrnm / wizard    : l=w  w=i  x=z  r=a  n=r  m=d
+inerabne / treasure: i=t  n=r  e=e  r=a  a=s  b=u  n=r  e=e
+
+STEP 3: CONSOLIDATED σ (cipher → plain)
+-----------------------------------------
+a=s  b=u  e=e  h=m  i=t  j=n  k=o  l=w  m=d
+n=r  o=h  p=b  q=l  r=a  s=g  t=p  u=k  w=i
+x=z  y=x  z=c
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+ioe       -> t,h,e         = "the"       ✓
+zoraea    -> c,h,a,s,e,s   = "chases"    ✓
+lwxrnm    -> w,i,z,a,r,d   = "wizard"    ✓
+aibmeji   -> s,t,u,d,e,n,t = "student"   ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: ierzoen lrizoea bjmen lkjmenqrjm
+
+ierzoen:
+  i=t  e=e  r=a  z=c  o=h  e=e  n=r  -> "teacher"
+
+lrizoea:
+  l=w  r=a  i=t  z=c  o=h  e=e  a=s  -> "watches"
+
+bjmen:
+  b=u  j=n  m=d  e=e  n=r             -> "under"
+
+lkjmenqrjm:
+  l=w  k=o  j=n  m=d  e=e  n=r  q=l  r=a  j=n  m=d  -> "wonderland"
+
+STEP 6: PLAINTEXT
+------------------
+\boxed{teacher watches under wonderland}

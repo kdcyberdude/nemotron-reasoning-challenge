@@ -1,0 +1,105 @@
+SUBSTITUTION CIPHER TRACE — ID: 1135c3bb
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples provided:
+  rklloy uoou lro vxuloyacnu eox  ->  hatter sees the mysterious key
+  lokmroy ulntaou lyokunyo        ->  teacher studies treasure
+  zyahmouu ulntaou kycnht gaqykyx ->  princess studies around library
+  lro vxuloyacnu lnylgo syalou    ->  the mysterious turtle writes
+  lro uomyol lnylgo tyokvu        ->  the secret turtle dreams
+
+STEP 2: BUILD σ (CIPHER → PLAIN) VIA CHAR ALIGNMENT
+------------------------------------------------------
+Aligning each word pair character by character:
+
+  rklloy → hatter : r=h, k=a, l=t, l=t, o=e, y=r
+  uoou   → sees   : u=s, o=e, o=e, u=s
+  lro    → the    : l=t, r=h, o=e
+  vxuloyacnu → mysterious : v=m, x=y, u=s, l=t, o=e, y=r, a=i, c=o, n=u, u=s
+  eox    → key    : e=k, o=e, x=y
+  lokmroy → teacher : l=t, o=e, k=a, m=c, r=h, o=e, y=r
+  ulntaou → studies : u=s, l=t, n=u, t=d, a=i, o=e, u=s
+  lyokunyo → treasure : l=t, y=r, o=e, k=a, u=s, n=u, y=r, o=e
+  zyahmouu → princess : z=p, y=r, a=i, h=n, m=c, o=e, u=s, u=s
+  kycnht → around  : k=a, y=r, c=o, n=u, h=n, t=d
+  gaqykyx → library : g=l, a=i, q=b, y=r, k=a, y=r, x=y
+  lnylgo → turtle  : l=t, n=u, y=r, l=t, g=l, o=e
+  syalou → writes  : s=w, y=r, a=i, l=t, o=e, u=s
+  uomyol → secret  : u=s, o=e, m=c, y=r, o=e, l=t
+  tyokvu → dreams  : t=d, y=r, o=e, k=a, v=m, u=s
+
+STEP 3: CONSOLIDATED σ TABLE
+------------------------------
+  a → i
+  c → o
+  e → k
+  g → l
+  h → n
+  j → v  (inferred from context: "above")
+  k → a
+  l → t
+  m → c
+  n → u
+  o → e
+  q → b
+  r → h
+  s → w
+  t → d
+  u → s
+  v → m
+  x → y
+  y → r
+  z → p
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+  lro → t,h,e = "the" ✓
+  uomyol → s,e,c,r,e,t = "secret" ✓
+  lnylgo → t,u,r,t,l,e = "turtle" ✓
+  tyokvu → d,r,e,a,m,s = "dreams" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+----------------------------
+Query: qayt myoklou kqcjo mkulgo
+
+  qayt:
+    q → b
+    a → i
+    y → r
+    t → d
+    = "bird"
+
+  myoklou:
+    m → c
+    y → r
+    o → e
+    k → a
+    l → t
+    o → e
+    u → s
+    = "creates"
+
+  kqcjo:
+    k → a
+    q → b
+    c → o
+    j → v  (inferred; j unseen in training pairs, context "abo_e" → "above")
+    o → e
+    = "above"
+
+  mkulgo:
+    m → c
+    k → a
+    u → s
+    l → t
+    g → l
+    o → e
+    = "castle"
+
+STEP 6: RESULT
+--------------
+Plaintext: bird creates above castle
+
+\boxed{bird creates above castle}

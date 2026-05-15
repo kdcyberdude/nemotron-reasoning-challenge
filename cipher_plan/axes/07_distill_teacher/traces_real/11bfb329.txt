@@ -1,0 +1,78 @@
+SUBSTITUTION CIPHER TRACE — ID: 11bfb329
+=========================================
+
+STEP 1: Word-level alignment from examples
+-------------------------------------------
+nkwlvqbb = princess
+ckwuqb   = writes
+udq      = the
+vtitksyi = colorful
+atth     = book
+vykwtyb  = curious
+hlwpdu   = knight
+stiitcb  = follows
+cwbq     = wise
+douuqk   = hatter
+koaawu   = rabbit
+gkocb    = draws
+nymmiq   = puzzle
+
+STEP 2: Character alignment (cipher -> plain)
+----------------------------------------------
+From udq=the:        u->t, d->h, q->e
+From nkwlvqbb=princess: n->p, k->r, w->i, l->n, v->c, q->e, b->s
+From ckwuqb=writes:  c->w, k->r, w->i, u->t, q->e, b->s
+From vtitksyi=colorful: v->c, t->o, i->l, k->r, s->f, y->u
+From atth=book:      a->b, t->o, h->k
+From hlwpdu=knight:  h->k, l->n, w->i, p->g, d->h, u->t
+From stiitcb=follows: s->f, t->o, i->l, c->w, b->s
+From douuqk=hatter:  d->h, o->a, u->t, q->e, k->r
+From koaawu=rabbit:  k->r, o->a, a->b, w->i, u->t
+From gkocb=draws:    g->d, k->r, o->a, c->w, b->s
+From nymmiq=puzzle:  n->p, y->u, m->z, i->l, q->e
+
+STEP 3: Full sigma table (cipher -> plain)
+-------------------------------------------
+a -> b
+b -> s
+c -> w
+d -> h
+g -> d
+h -> k
+i -> l
+k -> r
+l -> n
+m -> z
+n -> p
+o -> a
+p -> g
+q -> e
+s -> f
+t -> o
+u -> t
+v -> c
+w -> i
+y -> u
+(z -> v  inferred from context in step 5)
+
+STEP 4: Decrypt query "udq ropwvoi oiwvq gwbvtzqkb"
+-----------------------------------------------------
+Word 1: u->t, d->h, q->e           = "the"
+Word 2: r->m(*), o->a, p->g, w->i, v->c, o->a, i->l = "magical"
+  (*) r not in known map; context "_agical" => m; so r->m
+Word 3: o->a, i->l, w->i, v->c, q->e = "alice"
+Word 4: g->d, w->i, b->s, v->c, t->o, z->v(*), q->e, k->r, b->s = "discovers"
+  (*) z not in known map; context "disco_ers" => v; so z->v
+
+STEP 5: Forward verification
+-----------------------------
+"udq"       -> t,h,e         -> "the"       ✓
+"ropwvoi"   -> m,a,g,i,c,a,l -> "magical"   ✓
+"oiwvq"     -> a,l,i,c,e     -> "alice"     ✓
+"gwbvtzqkb" -> d,i,s,c,o,v,e,r,s -> "discovers" ✓
+
+STEP 6: Plaintext
+-----------------
+the magical alice discovers
+
+\boxed{the magical alice discovers}

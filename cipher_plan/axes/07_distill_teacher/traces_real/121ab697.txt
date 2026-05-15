@@ -1,0 +1,67 @@
+CIPHER SOLVE TRACE — id: 121ab697
+==================================
+
+STEP 1: Enumerate examples
+  zunliou icxysfiz qozqli amflio -> student explores inside garden
+  udi rsysfbny uimrdif lfmtz -> the colorful teacher draws
+  gqfl zunlqiz bsfizu -> bird studies forest
+  uimrdif tfquiz xnwwyi -> teacher writes puzzle
+
+STEP 2: Build sigma (cipher->plain) via character alignment
+  udi -> the:          u=t, d=h, i=e
+  uimrdif -> teacher:  u=t, i=e, m=a, r=c, d=h, f=r
+  zunliou -> student:  z=s, u=t, n=u, l=d, i=e, o=n
+  zunlqiz -> studies:  z=s, u=t, n=u, l=d, q=i, i=e, z=s
+  qozqli -> inside:    q=i, o=n, z=s, l=d, i=e
+  amflio -> garden:    a=g, m=a, f=r, l=d, i=e, o=n
+  gqfl -> bird:        g=b, q=i, f=r, l=d
+  bsfizu -> forest:    b=f, s=o, f=r, i=e, z=s, u=t
+  lfmtz -> draws:      l=d, f=r, m=a, t=w, z=s
+  icxysfiz -> explores: i=e, c=x, x=p, y=l, s=o, f=r, z=s
+  tfquiz -> writes:    t=w, f=r, q=i, u=t, i=e, z=s
+  rsysfbny -> colorful: r=c, s=o, y=l, f=r, b=f, n=u
+  xnwwyi -> puzzle:    x=p, n=u, w=z, y=l, i=e
+
+STEP 3: Compiled sigma table (no conflicts)
+  a -> g
+  b -> f
+  c -> x
+  d -> h
+  f -> r
+  g -> b
+  i -> e
+  l -> d
+  m -> a
+  n -> u
+  o -> n
+  q -> i
+  r -> c
+  s -> o
+  t -> w
+  u -> t
+  x -> p
+  y -> l
+  z -> s
+
+STEP 4: Decrypt target "kqoa zunlqiz lssf"
+  kqoa:
+    k -> unknown (not seen in examples)
+    q -> i
+    o -> n
+    a -> g
+    partial: k + "ing" = ?ing
+    context: "?ing studies door" -> "king studies door" fits Wonderland theme
+    k -> k (identity, consistent with k not appearing in training pairs)
+  zunlqiz:
+    z->s, u->t, n->u, l->d, q->i, i->e, z->s = "studies"
+  lssf:
+    l->d, s->o, s->o, f->r = "door"
+
+STEP 5: Forward verify sigma
+  student -> zunliou: s=z,t=u,u=n,d=l,e=i,n=o,t=u -> zunliou CHECK
+  teacher -> uimrdif: t=u,e=i,a=m,c=r,h=d,e=i,r=f -> uimrdif CHECK
+
+STEP 6: Result
+  plaintext: king studies door
+
+\boxed{king studies door}

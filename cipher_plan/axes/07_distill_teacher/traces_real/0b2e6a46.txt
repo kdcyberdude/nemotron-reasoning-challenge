@@ -1,0 +1,58 @@
+SUBSTITUTION CIPHER TRACE — ID: 0b2e6a46
+========================================
+
+STEP 1: ENUMERATE ALPHABET
+Ciphertext chars seen across all examples:
+a b c d e f g h i k l m n o p q r s t u v w x y z
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+
+Example 1: mav lvdhvm mvgdavh rfgzrevl -> the secret teacher imagines
+  m→t, a→h, v→e, l→s, d→c, h→r, m→t, v→e, g→a, d→c, a→h, v→e, h→r,
+  r→i, f→m, g→a, z→g, r→i, e→n, v→e, l→s
+
+Example 2: mxhmiv noxey lmohk -> turtle found story
+  m→t, x→u, h→r, m→t, i→l, v→e, n→f, o→o, x→u, e→n, y→d, l→s, m→t,
+  o→o, h→r, k→y
+
+Example 3: mav zoiyve prcghy yhgpl -> the golden wizard draws
+  m→t, a→h, v→e, z→g, o→o, i→l, y→d, v→e, p→w, r→i, c→z, g→a, h→r,
+  y→d, y→d, h→r, g→a, p→w, l→s
+
+Example 4: mav lmhgezv yhgzoe yhvgfl -> the strange dragon dreams
+  m→t, a→h, v→e, l→s, m→t, h→r, g→a, e→n, z→g, v→e, y→d, h→r, g→a,
+  z→g, o→o, e→n, y→d, h→r, v→e, g→a, f→m, l→s
+
+Example 5: qrhy yrldouvhl yooh -> bird discovers door
+  q→b, r→i, h→r, y→d, y→d, r→i, l→s, d→c, o→o, u→v, v→e, h→r, l→s,
+  y→d, o→o, o→o, h→r
+
+STEP 3: COMPLETE σ TABLE (cipher → plain)
+  a→h, c→z, d→c, e→n, f→m, g→a, h→r, i→l, k→y, l→s, m→t,
+  n→f, o→o, p→w, q→b, r→i, u→v, v→e, x→u, y→d, z→g
+
+STEP 4: VERIFY σ FORWARD
+  qrhy → b,i,r,d → "bird" ✓
+  yrldouvhl → d,i,s,c,o,v,e,r,s → "discovers" ✓
+  yooh → d,o,o,r → "door" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+Query: thredvll yrldouvhl dglmiv
+
+  Word 1: t,h,r,e,d,v,l,l
+    h→r, r→i, e→n, d→c, v→e, l→s, l→s → _rincess
+    t→? — context: "_rincess" → "princess" → t→p  (new mapping confirmed)
+    Result: PRINCESS
+
+  Word 2: y,r,l,d,o,u,v,h,l
+    y→d, r→i, l→s, d→c, o→o, u→v, v→e, h→r, l→s
+    Result: DISCOVERS
+
+  Word 3: d,g,l,m,i,v
+    d→c, g→a, l→s, m→t, i→l, v→e
+    Result: CASTLE
+
+STEP 6: PLAINTEXT
+  thredvll yrldouvhl dglmiv → princess discovers castle
+
+\boxed{princess discovers castle}

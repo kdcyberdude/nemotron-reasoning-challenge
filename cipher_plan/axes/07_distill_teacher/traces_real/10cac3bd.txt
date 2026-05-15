@@ -1,0 +1,33 @@
+Step 1: Enumerate alphabet from examples
+  rvaagi->rabbit, whydf->found, bvxiku->castle, agrf->bird,
+  whkkhsx->follows, iou->the, byrghyx->curious, whruxi->forest,
+  mvtgbvk->magical, xiyfudi->student, vkgbu->alice, ruvfx->reads, mvp->map
+
+Step 2: Build sigma via character alignment
+  r->r, v->a, a->b, g->i, i->t  (rvaagi->rabbit)
+  w->f, h->o, y->u, d->n, f->d  (whydf->found)
+  b->c, x->s, k->l, u->e        (bvxiku->castle)
+  s->w                           (whkkhsx->follows)
+  o->h                           (iou->the)
+  m->m, t->g, p->p              (mvtgbvk->magical, mvp->map)
+
+Step 3: Sigma table (cipher->plain)
+  a->b, b->c, d->n, f->d, g->i, h->o, i->t, k->l,
+  m->m, o->h, p->p, r->r, s->w, t->g, u->e, v->a,
+  w->f, x->s, y->u
+
+Step 4: Verify forward
+  iou -> t,h,e = "the" OK
+  agrf -> b,i,r,d = "bird" OK
+  xiyfudi -> s,t,u,d,e,n,t = "student" OK
+
+Step 5: Apply sigma to query "agrf xiyfgux ahhe"
+  agrf:    a->b, g->i, r->r, f->d  => "bird"
+  xiyfgux: x->s, i->t, y->u, f->d, g->i, u->e, x->s => "studies"
+  ahhe:    a->b, h->o, h->o, e->?
+    e not in table; context "bird studies ___" + b,o,o,_ => "book", so e->k
+
+Step 6: Plaintext
+  "bird studies book"
+
+\boxed{bird studies book}

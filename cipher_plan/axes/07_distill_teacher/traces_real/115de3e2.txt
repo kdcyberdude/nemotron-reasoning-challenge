@@ -1,0 +1,53 @@
+CIPHER SOLVE TRACE — id: 115de3e2
+==================================================
+
+STEP 1: Enumerate examples
+  xtpcs      -> mouse
+  rjwqc      -> draws
+  usitlr     -> beyond
+  dwhs       -> cave
+  zswdesj    -> teacher
+  rttj       -> door
+  qonwjr     -> wizard
+  qwzdesc    -> watches
+  gtjscz     -> forest
+  dewcsc     -> chases
+  djiczwv    -> crystal
+
+STEP 2: Build sigma (cipher->plain) via char alignment
+  xtpcs/mouse:   x->m, t->o, p->u, c->s, s->e
+  rjwqc/draws:   r->d, j->r, w->a, q->w, c->s
+  usitlr/beyond: u->b, s->e, i->y, t->o, l->n, r->d
+  dwhs/cave:     d->c, w->a, h->v, s->e
+  zswdesj/teacher: z->t, s->e, w->a, d->c, e->h, s->e, j->r
+  rttj/door:     r->d, t->o, t->o, j->r
+  qonwjr/wizard: q->w, o->i, n->z, w->a, j->r, r->d
+  qwzdesc/watches: q->w, w->a, z->t, d->c, e->h, s->e, c->s
+  gtjscz/forest: g->f, t->o, j->r, s->e, c->s, z->t
+  dewcsc/chases: d->c, e->h, w->a, c->s, s->e, c->s
+  djiczwv/crystal: d->c, j->r, i->y, c->s, z->t, w->a, v->l
+
+STEP 3: Resolve conflicts — none found; all mappings consistent
+
+STEP 4: Final sigma table
+  c->s  d->c  e->h  g->f  h->v
+  i->y  j->r  l->n  n->z  o->i
+  p->u  q->w  r->d  s->e  t->o
+  u->b  v->l  w->a  x->m  z->t
+  (m->p inferred from decrypting 'mjoldscc'='princess')
+
+STEP 5: Decrypt query "zes dtvtjgpv mjoldscc rocdthsjc"
+  zes:      z->t, e->h, s->e           = "the"
+  dtvtjgpv: d->c, t->o, v->l, t->o,
+            j->r, g->f, p->u, v->l    = "colorful"
+  mjoldscc: m->p, j->r, o->i, l->n,
+            d->c, s->e, c->s, c->s    = "princess"
+  rocdthsjc:r->d, o->i, c->s, d->c,
+            t->o, h->v, s->e, j->r,
+            c->s                       = "discovers"
+
+STEP 6: Verify sigma forward — consistent with all training examples
+
+RESULT: the colorful princess discovers
+
+\boxed{the colorful princess discovers}

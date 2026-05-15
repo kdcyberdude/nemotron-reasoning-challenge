@@ -1,0 +1,47 @@
+SUBSTITUTION CIPHER TRACE — id: 0c1ce16d
+
+=== STEP 1: Enumerate Examples ===
+utof aebhi wnx htix qvvu -> king draws the wise book
+ebqqtw hetwxi qxsvoa rblx -> rabbit writes beyond cave
+jvcix aebhi resiwbk -> mouse draws crystal
+uotfnw hbwrnxi wnx abeu resiwbk -> knight watches the dark crystal
+wnx jsiwxetvci zcxxo tjbftoxi -> the mysterious queen imagines
+
+=== STEP 2: Build σ via character alignment ===
+wnx -> the:         w=t, n=h, x=e
+utof -> king:       u=k, t=i, o=n, f=g
+aebhi -> draws:     a=d, e=r, b=a, h=w, i=s
+htix -> wise:       h=w, t=i, i=s, x=e
+qvvu -> book:       q=b, v=o, u=k
+ebqqtw -> rabbit:   e=r, b=a, q=b, t=i, w=t
+hetwxi -> writes:   h=w, e=r, t=i, w=t, x=e, i=s
+qxsvoa -> beyond:   q=b, x=e, s=y, v=o, o=n, a=d
+rblx -> cave:       r=c, b=a, l=v, x=e
+jvcix -> mouse:     j=m, v=o, c=u, i=s, x=e
+resiwbk -> crystal: r=c, e=r, s=y, i=s, w=t, b=a, k=l
+uotfnw -> knight:   u=k, o=n, t=i, f=g, n=h, w=t
+hbwrnxi -> watches: h=w, b=a, w=t, r=c, n=h, x=e, i=s
+abeu -> dark:       a=d, b=a, e=r, u=k
+jsiwxetvci -> mysterious: j=m, s=y, i=s, w=t, x=e, e=r, t=i, v=o, c=u
+zcxxo -> queen:     z=q, c=u, x=e, o=n
+tjbftoxi -> imagines: t=i, j=m, b=a, f=g, o=n, x=e, i=s
+
+=== STEP 3: Compiled σ (cipher -> plain) ===
+a->d, b->a, c->u, e->r, f->g, h->w, i->s, j->m, k->l,
+l->v, n->h, o->n, q->b, r->c, s->y, t->i, u->k, v->o,
+w->t, x->e, z->q
+
+=== STEP 4: Verify σ ===
+wnx -> t,h,e -> "the" CORRECT
+aebhi -> d,r,a,w,s -> "draws" CORRECT
+
+=== STEP 5: Apply σ⁻¹ to query ===
+Query: wxbrnxe aebhi bevcoa irnvvk
+
+wxbrnxe: w=t, x=e, b=a, r=c, n=h, x=e, e=r -> "teacher"
+aebhi:   a=d, e=r, b=a, h=w, i=s             -> "draws"
+bevcoa:  b=a, e=r, v=o, c=u, o=n, a=d        -> "around"
+irnvvk:  i=s, r=c, n=h, v=o, v=o, k=l       -> "school"
+
+=== STEP 6: Result ===
+\boxed{teacher draws around school}

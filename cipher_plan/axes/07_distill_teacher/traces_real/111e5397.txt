@@ -1,0 +1,117 @@
+SUBSTITUTION CIPHER SOLVE — id: 111e5397
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Ciphertext→Plaintext word pairs extracted:
+  lnoedt    → wizard
+  sfiiflj   → follows
+  xuz       → the
+  tedm      → dark
+  bzjjeyz   → message
+  xrdxiz    → turtle
+  bev       → map
+  pizgzd    → clever
+  bfrjz     → mouse
+  tdelj     → draws
+  xzepuzd   → teacher
+  dzetj     → reads
+  sfdzjx    → forest
+  einpz     → alice
+  nbeynhzj  → imagines
+  bqjxzdnfrj → mysterious
+  xdzejrdz  → treasure
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+-----------------------------------------
+Pair-by-pair character alignment:
+
+xuz → the:        x→t, u→h, z→e
+sfiiflj → follows: s→f, f→o, i→l, i→l, f→o, l→w, j→s
+lnoedt → wizard:  l→w, n→i, o→z, e→a, d→r, t→d
+tedm → dark:      t→d, e→a, d→r, m→k
+bzjjeyz → message: b→m, z→e, j→s, j→s, e→a, y→g, z→e
+xrdxiz → turtle:  x→t, r→u, d→r, x→t, i→l, z→e
+bev → map:        b→m, e→a, v→p
+pizgzd → clever:  p→c, i→l, z→e, g→v, z→e, d→r
+bfrjz → mouse:    b→m, f→o, r→u, j→s, z→e
+tdelj → draws:    t→d, d→r, e→a, l→w, j→s
+xzepuzd → teacher: x→t, z→e, e→a, p→c, u→h, z→e, d→r
+dzetj → reads:    d→r, z→e, e→a, t→d, j→s
+sfdzjx → forest:  s→f, f→o, d→r, z→e, j→s, x→t
+einpz → alice:    e→a, i→l, n→i, p→c, z→e
+nbeynhzj → imagines: n→i, b→m, e→a, y→g, n→i, h→n, z→e, j→s
+bqjxzdnfrj → mysterious: b→m, q→y, j→s, x→t, z→e, d→r, n→i, f→o, r→u, j→s
+xdzejrdz → treasure: x→t, d→r, z→e, e→a, j→s, r→u, d→r, z→e
+
+STEP 3: COMPILED σ (cipher → plain)
+--------------------------------------
+b → m
+d → r
+e → a
+f → o
+g → v
+h → n
+i → l
+j → s
+l → w
+m → k
+n → i
+o → z
+p → c
+q → y
+r → u
+s → f
+t → d
+u → h
+v → p
+x → t
+y → g
+z → e
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+xuz       → t,h,e        = "the"       ✓
+einpz     → a,l,i,c,e    = "alice"     ✓
+sfiiflj   → f,o,l,l,o,w,s = "follows"  ✓
+xzepuzd   → t,e,a,c,h,e,r = "teacher"  ✓
+bqjxzdnfrj → m,y,s,t,e,r,i,o,u,s = "mysterious" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: xuz yfitzh einpz tnjpfgzdj
+
+  x → t
+  u → h
+  z → e
+  Word 1: "the"
+
+  y → g
+  f → o
+  i → l
+  t → d
+  z → e
+  h → n
+  Word 2: "golden"
+
+  e → a
+  i → l
+  n → i
+  p → c
+  z → e
+  Word 3: "alice"
+
+  t → d
+  n → i
+  j → s
+  p → c
+  f → o
+  g → v
+  z → e
+  d → r
+  j → s
+  Word 4: "discovers"
+
+STEP 6: RESULT
+--------------
+\boxed{the golden alice discovers}

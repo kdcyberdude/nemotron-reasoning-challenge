@@ -1,0 +1,94 @@
+CIPHER SOLVE TRACE — id: 0858c338
+==================================
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Examples provided:
+  ifqibk yqkhiku ijk haynkai etqkui  -> turtle creates the ancient forest
+  dtfuk uifmnku ijk uiqhazk yhuibk   -> mouse studies the strange castle
+  dtfuk mqkhdu hqtfam tykha          -> mouse dreams around ocean
+  onaz uifmnku ijk jnmmka uitqw      -> king studies the hidden story
+
+STEP 2: Build σ via character alignment
+----------------------------------------
+Word-level alignment:
+  ifqibk   -> turtle
+  dtfuk    -> mouse
+  yqkhiku  -> creates
+  uifmnku  -> studies
+  ijk      -> the
+  haynkai  -> ancient
+  etqkui   -> forest
+  uiqhazk  -> strange
+  yhuibk   -> castle
+  mqkhdu   -> dreams
+  hqtfam   -> around
+  tykha    -> ocean
+  onaz     -> king
+  jnmmka   -> hidden
+  uitqw    -> story
+
+Character-level extraction:
+  ifqibk -> turtle:   i=t, f=u, q=r, i=t, b=l, k=e
+  dtfuk  -> mouse:    d=m, t=o, f=u, u=s, k=e
+  yqkhiku -> creates: y=c, q=r, k=e, h=a, i=t, k=e, u=s
+  uifmnku -> studies: u=s, i=t, f=u, m=d, n=i, k=e, u=s
+  ijk -> the:         i=t, j=h, k=e
+  haynkai -> ancient: h=a, a=n, y=c, n=i, k=e, a=n, i=t
+  etqkui -> forest:   e=f, t=o, q=r, k=e, u=s, i=t
+  uiqhazk -> strange: u=s, i=t, q=r, h=a, a=n, z=g, k=e
+  yhuibk -> castle:   y=c, h=a, u=s, i=t, b=l, k=e
+  mqkhdu -> dreams:   m=d, q=r, k=e, h=a, d=m, u=s
+  hqtfam -> around:   h=a, q=r, t=o, f=u, a=n, m=d
+  tykha  -> ocean:    t=o, y=c, k=e, h=a, a=n
+  onaz   -> king:     o=k, n=i, a=n, z=g
+  jnmmka -> hidden:   j=h, n=i, m=d, m=d, k=e, a=n
+  uitqw  -> story:    u=s, i=t, t=o, q=r, w=y
+
+STEP 3: Resolve conflicts / consolidate σ
+------------------------------------------
+All mappings consistent. Consolidated cipher->plain table:
+  a -> n
+  b -> l
+  d -> m
+  e -> f
+  f -> u
+  h -> a
+  i -> t
+  j -> h
+  k -> e
+  m -> d
+  n -> i
+  o -> k
+  q -> r
+  t -> o
+  u -> s
+  w -> y
+  y -> c
+  z -> g
+
+STEP 4: Verify σ forward
+-------------------------
+  ifqibk:  i->t, f->u, q->r, i->t, b->l, k->e  => "turtle"  CORRECT
+  dtfuk:   d->m, t->o, f->u, u->s, k->e         => "mouse"   CORRECT
+  onaz:    o->k, n->i, a->n, z->g               => "king"    CORRECT
+  mqkhdu:  m->d, q->r, k->e, h->a, d->m, u->s  => "dreams"  CORRECT
+  hqtfam:  h->a, q->r, t->o, f->u, a->n, m->d  => "around"  CORRECT
+  All checks pass.
+
+STEP 5: Apply σ⁻¹ to query: onaz mqkhdu hqtfam itxkq
+------------------------------------------------------
+  onaz:   o->k, n->i, a->n, z->g                    => "king"
+  mqkhdu: m->d, q->r, k->e, h->a, d->m, u->s        => "dreams"
+  hqtfam: h->a, q->r, t->o, f->u, a->n, m->d        => "around"
+  itxkq:  i->t, t->o, x->?, k->e, q->r
+          pattern: t_o_?_e_r (5 letters)
+          x not seen before; context: king/dreams/around/[place]
+          candidate "tower" => x->w  (fits fantasy context perfectly)
+          => "tower"
+
+STEP 6: Plaintext
+------------------
+  king dreams around tower
+
+\boxed{king dreams around tower}

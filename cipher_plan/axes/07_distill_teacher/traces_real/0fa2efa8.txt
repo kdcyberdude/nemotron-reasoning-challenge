@@ -1,0 +1,115 @@
+SUBSTITUTION CIPHER SOLUTION — ID: 0fa2efa8
+==========================================
+
+STEP 1: Enumerate alphabet from known examples
+-----------------------------------------------
+Examples:
+  zvhjqk fhgocebyg kqb jcnfbv uhyycy -> knight discovers the golden mirror
+  ucigb fyblug ivfby ehnnljb         -> mouse dreams under village
+  kqb onbeby phdlyf fhgocebyg        -> the clever wizard discovers
+  fyljcv fhgocebyg ivfby oleb        -> dragon discovers under cave
+  kqb uljholn zvhjqk fyblug          -> the magical knight dreams
+
+STEP 2: Word-level alignment (cipher -> plain)
+----------------------------------------------
+  kqb       -> the
+  fhgocebyg -> discovers
+  zvhjqk    -> knight
+  jcnfbv    -> golden
+  uhyycy    -> mirror
+  ucigb     -> mouse
+  fyblug    -> dreams
+  ivfby     -> under
+  ehnnljb   -> village
+  onbeby    -> clever
+  phdlyf    -> wizard
+  fyljcv    -> dragon
+  oleb      -> cave
+  uljholn   -> magical
+
+STEP 3: Build σ (cipher char -> plain char) via alignment
+---------------------------------------------------------
+From kqb->the:       k=t, q=h, b=e
+From fhgocebyg->discovers: f=d, h=i, g=s, o=c, c=o, e=v, y=r
+From zvhjqk->knight: z=k, v=n, h=i, j=g, q=h, k=t
+From jcnfbv->golden: j=g, c=o, n=l, f=d, b=e, v=n
+From uhyycy->mirror: u=m, h=i, y=r, c=o
+From ucigb->mouse:   u=m, c=o, i=u, g=s, b=e
+From fyblug->dreams: f=d, y=r, b=e, l=a, u=m, g=s
+From ivfby->under:   i=u, v=n, f=d, b=e, y=r
+From ehnnljb->village: e=v, h=i, n=l, l=a, j=g, b=e
+From onbeby->clever: o=c, n=l, b=e, e=v, y=r
+From phdlyf->wizard: p=w, h=i, d=z, l=a, y=r, f=d
+From fyljcv->dragon: f=d, y=r, l=a, j=g, c=o, v=n
+From oleb->cave:     o=c, l=a, e=v, b=e
+From uljholn->magical: u=m, l=a, j=g, h=i, o=c, n=l
+
+STEP 4: Full σ table (no conflicts)
+------------------------------------
+  b -> e
+  c -> o
+  d -> z
+  e -> v
+  f -> d
+  g -> s
+  h -> i
+  i -> u
+  j -> g
+  k -> t
+  l -> a
+  n -> l
+  o -> c
+  p -> w
+  q -> h
+  u -> m
+  v -> n
+  y -> r
+  z -> k
+
+STEP 5: Resolve unknown letters by context
+-------------------------------------------
+Query: wibbv scnncpg kqb flyz zba
+
+  wibbv:   w=? i=u b=e b=e v=n -> _ueen -> "queen" => w=q
+  scnncpg: s=? c=o n=l n=l c=o p=w g=s -> _ollows -> "follows" => s=f
+  kqb:     k=t q=h b=e -> "the" (confirmed)
+  flyz:    f=d l=a y=r z=k -> "dark" (confirmed)
+  zba:     z=k b=e a=? -> ke_ -> "key" => a=y
+
+STEP 6: Apply σ⁻¹ to full query
+---------------------------------
+  w -> q
+  i -> u
+  b -> e
+  b -> e
+  v -> n
+  = "queen"
+
+  s -> f
+  c -> o
+  n -> l
+  n -> l
+  c -> o
+  p -> w
+  g -> s
+  = "follows"
+
+  k -> t
+  q -> h
+  b -> e
+  = "the"
+
+  f -> d
+  l -> a
+  y -> r
+  z -> k
+  = "dark"
+
+  z -> k
+  b -> e
+  a -> y
+  = "key"
+
+RESULT: queen follows the dark key
+
+\boxed{queen follows the dark key}

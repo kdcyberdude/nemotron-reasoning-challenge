@@ -1,0 +1,54 @@
+SUBSTITUTION CIPHER TRACE — id: 0ac6606b
+=========================================
+
+STEP 1: ENUMERATE ALPHABET
+Collect cipher and plain characters from all four examples.
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+
+Example 1: gld lnwwds opnbd wydoaf -> the hidden alice dreams
+  g→t  l→h  d→e
+  l→h  n→i  w→d  w→d  d→e  s→n
+  o→a  p→l  n→i  b→c  d→e
+  w→d  y→r  d→e  o→a  a→m  f→s
+
+Example 2: xnsq wyokf oyezsw fbleep -> king draws around school
+  x→k  n→i  s→n  q→g
+  w→d  y→r  o→a  k→w  f→s
+  o→a  y→r  e→o  z→u  s→n  w→d
+  f→s  b→c  l→h  e→o  e→o  p→l
+
+Example 3: gdobldy meppekf adffoqd -> teacher follows message
+  g→t  d→e  o→a  b→c  l→h  d→e  y→r
+  m→f  e→o  p→l  p→l  e→o  k→w  f→s
+  a→m  d→e  f→s  f→s  o→a  q→g  d→e
+
+Example 4: hynsbdff bydogdf gld knfd hziipd -> princess creates the wise puzzle
+  h→p  y→r  n→i  s→n  b→c  d→e  f→s  f→s
+  b→c  y→r  d→e  o→a  g→t  d→e  f→s
+  g→t  l→h  d→e
+  k→w  n→i  f→s  d→e
+  h→p  z→u  i→z  i→z  p→l  d→e
+
+STEP 3: RESOLVE CONFLICTS — FINAL σ (cipher → plain)
+  a→m  b→c  d→e  e→o  f→s  g→t  h→p  i→z
+  k→w  l→h  m→f  n→i  o→a  p→l  q→g  s→n
+  w→d  x→k  y→r  z→u
+
+STEP 4: VERIFY σ FORWARD
+  gld     → t,h,e       = "the"     ✓
+  lnwwds  → h,i,d,d,e,n = "hidden"  ✓
+  hynsbdff → p,r,i,n,c,e,s,s = "princess" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+  Query: loggdy blofdf glyezql meydfg
+
+  loggdy : l=h  o=a  g=t  g=t  d=e  y=r  → hatter
+  blofdf : b=c  l=h  o=a  f=s  d=e  f=s  → chases
+  glyezql: g=t  l=h  y=r  e=o  z=u  q=g  l=h → through
+  meydfg : m=f  e=o  y=r  d=e  f=s  g=t  → forest
+
+  Plaintext: hatter chases through forest
+
+STEP 6: RESULT
+  \boxed{hatter chases through forest}

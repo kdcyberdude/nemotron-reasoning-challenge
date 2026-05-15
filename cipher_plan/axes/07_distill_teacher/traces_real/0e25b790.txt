@@ -1,0 +1,71 @@
+SUBSTITUTION CIPHER TRACE — id: 0e25b790
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given:
+  vmbxf srfavx armbqs lmqsfrhaqs -> mouse dreams around wonderland
+  sranmq rfasx cuf wbrdmbx xcmrp -> dragon reads the curious story
+  ebffq rfasx cuf ldxf crfaxbrf  -> queen reads the wise treasure
+  ldiars wuaxfx dq lmqsfrhaqs   -> wizard chases in wonderland
+
+STEP 2: BUILD σ (cipher→plain) VIA CHARACTER ALIGNMENT
+--------------------------------------------------------
+Word-by-word alignment:
+
+vmbxf  → mouse  : v→m, m→o, b→u, x→s, f→e
+srfavx → dreams : s→d, r→r, f→e, a→a, v→m, x→s
+armbqs → around : a→a, r→r, m→o, b→u, q→n, s→d
+lmqsfrhaqs → wonderland : l→w, m→o, q→n, s→d, f→e, r→r, h→l, a→a, q→n, s→d
+sranmq → dragon : s→d, r→r, a→a, n→g, m→o, q→n
+rfasx  → reads  : r→r, f→e, a→a, s→d, x→s
+cuf    → the    : c→t, u→h, f→e
+wbrdmbx → curious : w→c, b→u, r→r, d→i, m→o, b→u, x→s
+xcmrp  → story  : x→s, c→t, m→o, r→r, p→y
+ebffq  → queen  : e→q, b→u, f→e, f→e, q→n
+ldxf   → wise   : l→w, d→i, x→s, f→e
+crfaxbrf → treasure : c→t, r→r, f→e, a→a, x→s, b→u, r→r, f→e
+ldiars → wizard : l→w, d→i, i→z, a→a, r→r, s→d
+wuaxfx → chases : w→c, u→h, a→a, x→s, f→e, x→s
+dq     → in     : d→i, q→n
+
+STEP 3: RESOLVED σ TABLE (no conflicts)
+-----------------------------------------
+a → a
+b → u
+c → t
+d → i
+e → q
+f → e
+h → l
+i → z
+l → w
+m → o
+n → g
+p → y
+q → n
+r → r
+s → d
+u → h
+v → m
+w → c
+x → s
+
+STEP 4: APPLY σ TO QUERY "cuf xfwrfc jdqn tmhhmlx"
+-----------------------------------------------------
+  cuf     : c→t, u→h, f→e           = "the"
+  xfwrfc  : x→s, f→e, w→c, r→r, f→e, c→t = "secret"
+  jdqn    : j→?, d→i, q→n, n→g     = "?ing"
+             pattern "_ing" in context "the secret _ing ___" → j→k → "king"
+  tmhhmlx : t→?, m→o, h→l, h→l, m→o, l→w, x→s = "?ollows"
+             pattern "_ollows" → t→f → "follows"
+
+STEP 5: VERIFY σ FORWARD
+--------------------------
+  "the secret king follows"
+  All previously mapped letters consistent. j→k and t→f are new unmapped letters
+  inferred from context. No conflicts.
+
+STEP 6: RESULT
+--------------
+\boxed{the secret king follows}

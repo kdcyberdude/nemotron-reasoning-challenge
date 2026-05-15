@@ -1,0 +1,82 @@
+SUBSTITUTION CIPHER TRACE — ID: 0cbdf547
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given:
+  riljpq bwofsa iofw nfko   -> knight dreams near cave
+  rlij uwlqoa qpwexjp nfko  -> king writes through cave
+  ulgfwb odtcewoa aonwoq    -> wizard explores secret
+  mxooi wofba vozeib ueibowcfib -> queen reads beyond wonderland
+
+STEP 2: BUILD σ (cipher->plain) VIA CHARACTER ALIGNMENT
+---------------------------------------------------------
+riljpq -> knight:      r=k, i=n, l=i, j=g, p=h, q=t
+bwofsa -> dreams:      b=d, w=r, o=e, f=a, s=m, a=s
+iofw   -> near:        i=n, o=e, f=a, w=r  [consistent]
+nfko   -> cave:        n=c, f=a, k=v, o=e  [consistent]
+rlij   -> king:        r=k, l=i, i=n, j=g  [consistent]
+uwlqoa -> writes:      u=w, w=r, l=i, q=t, o=e, a=s  [consistent]
+qpwexjp -> through:   q=t, p=h, w=r, e=o, x=u, j=g, p=h  [consistent]
+ulgfwb -> wizard:      u=w, l=i, g=z, f=a, w=r, b=d  [consistent]
+odtcewoa -> explores:  o=e, d=x, t=p, c=l, e=o, w=r, o=e, a=s  [consistent]
+aonwoq -> secret:      a=s, o=e, n=c, w=r, o=e, q=t  [consistent]
+mxooi  -> queen:       m=q, x=u, o=e, o=e, i=n  [consistent]
+wofba  -> reads:       w=r, o=e, f=a, b=d, a=s  [consistent]
+vozeib -> beyond:      v=b, o=e, z=y, e=o, i=n, b=d  [consistent]
+ueibowcfib -> wonderland: u=w, e=o, i=n, b=d, o=e, w=r, c=l, f=a, i=n, b=d  [consistent]
+
+STEP 3: CONSOLIDATED σ TABLE
+------------------------------
+a -> s    b -> d    c -> l    d -> x    e -> o
+f -> a    g -> z    i -> n    j -> g    k -> v
+l -> i    m -> q    n -> c    o -> e    p -> h
+q -> t    r -> k    s -> m    t -> p    u -> w
+v -> b    w -> r    x -> u    z -> y
+
+STEP 4: VERIFY σ FORWARD (re-check all examples)
+--------------------------------------------------
+riljpq  -> k,n,i,g,h,t = "knight"  PASS
+bwofsa  -> d,r,e,a,m,s = "dreams"  PASS
+iofw    -> n,e,a,r     = "near"    PASS
+nfko    -> c,a,v,e     = "cave"    PASS
+rlij    -> k,i,n,g     = "king"    PASS
+uwlqoa  -> w,r,i,t,e,s = "writes"  PASS
+qpwexjp -> t,h,r,o,u,g,h = "through" PASS
+ulgfwb  -> w,i,z,a,r,d = "wizard"  PASS
+odtcewoa -> e,x,p,l,o,r,e,s = "explores" PASS
+aonwoq  -> s,e,c,r,e,t = "secret"  PASS
+mxooi   -> q,u,e,e,n   = "queen"   PASS
+wofba   -> r,e,a,d,s   = "reads"   PASS
+vozeib  -> b,e,y,o,n,d = "beyond"  PASS
+ueibowcfib -> w,o,n,d,e,r,l,a,n,d = "wonderland" PASS
+
+All 14 word verifications PASS.
+
+STEP 5: APPLY σ TO QUERY "fclno ufqnpoa qpo vwljpq beew"
+----------------------------------------------------------
+fclno:
+  f=a, c=l, l=i, n=c, o=e  ->  "alice"
+
+ufqnpoa:
+  u=w, f=a, q=t, n=c, p=h, o=e, a=s  ->  "watches"
+
+qpo:
+  q=t, p=h, o=e  ->  "the"
+
+vwljpq:
+  v=b, w=r, l=i, j=g, p=h, q=t  ->  "bright"
+
+beew:
+  b -> d
+  e -> o
+  e -> o
+  w -> r
+  -> "door"
+
+STEP 6: RESOLVE & EMIT ANSWER
+-------------------------------
+fclno ufqnpoa qpo vwljpq beew
+= alice watches the bright door
+
+\boxed{alice watches the bright door}

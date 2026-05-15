@@ -1,0 +1,53 @@
+SUBSTITUTION CIPHER TRACE — id: 09bb197a
+========================================
+
+EXAMPLES:
+  jiddxc friufhxl fh mieikx  ->  hatter imagines in palace
+  ldpwxhd cxiwl djx lfenxc rim  ->  student reads the silver map
+  gfcw cxiwl ldyca  ->  bird reads story
+  djx lfenxc wciuyh kjilxl  ->  the silver dragon chases
+
+STEP 1 — Enumerate alphabet
+  Work over a-z; build cipher→plain table from alignments.
+
+STEP 2 — Build σ⁻¹ via char alignment
+  Example 1 (jiddxc friufhxl fh mieikx → hatter imagines in palace):
+    j→h  i→a  d→t  x→e  c→r
+    f→i  r→m  u→g  h→n  l→s
+    m→p  e→l  k→c
+  Example 2 (ldpwxhd cxiwl djx lfenxc rim → student reads the silver map):
+    l→s  d→t  p→u  w→d  x→e  h→n
+    c→r  i→a
+    l→s  f→i  e→l  n→v  c→r
+    r→m
+  Example 3 (gfcw cxiwl ldyca → bird reads story):
+    g→b  f→i  c→r  w→d
+    y→o  a→y
+  Example 4 (djx lfenxc wciuyh kjilxl → the silver dragon chases):
+    d→t  j→h  x→e
+    l→s  f→i  e→l  n→v  c→r
+    w→d  i→a  u→g  y→o  h→n
+    k→c
+
+STEP 3 — Compiled σ⁻¹ table (cipher → plain)
+  a→y  c→r  d→t  e→l  f→i  g→b  h→n  i→a
+  j→h  k→c  l→s  m→p  n→v  p→u  r→m  u→g
+  v→z  w→d  x→e  y→o  s→w  (s→w inferred from "wizard" below)
+
+STEP 4 — Verification on example 4
+  djx      → t h e  = "the"    ✓
+  lfenxc   → s i l v e r  = "silver"  ✓
+  wciuyh   → d r a g o n  = "dragon"  ✓
+  kjilxl   → c h a s e s  = "chases"  ✓
+
+STEP 5 — Decrypt query: sfvicw wcxirl djx kpcfypl mydfyh
+  s f v i c w  →  w i z a r d  = "wizard"   (s→w, v→z confirmed)
+  w c x i r l  →  d r e a m s  = "dreams"
+  d j x       →  t h e       = "the"
+  k p c f y p l → c u r i o u s = "curious"
+  m y d f y h  →  p o t i o n  = "potion"
+
+  Full plaintext: wizard dreams the curious potion
+
+STEP 6 — Result
+  \boxed{wizard dreams the curious potion}

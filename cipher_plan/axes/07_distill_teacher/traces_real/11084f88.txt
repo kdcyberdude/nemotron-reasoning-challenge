@@ -1,0 +1,76 @@
+SUBSTITUTION CIPHER TRACE — id: 11084f88
+=========================================
+
+QUERY: djwdbu swgcr rdkwx
+
+STEP 1: ENUMERATE EXAMPLES
+---------------------------
+lgd lwugdur hurrgzu -> cat creates message
+tnoz wugsr dpwkjzp ygbbux -> king reads through valley
+gbnlu swughr vjeebu -> alice dreams puzzle
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+-----------------------------------------
+Example 1 — lgd/cat:
+  l→c, g→a, d→t
+
+Example 1 — lwugdur/creates:
+  l→c, w→r, u→e, g→a, d→t, u→e, r→s
+
+Example 1 — hurrgzu/message:
+  h→m, u→e, r→s, r→s, g→a, z→g, u→e
+
+Example 2 — tnoz/king:
+  t→k, n→i, o→n, z→g
+
+Example 2 — wugsr/reads:
+  w→r, u→e, g→a, s→d, r→s
+
+Example 2 — dpwkjzp/through:
+  d→t, p→h, w→r, k→o, j→u, z→g, p→h
+
+Example 2 — ygbbux/valley:
+  y→v, g→a, b→l, b→l, u→e, x→y
+
+Example 3 — gbnlu/alice:
+  g→a, b→l, n→i, l→c, u→e
+
+Example 3 — swughr/dreams:
+  s→d, w→r, u→e, g→a, h→m, r→s
+
+Example 3 — vjeebu/puzzle:
+  v→p, j→u, e→z, e→z, b→l, u→e
+
+STEP 3: CONSOLIDATED σ (no conflicts)
+---------------------------------------
+b→l, d→t, e→z, g→a, h→m, j→u, k→o, l→c, n→i, o→n
+p→h, r→s, s→d, t→k, u→e, v→p, w→r, x→y, y→v, z→g
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+lgd      → c,a,t       = "cat"      ✓
+lwugdur  → c,r,e,a,t,e,s = "creates" ✓
+hurrgzu  → m,e,s,s,a,g,e = "message" ✓
+tnoz     → k,i,n,g     = "king"     ✓
+wugsr    → r,e,a,d,s   = "reads"    ✓
+dpwkjzp  → t,h,r,o,u,g,h = "through" ✓
+ygbbux   → v,a,l,l,e,y = "valley"   ✓
+gbnlu    → a,l,i,c,e   = "alice"    ✓
+swughr   → d,r,e,a,m,s = "dreams"   ✓
+vjeebu   → p,u,z,z,l,e = "puzzle"   ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+djwdbu:
+  d→t, j→u, w→r, d→t, b→l, u→e  =  "turtle"
+
+swgcr:
+  s→d, w→r, g→a, c→?, r→s
+  'c' unmapped; context "dra?s" → "draws" implies c→w  =  "draws"
+
+rdkwx:
+  r→s, d→t, k→o, w→r, x→y  =  "story"
+
+STEP 6: RESULT
+--------------
+\boxed{turtle draws story}

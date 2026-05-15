@@ -1,0 +1,113 @@
+SUBSTITUTION CIPHER TRACE — ID: 12470e5a
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Example 1: phz dnhqi unyftq wfktzhvt -> cat reads beyond mountain
+  phz -> cat:       p=c, h=a, z=t
+  dnhqi -> reads:   d=r, n=e, h=a, q=d, i=s
+  unyftq -> beyond: u=b, n=e, y=y, f=o, t=n, q=d
+  wfktzhvt -> mountain: w=m, f=o, k=u, t=n, z=t, h=a, v=i, t=n
+
+Example 2: hsvpn qdnhwi zgdfkag phizsn -> alice dreams through castle
+  hsvpn -> alice:    h=a, s=l, v=i, p=c, n=e
+  qdnhwi -> dreams:  q=d, d=r, n=e, h=a, w=m, i=s
+  zgdfkag -> through: z=t, g=h, d=r, f=o, k=u, a=g, g=h
+  phizsn -> castle:  p=c, h=a, i=s, z=t, s=l, n=e
+
+Example 3: wfkin izkqvni izfdy -> mouse studies story
+  wfkin -> mouse:    w=m, f=o, k=u, i=s, n=e
+  izkqvni -> studies: i=s, z=t, k=u, q=d, v=i, n=e, i=s
+  izfdy -> story:    i=s, z=t, f=o, d=r, y=y
+
+Example 4: zkdzsn rhzpgni zdnhikdn -> turtle watches treasure
+  zkdzsn -> turtle:  z=t, k=u, d=r, z=t, s=l, n=e
+  rhzpgni -> watches: r=w, h=a, z=t, p=c, g=h, n=e, i=s
+  zdnhikdn -> treasure: z=t, d=r, n=e, h=a, i=s, k=u, d=r, n=e
+
+STEP 2: BUILD σ (CIPHER -> PLAIN)
+-----------------------------------
+a -> g
+d -> r
+f -> o
+g -> h
+h -> a
+i -> s
+k -> u
+n -> e
+p -> c
+q -> d
+r -> w
+s -> l
+t -> n
+u -> b
+v -> i
+w -> m
+y -> y
+z -> t
+
+STEP 3: RESOLVE CONFLICTS
+--------------------------
+No conflicts detected. All mappings are consistent across examples.
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+phz -> c,a,t = "cat" PASS
+dnhqi -> r,e,a,d,s = "reads" PASS
+hsvpn -> a,l,i,c,e = "alice" PASS
+zgdfkag -> t,h,r,o,u,g,h = "through" PASS
+zkdzsn -> t,u,r,t,l,e = "turtle" PASS
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: rvlhdq ncbsfdni zgn udvagz inpdnz
+
+Word 1: rvlhdq
+  r -> w
+  v -> i
+  l -> ? (unknown)
+  h -> a
+  d -> r
+  q -> d
+  Pattern: w,i,?,a,r,d -> "wi?ard" -> "wizard" => l=z
+
+Word 2: ncbsfdni
+  n -> e
+  c -> ? (unknown)
+  b -> ? (unknown)
+  s -> l
+  f -> o
+  d -> r
+  n -> e
+  i -> s
+  Pattern: e,?,?,l,o,r,e,s -> "e??lores" -> "explores" => c=x, b=p
+
+Word 3: zgn
+  z -> t
+  g -> h
+  n -> e
+  Result: "the" KNOWN WORD CONFIRMED
+
+Word 4: udvagz
+  u -> b
+  d -> r
+  v -> i
+  a -> g
+  g -> h
+  z -> t
+  Result: "bright" CONFIRMED
+
+Word 5: inpdnz
+  i -> s
+  n -> e
+  p -> c
+  d -> r
+  n -> e
+  z -> t
+  Result: "secret" CONFIRMED
+
+STEP 6: EMIT RESULT
+---------------------
+Decrypted: wizard explores the bright secret
+
+\boxed{wizard explores the bright secret}

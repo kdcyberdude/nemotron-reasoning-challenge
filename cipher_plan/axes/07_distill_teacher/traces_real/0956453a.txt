@@ -1,0 +1,82 @@
+SUBSTITUTION CIPHER TRACE — ID: 0956453a
+
+STEP 1: ENUMERATE ALPHABET
+Cipher chars observed: a c d e h i j k l m o p q r s u v w x y
+Plaintext chars observed: a b c d e f g h i k l m n o r s t u w y
+
+STEP 2: BUILD σ VIA CHAR ALIGNMENT
+
+Example 1: irhelm dlami yjq khevohx wqc -> dragon found the magical key
+  irhelm -> dragon: i=d, r=r, h=a, e=g, l=o, m=n
+  dlami  -> found:  d=f, l=o, a=u, m=n, i=d
+  yjq    -> the:    y=t, j=h, q=e
+  khevohx-> magical: k=m, h=a, e=g, v=i, o=c, h=a, x=l
+  wqc    -> key:    w=k, q=e, c=y
+
+Example 2: hxvoq irqhks yjq hmovqmy ullw -> alice dreams the ancient book
+  hxvoq  -> alice:   h=a, x=l, v=i, o=c, q=e
+  irqhks -> dreams:  i=d, r=r, q=e, h=a, k=m, s=s
+  yjq    -> the:     y=t, j=h, q=e
+  hmovqmy-> ancient: h=a, m=n, o=c, v=i, q=e, m=n, y=t
+  ullw   -> book:    u=b, l=o, l=o, w=k
+
+Example 3: ohy prvyqs vmsviq ehriqm -> cat writes inside garden
+  ohy    -> cat:    o=c, h=a, y=t
+  prvyqs -> writes: p=w, r=r, v=i, y=t, q=e, s=s
+  vmsviq -> inside: v=i, m=n, s=s, v=i, i=d, q=e
+  ehriqm -> garden: e=g, h=a, r=r, i=i, q=e, m=n
+
+Example 4: jhyyqr orqhyqs orcsyhx -> hatter creates crystal
+  jhyyqr -> hatter:  j=h, h=a, y=t, y=t, q=e, r=r
+  orqhyqs-> creates: o=c, r=r, q=e, h=a, y=t, q=e, s=s
+  orcsyhx-> crystal: o=c, r=r, c=y, s=s, y=t, h=a, x=l
+
+STEP 3: CONSOLIDATED σ (cipher -> plain)
+  a -> u
+  c -> y
+  d -> f
+  e -> g
+  h -> a
+  i -> d
+  j -> h
+  k -> m
+  l -> o
+  m -> n
+  o -> c
+  p -> w
+  q -> e
+  r -> r
+  s -> s
+  u -> b
+  v -> i
+  w -> k
+  x -> l
+  y -> t
+
+STEP 4: VERIFY σ FORWARD
+  yjq -> y=t, j=h, q=e -> "the" (matches all examples) ✓
+  hxvoq -> h=a, x=l, v=i, o=c, q=e -> "alice" ✓
+  irhelm -> i=d, r=r, h=a, e=g, l=o, m=n -> "dragon" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+Query: yjq kcsyqrvlas hxvoq irhps
+
+  yjq:
+    y->t, j->h, q->e
+    = "the"
+
+  kcsyqrvlas:
+    k->m, c->y, s->s, y->t, q->e, r->r, v->i, l->o, a->u, s->s
+    = "mysterious"
+
+  hxvoq:
+    h->a, x->l, v->i, o->c, q->e
+    = "alice"
+
+  irhps:
+    i->d, r->r, h->a, p->w, s->s
+    = "draws"
+
+STEP 6: RESULT
+
+\boxed{the mysterious alice draws}

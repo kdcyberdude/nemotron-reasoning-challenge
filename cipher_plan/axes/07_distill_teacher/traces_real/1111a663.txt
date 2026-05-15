@@ -1,0 +1,69 @@
+SUBSTITUTION CIPHER TRACE — id: 1111a663
+=========================================
+
+STEP 1: ENUMERATE ALPHABET — collect cipher/plain pairs from examples
+
+Examples:
+  fbyp ridxvtq dvt rbqt dytiqjyt -> bird watches the wise treasure
+  dvt qbehty sujqt qdjpbtq -> the silver mouse studies
+  xid bsikbmtq jmpty bqeimp -> cat imagines under island
+  pyikum ytipq dvt qdyimkt dytiqjyt -> dragon reads the strange treasure
+
+STEP 2: BUILD σ VIA CHAR ALIGNMENT (cipher → plain)
+
+Word alignments:
+  fbyp     → bird:     f→b, b→i, y→r, p→d
+  ridxvtq  → watches:  r→w, i→a, d→t, x→c, v→h, t→e, q→s
+  dvt      → the:      d→t, v→h, t→e
+  rbqt     → wise:     r→w, b→i, q→s, t→e
+  dytiqjyt → treasure: d→t, y→r, t→e, i→a, q→s, j→u, y→r, t→e
+  qbehty   → silver:   q→s, b→i, e→l, h→v, t→e, y→r
+  sujqt    → mouse:    s→m, u→o, j→u, q→s, t→e
+  qdjpbtq  → studies:  q→s, d→t, j→u, p→d, b→i, t→e, q→s
+  xid      → cat:      x→c, i→a, d→t
+  bsikbmtq → imagines: b→i, s→m, i→a, k→g, b→i, m→n, t→e, q→s
+  jmpty    → under:    j→u, m→n, p→d, t→e, y→r
+  bqeimp   → island:   b→i, q→s, e→l, i→a, m→n, p→d
+  pyikum   → dragon:   p→d, y→r, i→a, k→g, u→o, m→n
+  ytipq    → reads:    y→r, t→e, i→a, p→d, q→s
+  qdyimkt  → strange:  q→s, d→t, y→r, i→a, m→n, k→g, t→e
+
+STEP 3: RESOLVE CONFLICTS — compile clean σ table
+
+  b → i
+  d → t
+  e → l
+  f → b
+  h → v
+  i → a
+  j → u
+  k → g
+  m → n
+  p → d
+  q → s
+  r → w
+  s → m
+  t → e
+  u → o
+  v → h
+  x → c
+  y → r
+
+No conflicts detected — all mappings consistent.
+
+STEP 4: VERIFY σ FORWARD
+
+  dvt       → t,h,e       = "the"      ✓
+  dytiqjyt  → t,r,e,a,s,u,r,e = "treasure" ✓
+  pyikum    → d,r,a,g,o,n = "dragon"   ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY "dvt qtxytd pyikum pyirq"
+
+  dvt    : d→t, v→h, t→e               = "the"
+  qtxytd : q→s, t→e, x→c, y→r, t→e, d→t = "secret"
+  pyikum : p→d, y→r, i→a, k→g, u→o, m→n = "dragon"
+  pyirq  : p→d, y→r, i→a, r→w, q→s     = "draws"
+
+STEP 6: RESULT
+
+\boxed{the secret dragon draws}

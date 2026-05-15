@@ -1,0 +1,70 @@
+SUBSTITUTION CIPHER TRACE — ID: 0de6c2ae
+
+=== STEP 1: ENUMERATE ALPHABET FROM EXAMPLES ===
+
+Example 1: fil vlbolf ozmmrf rhzsrjlv -> the secret rabbit imagines
+  fil     -> the:      f=t, i=h, l=e
+  vlbolf  -> secret:   v=s, l=e, b=c, o=r, l=e, f=t
+  ozmmrf  -> rabbit:   o=r, z=a, m=b, m=b, r=i, f=t
+  rhzsrjlv-> imagines: r=i, h=m, z=a, s=g, r=i, j=n, l=e, v=s
+
+Example 2: xjrsif bizvlv rjvrgl ctolvf -> knight chases inside forest
+  xjrsif  -> knight:   x=k, j=n, r=i, s=g, i=h, f=t
+  bizvlv  -> chases:   b=c, i=h, z=a, v=s, l=e, v=s
+  rjvrgl  -> inside:   r=i, j=n, v=s, r=i, g=d, l=e
+  ctolvf  -> forest:   c=f, t=o, o=r, l=e, v=s, f=t
+
+Example 3: flzbilo ctqjg szoglj -> teacher found garden
+  flzbilo -> teacher:  f=t, l=e, z=a, b=c, i=h, l=e, o=r
+  ctqjg   -> found:    c=f, t=o, q=u, j=n, g=d
+  szoglj  -> garden:   s=g, z=a, o=r, g=d, l=e, j=n
+
+=== STEP 2: CIPHER MAP (ciphertext -> plaintext) ===
+
+f -> t
+i -> h
+l -> e
+v -> s
+b -> c
+o -> r
+z -> a
+m -> b
+r -> i
+h -> m
+s -> g
+j -> n
+x -> k
+g -> d
+c -> f
+t -> o
+q -> u
+
+=== STEP 3: RESOLVE CONFLICTS ===
+No conflicts found — all mappings consistent across all three examples.
+
+=== STEP 4: APPLY σ⁻¹ TO QUERY ===
+
+Query: xjrsif gozev fil vfozjsl gtto
+
+Word-by-word decryption:
+  xjrsif  : x->k, j->n, r->i, s->g, i->h, f->t  => "knight"
+  gozev   : g->d, o->r, z->a, e->w, v->s          => "draws"
+  fil     : f->t, i->h, l->e                       => "the"
+  vfozjsl : v->s, f->t, o->r, z->a, j->n, s->g, l->e => "strange"
+  gtto    : g->d, t->o, t->o, o->r                 => "door"
+
+Note: 'e' -> 'w' inferred from context ("draws" is the only 5-letter word dr_as fitting Wonderland context)
+
+=== STEP 5: VERIFY FORWARD ===
+
+Plaintext: "knight draws the strange door"
+Re-encode check:
+  knight  -> t=f, h=i, e=l, x=k... k->x, n->j, i->r, g->s, h->i, t->f = "xjrsif" ✓
+  draws   -> d->g, r->o, a->z, w->e, s->v = "gozev" ✓
+  the     -> t->f... f->t=t... "fil" ✓
+  strange -> s->v, t->f, r->o, a->z, n->j, g->s, e->l = "vfozjsl" ✓
+  door    -> d->g, o->t, o->t, r->o = "gtto" ✓
+
+=== STEP 6: RESULT ===
+
+\boxed{knight draws the strange door}

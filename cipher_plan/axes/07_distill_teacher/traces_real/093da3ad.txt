@@ -1,0 +1,65 @@
+SUBSTITUTION CIPHER TRACE — ID: 093da3ad
+========================================
+
+STEP 1: ENUMERATE ALPHABET
+Collect all cipher/plain character pairs from the five examples.
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+
+Example 1: dvu dfcvuco umc oufvpbc bvfwcp -> cat creates the strange garden
+  dvu -> cat        : d→c  v→a  u→t
+  dfcvuco -> creates: d→c  f→r  c→e  v→a  u→t  c→e  o→s
+  umc -> the        : u→t  m→h  c→e
+  oufvpbc -> strange: o→s  u→t  f→r  v→a  p→n  b→g  c→e
+  bvfwcp -> garden  : b→g  v→a  f→r  w→d  c→e  p→n
+
+Example 2: umc oqatcf zqfw wfvio -> the silver bird draws
+  umc -> the        : u→t  m→h  c→e
+  oqatcf -> silver  : o→s  q→i  a→l  t→v  c→e  f→r
+  zqfw -> bird      : z→b  q→i  f→r  w→d
+  wfvio -> draws    : w→d  f→r  v→a  i→w  o→s
+
+Example 3: iqevfw ouywqco qpoqwc uxicf -> wizard studies inside tower
+  iqevfw -> wizard  : i→w  q→i  e→z  v→a  f→r  w→d
+  ouywqco -> studies: o→s  u→t  y→u  w→d  q→i  c→e  o→s
+  qpoqwc -> inside  : q→i  p→n  o→s  q→i  w→d  c→e
+  uxicf -> tower    : u→t  x→o  i→w  c→e  f→r
+
+Example 4: nxyoc csraxfco umc oqatcf bvfwcp -> mouse explores the silver garden
+  nxyoc -> mouse    : n→m  x→o  y→u  o→s  c→e
+  csraxfco -> explores: c→e  s→x  r→p  a→l  x→o  f→r  c→e  o→s
+
+Example 5: zqfw csraxfco umc zfqbmu rxuqxp -> bird explores the bright potion
+  zfqbmu -> bright  : z→b  f→r  q→i  b→g  m→h  u→t
+  rxuqxp -> potion  : r→p  x→o  u→t  q→i  x→o  p→n
+
+STEP 3: RESOLVED σ MAP (cipher → plain)
+  a→l  b→g  c→e  d→c  e→z  f→r  i→w  m→h  n→m
+  o→s  p→n  q→i  r→p  s→x  t→v  u→t  v→a  w→d
+  x→o  y→u  z→b
+
+STEP 4: VERIFY σ FORWARD (spot-check)
+  umc → t,h,e = "the" ✓
+  zqfw → b,i,r,d = "bird" ✓
+  oqatcf → s,i,l,v,e,r = "silver" ✓
+  csraxfco → e,x,p,l,o,r,e,s = "explores" ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+Query: wfvbxp qnvbqpco ypwcf nxypuvqp
+
+  wfvbxp:
+    w→d  f→r  v→a  b→g  x→o  p→n  →  dragon
+
+  qnvbqpco:
+    q→i  n→m  v→a  b→g  q→i  p→n  c→e  o→s  →  imagines
+
+  ypwcf:
+    y→u  p→n  w→d  c→e  f→r  →  under
+
+  nxypuvqp:
+    n→m  x→o  y→u  p→n  u→t  v→a  q→i  p→n  →  mountain
+
+STEP 6: PLAINTEXT
+dragon imagines under mountain
+
+RESULT: \boxed{dragon imagines under mountain}

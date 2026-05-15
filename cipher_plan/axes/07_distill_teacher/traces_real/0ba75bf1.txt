@@ -1,0 +1,81 @@
+SUBSTITUTION CIPHER TRACE — id: 0ba75bf1
+========================================
+
+STEP 1: Enumerate alphabet
+  Standard 26-letter English alphabet a–z (both cipher and plain spaces).
+
+STEP 2: Build σ via character alignment (ciphertext → plaintext)
+
+  Example 1: zojwtor yooy zto tpddof wrgyzjm → teacher sees the hidden crystal
+    z→t  o→e  j→a  w→c  t→h  o→e  r→r
+    y→s  o→e  o→e  y→s
+    z→t  t→h  o→e
+    t→h  p→i  d→d  d→d  o→e  f→n
+    w→c  r→r  g→y  y→s  z→t  j→a  m→l
+
+  Example 2: zto yowroz zojwtor rojdy → the secret teacher reads
+    z→t  t→h  o→e
+    y→s  o→e  w→c  r→r  o→e  z→t
+    z→t  o→e  j→a  w→c  t→h  o→e  r→r
+    r→r  o→e  j→a  d→d  y→s
+
+  Example 3: uloof drojsy zto wlrpxly cog → queen dreams the curious key
+    u→q  l→u  o→e  o→e  f→n
+    d→d  r→r  o→e  j→a  s→m  y→s
+    z→t  t→h  o→e
+    w→c  l→u  r→r  p→i  x→o  l→u  y→s
+    c→k  o→e  g→y
+
+  Example 4: cpfv drjhy lfdor wjyzmo → king draws under castle
+    c→k  p→i  f→n  v→g
+    d→d  r→r  j→a  h→w  y→s
+    l→u  f→n  d→d  o→e  r→r
+    w→c  j→a  y→s  z→t  m→l  o→e
+
+STEP 3: Compiled σ table (cipher → plain)
+
+  c→k  d→d  f→n  g→y  h→w  j→a  l→u  m→l
+  o→e  p→i  r→r  s→m  t→h  u→q  v→g  w→c
+  x→o  y→s  z→t
+
+STEP 4: Verify σ forward
+  "zto"    → t,h,e    = "the"    ✓
+  "yowroz" → s,e,c,r,e,t = "secret" ✓
+  "uloof"  → q,u,e,e,n = "queen"  ✓
+  "cpfv"   → k,i,n,g  = "king"   ✓
+
+STEP 5: Apply σ⁻¹ to query + resolve unknown letters from context
+
+  Query: rjnnpz yzldpoy zto ypmior klbbmo
+
+  Word 1: r j n n p z
+          r a ? ? i t  → context: "rabbit" → n→b
+          RESOLVED: "rabbit" ✓
+
+  Word 2: y z l d p o y
+          s t u d i e s → all known
+          RESOLVED: "studies" ✓
+
+  Word 3: z t o
+          t h e → known
+          RESOLVED: "the" ✓
+
+  Word 4: y p m i o r
+          s i l ? e r  → context: "silver" → i→v
+          RESOLVED: "silver" ✓
+
+  Word 5: k l b b m o
+          ? u ? ? l e  → context: "puzzle" → k→p, b→z
+          RESOLVED: "puzzle" ✓
+
+  New mappings added: n→b, i→v, k→p, b→z
+
+STEP 6: Final plaintext
+
+  rjnnpz   → rabbit
+  yzldpoy  → studies
+  zto      → the
+  ypmior   → silver
+  klbbmo   → puzzle
+
+  \boxed{rabbit studies the silver puzzle}

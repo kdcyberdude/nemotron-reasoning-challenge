@@ -1,0 +1,69 @@
+SUBSTITUTION CIPHER TRACE — ID: 0d6d428a
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+
+Example 1: heg epffgs ztpjg mdvsf -> the hidden alice found
+  h->t, e->h, g->e
+  e->h, p->i, f->d, f->d, g->e, s->n
+  z->a, t->l, p->i, j->c, g->e
+  m->f, d->o, v->u, s->n, f->d
+
+Example 2: lspaeh gwbtdngc fddn -> knight explores door
+  l->k, s->n, p->i, a->g, e->h, h->t
+  g->e, w->x, b->p, t->l, d->o, n->r, g->e, c->s
+  f->d, d->o, d->o, n->r
+
+Example 3: rpnf ngzfc rgudsf mdngch -> bird reads beyond forest
+  r->b, p->i, n->r, f->d
+  n->r, g->e, z->a, f->d, c->s
+  r->b, g->e, u->y, d->o, s->n, f->d
+  m->f, d->o, n->r, g->e, c->s, h->t
+
+STEP 2: BUILD CIPHER MAP σ (ciphertext -> plaintext)
+  a->g
+  b->p
+  c->s
+  d->o
+  e->h
+  f->d
+  g->e
+  h->t
+  j->c
+  l->k
+  m->f
+  n->r
+  p->i
+  r->b
+  s->n
+  t->l
+  u->y
+  v->u
+  w->x
+  z->a
+
+STEP 3: APPLY σ TO QUERY — heg jtgign bnpsjgcc fngzyc
+
+  Word 1: heg
+    h->t, e->h, g->e
+    = "the"
+
+  Word 2: jtgign
+    j->c, t->l, g->e, i->?, g->e, n->r
+    = "cle?er" — context "cle_er" => "clever" => i->v
+    = "clever"
+
+  Word 3: bnpsjgcc
+    b->p, n->r, p->i, s->n, j->c, g->e, c->s, s->n
+    = "princess"
+
+  Word 4: fngzyc
+    f->d, n->r, g->e, z->a, y->?, c->s
+    = "drea?s" — context "drea_s" => "dreams" => y->m
+    = "dreams"
+
+STEP 4: VERIFY
+  "the clever princess dreams" — coherent Wonderland sentence. Confirmed.
+
+STEP 5: RESULT
+  \boxed{the clever princess dreams}

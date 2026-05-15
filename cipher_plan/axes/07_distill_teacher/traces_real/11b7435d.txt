@@ -1,0 +1,218 @@
+SUBSTITUTION CIPHER TRACE — id: 11b7435d
+========================================
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Examples provided:
+  zeg xjgigb mbfhxgvv qfvxligbv -> the clever princess discovers
+  zgtxegb vzpqfgv rgvvtsg -> teacher studies message
+  btuufz vggv ugclhq zlngb -> rabbit sees beyond tower
+  nfytbq alphq zeg thxfghz zbgtvpbg -> wizard found the ancient treasure
+
+STEP 2: Build σ (ciphertext -> plaintext) via character alignment
+-----------------------------------------------------------------
+Word alignments:
+
+Ex1, word1: zeg -> the
+  z -> t
+  e -> h
+  g -> e
+
+Ex1, word2: xjgigb -> clever
+  x -> c
+  j -> l
+  g -> e  (confirms)
+  i -> v
+  g -> e  (confirms)
+  b -> r
+
+Ex1, word3: mbfhxgvv -> princess
+  m -> p
+  b -> r  (confirms)
+  f -> i
+  h -> n
+  x -> c  (confirms)
+  g -> e  (confirms)
+  v -> s
+  v -> s  (confirms)
+
+Ex1, word4: qfvxligbv -> discovers
+  q -> d
+  f -> i  (confirms)
+  v -> s  (confirms)
+  x -> c  (confirms)
+  l -> o
+  i -> v  (confirms)
+  g -> e  (confirms)
+  b -> r  (confirms)
+  v -> s  (confirms)
+
+Ex2, word1: zgtxegb -> teacher
+  z -> t  (confirms)
+  g -> e  (confirms)
+  t -> a
+  x -> c  (confirms)
+  e -> h  (confirms)
+  g -> e  (confirms)
+  b -> r  (confirms)
+
+Ex2, word2: vzpqfgv -> studies
+  v -> s  (confirms)
+  z -> t  (confirms)
+  p -> u
+  q -> d  (confirms)
+  f -> i  (confirms)
+  g -> e  (confirms)
+  v -> s  (confirms)
+
+Ex2, word3: rgvvtsg -> message
+  r -> m
+  g -> e  (confirms)
+  v -> s  (confirms)
+  v -> s  (confirms)
+  t -> a  (confirms)
+  s -> g
+  g -> e  (confirms)
+
+Ex3, word1: btuufz -> rabbit
+  b -> r  (confirms)
+  t -> a  (confirms)
+  u -> b
+  u -> b  (confirms)
+  f -> i  (confirms)
+  z -> t  (confirms)
+
+Ex3, word2: vggv -> sees
+  v -> s  (confirms)
+  g -> e  (confirms)
+  g -> e  (confirms)
+  v -> s  (confirms)
+
+Ex3, word3: ugclhq -> beyond
+  u -> b  (confirms)
+  g -> e  (confirms)
+  c -> y
+  l -> o  (confirms)
+  h -> n  (confirms)
+  q -> d  (confirms)
+
+Ex3, word4: zlngb -> tower
+  z -> t  (confirms)
+  l -> o  (confirms)
+  n -> w
+  g -> e  (confirms)
+  b -> r  (confirms)
+
+Ex4, word1: nfytbq -> wizard
+  n -> w  (confirms)
+  f -> i  (confirms)
+  y -> z
+  t -> a  (confirms)
+  b -> r  (confirms)
+  q -> d  (confirms)
+
+Ex4, word2: alphq -> found
+  a -> f
+  l -> o  (confirms)
+  p -> u  (confirms)
+  h -> n  (confirms)
+  q -> d  (confirms)
+
+Ex4, word3: zeg -> the
+  z -> t  (confirms)
+  e -> h  (confirms)
+  g -> e  (confirms)
+
+Ex4, word4: thxfghz -> ancient
+  t -> a  (confirms)
+  h -> n  (confirms)
+  x -> c  (confirms)
+  f -> i  (confirms)
+  g -> e  (confirms)
+  h -> n  (confirms)
+  z -> t  (confirms)
+
+Ex4, word5: zbgtvpbg -> treasure
+  z -> t  (confirms)
+  b -> r  (confirms)
+  g -> e  (confirms)
+  t -> a  (confirms)
+  v -> s  (confirms)
+  p -> u  (confirms)
+  b -> r  (confirms)
+  g -> e  (confirms)
+
+STEP 3: Complete σ table (no conflicts found)
+---------------------------------------------
+a -> f
+b -> r
+c -> y
+d -> (unknown)
+e -> h
+f -> i
+g -> e
+h -> n
+i -> v
+j -> l
+k -> (unknown)
+l -> o
+m -> p
+n -> w
+o -> (unknown)
+p -> u
+q -> d
+r -> m
+s -> g
+t -> a
+u -> b
+v -> s
+w -> (unknown)
+x -> c
+y -> z
+z -> t
+
+STEP 4: Verify σ forward on known examples
+-------------------------------------------
+zeg -> t,h,e = "the" CORRECT
+xjgigb -> c,l,e,v,e,r = "clever" CORRECT
+zgtxegb -> t,e,a,c,h,e,r = "teacher" CORRECT
+btuufz -> r,a,b,b,i,t = "rabbit" CORRECT
+
+STEP 5: Apply σ to query — decrypt "zeg xjgigb xtz aljjlnv"
+------------------------------------------------------------
+Word 1: zeg
+  z -> t
+  e -> h
+  g -> e
+  = "the"
+
+Word 2: xjgigb
+  x -> c
+  j -> l
+  g -> e
+  i -> v
+  g -> e
+  b -> r
+  = "clever"
+
+Word 3: xtz
+  x -> c
+  t -> a
+  z -> t
+  = "cat"
+
+Word 4: aljjlnv
+  a -> f
+  l -> o
+  j -> l
+  j -> l
+  l -> o
+  n -> w
+  v -> s
+  = "follows"
+
+STEP 6: Emit result
+-------------------
+Plaintext: the clever cat follows
+
+\boxed{the clever cat follows}

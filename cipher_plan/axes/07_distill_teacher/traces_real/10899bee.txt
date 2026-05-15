@@ -1,0 +1,91 @@
+SUBSTITUTION CIPHER TRACE — id: 10899bee
+==========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Example 1: htiil nktlu pfbuil -> queen found garden
+  h->q, t->u, i->e, i->e, l->n
+  n->f, k->o, t->u, l->n, u->d
+  p->g, f->a, b->r, u->d, i->e, l->n
+
+Example 2: fcgji qiiq oei jciwib obifqtbi -> alice sees the clever treasure
+  f->a, c->l, g->i, j->c, i->e
+  q->s, i->e, i->e, q->s
+  o->t, e->h, i->e
+  j->c, c->l, i->e, w->v, i->e, b->r
+  o->t, b->r, i->e, f->a, q->s, t->u, b->r, i->e
+
+Example 3: jfo ugqjkwibq oei xyqoibgktq xfs -> cat discovers the mysterious map
+  j->c, f->a, o->t
+  u->d, g->i, q->s, j->c, k->o, w->v, i->e, b->r, q->s
+  o->t, e->h, i->e
+  x->m, y->y, q->s, o->t, i->e, b->r, g->i, k->o, t->u, q->s
+  x->m, f->a, s->p
+
+Example 4: qotuilo nkcckrq nkbiqo -> student follows forest
+  q->s, o->t, t->u, i->e, l->n, o->t
+  n->f, k->o, c->l, c->l, k->o, r->w, q->s
+  n->f, k->o, b->r, i->e, q->s, o->t
+
+STEP 2: BUILD sigma (cipher -> plain)
+--------------------------------------
+b -> r
+c -> l
+e -> h
+f -> a
+g -> i
+h -> q
+i -> e
+j -> c
+k -> o
+l -> n
+n -> f
+o -> t
+p -> g
+q -> s
+r -> w
+s -> p
+t -> u
+u -> d
+w -> v
+x -> m
+y -> y
+
+STEP 3: APPLY sigma^-1 TO QUERY "agbu rbgoiq skogkl"
+------------------------------------------------------
+Word 1: a g b u
+  g -> i
+  b -> r
+  u -> d
+  a -> ? (not yet mapped)
+  Pattern: _ird — context "writes potion" => "bird" => a -> b
+
+Word 2: r b g o i q
+  r -> w
+  b -> r
+  g -> i
+  o -> t
+  i -> e
+  q -> s
+  => "writes"
+
+Word 3: s k o g k l
+  s -> p
+  k -> o
+  o -> t
+  g -> i
+  k -> o
+  l -> n
+  => "potion"
+
+STEP 4: VERIFY sigma FORWARD
+------------------------------
+"bird writes potion"
+  b -> a (new: a=b confirmed by context)
+  i -> g, r -> b, d -> u  => agbu ✓
+  w -> r, r -> b, i -> g, t -> o, e -> i, s -> q => rbgoiq ✓
+  p -> s, o -> k, t -> o, i -> g, o -> k, n -> l => skogkl ✓
+
+STEP 5: RESULT
+--------------
+\boxed{bird writes potion}

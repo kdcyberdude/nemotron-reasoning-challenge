@@ -1,0 +1,82 @@
+SUBSTITUTION CIPHER TRACE — id: 0b7cf346
+==========================================
+
+STEP 1: Enumerate alphabet
+--------------------------
+Ciphertext chars seen: b e f g h i j k l n o p r s t v w x y z q
+Plaintext chars seen:  z r f t g p e s w c y h a x b d m o i l
+
+STEP 2: Build sigma-inverse (cipher -> plain) via character alignment
+----------------------------------------------------------------------
+Example 1: gpj lykj lybrev verlk -> the wise wizard draws
+  g->t, p->h, j->e
+  l->w, y->i, k->s, j->e
+  l->w, y->i, b->z, r->a, e->r, v->d
+  v->d, e->r, r->a, l->w, k->s
+
+Example 2: gpj teyhpg erttyg fxzzxlk -> the bright rabbit follows
+  g->t, p->h, j->e
+  t->b, e->r, y->i, h->g, p->h, g->t
+  e->r, r->a, t->b, t->b, y->i, g->t
+  f->f, x->o, z->l, z->l, x->o, l->w, k->s
+
+Example 3: prggje ejrvk gpj wrhynrz kjnejg -> hatter reads the magical secret
+  p->h, r->a, g->t, g->t, j->e, r->a
+  e->r, j->e, r->a, v->d, k->s
+  g->t, p->h, j->e
+  w->m, r->a, h->g, y->i, n->c, r->a, z->l
+  k->s, j->e, n->c, e->r, j->e, g->t
+
+Example 4: prggje jsizxejk kgxeo -> hatter explores story
+  p->h, r->a, g->t, g->t, j->e, r->a
+  j->e, s->x, i->p, z->l, x->o, e->r, j->e, k->s
+  k->s, g->t, x->o, e->r, o->y
+
+STEP 3: Consolidated sigma-inverse table
+-----------------------------------------
+b -> z
+e -> r
+f -> f
+g -> t
+h -> g
+i -> p
+j -> e
+k -> s
+l -> w
+n -> c
+o -> y
+p -> h
+r -> a
+s -> x
+t -> b
+v -> d
+w -> m
+x -> o
+y -> i
+z -> l
+q -> k  (inferred from context: txxq = "book", b-o-o-k, q->k)
+
+STEP 4: Verify sigma-inverse forward
+--------------------------------------
+gpj lykj lybrev verlk
+  g->t, p->h, j->e = "the"
+  l->w, y->i, k->s, j->e = "wise"
+  l->w, y->i, b->z, r->a, e->r, v->d = "wizard"
+  v->d, e->r, r->a, l->w, k->s = "draws"
+  => "the wise wizard draws" CORRECT
+
+STEP 5: Apply sigma-inverse to query
+--------------------------------------
+Query: lybrev nprkjk gpj teyhpg txxq
+
+  lybrev: l->w, y->i, b->z, r->a, e->r, v->d = "wizard"
+  nprkjk: n->c, p->h, r->a, k->s, j->e, k->s = "chases"
+  gpj:    g->t, p->h, j->e = "the"
+  teyhpg: t->b, e->r, y->i, h->g, p->h, g->t = "bright"
+  txxq:   t->b, x->o, x->o, q->k = "book"
+
+STEP 6: Result
+--------------
+Plaintext: wizard chases the bright book
+
+\boxed{wizard chases the bright book}

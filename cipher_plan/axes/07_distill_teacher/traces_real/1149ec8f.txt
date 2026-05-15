@@ -1,0 +1,83 @@
+SUBSTITUTION CIPHER TRACE — id: 1149ec8f
+=========================================
+
+QUERY: cdnme qafmem hdwemp
+
+STEP 1: Enumerate alphabet from examples
+-----------------------------------------
+Examples given:
+  blkiap qafmem pawdnia pdvew  -> knight chases through tower
+  cdnme qafmem pae akssel ckwwdw -> mouse chases the hidden mirror
+  mpnselp qwefpem pwefmnwe -> student creates treasure
+  vkufws swefcm pae akssel meqwep -> wizard dreams the hidden secret
+  swfidl vwkpem qfmpze -> dragon writes castle
+
+STEP 2: Build σ via character alignment (cipher -> plain)
+----------------------------------------------------------
+blkiap -> knight:   b=k, l=n, k=i, i=g, a=h, p=t
+qafmem -> chases:   q=c, a=h, f=a, m=s, e=e
+pdvew  -> tower:    p=t, d=o, v=w, e=e, w=r
+cdnme  -> mouse:    c=m, d=o, n=u, m=s, e=e
+pae    -> the:      p=t, a=h, e=e
+akssel -> hidden:   a=h, k=i, s=d, e=e, l=n
+ckwwdw -> mirror:   c=m, k=i, w=r, d=o
+mpnselp-> student:  m=s, p=t, n=u, s=d, e=e, l=n
+qwefpem-> creates:  q=c, w=r, e=e, f=a, p=t, m=s
+pwefmnwe->treasure: p=t, w=r, e=e, f=a, m=s, n=u
+vkufws -> wizard:   v=w, k=i, u=z, f=a, w=r, s=d
+swefcm -> dreams:   s=d, w=r, e=e, f=a, c=m, m=s
+meqwep -> secret:   m=s, e=e, q=c, w=r, p=t
+swfidl -> dragon:   s=d, w=r, f=a, i=g, d=o, l=n
+vwkpem -> writes:   v=w, w=r, k=i, p=t, e=e, m=s
+qfmpze -> castle:   q=c, f=a, m=s, p=t, z=l, e=e
+
+STEP 3: Resolve conflicts (none found — all assignments consistent)
+
+STEP 4: Final σ table (cipher -> plain)
+----------------------------------------
+a -> h
+b -> k
+c -> m
+d -> o
+e -> e
+f -> a
+i -> g
+k -> i
+l -> n
+m -> s
+n -> u
+p -> t
+q -> c
+s -> d
+u -> z
+v -> w
+w -> r
+z -> l
+
+STEP 5: Verify σ forward on known examples
+-------------------------------------------
+qafmem: q=c, a=h, f=a, m=s, e=e, m=s -> "chases" CORRECT
+cdnme:  c=m, d=o, n=u, m=s, e=e       -> "mouse"  CORRECT
+akssel: a=h, k=i, s=d, s=d, e=e, l=n -> "hidden" CORRECT
+
+STEP 6: Apply σ⁻¹ to query
+----------------------------
+Token 1: cdnme
+  c->m, d->o, n->u, m->s, e->e
+  => "mouse"
+
+Token 2: qafmem
+  q->c, a->h, f->a, m->s, e->e, m->s
+  => "chases"
+
+Token 3: hdwemp
+  h->? (not yet mapped), d->o, w->r, e->e, m->s, p->t
+  Pattern: _orest  (5 remaining chars after unknown h)
+  Context: "mouse chases ___est" — "forest" is the only natural fit
+  Therefore h->f
+  h->f, d->o, w->r, e->e, m->s, p->t
+  => "forest"
+
+RESULT: mouse chases forest
+
+\boxed{mouse chases forest}

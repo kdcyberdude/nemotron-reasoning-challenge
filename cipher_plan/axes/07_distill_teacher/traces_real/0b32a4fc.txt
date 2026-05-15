@@ -1,0 +1,60 @@
+SUBSTITUTION CIPHER TRACE — ID: 0b32a4fc
+========================================
+
+STEP 1: ENUMERATE ALPHABET
+Ciphertext characters observed: a b c d f g h j l m n p r s t v w x y
+Plaintext characters observed:  t h e i d n b r c a o k g u w s l y
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+
+Example 1: "amt mfyyts dfwy cwtxatv" → "the hidden bird creates"
+  a→t  m→h  t→e
+  m→h  f→i  y→d  y→d  t→e  s→n
+  d→b  f→i  w→r  y→d
+  c→c  w→r  t→e  x→a  a→t  t→e  v→s
+
+Example 2: "atxcmtw vttv dtpnsy rfdwxwp" → "teacher sees beyond library"
+  a→t  t→e  x→a  c→c  m→h  t→e  w→r
+  v→s  t→e  t→e  v→s
+  d→b  t→e  p→y  n→o  s→n  y→d
+  r→l  f→i  d→b  w→r  x→a  w→r  p→y
+
+Example 3: "gfsj hwfatv lsytw anhtw" → "king writes under tower"
+  g→k  f→i  s→n  j→g
+  h→w  w→r  f→i  a→t  t→e  v→s
+  l→u  s→n  y→d  t→e  w→r
+  a→t  n→o  h→w  t→e  w→r
+
+STEP 3: CONSOLIDATED CIPHER MAP σ (cipher → plain)
+  a→t  c→c  d→b  f→i  g→k  h→w  j→g  l→u
+  m→h  n→o  p→y  r→l  s→n  t→e  v→s  w→r
+  x→a  y→d
+
+STEP 4: VERIFY σ FORWARD
+  Example 3: gfsj hwfatv lsytw anhtw
+    g→k f→i s→n j→g  = "king"   ✓
+    h→w w→r f→i a→t t→e v→s = "writes" ✓
+    l→u s→n y→d t→e w→r = "under"  ✓
+    a→t n→o h→w t→e w→r = "tower"  ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+  Query: "alwart ywtxov vanwp"
+
+  Word 1: a l w a r t
+    a→t  l→u  w→r  a→t  r→l  t→e
+    = "turtle"
+
+  Word 2: y w t x o v
+    y→d  w→r  t→e  x→a  o→?  v→s
+    = "drea_s" — unknown letter 'o'
+    Context inference: "drea_s" → "dreams" (o→m)
+    = "dreams"
+
+  Word 3: v a n w p
+    v→s  a→t  n→o  w→r  p→y
+    = "story"
+
+  Full plaintext: "turtle dreams story"
+
+STEP 6: RESULT
+\boxed{turtle dreams story}

@@ -1,0 +1,115 @@
+SUBSTITUTION CIPHER TRACE — id: 0ca688d9
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given (ciphertext -> plaintext):
+  wbsxtk unvqc ckanh       -> knight draws story
+  kdnkpf cffc sb qabufnpvbu -> turtle sees in wonderland
+  nvggsk unfvoc ktf xapufb gaaw -> rabbit dreams the golden book
+  znsbyfcc ckdusfc ktf ydnsadc osnnan -> princess studies the curious mirror
+
+STEP 2: BUILD σ VIA CHAR ALIGNMENT
+------------------------------------
+Word-by-word alignment (ciphertext word -> plaintext word):
+
+  wbsxtk  -> knight   : w=k, b=n, s=i, x=g, t=h, k=t
+  unvqc   -> draws    : u=d, n=r, v=a, q=w, c=s
+  ckanh   -> story    : c=s, k=t, a=o, n=r, h=y
+  kdnkpf  -> turtle   : k=t, d=u, n=r, k=t, p=l, f=e
+  cffc    -> sees     : c=s, f=e, f=e, c=s
+  sb      -> in       : s=i, b=n
+  qabufnpvbu -> wonderland : q=w, a=o, b=n, u=d, f=e, n=r, p=l, v=a, b=n, u=d
+  nvggsk  -> rabbit   : n=r, v=a, g=b, g=b, s=i, k=t
+  unfvoc  -> dreams   : u=d, n=r, f=e, v=a, o=m, c=s
+  ktf     -> the      : k=t, t=h, f=e
+  xapufb  -> golden   : x=g, a=o, p=l, u=d, f=e, b=n
+  gaaw    -> book     : g=b, a=o, a=o, w=k
+  znsbyfcc -> princess : z=p, n=r, s=i, b=n, y=c, f=e, c=s, c=s
+  ckdusfc -> studies  : c=s, k=t, d=u, u=d, s=i, f=e, c=s
+  ydnsadc -> curious  : y=c, d=u, n=r, s=i, a=o, d=u, c=s
+  osnnan  -> mirror   : o=m, s=i, n=r, n=r, a=o, n=r
+
+STEP 3: RESOLVE CONFLICTS / COMPILE σ
+---------------------------------------
+All mappings are consistent. Final σ (cipher -> plain):
+
+  a -> o
+  b -> n
+  c -> s
+  d -> u
+  f -> e
+  g -> b
+  h -> y
+  k -> t
+  n -> r
+  o -> m
+  p -> l
+  q -> w
+  s -> i
+  t -> h
+  u -> d
+  v -> a
+  w -> k
+  x -> g
+  y -> c
+  z -> p
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+Check example 1: wbsxtk unvqc ckanh
+  w->k, b->n, s->i, x->g, t->h, k->t => "knight"  [OK]
+  u->d, n->r, v->a, q->w, c->s       => "draws"   [OK]
+  c->s, k->t, a->o, n->r, h->y       => "story"   [OK]
+
+Check example 4: znsbyfcc ckdusfc ktf ydnsadc osnnan
+  z->p, n->r, s->i, b->n, y->c, f->e, c->s, c->s => "princess" [OK]
+  c->s, k->t, d->u, u->d, s->i, f->e, c->s       => "studies"  [OK]
+  k->t, t->h, f->e                                => "the"      [OK]
+  y->c, d->u, n->r, s->i, a->o, d->u, c->s       => "curious"  [OK]
+  o->m, s->i, n->r, n->r, a->o, n->r             => "mirror"   [OK]
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: wsbx ckdusfc vnadbu zvpvyf
+
+  wsbx:
+    w -> k
+    s -> i
+    b -> n
+    x -> g
+    => "king"
+
+  ckdusfc:
+    c -> s
+    k -> t
+    d -> u
+    u -> d
+    s -> i
+    f -> e
+    c -> s
+    => "studies"
+
+  vnadbu:
+    v -> a
+    n -> r
+    a -> o
+    d -> u
+    b -> n
+    u -> d
+    => "around"
+
+  zvpvyf:
+    z -> p
+    v -> a
+    p -> l
+    v -> a
+    y -> c
+    f -> e
+    => "palace"
+
+STEP 6: RESULT
+--------------
+Plaintext: king studies around palace
+
+\boxed{king studies around palace}

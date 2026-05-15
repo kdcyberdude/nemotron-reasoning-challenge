@@ -1,0 +1,91 @@
+SUBSTITUTION CIPHER SOLVE — id: 11324eed
+==========================================
+
+STEP 1: Known plaintext/ciphertext pairs
+-----------------------------------------
+mczkqf       -> wizard
+fceoanlqe    -> discovers
+kqaysf       -> around
+aolks        -> ocean
+wrl          -> the
+dqcprw       -> bright
+qkddcw       -> rabbit
+fqkme        -> draws
+tylls        -> queen
+cukpcsle     -> imagines
+daax         -> book
+
+STEP 2: Build σ (cipher → plain) via character alignment
+----------------------------------------------------------
+mczkqf   → wizard  : m→w, c→i, z→z, k→a, q→r, f→d
+fceoanlqe→discovers: f→d, c→i, e→s, o→c, a→o, n→v, l→e, q→r, e→s
+kqaysf   → around  : k→a, q→r, a→o, y→u, s→n, f→d
+aolks    → ocean   : a→o, o→c, l→e, k→a, s→n
+wrl      → the     : w→t, r→h, l→e
+dqcprw   → bright  : d→b, q→r, c→i, p→g, r→h, w→t
+qkddcw   → rabbit  : q→r, k→a, d→b, d→b, c→i, w→t
+fqkme    → draws   : f→d, q→r, k→a, m→w, e→s
+tylls    → queen   : t→q, y→u, l→e, l→e, s→n
+cukpcsle → imagines: c→i, u→m, k→a, p→g, c→i, s→n, l→e, e→s
+daax     → book    : d→b, a→o, a→o, x→k
+
+STEP 3: Compiled σ table
+-------------------------
+cipher | plain
+-------+------
+a      | o
+c      | i
+d      | b
+e      | s
+f      | d
+k      | a
+l      | e
+m      | w
+n      | v
+o      | c
+p      | g
+q      | r
+r      | h
+s      | n
+t      | q
+u      | m
+w      | t
+x      | k
+y      | u
+z      | z
+
+STEP 4: Verify σ forward
+-------------------------
+mczkqf    → w,i,z,a,r,d    = wizard    ✓
+fceoanlqe → d,i,s,c,o,v,e,r,s = discovers ✓
+wrl       → t,h,e          = the       ✓
+daax      → b,o,o,k        = book      ✓
+
+STEP 5: Apply σ to query — kvcol fceoanlqe kdanl ikvkol
+---------------------------------------------------------
+Word 1: kvcol
+  k→a, v→?, c→i, o→c, l→e
+  Pattern: a?ice → "alice" → infer v→l ✓
+
+Word 2: fceoanlqe
+  f→d, c→i, e→s, o→c, a→o, n→v, l→e, q→r, e→s
+  = discovers ✓
+
+Word 3: kdanl
+  k→a, d→b, a→o, n→v, l→e
+  = above ✓
+
+Word 4: ikvkol
+  i→?, k→a, v→l, k→a, o→c, l→e
+  Pattern: ?alace → "palace" → infer i→p ✓
+
+STEP 6: New mappings from context inference
+--------------------------------------------
+v → l  (from "alice")
+i → p  (from "palace")
+
+RESULT
+------
+kvcol fceoanlqe kdanl ikvkol → alice discovers above palace
+
+\boxed{alice discovers above palace}

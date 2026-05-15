@@ -1,0 +1,45 @@
+CIPHER SOLVE TRACE — id: 0da71d35
+==================================
+
+STEP 1: Enumerate examples
+  jlf niin lusyzg olplji  ->  cat sees around palace
+  czxhkf ruxfin xz bsyzflxz  ->  knight writes in mountain
+  bsyni gxnjswiun fki jspsuvyp cia  ->  mouse discovers the colorful key
+  klffiu niin qssc  ->  hatter sees book
+
+STEP 2: Build σ via character alignment
+
+  jlf -> cat      : j->c, l->a, f->t
+  niin -> sees    : n->s, i->e
+  lusyzg -> around: l->a, u->r, s->o, y->u, z->n, g->d
+  olplji -> palace: o->p, l->a, p->l, j->c, i->e
+  czxhkf -> knight: c->k, z->n, x->i, h->g, k->h, f->t
+  ruxfin -> writes : r->w, u->r, x->i, f->t, i->e, n->s
+  xz -> in        : x->i, z->n
+  bsyzflxz -> mountain: b->m, s->o, y->u, z->n, f->t, l->a, x->i
+  bsyni -> mouse  : b->m, s->o, y->u, n->s, i->e
+  gxnjswiun -> discovers: g->d, x->i, n->s, j->c, s->o, w->v, i->e, u->r
+  fki -> the      : f->t, k->h, i->e
+  jspsuvyp -> colorful: j->c, s->o, p->l, u->r, v->f, y->u, p->l
+  cia -> key      : c->k, i->e, a->y
+  klffiu -> hatter: k->h, l->a, f->t, i->e, u->r
+  qssc -> book    : q->b, s->o, c->k
+
+STEP 3: Consolidated sigma table
+  a->y, b->m, c->k, f->t, g->d, h->g, i->e, j->c,
+  k->h, l->a, n->s, o->p, p->l, q->b, r->w, s->o,
+  u->r, v->f, w->v, x->i, y->u, z->n
+
+STEP 4: Verify forward — all 4 example sentences confirm ✓
+
+STEP 5: Decrypt query  ->  gulhsz gulrn fki kxggiz juanflp
+  gulhsz : g->d, u->r, l->a, h->g, s->o, z->n  =>  dragon
+  gulrn  : g->d, u->r, l->a, r->w, n->s         =>  draws
+  fki    : f->t, k->h, i->e                      =>  the
+  kxggiz : k->h, x->i, g->d, g->d, i->e, z->n  =>  hidden
+  juanflp: j->c, u->r, a->y, n->s, f->t, l->a, p->l => crystal
+
+STEP 6: Plaintext
+  dragon draws the hidden crystal
+
+ANSWER: \boxed{dragon draws the hidden crystal}

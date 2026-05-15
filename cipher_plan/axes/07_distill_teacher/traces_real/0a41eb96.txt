@@ -1,0 +1,48 @@
+SUBSTITUTION CIPHER TRACE — id: 0a41eb96
+========================================
+
+EXAMPLES:
+  fnd bgxvwgk ngffdt atgcz  -> the magical hatter draws
+  fnd wykytjok psvxnf ctvfdz -> the colorful knight writes
+  fnd wkdldt atgxys atgcz   -> the clever dragon draws
+  ngffdt vbgxvsdz wtqzfgk   -> hatter imagines crystal
+
+QUERY: fnd utvxnf pvsx tdgaz
+
+--- STEP 1: Enumerate alphabet ---
+Collect all cipher/plain character pairs from examples.
+
+--- STEP 2: Build sigma via character alignment ---
+  fnd=the       => f->t, n->h, d->e
+  bgxvwgk=magical => b->m, g->a, x->g, v->i, w->c, k->l
+  ngffdt=hatter => (n->h, g->a, f->t, f->t, d->e, t->r) => t->r
+  atgcz=draws   => a->d, t->r, g->a, c->w, z->s
+  wykytjok=colorful => w->c, y->o, k->l, y->o, t->r, j->f, o->u, k->l
+  psvxnf=knight => p->k, s->n, v->i, x->g, n->h, f->t
+  ctvfdz=writes => c->w, t->r, v->i, f->t, d->e, z->s
+  wkdldt=clever => w->c, k->l, d->e, l->v, d->e, t->r
+  atgxys=dragon => a->d, t->r, g->a, x->g, y->o, s->n
+  vbgxvsdz=imagines => v->i, b->m, g->a, x->g, v->i, s->n, d->e, z->s
+  wtqzfgk=crystal => w->c, t->r, q->y, z->s, f->t, g->a, k->l
+
+--- STEP 3: Resolved sigma (cipher->plain) ---
+  f->t, n->h, d->e, g->a, b->m, x->g, v->i, w->c, k->l,
+  t->r, a->d, c->w, z->s, y->o, j->f, o->u, p->k, s->n,
+  l->v, q->y
+
+--- STEP 4: Verify sigma forward ---
+  fnd bgxvwgk ngffdt atgcz
+  = the magical hatter draws  ✓
+
+--- STEP 5: Apply sigma-inverse to query ---
+  fnd   : f->t, n->h, d->e               => "the"
+  utvxnf: u->?, t->r, v->i, x->g, n->h, f->t => "_right"
+           u unknown; context (book/king/queen) suggests "bright"
+           => u->b => "bright"
+  pvsx  : p->k, v->i, s->n, x->g         => "king"
+  tdgaz : t->r, d->e, g->a, a->d, z->s   => "reads"
+
+  Plaintext: the bright king reads
+
+--- STEP 6: Final answer ---
+\boxed{the bright king reads}

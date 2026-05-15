@@ -1,0 +1,41 @@
+Step 1: Enumerate alphabet
+Ciphertext/plaintext pairs:
+  fpkkbo -> rabbit
+  cdrrdet -> follows
+  lzqyf -> under
+  xbrrpuy -> village
+  oay -> the
+  tofpzuy -> strange
+  eponayt -> watches
+  wzbuao -> knight
+  bmpubzyt -> imagines
+  wyv -> key
+
+Step 2: Build sigma via char alignment
+f->r, p->a, k->b, b->i, o->t
+c->f, d->o, r->l, e->w, t->s
+l->u, z->n, q->d, y->e
+x->v, u->g
+a->h, n->c, m->m, w->k, v->y
+
+Step 3: Resolve conflicts — none found, all consistent
+
+Step 4: Verify sigma forward
+  oay: o=t, a=h, y=e -> "the" PASS
+  wyv: w=k, y=e, v=y -> "key" PASS
+  fpkkbo: f=r, p=a, k=b, k=b, b=i, o=t -> "rabbit" PASS
+  wzbuao: w=k, z=n, b=i, u=g, a=h, o=t -> "knight" PASS
+
+Step 5: Apply sigma-inverse to query
+Query: wbzu tolqbyt oay ebty ofyptlfy
+
+  wbzu:     w=k, b=i, z=n, u=g           -> king
+  tolqbyt:  t=s, o=t, l=u, q=d, b=i, y=e, t=s -> studies
+  oay:      o=t, a=h, y=e               -> the
+  ebty:     e=w, b=i, t=s, y=e          -> wise
+  ofyptlfy: o=t, f=r, y=e, p=a, t=s, l=u, f=r, y=e -> treasure
+
+Plaintext: king studies the wise treasure
+
+Step 6: Result
+\boxed{king studies the wise treasure}

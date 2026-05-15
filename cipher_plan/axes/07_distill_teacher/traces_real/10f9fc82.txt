@@ -1,0 +1,116 @@
+SUBSTITUTION CIPHER TRACE — id: 10f9fc82
+==========================================
+
+STEP 1: Enumerate ciphertext and plaintext alphabets from examples
+
+Examples:
+  vskyf yevufu lmfvuimf   -> alice chases treasure
+  lef ysfcfm mvppkl ymfvlfu -> the clever rabbit creates
+  lef wzsafg xgkwel yevufu  -> the golden knight chases
+  evllfm akuyzcfmu azzm      -> hatter discovers door
+  diffg khvwkgfu lef okuf wvmafg -> queen imagines the wise garden
+
+STEP 2: Build sigma (cipher -> plain) via character-by-character alignment
+
+From example 1 (vskyf yevufu lmfvuimf -> alice chases treasure):
+  v->a, s->l, k->i, y->c, f->e
+  y->c, e->h, v->a, u->s, f->e, u->s
+  l->t, m->r, f->e, v->a, u->s, i->u, m->r, f->e
+
+From example 2 (lef ysfcfm mvppkl ymfvlfu -> the clever rabbit creates):
+  l->t, e->h, f->e
+  y->c, s->l, f->e, c->v, f->e, m->r
+  m->r, v->a, p->b, p->b, k->i, l->t
+  y->c, m->r, f->e, v->a, l->t, f->e, u->s
+
+From example 3 (lef wzsafg xgkwel yevufu -> the golden knight chases):
+  l->t, e->h, f->e
+  w->g, z->o, s->l, a->d, f->e, g->n
+  x->k, g->n, k->i, w->g, e->h, l->t
+  y->c, e->h, v->a, u->s, f->e, u->s
+
+From example 4 (evllfm akuyzcfmu azzm -> hatter discovers door):
+  e->h, v->a, l->t, l->t, f->e, m->r
+  a->d, k->i, u->s, y->c, z->o, c->v, f->e, m->r, u->s
+  a->d, z->o, z->o, m->r
+
+From example 5 (diffg khvwkgfu lef okuf wvmafg -> queen imagines the wise garden):
+  d->q, i->u, f->e, f->e, g->n
+  k->i, h->m, v->a, w->g, k->i, g->n, f->e, u->s
+  l->t, e->h, f->e
+  o->w, k->i, u->s, f->e
+  w->g, v->a, m->r, a->d, f->e, g->n
+
+STEP 3: Consolidated sigma table (cipher -> plain)
+
+  a -> d
+  c -> v
+  d -> q
+  e -> h
+  f -> e
+  g -> n
+  h -> m
+  i -> u
+  k -> i
+  l -> t
+  m -> r
+  o -> w
+  p -> b
+  s -> l
+  u -> s
+  v -> a
+  w -> g
+  x -> k
+  y -> c
+  z -> o
+
+STEP 4: Verify sigma forward on example 5
+
+  diffg:    d->q, i->u, f->e, f->e, g->n  => "queen"    CORRECT
+  khvwkgfu: k->i, h->m, v->a, w->g, k->i, g->n, f->e, u->s => "imagines" CORRECT
+  lef:      l->t, e->h, f->e               => "the"      CORRECT
+  okuf:     o->w, k->i, u->s, f->e         => "wise"     CORRECT
+  wvmafg:   w->g, v->a, m->r, a->d, f->e, g->n => "garden" CORRECT
+
+STEP 5: Apply sigma^{-1} to query "lef ysfcfm limlsf khvwkgfu"
+
+  lef:
+    l -> t
+    e -> h
+    f -> e
+    => "the"
+
+  ysfcfm:
+    y -> c
+    s -> l
+    f -> e
+    c -> v
+    f -> e
+    m -> r
+    => "clever"
+
+  limlsf:
+    l -> t
+    i -> u
+    m -> r
+    l -> t
+    s -> l
+    f -> e
+    => "turtle"
+
+  khvwkgfu:
+    k -> i
+    h -> m
+    v -> a
+    w -> g
+    k -> i
+    g -> n
+    f -> e
+    u -> s
+    => "imagines"
+
+STEP 6: Emit result
+
+Plaintext: the clever turtle imagines
+
+\boxed{the clever turtle imagines}

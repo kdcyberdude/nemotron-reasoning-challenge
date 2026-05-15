@@ -1,0 +1,85 @@
+SUBSTITUTION CIPHER TRACE — id: 0cb16796
+
+=== STEP 1: ENUMERATE ALPHABET FROM EXAMPLES ===
+
+Examples provided:
+  vzdysn ucagpx ozuac nhtac -> knight dreams under tower
+  xnouazn ehozu nschoys ygcuaz -> student found through garden
+  sgnnac ehozu gihra nhtac -> hatter found above tower
+
+=== STEP 2: BUILD σ VIA CHAR ALIGNMENT ===
+
+Example 1:
+  vzdysn -> knight: v->k, z->n, d->i, y->g, s->h, n->t
+  ucagpx -> dreams: u->d, c->r, a->e, g->a, p->m, x->s
+  ozuac  -> under:  o->u, z->n, u->d, a->e, c->r
+  nhtac  -> tower:  n->t, h->o, t->w, a->e, c->r
+
+Example 2:
+  xnouazn -> student: x->s, n->t, o->u, u->d, a->e, z->n, n->t
+  ehozu   -> found:   e->f, h->o, o->u, z->n, u->d
+  nschoys -> through: n->t, s->h, c->r, h->o, o->u, y->g, s->h
+  ygcuaz  -> garden:  y->g, g->a, c->r, u->d, a->e, z->n
+
+Example 3:
+  sgnnac -> hatter: s->h, g->a, n->t, n->t, a->e, c->r
+  ehozu  -> found:  e->f, h->o, o->u, z->n, u->d
+  gihra  -> above:  g->a, i->b, h->o, r->v, a->e
+  nhtac  -> tower:  n->t, h->o, t->w, a->e, c->r
+
+=== STEP 3: COMPILED σ TABLE (cipher -> plain) ===
+
+  a -> e
+  c -> r
+  d -> i
+  e -> f
+  g -> a
+  h -> o
+  i -> b
+  n -> t
+  o -> u
+  p -> m
+  r -> v
+  s -> h
+  t -> w
+  u -> d
+  v -> k
+  x -> s
+  y -> g
+  z -> n
+
+=== STEP 4: VERIFY σ FORWARD ===
+
+  sgnnac: s->h, g->a, n->t, n->t, a->e, c->r => "hatter" ✓
+  ehozu:  e->f, h->o, o->u, z->n, u->d       => "found"  ✓
+  gihra:  g->a, i->b, h->o, r->v, a->e       => "above"  ✓
+
+=== STEP 5: APPLY σ⁻¹ TO QUERY ===
+
+Query: phoxa ajlqhcax iafhzu xmshhq
+
+Word 1: phoxa
+  p->m, h->o, o->u, x->s, a->e => "mouse"
+
+Word 2: ajlqhcax (8 letters, pattern e??ores)
+  a->e, j->?, l->?, q->?, h->o, c->r, a->e, x->s
+  Pattern "e??ores" => "explores" => j->x, l->p, q->l
+
+Word 3: iafhzu (6 letters, pattern be?ond)
+  i->b, a->e, f->?, h->o, z->n, u->d
+  Pattern "be?ond" => "beyond" => f->y
+
+Word 4: xmshhq (6 letters, pattern s?hool)
+  x->s, m->?, s->h, h->o, h->o, q->l
+  Pattern "s?hool" => "school" => m->c
+
+=== STEP 6: RESULT ===
+
+phoxa       => mouse
+ajlqhcax    => explores
+iafhzu      => beyond
+xmshhq      => school
+
+PLAINTEXT: mouse explores beyond school
+
+\boxed{mouse explores beyond school}

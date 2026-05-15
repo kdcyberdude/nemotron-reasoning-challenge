@@ -1,0 +1,89 @@
+SUBSTITUTION CIPHER TRACE — ID: 11d6c32f
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Example pairs:
+  fit aomidl tjm aioc tomilxom -> cat dreams the dark treasure
+  cber omial xeamo viuifm -> king reads under palace
+  cebrjt yobtml tjm rkuame lmfomt -> knight writes the golden secret
+  tjm aioc txotum qkuukyl -> the dark turtle follows
+  tjm yblm cebrjt yobtml -> the wise knight writes
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+-----------------------------------------
+Word-by-word alignment:
+
+fit -> cat:         f=c, i=a, t=t
+aomidl -> dreams:   a=d, o=r, m=e, i=a, d=m, l=s
+tjm -> the:         t=t, j=h, m=e
+aioc -> dark:       a=d, i=a, o=r, c=k
+tomilxom -> treasure: t=t, o=r, m=e, i=a, l=s, x=u, o=r, m=e
+
+cber -> king:       c=k, b=i, e=n, r=g
+omial -> reads:     o=r, m=e, i=a, a=d, l=s
+xeamo -> under:     x=u, e=n, a=d, m=e, o=r
+viuifm -> palace:   v=p, i=a, u=l, i=a, f=c, m=e
+
+cebrjt -> knight:   c=k, e=n, b=i, r=g, j=h, t=t
+yobtml -> writes:   y=w, o=r, b=i, t=t, m=e, l=s
+rkuame -> golden:   r=g, k=o, u=l, a=d, m=e, e=n
+lmfomt -> secret:   l=s, m=e, f=c, o=r, m=e, t=t
+
+txotum -> turtle:   t=t, x=u, o=r, t=t, u=l, m=e
+qkuukyl -> follows: q=f, k=o, u=l, u=l, k=o, y=w, l=s
+
+yblm -> wise:       y=w, b=i, l=s, m=e
+
+STEP 3: COMPILE FULL σ MAPPING (cipher -> plain)
+--------------------------------------------------
+a -> d
+b -> i
+c -> k
+d -> m
+e -> n
+f -> c
+i -> a
+j -> h
+k -> o
+l -> s
+m -> e
+o -> r
+q -> f
+r -> g
+t -> t
+u -> l
+v -> p
+x -> u
+y -> w
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+tjm: t=t, j=h, m=e => "the" (expected: "the") PASS
+aioc: a=d, i=a, o=r, c=k => "dark" (expected: "dark") PASS
+cebrjt: c=k, e=n, b=i, r=g, j=h, t=t => "knight" (expected: "knight") PASS
+yobtml: y=w, o=r, b=i, t=t, m=e, l=s => "writes" (expected: "writes") PASS
+lmfomt: l=s, m=e, f=c, o=r, m=e, t=t => "secret" (expected: "secret") PASS
+
+STEP 5: APPLY σ⁻¹ TO QUERY "ltxamet lmml pkkc"
+-------------------------------------------------
+ltxamet:
+  l=s, t=t, x=u, a=d, m=e, e=n, t=t
+  => "student"
+
+lmml:
+  l=s, m=e, m=e, l=s
+  => "sees"
+
+pkkc:
+  p=? (unmapped), k=o, k=o, c=k
+  Partial: _ook
+  Context: "student sees _ook" => "book" (p -> b)
+  => "book"
+
+STEP 6: FINAL DECRYPTION
+--------------------------
+"ltxamet lmml pkkc" => "student sees book"
+
+ANSWER: student sees book
+\boxed{student sees book}

@@ -1,0 +1,66 @@
+SUBSTITUTION CIPHER TRACE — id: 0b701abd
+=========================================
+
+STEP 1: ENUMERATE ALPHABET
+Collect all cipher/plain pairs from the 5 given examples.
+
+STEP 2: BUILD σ VIA CHAR ALIGNMENT
+
+Example 1: fwdz rkiltpx bpqsdo msgpxi -> king watches beyond forest
+  f→k  w→i  d→n  z→g
+  r→w  k→a  i→t  l→c  t→h  p→e  x→s
+  b→b  p→e  q→y  s→o  d→n  o→d
+  m→f  s→o  g→r  p→e  x→s  i→t
+
+Example 2: itp bgwzti gkbbwi owxlsepgx -> the bright rabbit discovers
+  i→t  t→h  p→e
+  b→b  g→r  w→i  z→g  t→h  i→t
+  g→r  k→a  b→b  w→i  i→t
+  o→d  w→i  x→s  l→c  s→o  e→v  p→e  g→r  x→s
+
+Example 3: xicopdi ogkrx itp aqxipgwscx ossg -> student draws the mysterious door
+  x→s  i→t  c→u  o→d  p→e  d→n  i→t
+  o→d  g→r  k→a  r→w  x→s
+  i→t  t→h  p→e
+  a→m  q→y  x→s  i→t  p→e  g→r  w→i  s→o  c→u  x→s
+  o→d  s→o  s→o  g→r
+
+Example 4: itp twoopd ogkzsd xicowpx -> the hidden dragon studies
+  i→t  t→h  p→e
+  t→h  w→i  o→d  p→e  d→n
+  o→d  g→r  k→a  z→g  s→o  d→n
+  x→s  i→t  c→u  o→d  w→i  p→e  x→s
+
+Example 5: icgihp pvuhsgpx itp lcgwscx ossg -> turtle explores the curious door
+  i→t  c→u  g→r  i→t  h→l  p→e
+  p→e  v→x  u→p  h→l  s→o  g→r  p→e  x→s
+  i→t  t→h  p→e
+  l→c  c→u  g→r  w→i  s→o  c→u  x→s
+  o→d  s→o  s→o  g→r
+
+STEP 3: RESOLVE CONFLICTS — FINAL σ TABLE
+  a→m  b→b  c→u  d→n  e→v  f→k
+  g→r  h→l  i→t  k→a  l→c  m→f
+  o→d  p→e  q→y  r→w  s→o  t→h
+  u→p  v→x  w→i  x→s  z→g
+
+STEP 4: VERIFY σ FORWARD
+  fwdz       → k,i,n,g         = "king"    ✓
+  rkiltpx    → w,a,t,c,h,e,s   = "watches" ✓
+  itp        → t,h,e           = "the"     ✓
+  ogkzsd     → d,r,a,g,o,n     = "dragon"  ✓
+  icgihp     → t,u,r,t,l,e     = "turtle"  ✓
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+Query: gkbbwi rgwipx itp lhpepg awggsg
+
+  gkbbwi  → r(g) a(k) b(b) b(b) i(w) t(i) = "rabbit"
+  rgwipx  → w(r) r(g) i(w) t(i) e(p) s(x) = "writes"
+  itp     → t(i) h(t) e(p)                = "the"
+  lhpepg  → c(l) l(h) e(p) v(e) e(p) r(g) = "clever"  [note: e→v for cipher 'e', p→e for cipher 'p']
+  awggsg  → m(a) i(w) r(g) r(g) o(s) r(g) = "mirror"
+
+Plaintext: rabbit writes the clever mirror
+
+STEP 6: RESULT
+\boxed{rabbit writes the clever mirror}

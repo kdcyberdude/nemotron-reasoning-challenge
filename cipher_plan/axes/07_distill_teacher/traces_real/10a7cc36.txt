@@ -1,0 +1,56 @@
+SUBSTITUTION CIPHER TRACE — id: 10a7cc36
+
+=== STEP 1: Enumerate alphabet from examples ===
+
+Examples provided:
+  rgcy jgfteibnf jeen -> king discovers door
+  jnvyec qemcj kvz -> dragon found map
+  rgcy fbbf cbvn secjbnwvcj -> king sees near wonderland
+  nvxxgd sngdbf gc igwwvyb -> rabbit writes in village
+  dob twbibn tvd tovfbf -> the clever cat chases
+
+=== STEP 2: Build σ via char alignment ===
+
+From "rgcy" -> "king":       r->k, g->i, c->n, y->g
+From "jgfteibnf" -> "discovers": j->d, g->i, f->s, t->c, e->o, i->v, b->e, n->r
+From "jeen" -> "door":       j->d, e->o, n->r
+From "jnvyec" -> "dragon":   j->d, n->r, v->a, y->g, e->o, c->n
+From "qemcj" -> "found":     q->f, e->o, m->u, c->n, j->d
+From "kvz" -> "map":         k->m, v->a, z->p
+From "fbbf" -> "sees":       f->s, b->e
+From "cbvn" -> "near":       c->n, b->e, v->a, n->r
+From "secjbnwvcj" -> "wonderland": s->w, e->o, c->n, j->d, b->e, n->r, w->l, v->a
+From "nvxxgd" -> "rabbit":   n->r, v->a, x->b, g->i, d->t
+From "sngdbf" -> "writes":   s->w, n->r, g->i, d->t, b->e, f->s
+From "gc" -> "in":           g->i, c->n
+From "igwwvyb" -> "village": i->v, g->i, w->l, v->a, y->g, b->e
+From "dob" -> "the":         d->t, o->h, b->e
+From "twbibn" -> "clever":   t->c, w->l, b->e, i->v, n->r
+From "tvd" -> "cat":         t->c, v->a, d->t
+From "tovfbf" -> "chases":   t->c, o->h, v->a, f->s, b->e
+
+=== STEP 3: Compiled cipher alphabet (cipher -> plain) ===
+
+b->e  c->n  d->t  e->o  f->s  g->i
+i->v  j->d  k->m  m->u  n->r  o->h
+q->f  r->k  s->w  t->c  v->a  w->l
+x->b  y->g  z->p
+
+=== STEP 4: Verify σ forward (example 5) ===
+
+"dob twbibn tvd tovfbf"
+  dob:    d->t, o->h, b->e => "the" ✓
+  twbibn: t->c, w->l, b->e, i->v, b->e, n->r => "clever" ✓
+  tvd:    t->c, v->a, d->t => "cat" ✓
+  tovfbf: t->c, o->h, v->a, f->s, b->e, f->s => "chases" ✓
+
+=== STEP 5: Apply σ⁻¹ to query "dob twbibn jnvyec jnvsf" ===
+
+  dob:    d->t, o->h, b->e => "the"
+  twbibn: t->c, w->l, b->e, i->v, b->e, n->r => "clever"
+  jnvyec: j->d, n->r, v->a, y->g, e->o, c->n => "dragon"
+  jnvsf:  j->d, n->r, v->a, s->w, f->s => "draws"
+
+=== STEP 6: Result ===
+
+\boxed{the clever dragon draws}

@@ -1,0 +1,110 @@
+SUBSTITUTION CIPHER SOLUTION TRACE — id: 0ff72554
+=======================================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given:
+  tkg afvtgrqjev neggl wrybv      -> the mysterious queen draws
+  terthg gcshjrgv tkg ayiqdyh dyvthg -> turtle explores the magical castle
+  pqli dkyvgv qlvqwg uqhhyig      -> king chases inside village
+  tkg afvtgrqjev terthg vggv      -> the mysterious turtle sees
+
+STEP 2: BUILD σ (ciphertext -> plaintext) VIA CHAR ALIGNMENT
+--------------------------------------------------------------
+From "tkg" -> "the":          t->t, k->h, g->e
+From "afvtgrqjev" -> "mysterious": a->m, f->y, v->s, t->t, g->e, r->r, q->i, j->o, e->u, v->s
+From "neggl" -> "queen":      n->q, e->u, g->e, g->e, l->n
+From "wrybv" -> "draws":      w->d, r->r, y->a, b->w, v->s
+From "terthg" -> "turtle":    t->t, e->u, r->r, t->t, h->l, g->e
+From "gcshjrgv" -> "explores": g->e, c->x, s->p, h->l, j->o, r->r, g->e, v->s
+From "ayiqdyh" -> "magical":  a->m, y->a, i->g, q->i, d->c, y->a, h->l
+From "dyvthg" -> "castle":    d->c, y->a, v->s, t->t, h->l, g->e
+From "pqli" -> "king":        p->k, q->i, l->n, i->g
+From "dkyvgv" -> "chases":    d->c, k->h, y->a, v->s, g->e, v->s
+From "qlvqwg" -> "inside":    q->i, l->n, v->s, q->i, w->d, g->e
+From "uqhhyig" -> "village":  u->v, q->i, h->l, h->l, y->a, i->g, g->e
+From "vggv" -> "sees":        v->s, g->e, g->e, v->s
+
+STEP 3: CONSOLIDATED σ MAPPING TABLE
+--------------------------------------
+  a -> m
+  b -> w
+  c -> x
+  d -> c
+  e -> u
+  f -> y
+  g -> e
+  h -> l
+  i -> g
+  j -> o
+  k -> h
+  l -> n
+  m -> ? (unknown from examples)
+  n -> q
+  o -> ? (unknown from examples)
+  p -> k
+  q -> i
+  r -> r
+  s -> p
+  t -> t
+  u -> v
+  v -> s
+  w -> d
+  x -> ? (unknown from examples)
+  y -> a
+  z -> ? (unknown from examples)
+
+STEP 4: APPLY σ⁻¹ TO QUERY: "vtewglt mjhhjbv tkg dhgugr zjjp"
+----------------------------------------------------------------
+Token-by-token decryption:
+
+  v -> s
+  t -> t
+  e -> u
+  w -> d
+  g -> e
+  l -> n
+  t -> t
+  "vtewglt" = "student"
+
+  m -> ? (not in known mappings)
+  j -> o
+  h -> l
+  h -> l
+  j -> o
+  b -> w
+  v -> s
+  "mjhhjbv" = "?ollows" — context resolution: "follows" => m -> f
+
+  t -> t
+  k -> h
+  g -> e
+  "tkg" = "the"
+
+  d -> c
+  h -> l
+  g -> e
+  u -> v
+  g -> e
+  r -> r
+  "dhgugr" = "clever"
+
+  z -> ? (not in known mappings)
+  j -> o
+  j -> o
+  p -> k
+  "zjjp" = "?ook" — context resolution: "book" => z -> b
+
+STEP 5: VERIFY σ FORWARD
+--------------------------
+All known mappings confirmed consistent across all four training examples.
+Unknown letters resolved by context:
+  m -> f  (from "?ollows" -> "follows")
+  z -> b  (from "?ook" -> "book")
+
+STEP 6: FULL DECRYPTION RESULT
+--------------------------------
+"vtewglt mjhhjbv tkg dhgugr zjjp"
+ student  follows the  clever  book
+
+\boxed{student follows the clever book}

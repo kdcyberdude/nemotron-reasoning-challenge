@@ -1,0 +1,81 @@
+SUBSTITUTION CIPHER TRACE — id: 0f2fa7dd
+=========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given:
+  dulzf vfgrz dgy        -> mouse reads map
+  ign quoouwz nvfgzlvf   -> cat follows treasure
+  kgnnfv vfgrz nkvulmk uifgb -> hatter reads through ocean
+  wcjgvr qulbr zfivfn    -> wizard found secret
+  gocif feyouvfz nkf xvcmkn dfzzgmf -> alice explores the bright message
+
+STEP 2: BUILD σ (cipher → plain) VIA CHARACTER ALIGNMENT
+----------------------------------------------------------
+dulzf    → mouse    : d→m, u→o, l→u, z→s, f→e
+vfgrz    → reads    : v→r, f→e, g→a, r→d, z→s
+dgy      → map      : d→m, g→a, y→p
+ign      → cat      : i→c, g→a, n→t
+quoouwz  → follows  : q→f, u→o, o→l, w→w, z→s
+nvfgzlvf → treasure : n→t, v→r, f→e, g→a, z→s, l→u
+kgnnfv   → hatter   : k→h, g→a, n→t, f→e, v→r
+nkvulmk  → through  : n→t, k→h, v→r, u→o, l→u, m→g
+uifgb    → ocean    : u→o, i→c, f→e, g→a, b→n
+wcjgvr   → wizard   : w→w, c→i, j→z, g→a, v→r, r→d
+qulbr    → found    : q→f, u→o, l→u, b→n, r→d
+zfivfn   → secret   : z→s, f→e, i→c, v→r, n→t
+gocif    → alice    : g→a, o→l, c→i, i→c, f→e
+feyouvfz → explores : f→e, e→x, y→p, o→l, u→o, v→r, z→s
+nkf      → the      : n→t, k→h, f→e
+xvcmkn   → bright   : x→b, v→r, c→i, m→g, k→h, n→t
+dfzzgmf  → message  : d→m, f→e, z→s, g→a, m→g
+
+STEP 3: CONSOLIDATED σ TABLE
+------------------------------
+b → n
+c → i
+d → m
+e → x
+f → e
+g → a
+i → c
+j → z
+k → h
+l → u
+m → g
+n → t
+o → l
+q → f
+r → d
+u → o
+v → r
+w → w
+x → b
+y → p
+z → s
+
+STEP 4: VERIFY σ ON KNOWN EXAMPLES
+------------------------------------
+gocif  → a,l,i,c,e → alice   ✓
+nkvulmk → t,h,r,o,u,g,h → through ✓
+xvcmkn → b,r,i,g,h,t → bright  ✓
+
+STEP 5: APPLY σ TO QUERY — dulzf rvgwz nkvulmk dulbngcb
+---------------------------------------------------------
+dulzf:
+  d→m, u→o, l→u, z→s, f→e  =>  mouse
+
+rvgwz:
+  r→d, v→r, g→a, w→w, z→s  =>  draws
+
+nkvulmk:
+  n→t, k→h, v→r, u→o, l→u, m→g, k→h  =>  through
+
+dulbngcb:
+  d→m, u→o, l→u, b→n, n→t, g→a, c→i, b→n  =>  mountain
+
+STEP 6: RESULT
+--------------
+dulzf rvgwz nkvulmk dulbngcb  =>  mouse draws through mountain
+
+\boxed{mouse draws through mountain}

@@ -1,0 +1,96 @@
+SUBSTITUTION CIPHER TRACE — id: 0c93ecfc
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples given:
+  cjvz zjxqdmavx nka sdtzau lfy  ->  bird discovers the golden map
+  nka kjzzau kfnnav qvafnax      ->  the hidden hatter creates
+  nka lgxnavjdpx zvfsdu vafzx    ->  the mysterious dragon reads
+
+STEP 2: BUILD σ (cipher -> plain) VIA CHARACTER ALIGNMENT
+----------------------------------------------------------
+From "cjvz" -> "bird":       c=b, j=i, v=r, z=d
+From "zjxqdmavx" -> "discovers": z=d, j=i, x=s, q=c, d=o, m=v, a=e, v=r, x=s
+From "nka" -> "the":         n=t, k=h, a=e
+From "sdtzau" -> "golden":   s=g, d=o, t=l, z=d, a=e, u=n
+From "lfy" -> "map":         l=m, f=a, y=p
+
+STEP 3: VERIFY WITH EXAMPLES 2 & 3
+------------------------------------
+Example 2 "nka kjzzau kfnnav qvafnax" -> "the hidden hatter creates":
+  kjzzau -> h,i,d,d,e,n = "hidden" (k=h, j=i, z=d, a=e, u=n) CONFIRMED
+  kfnnav -> h,a,t,t,e,r = "hatter" (f=a, n=t, v=r) CONFIRMED
+  qvafnax -> c,r,e,a,t,e,s = "creates" (q=c) CONFIRMED
+
+Example 3 "nka lgxnavjdpx zvfsdu vafzx" -> "the mysterious dragon reads":
+  lgxnavjdpx -> m,y,s,t,e,r,i,o,u,s = "mysterious" (g=y, p=u) NEW
+  zvfsdu -> d,r,a,g,o,n = "dragon" ALL CONFIRMED
+  vafzx -> r,e,a,d,s = "reads" ALL CONFIRMED
+
+STEP 4: COMPLETE σ TABLE
+--------------------------
+a -> e
+c -> b
+d -> o
+f -> a
+g -> y
+j -> i
+k -> h
+l -> m
+m -> v
+n -> t
+p -> u
+q -> c
+s -> g
+t -> l
+u -> n
+v -> r
+x -> s
+y -> p
+z -> d
+
+STEP 5: APPLY σ⁻¹ TO QUERY "wjus idttdhx nka xaqvan lfy"
+----------------------------------------------------------
+Word 1: "wjus"
+  j=i, u=n, s=g -> _ing
+  Context: 4-letter word ending in "ing" that fits "Alice's Wonderland" theme
+  i -> ? (not seen in examples), but from "idttdhx" below we deduce i=f
+  So: f,i,n,g -> wait, w->? Let's resolve from word 2 first.
+
+Word 2: "idttdhx"
+  d=o, t=l, t=l, d=o, x=s -> ?oll?os... pattern: ?ollo?s
+  Best fit 7-letter word: "follows" = f,o,l,l,o,w,s
+  Therefore: i=f, h=w
+
+Word 1 revisited: "wjus"
+  w=w (cipher w -> plain w, self-mapping)
+  j=i, u=n, s=g
+  -> w,i,n,g = "wing"
+
+  Hmm — reconsider. With i=f from word 2:
+  "wjus": w=?, j=i, u=n, s=g -> ?ing
+  w -> unknown, but "?ing" in context of secret map = "wing" fits perfectly.
+  So w -> w (identity mapping for w).
+
+Word 3: "nka" -> t,h,e = "the" (CONFIRMED)
+
+Word 4: "xaqvan"
+  x=s, a=e, q=c, v=r, a=e, n=t -> s,e,c,r,e,t = "secret" CONFIRMED
+
+Word 5: "lfy" -> m,a,p = "map" (CONFIRMED)
+
+STEP 6: VERIFY FORWARD (σ applied to plaintext should give ciphertext)
+-----------------------------------------------------------------------
+"wing follows the secret map"
+  w->w, i->j, n->u, g->s => "wjus" MATCH
+  f->i, o->d, l->t, l->t, o->d, w->h, s->x => "idttdhx" MATCH
+  t->n, h->k, e->a => "nka" MATCH
+  s->x, e->a, c->q, r->v, e->a, t->n => "xaqvan" MATCH
+  m->l, a->f, p->y => "lfy" MATCH
+
+ALL WORDS VERIFIED.
+
+RESULT
+------
+\boxed{wing follows the secret map}

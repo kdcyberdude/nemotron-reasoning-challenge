@@ -1,0 +1,74 @@
+SUBSTITUTION CIPHER TRACE — id: 0c0adfe3
+========================================
+
+STEP 1: ENUMERATE EXAMPLES
+---------------------------
+Example 1: kisqly kmotlzxio pxoosqx -> dragon discovers message
+Example 2: fimytxoo oxxo vxglyk jlixoh -> princess sees beyond forest
+Example 3: hxstbxi jleeluo pxoosqx -> teacher follows message
+Example 4: umrsik kisuo hbx sytmxyh cxg -> wizard draws the ancient key
+
+STEP 2: BUILD σ (cipher -> plain) VIA CHARACTER ALIGNMENT
+----------------------------------------------------------
+kisqly   -> dragon  : k=d, i=r, s=a, q=g, l=o, y=n
+kmotlzxio-> discovers: k=d, m=i, o=s, t=c, l=o, z=v, x=e, i=r
+pxoosqx  -> message : p=m, x=e, o=s, s=a, q=g
+fimytxoo -> princess : f=p, i=r, m=i, y=n, t=c, x=e, o=s, s=s
+oxxo     -> sees    : o=s, x=e
+vxglyk   -> beyond  : v=b, x=e, g=y, l=o, y=n, k=d
+jlixoh   -> forest  : j=f, l=o, i=r, x=e, o=s, h=t
+hxstbxi  -> teacher : h=t, x=e, s=a, t=c, b=h, i=r
+jleeluo  -> follows : j=f, l=o, e=l, u=w, o=s
+umrsik   -> wizard  : u=w, m=i, r=z, s=a, i=r, k=d
+kisuo    -> draws   : k=d, i=r, s=a, u=w, o=s
+hbx      -> the     : h=t, b=h, x=e
+sytmxyh  -> ancient : s=a, y=n, t=c, m=i, x=e, h=t
+cxg      -> key     : c=k, x=e, g=y
+
+STEP 3: CONSOLIDATED σ TABLE
+-----------------------------
+b -> h
+c -> k
+e -> l
+f -> p
+g -> y
+h -> t
+i -> r
+j -> f
+k -> d
+l -> o
+m -> i
+n -> u  (inferred from context: hbilnqb = "through")
+o -> s
+p -> m
+q -> g
+r -> z
+s -> a
+t -> c
+u -> w
+v -> b
+x -> e
+y -> n
+z -> v
+
+STEP 4: VERIFY σ FORWARD ON KNOWN EXAMPLES
+-------------------------------------------
+kisqly   -> k=d,i=r,s=a,q=g,l=o,y=n -> "dragon"   CORRECT
+hbx      -> h=t,b=h,x=e              -> "the"      CORRECT
+umrsik   -> u=w,m=i,r=z,s=a,i=r,k=d -> "wizard"   CORRECT
+cxg      -> c=k,x=e,g=y              -> "key"      CORRECT
+
+STEP 5: APPLY σ TO QUERY
+-------------------------
+Query: umrsik kmotlzxio hbilnqb zmeesqx
+
+umrsik   : u=w, m=i, r=z, s=a, i=r, k=d  -> "wizard"
+kmotlzxio: k=d, m=i, o=s, t=c, l=o, z=v, x=e, i=r, o=s -> "discovers"
+hbilnqb  : h=t, b=h, i=r, l=o, n=u, q=g, b=h -> "through"
+zmeesqx  : z=v, m=i, e=l, e=l, s=a, q=g, x=e -> "village"
+
+STEP 6: RESULT
+--------------
+Plaintext: wizard discovers through village
+
+\boxed{wizard discovers through village}

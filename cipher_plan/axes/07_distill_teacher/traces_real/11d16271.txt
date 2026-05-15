@@ -1,0 +1,66 @@
+CIPHER TRACE — ID: 11d16271
+==========================
+
+STEP 1: Enumerate known plaintext-ciphertext pairs
+---------------------------------------------------
+rjb cebnbo rbkcjbo yovrbq   -> the clever teacher writes
+qrftbzr cobkrbq rjb cebnbo sbp -> student creates the clever key
+svzm tobklq iurvuz          -> king dreams potion
+
+STEP 2: Build sigma via character alignment
+-------------------------------------------
+rjb       -> the      : r=t, j=h, b=e
+cebnbo    -> clever   : c=c, e=l, b=e, n=v, o=r
+rbkcjbo   -> teacher  : r=t, b=e, k=a, c=c, j=h, o=r
+yovrbq    -> writes   : y=w, o=r, v=i, r=t, b=e, q=s
+qrftbzr   -> student  : q=s, r=t, f=u, t=d, b=e, z=n
+cobkrbq   -> creates  : c=c, o=r, b=e, k=a, r=t, q=s
+sbp       -> key      : s=k, b=e, p=y
+svzm      -> king     : s=k, v=i, z=n, m=g
+tobklq    -> dreams   : t=d, o=r, b=e, k=a, l=m, q=s
+iurvuz    -> potion   : i=p, u=o, r=t, v=i, z=n
+
+STEP 3: Consolidated sigma table (cipher -> plain)
+--------------------------------------------------
+b -> e
+c -> c
+e -> l
+f -> u
+i -> p
+j -> h
+k -> a
+l -> m
+m -> g
+n -> v
+o -> r
+p -> y
+q -> s
+r -> t
+s -> k
+t -> d
+u -> o
+v -> i
+y -> w
+z -> n
+x -> q  (inferred from context: ?ueen -> queen)
+
+STEP 4: Verify sigma forward
+-----------------------------
+rjb    = t,h,e       = "the"     PASS
+cebnbo = c,l,e,v,e,r = "clever"  PASS
+svzm   = k,i,n,g     = "king"    PASS
+
+STEP 5: Apply sigma-inverse to query
+-------------------------------------
+Query: xfbbz cobkrbq fztbo qcjuue
+
+xfbbz   : x->q, f->u, b->e, b->e, z->n  = "queen"  (x=q inferred from pattern ?ueen)
+cobkrbq : c->c, o->r, b->e, k->a, r->t, b->e, q->s = "creates"
+fztbo   : f->u, z->n, t->d, b->e, o->r  = "under"
+qcjuue  : q->s, c->c, j->h, u->o, u->o, e->l       = "school"
+
+STEP 6: Result
+--------------
+Plaintext: queen creates under school
+
+\boxed{queen creates under school}

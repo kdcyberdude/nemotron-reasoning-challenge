@@ -1,0 +1,84 @@
+SUBSTITUTION CIPHER TRACE — id: 099cb6bf
+
+=== STEP 1: Enumerate alphabet ===
+Collect all cipher and plaintext characters from the provided examples.
+
+=== STEP 2: Build σ via character alignment ===
+
+Word-level alignments:
+  bfx       → the
+  moisdou   → curious
+  pdoux     → mouse
+  ixhau     → reads
+  nsrt      → king
+  uboasxu   → studies
+  ysux      → wise
+  nxg       → key
+  pgubxisdou→ mysterious
+  yskhia    → wizard
+  eoxxr     → queen
+  mixhbxu   → creates
+  uslcxi    → silver
+  migubhl   → crystal
+  oraxi     → under
+  umfddl    → school
+
+=== STEP 3: Resolve conflicts by re-aligning ===
+
+σ (cipher → plain), all confirmed across multiple examples:
+  a → d
+  b → t
+  c → v
+  d → o
+  e → q
+  f → h
+  g → y
+  h → a
+  i → r
+  k → z
+  l → l
+  m → c
+  n → k
+  o → u
+  p → m
+  r → n
+  s → i
+  t → g
+  u → s
+  x → e
+  y → w
+
+No conflicts detected.
+
+=== STEP 4: Verify σ forward ===
+
+"eoxxr uboasxu oraxi umfddl" → "queen studies under school" ✓
+  e→q, o→u, x→e, x→e, r→n = queen
+  u→s, b→t, o→u, a→d, s→i, x→e, u→s = studies
+  o→u, r→n, a→d, x→e, i→r = under
+  u→s, m→c, f→h, d→o, d→o, l→l = school
+
+=== STEP 5: Apply σ⁻¹ to query ===
+
+Query: fhbbxi aixhpu bfx mlxcxi pxuuhtx
+
+  fhbbxi:
+    f→h, h→a, b→t, b→t, x→e, i→r  =  hatter
+
+  aixhpu:
+    a→d, i→r, x→e, h→a, p→m, u→s  =  dreams
+
+  bfx:
+    b→t, f→h, x→e  =  the
+
+  mlxcxi:
+    m→c, l→l, x→e, c→v, x→e, i→r  =  clever
+
+  pxuuhtx:
+    p→m, x→e, u→s, u→s, h→a, t→g, x→e  =  message
+
+Plaintext: hatter dreams the clever message
+
+=== STEP 6: Result ===
+
+\boxed{hatter dreams the clever message}

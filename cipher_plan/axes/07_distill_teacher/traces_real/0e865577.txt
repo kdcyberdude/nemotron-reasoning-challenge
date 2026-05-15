@@ -1,0 +1,75 @@
+SUBSTITUTION CIPHER TRACE — ID: 0e865577
+========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples provided:
+  vxa nxavcyt acy ultaykdjzt ijjb -> cat watches the mysterious book
+  pkdfvytt duxqdfyt qxkwyf        -> princess imagines garden
+  vxa nxavcyt acy uxqdvxm ijjb   -> cat watches the magical book
+  acy tdmryk ayxvcyk kyxwt        -> the silver teacher reads
+  azkamy tyyt ejkyta              -> turtle sees forest
+
+STEP 2: BUILD σ VIA CHARACTER ALIGNMENT
+-----------------------------------------
+vxa -> cat:        v=c, x=a, a=t
+acy -> the:        a=t, c=h, y=e
+nxavcyt -> watches: n=w, x=a, a=t, v=c, c=h, y=e, t=s
+ijjb -> book:      i=b, j=o, j=o, b=k
+pkdfvytt -> princess: p=p, k=r, d=i, f=n, v=c, y=e, t=s, t=s
+duxqdfyt -> imagines: d=i, u=m, x=a, q=g, d=i, f=n, y=e, t=s
+qxkwyf -> garden:  q=g, x=a, k=r, w=d, y=e, f=n
+uxqdvxm -> magical: u=m, x=a, q=g, d=i, v=c, x=a, m=l
+tdmryk -> silver:  t=s, d=i, m=l, r=v, y=e, k=r
+kyxwt -> reads:    k=r, y=e, x=a, w=d, t=s
+ayxvcyk -> teacher: a=t, y=e, x=a, v=c, c=h, y=e, k=r
+azkamy -> turtle:  a=t, z=u, k=r, a=t, m=l, y=e
+tyyt -> sees:      t=s, y=e, y=e, t=s
+ejkyta -> forest:  e=f, j=o, k=r, y=e, t=s, a=t
+
+STEP 3: CONSOLIDATED σ MAP (cipher -> plain)
+----------------------------------------------
+a -> t
+b -> k
+c -> h
+d -> i
+e -> f
+f -> n
+i -> b
+j -> o
+k -> r
+m -> l
+n -> w
+p -> p
+q -> g
+r -> v
+t -> s
+u -> m
+v -> c
+w -> d
+x -> a
+y -> e
+z -> u
+
+STEP 4: VERIFY σ FORWARD
+--------------------------
+tdmryk  -> s,i,l,v,e,r  = "silver"   CORRECT
+ejkyta  -> f,o,r,e,s,t  = "forest"   CORRECT
+ayxvcyk -> t,e,a,c,h,e,r = "teacher" CORRECT
+azkamy  -> t,u,r,t,l,e  = "turtle"   CORRECT
+
+STEP 5: APPLY σ⁻¹ TO QUERY
+-----------------------------
+Query: ayxvcyk ejzfw acy tdmryk qxkwyf
+
+ayxvcyk -> a=t, y=e, x=a, v=c, c=h, y=e, k=r -> "teacher"
+ejzfw   -> e=f, j=o, z=u, f=n, w=d           -> "found"
+acy     -> a=t, c=h, y=e                       -> "the"
+tdmryk  -> t=s, d=i, m=l, r=v, y=e, k=r       -> "silver"
+qxkwyf  -> q=g, x=a, k=r, w=d, y=e, f=n       -> "garden"
+
+STEP 6: RESULT
+---------------
+Plaintext: teacher found the silver garden
+
+\boxed{teacher found the silver garden}

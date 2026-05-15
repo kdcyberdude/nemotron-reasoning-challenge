@@ -1,0 +1,88 @@
+SUBSTITUTION CIPHER TRACE — id: 0dad87bf
+=========================================
+
+STEP 1: ENUMERATE ALPHABET FROM EXAMPLES
+-----------------------------------------
+Examples provided:
+  xeh ksfgex yxbphdx qsfxhy  ->  the bright student writes
+  xbsxuh flvgfdhy kooc        ->  turtle imagines book
+  xeh nbsfoby lobyh nshvxhy   ->  the curious mouse creates
+  xeh pvsc qfjvsp qvxnehy     ->  the dark wizard watches
+
+STEP 2: BUILD σ (cipher → plaintext) VIA CHARACTER ALIGNMENT
+-------------------------------------------------------------
+Aligning each ciphertext word to its plaintext word:
+
+xeh → the:        x→t, e→h, h→e
+ksfgex → bright:  k→b, s→r, f→i, g→g, e→h, x→t
+yxbphdx → student: y→s, x→t, b→u, p→d, h→e, d→n, x→t
+qsfxhy → writes:  q→w, s→r, f→i, x→t, h→e, y→s
+xbsxuh → turtle:  x→t, b→u, s→r, x→t, u→l, h→e
+flvgfdhy → imagines: f→i, l→m, v→a, g→g, f→i, d→n, h→e, y→s
+kooc → book:      k→b, o→o, o→o, c→k
+nbsfoby → curious: n→c, b→u, s→r, f→i, o→o, b→u, y→s
+lobyh → mouse:    l→m, o→o, b→u, y→s, h→e
+nshvxhy → creates: n→c, s→r, h→e, v→a, x→t, h→e, y→s
+pvsc → dark:      p→d, v→a, s→r, c→k
+qfjvsp → wizard:  q→w, f→i, j→z, v→a, s→r, p→d
+qvxnehy → watches: q→w, v→a, x→t, n→c, h→e, y→s
+
+STEP 3: CONSOLIDATED σ MAP
+---------------------------
+b → u
+c → k
+d → n
+e → h
+f → i
+g → g
+h → e
+j → z
+k → b
+l → m
+n → c
+o → o
+p → d
+q → w
+s → r
+u → l
+v → a
+x → t
+y → s
+
+STEP 4: CONFLICT CHECK
+----------------------
+No conflicts — each cipher letter maps to exactly one plaintext letter consistently across all examples.
+
+STEP 5: VERIFY σ FORWARD
+-------------------------
+xeh  → t,h,e  = "the"      ✓
+pvsc → d,a,r,k = "dark"    ✓
+flvgfdhy → i,m,a,g,i,n,e,s = "imagines" ✓
+qfjvsp → w,i,z,a,r,d = "wizard" ✓
+
+STEP 6: APPLY σ⁻¹ TO QUERY
+---------------------------
+Query: xeh pvsc wsfdnhyy flvgfdhy
+
+Token 1: xeh
+  x→t, e→h, h→e
+  = "the"
+
+Token 2: pvsc
+  p→d, v→a, s→r, c→k
+  = "dark"
+
+Token 3: wsfdnhyy
+  w→? (unknown from seen examples)
+  s→r, f→i, d→n, n→c, h→e, y→s, y→s
+  partial decode: w,r,i,n,c,e,s,s
+  context: "the dark _rincess" → word is "princess" → w→p
+  = "princess"
+
+Token 4: flvgfdhy
+  f→i, l→m, v→a, g→g, f→i, d→n, h→e, y→s
+  = "imagines"
+
+FINAL PLAINTEXT: the dark princess imagines
+
+\boxed{the dark princess imagines}

@@ -1,0 +1,106 @@
+SUBSTITUTION CIPHER SOLUTION TRACE
+ID: 10f1809a
+Query: her fweqb zst
+
+=== STEP 1: ENUMERATE ALPHABET FROM EXAMPLES ===
+
+Example 1: ras brwegys nissg qerhasb -> the strange queen watches
+  ras    -> the:     r=t, a=h, s=e
+  brwegys-> strange: b=s, r=t, w=r, e=a, g=n, y=g, s=e
+  nissg  -> queen:   n=q, i=u, s=e, g=n
+  qerhasb-> watches: q=w, e=a, r=t, h=c, a=h, s=e, b=s
+
+Example 2: cwdghsbb pvmmvqb cvrdvg -> princess follows potion
+  cwdghsbb-> princess: c=p, w=r, d=i, g=n, h=c, s=e, b=s
+  pvmmvqb -> follows:  p=f, v=o, m=l, q=w, b=s
+  cvrdvg  -> potion:   c=p, v=o, r=t, d=i, g=n
+
+Example 3: zgdyar pvigf kec -> knight found map
+  zgdyar -> knight: z=k, g=n, d=i, y=g, a=h, r=t
+  pvigf  -> found:  p=f, v=o, i=u, g=n, f=d
+  kec    -> map:    k=m, e=a, c=p
+
+Example 4: jdwf fweqb ras bshwsr ksbbeys -> bird draws the secret message
+  jdwf   -> bird:    j=b, d=i, w=r, f=d
+  fweqb  -> draws:   f=d, w=r, e=a, q=w, b=s
+  ras    -> the:     r=t, a=h, s=e
+  bshwsr -> secret:  b=s, s=e, h=c, w=r, r=t
+  ksbbeys-> message: k=m, s=e, b=s, e=a, y=g
+
+Example 5: wejjdr fdbhvxswb rwsebiws -> rabbit discovers treasure
+  wejjdr  -> rabbit:    w=r, e=a, j=b, d=i, r=t
+  fdbhvxswb-> discovers: f=d, d=i, b=s, h=c, v=o, x=v, s=e, w=r
+  rwsebiws -> treasure:  r=t, w=r, s=e, e=a, b=s, i=u
+
+=== STEP 2: BUILD SIGMA (cipher -> plain) ===
+
+a -> h
+b -> s
+c -> p
+d -> i
+e -> a
+f -> d
+g -> n
+h -> c
+i -> u
+j -> b
+k -> m
+m -> l
+n -> q
+p -> f
+q -> w
+r -> t
+s -> e
+v -> o
+w -> r
+x -> v
+y -> g
+z -> k
+
+=== STEP 3: NO CONFLICTS — ALL ALIGNMENTS CONSISTENT ===
+
+All mappings confirmed across multiple examples with no contradictions.
+
+=== STEP 4: VERIFY SIGMA FORWARD ===
+
+Test: ras -> the
+  r->t, a->h, s->e => "the" CORRECT
+
+Test: brwegys -> strange
+  b->s, r->t, w->r, e->a, g->n, y->g, s->e => "strange" CORRECT
+
+Test: pvigf -> found
+  p->f, v->o, i->u, g->n, f->d => "found" CORRECT
+
+=== STEP 5: APPLY SIGMA-INVERSE TO QUERY ===
+
+Query: her fweqb zst
+
+h -> c
+e -> a
+r -> t
+[space]
+f -> d
+w -> r
+e -> a
+q -> w
+b -> s
+[space]
+z -> k
+s -> e
+t -> ? (unmapped)
+
+Partial decode: "cat draws ke?"
+
+=== STEP 6: RESOLVE UNKNOWN LETTER t ===
+
+The word "ke?" with 3 letters in context "cat draws ke?"
+Contextual inference: "key" is the only common 3-letter word starting with "ke" that fits
+  the Wonderland narrative (cat draws a key).
+Therefore: t -> y
+
+Final decode: "cat draws key"
+
+=== RESULT ===
+
+\boxed{cat draws key}

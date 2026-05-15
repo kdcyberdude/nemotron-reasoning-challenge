@@ -1,0 +1,109 @@
+SUBSTITUTION CIPHER TRACE — id: 0c2243ff
+=========================================
+
+QUERY: tfhv ahfkdg fegfvd wohvde
+
+STEP 1: Enumerate alphabet from training examples
+--------------------------------------------------
+Example 1: qhfeldgg dpqijhdg fe qoiold -> princess explores in palace
+  qhfeldgg -> princess : q=p h=r f=i e=n l=c d=e g=s (double g -> ss)
+  dpqijhdg -> explores : p=x i=l j=o r unused here
+  fe       -> in       : f=i e=n (confirmed)
+  qoiold   -> palace   : o=a l=c (confirmed)
+
+Example 2: kcd yzgkdhfjrg yjrgd vhdoyg -> the mysterious mouse dreams
+  kcd      -> the       : k=t c=h d=e
+  yzgkdhfjrg -> mysterious : y=m z=y g=s k=t d=e h=r f=i j=o r=u
+  yjrgd    -> mouse     : y=m j=o r=u g=s d=e (confirmed)
+  vhdoyg   -> dreams    : v=d h=r o=a y=m g=s (confirmed)
+
+Example 3: afuohv vhoag ohjrev kjadh -> wizard draws around tower
+  afuohv   -> wizard    : a=w f=i u=z o=a h=r v=d
+  vhoag    -> draws     : v=d h=r o=a a=w g=s (confirmed)
+  ohjrev   -> around    : o=a h=r j=o r=u e=n v=d (confirmed)
+  kjadh    -> tower     : k=t j=o a=w d=e h=r (confirmed)
+
+Example 4: kcd gkhoewd mfew gkrvfdg -> the strange king studies
+  kcd      -> the       : k=t c=h d=e (confirmed)
+  gkhoewd  -> strange   : g=s k=t h=r o=a e=n w=g d=e (confirmed)
+  mfew     -> king      : m=k f=i e=n w=g (confirmed)
+  gkrvfdg  -> studies   : g=s k=t r=u v=d f=i d=e (confirmed)
+
+STEP 2: Complete σ (cipher -> plain) mapping
+---------------------------------------------
+a -> w
+c -> h
+d -> e
+e -> n
+f -> i
+g -> s
+h -> r
+i -> l
+j -> o
+k -> t
+l -> c
+m -> k
+o -> a
+p -> x
+q -> p
+r -> u
+u -> z
+v -> d
+w -> g
+y -> m
+z -> y
+
+STEP 3: Resolve unknown letters
+---------------------------------
+cipher 't' not observed in training examples.
+Query word 1: tfhv -> known: f=i, h=r, v=d -> t_ird
+Context: "_ i r d" — fits "bird", so t -> b
+
+STEP 4: Apply σ⁻¹ to each query token
+----------------------------------------
+tfhv:
+  t -> b
+  f -> i
+  h -> r
+  v -> d
+  result: bird
+
+ahfkdg:
+  a -> w
+  h -> r
+  f -> i
+  k -> t
+  d -> e
+  g -> s
+  result: writes
+
+fegfvd:
+  f -> i
+  e -> n
+  g -> s
+  f -> i
+  v -> d
+  d -> e
+  result: inside
+
+wohvde:
+  w -> g
+  o -> a
+  h -> r
+  v -> d
+  d -> e
+  e -> n
+  result: garden
+
+STEP 5: Verify forward (plain -> cipher)
+-----------------------------------------
+bird:    b->t, i->f, r->h, d->v => tfhv ✓
+writes:  w->a, r->h, i->f, t->k, e->d, s->g => ahfkdg ✓
+inside:  i->f, n->e, s->g, i->f, d->v, e->d => fegfvd ✓
+garden:  g->w, a->o, r->h, d->v, e->d, n->e => wohvde ✓
+
+STEP 6: Final answer
+---------------------
+Plaintext: bird writes inside garden
+
+\boxed{bird writes inside garden}
