@@ -69,7 +69,8 @@ def main() -> None:
     ap.add_argument("--warmup-steps", type=int, default=50)
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--model-name", default="unsloth/NVIDIA-Nemotron-3-Nano-4B")
+    ap.add_argument("--model-name", default="nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+                    help="Default matches cipher_plan / cryptarithm_plan convention (cached on home rig).")
     ap.add_argument("--cuda-device", default="2",
                     help="Comma-separated CUDA_VISIBLE_DEVICES value; default 2 (free 4090)")
     args = ap.parse_args()
