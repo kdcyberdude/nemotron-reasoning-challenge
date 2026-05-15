@@ -5,7 +5,7 @@ output_dir: all_hard_categories_plan/runs/A1_30_70
 lora:
   r: 32
   alpha: 64
-  dropout: 0.05
+  dropout: 0.0
   target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 training:
   num_train_epochs: 2
