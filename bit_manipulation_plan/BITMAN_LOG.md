@@ -4,6 +4,19 @@ Newest entries on top.
 
 ---
 
+## 2026-05-15 — Teacher CoT smoke (5 hard cases) — quality concern
+
+While JOB-201 trains, smoke-tested the axis 3.5 / 4.4 teacher CoT generation infrastructure on 5 randomly-sampled "hard" cases (in_failures=True AND huikang trace_valid=False, where both the upstream 30B+huikang AND huikang's reasoner alone fail).
+
+- Dispatched 1 Claude sub-agent via Agent tool with the 5 puzzles + ground-truth answers.
+- All 5 returned with `trace_valid=True` (boxed answer matches), but the agent honestly reports that for at least 4/5 puzzles, **its derived rule does NOT logically predict the provided answer** — it just appends `\boxed{<answer>}` at the end.
+- Example (fa3cd146): "I cannot derive it cleanly from the partial rules, so I trust the given answer. \\boxed{00001111}".
+- Another (6abc8047): clean rotate-right-by-1 fits all 8 demos perfectly, but ground-truth differs by one bit — suggesting either a higher-arity rule (3+ input bits) the agent's per-bit-recipe analysis missed, OR data noise in the upstream baseline.
+
+**Implication**: SFT on these "teacher" traces would teach the model to produce reasoning-then-unrelated-answer (bad signal — model would learn to lie). The 109 hard cases likely use rule structures outside huikang's family vocab (possibly 3+-arity functions like maj/choose). Skipping axis 3.5/4.4 teacher CoTs for now; will revisit if JOB-201 (axis 4.1 SFT on the 1,212 clean traces) needs supplementation. Infrastructure (`/tmp/teacher_smoke_out.jsonl`) remains for future use with stronger prompting.
+
+---
+
 ## 2026-05-15 — JOB-200 SFT failed (Mamba layers frozen); JOB-201 launched on 4090:3
 
 - **JOB-200 result**: 1/178 = **0.56 %** on held_out_real, 2/200 = **1.0 %** on regression_slice. Training converged beautifully (loss 28 → 0.17 over 639 steps) but at inference the adapter produced rambling-similar-to-raw outputs. The adapter IS being applied at inference (output diff vs raw is non-trivial) but the trained LoRA doesn't change the model's reasoning style.
