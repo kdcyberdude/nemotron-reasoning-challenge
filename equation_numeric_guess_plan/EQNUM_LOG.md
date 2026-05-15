@@ -83,4 +83,30 @@ Artifact: `runs/00_baseline/exploratory/`. JOB-001 moved to `queue/done/`.
 
 **Implication for axis 02:** the deepening path is SFT-on-CoT-template, not prompt engineering. Fires only after Axis 03 lands a base SFT checkpoint (so we can SFT-on-CoT *on top of* the SFT-on-answer baseline).
 
+## 2026-05-15 — JOB-002 (Axis 04 teacher validation) — DONE — TEACHER TOO WEAK
+
+**3 attempts on GPU 5 (4090, 24 GB) with `Valdemardi/DeepSeek-R1-Distill-Qwen-32B-AWQ`:**
+
+| Attempt | Config | Outcome |
+|---|---|---|
+| v1 | max_num_seqs=16, max_model_len=4096, max_new_tokens=2048 | Silent crash at 46/100 — peak KV demand 10× budget |
+| v2 | max_num_seqs=1, max_model_len=2048, max_new_tokens=1024 | 10 puzzles processed, **0 accepted** — outputs hit 1024 cap mid-thinking |
+| v3 | max_num_seqs=1, max_model_len=3072, max_new_tokens=2500, --no-reject | 10 puzzles processed, **1 / 10 correct**, 3 / 10 had any `\boxed{}` at all |
+
+**Diagnostic (v3 traces):** 7/10 traces ended mid-`<think>` exploring rule hypotheses without converging:
+- "alternatively, maybe the operator is just a red herring..."
+- "Let me denote the coefficients as a and b such that..."
+- "another thought: Maybe it's a two-step operation..."
+
+All 10 sampled were `deduce` subtype (the easier subtype). Even there, the 32B reasoning model **cannot induce these per-puzzle rules** — it goes in circles. Even with unlimited tokens it would likely fail on most puzzles.
+
+**Strategic conclusion:** Axis 04 with the 32B teacher is fundamentally weak (~10 % acceptance on the easier subtype). Full-corpus distillation (JOB-007) would yield ~70 traces from 668 puzzles — insufficient SFT signal.
+
+**Implications:**
+1. The originally-spec'd 80B teacher (`Qwen3-Next-80B-A3B-Thinking`) was chosen for a reason — likely much stronger at rule induction. It needs a 5090-pair (currently saturated by other workstreams). **Axis 04 deferred until 80B teacher is viable.**
+2. **Pivoting Phase-3 priority to JOB-006 (verifier-tool python sandbox)** — a different architectural lever that sidesteps the mental-induction bottleneck by giving the model a deterministic verifier during inference.
+3. JOB-007 (full corpus) moved back to pending; will fire only when 80B teacher available.
+
+Artifacts: `runs/04_teacher_distill/exploratory/teacher_validation_run.log`, `data/teacher_traces_validation.jsonl` (10 rows, all from `--no-reject` so contains correct+wrong for diagnostic). JOB-002 moved to `queue/done/`.
+
 <!-- Future entries appended below. One per experiment: hypothesis, setup, result, conclusion. -->
