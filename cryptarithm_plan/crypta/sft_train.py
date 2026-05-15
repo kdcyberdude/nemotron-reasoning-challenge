@@ -147,6 +147,9 @@ class _BoxedSmokeCallback:
 
     def on_step_end(self, args, state, control, **kwargs):  # noqa: D401
         from transformers import TrainerControl
+        if self.step <= 0:
+            # Disabled: callback opt-out via cfg.boxed_smoke_step=0
+            return control
         if self.fired or state.global_step < self.step:
             return control
         self.fired = True
@@ -303,6 +306,12 @@ def _cli() -> None:
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--max-seq", type=int, default=4096)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument(
+        "--boxed-smoke-step",
+        type=int,
+        default=SFTConfig.boxed_smoke_step,
+        help="Step at which to run boxed-emission smoke test. Set 0 to disable.",
+    )
     ap.add_argument("--dry-run", action="store_true", help="Print config and exit (no training)")
     args = ap.parse_args()
 
@@ -318,6 +327,7 @@ def _cli() -> None:
         grad_accum=args.grad_accum,
         max_seq_len=args.max_seq,
         seed=args.seed,
+        boxed_smoke_step=args.boxed_smoke_step,
     )
     if args.dry_run:
         print(json.dumps({"would_run": cfg.__dict__}, indent=2, default=str))

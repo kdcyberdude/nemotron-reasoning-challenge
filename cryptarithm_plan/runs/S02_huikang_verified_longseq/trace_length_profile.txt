@@ -1,0 +1,20 @@
+# Trace-length profile for cryptarithm_plan/data/sft/huikang_verified_train.jsonl
+# tokenizer: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+# render: apply_chat_template(enable_thinking=True, add_generation_prompt=False)
+n=428
+min=572
+p50=5813
+p90=6241
+p95=6340
+p99=6569
+max=7019
+chosen_max_seq=6656
+# truncation rate by cap (count of rows whose token length > cap)
+trunc@4096=389  (90.89%)
+trunc@6144=76  (17.76%)
+trunc@6656=2  (0.47%)
+trunc@8192=0  (0.00%)
+trunc@10240=0  (0.00%)
+trunc@12288=0  (0.00%)
+trunc@14336=0  (0.00%)
+trunc@16384=0  (0.00%)

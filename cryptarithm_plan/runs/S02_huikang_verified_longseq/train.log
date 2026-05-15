@@ -1,0 +1,129 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[config] SFTConfig(model_id='nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16', sft_jsonl=PosixPath('cryptarithm_plan/data/sft/huikang_verified_train.jsonl'), output_dir=PosixPath('cryptarithm_plan/runs/S02_huikang_verified_longseq'), rank=32, alpha=64, dropout=0.0, target_modules=('k_proj', 'o_proj', 'in_proj', 'q_proj', 'up_proj', 'v_proj', 'down_proj', 'out_proj', 'lm_head'), epochs=3, per_device_batch_size=1, grad_accum=16, lr=0.0002, warmup_ratio=0.05, weight_decay=0.0, lr_scheduler_type='cosine', max_seq_len=6656, save_strategy='epoch', logging_steps=1, seed=42, min_trainable_pct=1.0, boxed_smoke_step=50, boxed_smoke_n=5)
+[load] nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   8%|▊         | 21/263 [00:00<00:01, 207.32it/s]Loading weights:  26%|██▌       | 68/263 [00:00<00:00, 350.32it/s]Loading weights:  44%|████▎     | 115/263 [00:00<00:00, 393.78it/s]Loading weights:  62%|██████▏   | 163/263 [00:00<00:00, 416.13it/s]Loading weights:  81%|████████  | 213/263 [00:00<00:00, 443.41it/s]Loading weights:  98%|█████████▊| 259/263 [00:00<00:00, 444.96it/s]Loading weights: 100%|██████████| 263/263 [00:00<00:00, 379.02it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py:1348: UserWarning: Model has `tie_word_embeddings=True` and a tied layer is part of the adapter, but `ensure_weight_tying` is not set to True. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. Check the discussion here: https://github.com/huggingface/peft/issues/2777
+  warnings.warn(msg)
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+trainable params: 45,671,424 || all params: 4,019,228,256 || trainable%: 1.1363
+[trainable] 45,671,424 / 4,019,228,256 = 1.136% (min required: 1.00%)
+[dataset] kept=428 truncated_at_max_seq=2 max_seq_len=6656
+[dataset] n=428 first_seq_len=5683
+  0%|          | 0/81 [00:00<?, ?it/s][transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+  1%|          | 1/81 [00:37<49:48, 37.36s/it]                                                1%|          | 1/81 [00:37<49:48, 37.36s/it]  2%|▏         | 2/81 [00:59<37:32, 28.51s/it]                                                2%|▏         | 2/81 [00:59<37:32, 28.51s/it]  4%|▎         | 3/81 [01:19<31:46, 24.45s/it]                                                4%|▎         | 3/81 [01:19<31:46, 24.45s/it]  5%|▍         | 4/81 [01:42<30:38, 23.87s/it]                                                5%|▍         | 4/81 [01:42<30:38, 23.87s/it]  6%|▌         | 5/81 [02:07<31:04, 24.53s/it]                                                6%|▌         | 5/81 [02:07<31:04, 24.53s/it]  7%|▋         | 6/81 [02:28<29:07, 23.30s/it]                                                7%|▋         | 6/81 [02:28<29:07, 23.30s/it]  9%|▊         | 7/81 [02:52<28:50, 23.39s/it]                                                9%|▊         | 7/81 [02:52<28:50, 23.39s/it] 10%|▉         | 8/81 [03:18<29:17, 24.08s/it]                                               10%|▉         | 8/81 [03:18<29:17, 24.08s/it] 11%|█         | 9/81 [03:41<28:47, 24.00s/it]                                               11%|█         | 9/81 [03:41<28:47, 24.00s/it] 12%|█▏        | 10/81 [04:03<27:29, 23.23s/it]                                                12%|█▏        | 10/81 [04:03<27:29, 23.23s/it] 14%|█▎        | 11/81 [04:27<27:20, 23.44s/it]                                                14%|█▎        | 11/81 [04:27<27:20, 23.44s/it] 15%|█▍        | 12/81 [04:51<27:06, 23.57s/it]                                                15%|█▍        | 12/81 [04:51<27:06, 23.57s/it] 16%|█▌        | 13/81 [05:15<26:51, 23.69s/it]                                                16%|█▌        | 13/81 [05:15<26:51, 23.69s/it] 17%|█▋        | 14/81 [05:37<26:07, 23.39s/it]                                                17%|█▋        | 14/81 [05:37<26:07, 23.39s/it] 19%|█▊        | 15/81 [06:00<25:21, 23.06s/it]                                                19%|█▊        | 15/81 [06:00<25:21, 23.06s/it] 20%|█▉        | 16/81 [06:25<25:45, 23.78s/it]                                                20%|█▉        | 16/81 [06:25<25:45, 23.78s/it] 21%|██        | 17/81 [06:48<25:02, 23.48s/it]                                                21%|██        | 17/81 [06:48<25:02, 23.48s/it] 22%|██▏       | 18/81 [07:13<25:13, 24.02s/it]                                                22%|██▏       | 18/81 [07:13<25:13, 24.02s/it] 23%|██▎       | 19/81 [07:34<23:52, 23.10s/it]                                                23%|██▎       | 19/81 [07:34<23:52, 23.10s/it] 25%|██▍       | 20/81 [07:58<23:50, 23.45s/it]                                                25%|██▍       | 20/81 [07:58<23:50, 23.45s/it] 26%|██▌       | 21/81 [08:21<23:21, 23.36s/it]                                                26%|██▌       | 21/81 [08:21<23:21, 23.36s/it] 27%|██▋       | 22/81 [08:44<22:43, 23.11s/it]                                                27%|██▋       | 22/81 [08:44<22:43, 23.11s/it] 28%|██▊       | 23/81 [09:08<22:32, 23.32s/it]                                                28%|██▊       | 23/81 [09:08<22:32, 23.32s/it] 30%|██▉       | 24/81 [09:32<22:23, 23.58s/it]                                                30%|██▉       | 24/81 [09:32<22:23, 23.58s/it] 31%|███       | 25/81 [09:56<22:11, 23.77s/it]                                                31%|███       | 25/81 [09:56<22:11, 23.77s/it] 32%|███▏      | 26/81 [10:20<21:50, 23.83s/it]                                                32%|███▏      | 26/81 [10:20<21:50, 23.83s/it] 33%|███▎      | 27/81 [10:38<19:47, 21.99s/it]                                                33%|███▎      | 27/81 [10:38<19:47, 21.99s/it]/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:356: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+ 35%|███▍      | 28/81 [11:05<20:44, 23.48s/it]                                                35%|███▍      | 28/81 [11:05<20:44, 23.48s/it] 36%|███▌      | 29/81 [11:30<20:51, 24.06s/it]                                                36%|███▌      | 29/81 [11:30<20:51, 24.06s/it] 37%|███▋      | 30/81 [11:54<20:24, 24.02s/it]                                                37%|███▋      | 30/81 [11:54<20:24, 24.02s/it] 38%|███▊      | 31/81 [12:18<20:01, 24.03s/it]                                                38%|███▊      | 31/81 [12:18<20:01, 24.03s/it] 40%|███▉      | 32/81 [12:39<18:46, 22.99s/it]                                                40%|███▉      | 32/81 [12:39<18:46, 22.99s/it] 41%|████      | 33/81 [13:03<18:36, 23.26s/it]                                                41%|████      | 33/81 [13:03<18:36, 23.26s/it] 42%|████▏     | 34/81 [13:28<18:38, 23.79s/it]                                                42%|████▏     | 34/81 [13:28<18:38, 23.79s/it] 43%|████▎     | 35/81 [13:53<18:35, 24.24s/it]                                                43%|████▎     | 35/81 [13:53<18:35, 24.24s/it] 44%|████▍     | 36/81 [14:17<18:05, 24.12s/it]                                                44%|████▍     | 36/81 [14:17<18:05, 24.12s/it] 46%|████▌     | 37/81 [14:38<16:58, 23.15s/it]                                                46%|████▌     | 37/81 [14:38<16:58, 23.15s/it] 47%|████▋     | 38/81 [15:02<16:49, 23.48s/it]                                                47%|████▋     | 38/81 [15:02<16:49, 23.48s/it] 48%|████▊     | 39/81 [15:26<16:32, 23.63s/it]                                                48%|████▊     | 39/81 [15:26<16:32, 23.63s/it] 49%|████▉     | 40/81 [15:52<16:39, 24.38s/it]                                                49%|████▉     | 40/81 [15:52<16:39, 24.38s/it] 51%|█████     | 41/81 [16:14<15:50, 23.75s/it]                                                51%|█████     | 41/81 [16:14<15:50, 23.75s/it] 52%|█████▏    | 42/81 [16:37<15:09, 23.32s/it]                                                52%|█████▏    | 42/81 [16:37<15:09, 23.32s/it] 53%|█████▎    | 43/81 [17:00<14:40, 23.18s/it]                                                53%|█████▎    | 43/81 [17:00<14:40, 23.18s/it] 54%|█████▍    | 44/81 [17:21<13:57, 22.62s/it]                                                54%|█████▍    | 44/81 [17:21<13:57, 22.62s/it] 56%|█████▌    | 45/81 [17:43<13:34, 22.63s/it]                                                56%|█████▌    | 45/81 [17:43<13:34, 22.63s/it] 57%|█████▋    | 46/81 [18:06<13:10, 22.59s/it]                                                57%|█████▋    | 46/81 [18:06<13:10, 22.59s/it] 58%|█████▊    | 47/81 [18:27<12:35, 22.21s/it]                                                58%|█████▊    | 47/81 [18:27<12:35, 22.21s/it] 59%|█████▉    | 48/81 [18:50<12:14, 22.27s/it]                                                59%|█████▉    | 48/81 [18:50<12:14, 22.27s/it] 60%|██████    | 49/81 [19:15<12:24, 23.25s/it]                                                60%|██████    | 49/81 [19:15<12:24, 23.25s/it] 62%|██████▏   | 50/81 [19:39<12:08, 23.49s/it]                                                62%|██████▏   | 50/81 [19:39<12:08, 23.49s/it] 63%|██████▎   | 51/81 [20:01<11:26, 22.88s/it]                                                63%|██████▎   | 51/81 [20:01<11:26, 22.88s/it] 64%|██████▍   | 52/81 [20:25<11:19, 23.41s/it]                                                64%|██████▍   | 52/81 [20:25<11:19, 23.41s/it] 65%|██████▌   | 53/81 [20:45<10:25, 22.33s/it]                                                65%|██████▌   | 53/81 [20:45<10:25, 22.33s/it] 67%|██████▋   | 54/81 [21:04<09:37, 21.39s/it]                                                67%|██████▋   | 54/81 [21:04<09:37, 21.39s/it]/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:356: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+ 68%|██████▊   | 55/81 [21:31<09:58, 23.01s/it]                                                68%|██████▊   | 55/81 [21:31<09:58, 23.01s/it] 69%|██████▉   | 56/81 [21:55<09:41, 23.26s/it]                                                69%|██████▉   | 56/81 [21:55<09:41, 23.26s/it] 70%|███████   | 57/81 [22:17<09:08, 22.87s/it]                                                70%|███████   | 57/81 [22:17<09:08, 22.87s/it] 72%|███████▏  | 58/81 [22:40<08:47, 22.93s/it]                                                72%|███████▏  | 58/81 [22:40<08:47, 22.93s/it] 73%|███████▎  | 59/81 [23:03<08:22, 22.82s/it]                                                73%|███████▎  | 59/81 [23:03<08:22, 22.82s/it] 74%|███████▍  | 60/81 [23:28<08:16, 23.63s/it]                                                74%|███████▍  | 60/81 [23:28<08:16, 23.63s/it] 75%|███████▌  | 61/81 [23:52<07:54, 23.74s/it]                                                75%|███████▌  | 61/81 [23:52<07:54, 23.74s/it] 77%|███████▋  | 62/81 [24:16<07:32, 23.82s/it]                                                77%|███████▋  | 62/81 [24:16<07:32, 23.82s/it] 78%|███████▊  | 63/81 [24:39<07:01, 23.39s/it]                                                78%|███████▊  | 63/81 [24:39<07:01, 23.39s/it] 79%|███████▉  | 64/81 [25:03<06:42, 23.65s/it]                                                79%|███████▉  | 64/81 [25:03<06:42, 23.65s/it] 80%|████████  | 65/81 [25:27<06:20, 23.81s/it]                                                80%|████████  | 65/81 [25:27<06:20, 23.81s/it] 81%|████████▏ | 66/81 [25:48<05:45, 23.00s/it]                                                81%|████████▏ | 66/81 [25:48<05:45, 23.00s/it] 83%|████████▎ | 67/81 [26:13<05:30, 23.62s/it]                                                83%|████████▎ | 67/81 [26:13<05:30, 23.62s/it] 84%|████████▍ | 68/81 [26:37<05:08, 23.69s/it]                                                84%|████████▍ | 68/81 [26:37<05:08, 23.69s/it] 85%|████████▌ | 69/81 [26:58<04:35, 22.97s/it]                                                85%|████████▌ | 69/81 [26:58<04:35, 22.97s/it] 86%|████████▋ | 70/81 [27:21<04:11, 22.89s/it]                                                86%|████████▋ | 70/81 [27:21<04:11, 22.89s/it] 88%|████████▊ | 71/81 [27:46<03:53, 23.40s/it]                                                88%|████████▊ | 71/81 [27:46<03:53, 23.40s/it] 89%|████████▉ | 72/81 [28:10<03:33, 23.76s/it]                                                89%|████████▉ | 72/81 [28:10<03:33, 23.76s/it] 90%|█████████ | 73/81 [28:34<03:10, 23.80s/it]                                                90%|█████████ | 73/81 [28:34<03:10, 23.80s/it] 91%|█████████▏| 74/81 [28:55<02:41, 23.07s/it]                                                91%|█████████▏| 74/81 [28:55<02:41, 23.07s/it] 93%|█████████▎| 75/81 [29:18<02:17, 22.98s/it]                                                93%|█████████▎| 75/81 [29:18<02:17, 22.98s/it] 94%|█████████▍| 76/81 [29:44<01:58, 23.70s/it]                                                94%|█████████▍| 76/81 [29:44<01:58, 23.70s/it] 95%|█████████▌| 77/81 [30:09<01:37, 24.27s/it]                                                95%|█████████▌| 77/81 [30:09<01:37, 24.27s/it] 96%|█████████▋| 78/81 [30:33<01:12, 24.21s/it]                                                96%|█████████▋| 78/81 [30:33<01:12, 24.21s/it] 98%|█████████▊| 79/81 [30:54<00:46, 23.27s/it]                                                98%|█████████▊| 79/81 [30:54<00:46, 23.27s/it] 99%|█████████▉| 80/81 [31:17<00:23, 23.02s/it]                                                99%|█████████▉| 80/81 [31:17<00:23, 23.02s/it]100%|██████████| 81/81 [31:32<00:00, 20.67s/it]                                               100%|██████████| 81/81 [31:32<00:00, 20.67s/it]/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:356: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+                                               100%|██████████| 81/81 [31:34<00:00, 20.67s/it]100%|██████████| 81/81 [31:34<00:00, 23.39s/it]
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:356: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+{'loss': '86', 'grad_norm': '120.7', 'learning_rate': '0', 'epoch': '0.03738'}
+{'loss': '89.81', 'grad_norm': '119.6', 'learning_rate': '4e-05', 'epoch': '0.07477'}
+{'loss': '94.58', 'grad_norm': '95.8', 'learning_rate': '8e-05', 'epoch': '0.1121'}
+{'loss': '82.52', 'grad_norm': '67.47', 'learning_rate': '0.00012', 'epoch': '0.1495'}
+{'loss': '72.27', 'grad_norm': '117.2', 'learning_rate': '0.00016', 'epoch': '0.1869'}
+{'loss': '78.19', 'grad_norm': '92.38', 'learning_rate': '0.0002', 'epoch': '0.2243'}
+{'loss': '66.6', 'grad_norm': '779', 'learning_rate': '0.0001999', 'epoch': '0.2617'}
+{'loss': '61.31', 'grad_norm': '153.8', 'learning_rate': '0.0001997', 'epoch': '0.2991'}
+{'loss': '58.25', 'grad_norm': '114.8', 'learning_rate': '0.0001992', 'epoch': '0.3364'}
+{'loss': '60.22', 'grad_norm': '107.2', 'learning_rate': '0.0001986', 'epoch': '0.3738'}
+{'loss': '47.29', 'grad_norm': '83.05', 'learning_rate': '0.0001979', 'epoch': '0.4112'}
+{'loss': '43.31', 'grad_norm': '96.86', 'learning_rate': '0.0001969', 'epoch': '0.4486'}
+{'loss': '39.5', 'grad_norm': '93.14', 'learning_rate': '0.0001958', 'epoch': '0.486'}
+{'loss': '39.58', 'grad_norm': '74.02', 'learning_rate': '0.0001946', 'epoch': '0.5234'}
+{'loss': '36.33', 'grad_norm': '99.06', 'learning_rate': '0.0001932', 'epoch': '0.5607'}
+{'loss': '31.75', 'grad_norm': '78.02', 'learning_rate': '0.0001916', 'epoch': '0.5981'}
+{'loss': '33.61', 'grad_norm': '69.03', 'learning_rate': '0.0001898', 'epoch': '0.6355'}
+{'loss': '28.55', 'grad_norm': '59.36', 'learning_rate': '0.0001879', 'epoch': '0.6729'}
+{'loss': '31.28', 'grad_norm': '80.51', 'learning_rate': '0.0001859', 'epoch': '0.7103'}
+{'loss': '27.33', 'grad_norm': '56.85', 'learning_rate': '0.0001837', 'epoch': '0.7477'}
+{'loss': '27.71', 'grad_norm': '53.52', 'learning_rate': '0.0001814', 'epoch': '0.785'}
+{'loss': '25.72', 'grad_norm': '54.56', 'learning_rate': '0.0001789', 'epoch': '0.8224'}
+{'loss': '23.51', 'grad_norm': '44.17', 'learning_rate': '0.0001763', 'epoch': '0.8598'}
+{'loss': '22.55', 'grad_norm': '56.42', 'learning_rate': '0.0001736', 'epoch': '0.8972'}
+{'loss': '22.4', 'grad_norm': '50.77', 'learning_rate': '0.0001707', 'epoch': '0.9346'}
+{'loss': '20.49', 'grad_norm': '44.88', 'learning_rate': '0.0001677', 'epoch': '0.972'}
+{'loss': '14.91', 'grad_norm': '32.06', 'learning_rate': '0.0001646', 'epoch': '1'}
+{'loss': '17.75', 'grad_norm': '45.92', 'learning_rate': '0.0001614', 'epoch': '1.037'}
+{'loss': '16.98', 'grad_norm': '47.04', 'learning_rate': '0.0001581', 'epoch': '1.075'}
+{'loss': '16.76', 'grad_norm': '36.53', 'learning_rate': '0.0001547', 'epoch': '1.112'}
+{'loss': '16.49', 'grad_norm': '40.02', 'learning_rate': '0.0001512', 'epoch': '1.15'}
+{'loss': '17.3', 'grad_norm': '31.7', 'learning_rate': '0.0001476', 'epoch': '1.187'}
+{'loss': '14.86', 'grad_norm': '23.16', 'learning_rate': '0.0001439', 'epoch': '1.224'}
+{'loss': '12.82', 'grad_norm': '29.02', 'learning_rate': '0.0001402', 'epoch': '1.262'}
+{'loss': '12.39', 'grad_norm': '21.24', 'learning_rate': '0.0001364', 'epoch': '1.299'}
+{'loss': '12.96', 'grad_norm': '24.43', 'learning_rate': '0.0001325', 'epoch': '1.336'}
+{'loss': '13.86', 'grad_norm': '37.71', 'learning_rate': '0.0001285', 'epoch': '1.374'}
+{'loss': '11.87', 'grad_norm': '31.19', 'learning_rate': '0.0001245', 'epoch': '1.411'}
+{'loss': '11.32', 'grad_norm': '30.8', 'learning_rate': '0.0001205', 'epoch': '1.449'}
+{'loss': '9.914', 'grad_norm': '26.84', 'learning_rate': '0.0001165', 'epoch': '1.486'}
+{'loss': '11.07', 'grad_norm': '46.28', 'learning_rate': '0.0001124', 'epoch': '1.523'}
+{'loss': '10.56', 'grad_norm': '28.11', 'learning_rate': '0.0001083', 'epoch': '1.561'}
+{'loss': '10.25', 'grad_norm': '24.09', 'learning_rate': '0.0001041', 'epoch': '1.598'}
+{'loss': '10.68', 'grad_norm': '34.36', 'learning_rate': '0.0001', 'epoch': '1.636'}
+{'loss': '9.54', 'grad_norm': '24.41', 'learning_rate': '9.587e-05', 'epoch': '1.673'}
+{'loss': '9.091', 'grad_norm': '30.15', 'learning_rate': '9.174e-05', 'epoch': '1.71'}
+{'loss': '10.01', 'grad_norm': '24.28', 'learning_rate': '8.763e-05', 'epoch': '1.748'}
+{'loss': '8.283', 'grad_norm': '26.79', 'learning_rate': '8.354e-05', 'epoch': '1.785'}
+{'loss': '6.338', 'grad_norm': '16.74', 'learning_rate': '7.948e-05', 'epoch': '1.822'}
+[boxed-smoke] skipped due to: AttributeError: 
+{'loss': '7.023', 'grad_norm': '40.39', 'learning_rate': '7.545e-05', 'epoch': '1.86'}
+{'loss': '8.685', 'grad_norm': '40.24', 'learning_rate': '7.147e-05', 'epoch': '1.897'}
+{'loss': '7.055', 'grad_norm': '23.15', 'learning_rate': '6.753e-05', 'epoch': '1.935'}
+{'loss': '8.713', 'grad_norm': '28.69', 'learning_rate': '6.365e-05', 'epoch': '1.972'}
+{'loss': '4.019', 'grad_norm': '22.31', 'learning_rate': '5.983e-05', 'epoch': '2'}
+{'loss': '4.735', 'grad_norm': '19.94', 'learning_rate': '5.608e-05', 'epoch': '2.037'}
+{'loss': '5.669', 'grad_norm': '19.14', 'learning_rate': '5.241e-05', 'epoch': '2.075'}
+{'loss': '6.146', 'grad_norm': '23.78', 'learning_rate': '4.881e-05', 'epoch': '2.112'}
+{'loss': '6.238', 'grad_norm': '17.29', 'learning_rate': '4.531e-05', 'epoch': '2.15'}
+{'loss': '6.027', 'grad_norm': '18.12', 'learning_rate': '4.189e-05', 'epoch': '2.187'}
+{'loss': '4.596', 'grad_norm': '16.95', 'learning_rate': '3.858e-05', 'epoch': '2.224'}
+{'loss': '5.009', 'grad_norm': '15.45', 'learning_rate': '3.537e-05', 'epoch': '2.262'}
+{'loss': '5.085', 'grad_norm': '14.59', 'learning_rate': '3.227e-05', 'epoch': '2.299'}
+{'loss': '5.504', 'grad_norm': '14.37', 'learning_rate': '2.929e-05', 'epoch': '2.336'}
+{'loss': '4.998', 'grad_norm': '14.22', 'learning_rate': '2.643e-05', 'epoch': '2.374'}
+{'loss': '4.595', 'grad_norm': '11.53', 'learning_rate': '2.369e-05', 'epoch': '2.411'}
+{'loss': '6.078', 'grad_norm': '13.37', 'learning_rate': '2.109e-05', 'epoch': '2.449'}
+{'loss': '3.625', 'grad_norm': '10.43', 'learning_rate': '1.862e-05', 'epoch': '2.486'}
+{'loss': '4.287', 'grad_norm': '11.19', 'learning_rate': '1.628e-05', 'epoch': '2.523'}
+{'loss': '5.908', 'grad_norm': '17.29', 'learning_rate': '1.409e-05', 'epoch': '2.561'}
+{'loss': '4.988', 'grad_norm': '11.25', 'learning_rate': '1.205e-05', 'epoch': '2.598'}
+{'loss': '4.434', 'grad_norm': '11.19', 'learning_rate': '1.016e-05', 'epoch': '2.636'}
+{'loss': '4.414', 'grad_norm': '11.2', 'learning_rate': '8.423e-06', 'epoch': '2.673'}
+{'loss': '4.022', 'grad_norm': '13.61', 'learning_rate': '6.841e-06', 'epoch': '2.71'}
+{'loss': '5.536', 'grad_norm': '16.8', 'learning_rate': '5.418e-06', 'epoch': '2.748'}
+{'loss': '5.133', 'grad_norm': '10.98', 'learning_rate': '4.157e-06', 'epoch': '2.785'}
+{'loss': '3.237', 'grad_norm': '8.612', 'learning_rate': '3.06e-06', 'epoch': '2.822'}
+{'loss': '3.485', 'grad_norm': '7.784', 'learning_rate': '2.128e-06', 'epoch': '2.86'}
+{'loss': '4.135', 'grad_norm': '9.45', 'learning_rate': '1.364e-06', 'epoch': '2.897'}
+{'loss': '5.268', 'grad_norm': '12.72', 'learning_rate': '7.679e-07', 'epoch': '2.935'}
+{'loss': '4.847', 'grad_norm': '10.7', 'learning_rate': '3.416e-07', 'epoch': '2.972'}
+{'loss': '4.758', 'grad_norm': '9.987', 'learning_rate': '8.542e-08', 'epoch': '3'}
+{'train_runtime': '1894', 'train_samples_per_second': '0.678', 'train_steps_per_second': '0.043', 'train_loss': '21.05', 'epoch': '3'}
+[saved] adapter -> cryptarithm_plan/runs/S02_huikang_verified_longseq/adapter_final
+{
+  "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+  "n_train": 428,
+  "epochs": 3,
+  "effective_batch": 16,
+  "lr": 0.0002,
+  "rank": 32,
+  "alpha": 64,
+  "target_modules": [
+    "k_proj",
+    "o_proj",
+    "in_proj",
+    "q_proj",
+    "up_proj",
+    "v_proj",
+    "down_proj",
+    "out_proj",
+    "lm_head"
+  ],
+  "output_dir": "cryptarithm_plan/runs/S02_huikang_verified_longseq",
+  "adapter_path": "cryptarithm_plan/runs/S02_huikang_verified_longseq/adapter_final",
+  "wall_seconds": 1894.4320241099995
+}

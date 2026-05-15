@@ -11,6 +11,7 @@ GPU="${4:-5}"
 OUT_DIR="cryptarithm_plan/runs/${EXP_ID}"
 mkdir -p "$OUT_DIR"
 
+export CUDA_DEVICE_ORDER="${CUDA_DEVICE_ORDER:-PCI_BUS_ID}"
 export CUDA_VISIBLE_DEVICES="$GPU"
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 

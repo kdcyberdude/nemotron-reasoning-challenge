@@ -29,10 +29,12 @@ MAX_SEQ="${MAX_SEQ:-4096}"
 
 mkdir -p "$OUT_DIR"
 
+export CUDA_DEVICE_ORDER="${CUDA_DEVICE_ORDER:-PCI_BUS_ID}"
 export CUDA_VISIBLE_DEVICES="$GPU_INDEX"
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 export TOKENIZERS_PARALLELISM=false
 export PYTHONPATH="$(pwd)/cryptarithm_plan${PYTHONPATH:+:$PYTHONPATH}"
+BOXED_SMOKE_STEP="${BOXED_SMOKE_STEP:-50}"
 
 echo "==== SFT pilot config ===="
 echo "  exp_id:           $EXP_ID"
@@ -59,6 +61,7 @@ echo "================================"
   --per-device-batch-size "$PER_DEVICE_BATCH" \
   --grad-accum "$GRAD_ACCUM" \
   --max-seq "$MAX_SEQ" \
+  --boxed-smoke-step "$BOXED_SMOKE_STEP" \
   "$@" 2>&1 | tee "${OUT_DIR}/train.log"
 
 echo

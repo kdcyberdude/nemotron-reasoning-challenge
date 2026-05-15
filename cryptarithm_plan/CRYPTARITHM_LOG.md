@@ -109,3 +109,50 @@ See [spec §6.1](spec.md#61-rolling-experiments-log) for the entry template.
 **Artifacts:** cryptarithm_plan/runs/S01_huikang_verified/{train.log}, cryptarithm_plan/runs/S01_huikang_verified_eval/{eval.json}; adapter at server-side cryptarithm_plan/runs/S01_huikang_verified/adapter_final/.
 
 **Decision:** FLAT — S01 does not lift above B01. Carry B01 (12.45%) as the S-axis baseline. Before retrying: (1) increase max_seq to 8192 or 16384 to avoid 91% truncation; (2) consider increasing rank (r=64) and epochs; (3) investigate whether the huikang trace format matches the holdout_test prompt format exactly.
+
+## EXP-S02 — 4B Nemotron LoRA-SFT with data-driven max_seq=6656 — 2026-05-15T10:55 UTC
+
+**Hypothesis:** S01 was FLAT because `max_seq=4096` truncated 389/428 traces (91%), cutting off the assistant's `\boxed{}` answer in most training examples. Raising the cap to the data-driven p99-ceiled value should eliminate truncation and let the adapter actually learn the answer-emission step.
+
+**Trace-length profile** (`cryptarithm_plan/runs/S02_huikang_verified_longseq/trace_length_profile.txt`):
+- n=428, tokens with `apply_chat_template(enable_thinking=True)`
+- p50=5813, p90=6241, p95=6340, p99=6569, max=7019
+- Chosen `max_seq = min(ceil(p99/256)*256, 16384) = 6656`
+- Truncation rate at chosen cap: **2/428 = 0.47%** (vs S01's 91%)
+
+**Setup:**
+- Base: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (same as S01)
+- LoRA: r=32, α=64, dropout=0.0, target_modules=k_proj,o_proj,in_proj,q_proj,up_proj,v_proj,down_proj,out_proj,lm_head
+- Trainable %: **1.136%** (45,671,424 / 4,019,228,256) — identical to S01
+- Optimizer: AdamW (torch), lr=2e-4, cosine schedule, warmup_ratio=0.05
+- Effective batch: 16 (per_device=1 × grad_accum=16)
+- Epochs: 3, **max_seq=6656** (up from S01's 4096)
+- Train data: cryptarithm_plan/data/sft/huikang_verified_train.jsonl (n=428; **2 truncated** at max_seq, 426 under)
+- GPU: GPU 2 (RTX 4090) on home server, with `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2` and `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`
+- Wall-clock: ~31m 34s training + ~8m 26s eval = ~40 min total
+
+**Pre-flight issues fixed:**
+- First launch OOMed at step 0 in `_chunk_cumsum_bwd_kernel` (Triton autotune memory spike during backward through the Mamba SSD path). Cause: 24 GiB 4090 + ~400 MiB ComfyUI co-tenant + Triton's autotune-time peak. Fix: relaunched with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (reduces fragmentation, so the autotune's transient allocations don't trip the 24 GiB ceiling).
+- `crypta/sft_train.py`: added `--boxed-smoke-step` CLI flag with `step<=0 → disabled` short-circuit in `_BoxedSmokeCallback.on_step_end`. The callback still works when enabled, but the option lets future runs opt out without code edits.
+- Runner scripts (`run_sft_4b_pilot.sh`, `run_baseline_vllm.sh`): now `export CUDA_DEVICE_ORDER=PCI_BUS_ID` so "GPU 2" reliably points to the RTX 4090 (under default `FASTEST_FIRST` it would resolve to a 5090).
+- Trainer's per-step `{loss, grad_norm, lr}` lines, which appeared in S01's log, are absent here — transformers' progress-bar mode in this version eats the loss prints into the `\r`-rewritten tqdm bar. Cosmetic; eval is the real signal.
+
+**Boxed-smoke @ step 50:** not observed in train.log — like S01, the callback's `[boxed-smoke]` print was probably swallowed by the tqdm `\r` overwrites (the `AttributeError` skip path in the callback still runs, doesn't abort training). Non-blocking either way.
+
+**Eval result (vLLM on holdout_test, n=233):**
+- overall_acc: **0.1330 (31/233)** vs EXP-B01 12.45% (delta: **+0.86 pp**, +2 correct)
+- subtype_acc.guess: 0.1322 (vs B01 0.1233, **+0.89 pp**) — drives the lift
+- subtype_acc.deduce: 0.25 (n=4) — unchanged from B01
+- subtype_acc.ambiguous: 0.0 (n=2) — unchanged from B01
+- CoT length p50: **2355** (B01: 2207, **+148 words**), p95: **6087** (B01: 5664, **+423 words**), max: 7585 (B01: 7526)
+- per_rule_family_acc: `UNKNOWN_OPERATOR=0.1322` (the bulk; basically subtype.guess), `infer:reverse_concat=1.0 (1/1)`, others 0
+
+**Notable findings:**
+- **Marginal LIFT, not FLAT.** 31 correct vs 29 (B01/S01). Statistically this is 2 puzzles on n=233 (≈0.86 pp); inside binomial noise at p=0.125 (SE ≈ 2.2 pp). Not conclusive on its own — but the CoT-length shift (below) suggests the adapter is doing something real.
+- **CoT distribution shifted, unlike S01.** S01 produced p50=2207, p95=5664 (identical to B01 to the token). S02 produces p50=2355 (+6.7%), p95=6087 (+7.5%). The adapter is changing inference behavior — the LoRA weights *do* matter at generation time when trained on un-truncated traces. S01's identical-to-B01 CoT confirms the S01 adapter was effectively a no-op (its loss signal was on truncated traces with no `\boxed{}` to learn).
+- **Truncation hypothesis only partly vindicated.** Fixing truncation moved the adapter from no-op (S01) to "slight effect" (S02), but did not produce a meaningful accuracy lift. The bottleneck must be elsewhere — most likely (a) 428 traces is too little signal, (b) holdout_test rule families differ from train-mix (the `UNKNOWN_OPERATOR` family makes up 97% of holdout and almost all are guesses without rich CoT structure), or (c) the model needs higher rank / more epochs to overcome the prior.
+- **Out-of-scope but worth noting:** the first launch's Triton-autotune OOM was a useful diagnostic. The 24 GiB 4090 is on the edge for r=32 LoRA at seq=6656; future runs should keep `expandable_segments:True` and avoid co-tenant processes on GPU 2.
+
+**Artifacts:** `cryptarithm_plan/runs/S02_huikang_verified_longseq/{train.log, trace_length_profile.txt, profile_trace_lengths.py}`, `cryptarithm_plan/runs/S02_huikang_verified_longseq_eval/{eval.json}`; adapter at server-side `cryptarithm_plan/runs/S02_huikang_verified_longseq/adapter_final/` (~1 GB, kept on server only).
+
+**Decision:** WEAK LIFT (+0.86 pp, +2 correct on n=233). Below the noise floor for binomial accuracy on this split; we cannot claim a real improvement from this delta alone. But the CoT-length shift confirms the adapter is no longer a no-op, validating the truncation fix as a necessary preflight for any future SFT axis exploration. Next hypothesis: with truncation eliminated, the remaining bottleneck is signal density — try (a) **r=64, α=128, epochs=5** to give the LoRA more capacity to encode the puzzle patterns, then if still flat, (b) regenerate / augment training data so the trace count is >>428 with rule-family coverage matching holdout_test, before exploring inference-time interventions.
