@@ -4,6 +4,15 @@ Newest entries on top.
 
 ---
 
+## 2026-05-15 — JOB-200 SFT failed (Mamba layers frozen); JOB-201 launched on 4090:3
+
+- **JOB-200 result**: 1/178 = **0.56 %** on held_out_real, 2/200 = **1.0 %** on regression_slice. Training converged beautifully (loss 28 → 0.17 over 639 steps) but at inference the adapter produced rambling-similar-to-raw outputs. The adapter IS being applied at inference (output diff vs raw is non-trivial) but the trained LoRA doesn't change the model's reasoning style.
+- **Diagnosis**: `target_modules` excluded `in_proj`, `out_proj`, `lm_head`. Nemotron-H is 23 Mamba SSM layers + 6 attention. The 23 Mamba layers carry the bulk of the reasoning and were NOT LoRA-adapted. The cipher_plan note that recommended excluding `out_proj` was specific to GRPO (Task 10 doc), not SFT. Huikang's reference recipe (`dataset/huikang-upstream/notebook_tinker.py`) uses target_modules that include in_proj, out_proj, AND lm_head.
+- **JOB-201 launched on 4090:3** (user authorization): same data + same HPs as JOB-200, but `target_modules` = huikang's full set `[k_proj, o_proj, in_proj, q_proj, up_proj, v_proj, down_proj, out_proj, lm_head]`. Added `--save-merged` so we eval on a fully-merged model via vLLM (no LoRA at inference → sidesteps PunicaWrapper issues). ETA ~3-4 h training + ~30 min eval.
+- **Side finding from JOB-001 Phase 2**: synthetic_eval = 27.0 % (135/500) — much higher than real held-out's 7.3 %. My synthetic distribution is easier than natural — treat held-out as the gold metric, synthetic_eval as a per-tier sanity check.
+
+---
+
 ## 2026-05-15 — JOB-001 4B raw baseline = 7.30 % (held-out) — format collapse identified
 
 - **JOB-001 result**: 13 / 178 = **7.30 %** on held_out_real. Wilson 95 % CI = [4.32 %, 12.09 %]. -80.47 pp vs the 87.77 % external reference.
