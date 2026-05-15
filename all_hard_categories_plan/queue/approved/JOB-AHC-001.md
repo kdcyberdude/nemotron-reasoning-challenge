@@ -4,12 +4,14 @@ axis: F6_baseline
 variant: 4b_no_lora_real_plus_synth
 hypothesis: "Establishes the 4B no-LoRA baseline on the combined real holdout (864 rows: 200 cipher + 200 bit_manipulation + 197 cryptarithm_deduce + 178 equation_numeric_deduce + 49 cryptarithm_guess + 40 equation_numeric_guess) AND a 300-row synth holdout (50/category). Every Group A-D axis is compared against these two numbers."
 model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
-gpus: "5090:0 (preferred — 32 GB headroom for vLLM); fallback 4090:5 if 5090s busy"
+gpus: "4090:3 (24 GB) — user-specified at approval time"
 estimated_wall: "~2h (864 + 300 = 1164 prompts × ~6s greedy decode w/ chat template at vLLM throughput)"
+approved_by: "user"
+approved_at: "2026-05-15"
 training_command: |
   # No training — inference only.
 eval_command: |
-  CUDA_VISIBLE_DEVICES=0 uv run python -m all_hard_categories_plan.ahc.eval \
+  CUDA_VISIBLE_DEVICES=3 uv run python -m all_hard_categories_plan.ahc.eval \
     --split all_hard_categories_plan/data/splits/holdout_all.parquet \
     --backend vllm \
     --model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 \
@@ -17,7 +19,7 @@ eval_command: |
     --exp-id baseline_4b_real \
     --store-per-row
 followup_eval_command: |
-  CUDA_VISIBLE_DEVICES=0 uv run python -m all_hard_categories_plan.ahc.eval \
+  CUDA_VISIBLE_DEVICES=3 uv run python -m all_hard_categories_plan.ahc.eval \
     --split all_hard_categories_plan/data/synth/baseline_holdout.parquet \
     --backend vllm \
     --model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 \
