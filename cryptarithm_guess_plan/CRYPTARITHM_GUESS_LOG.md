@@ -167,6 +167,45 @@ To approve, move from `queue/pending/` to `queue/approved/`. To reject, move to 
 
 ---
 
+## EXP-F2-BIJECTION-HEURISTIC — Bijection-picking heuristic investigation — 2026-05-15
+
+**Status:** ❌ NO HEURISTIC FOUND (commit `084f6cc`).
+
+**Hypothesis tested (first-principles):** the puzzle generator uses a deterministic rule to pick a specific bijection among the many that satisfy a puzzle's examples. If we identify the rule, the ~70% currently-ambiguous puzzles become solvable.
+
+**Method:** for the 18 puzzles where solver_v2 + rule grammar can enumerate ALL gold-matching bijections, test 9 candidate heuristics:
+- `lex_first_seen_offset_{0..9}` (10 variants — first new symbol → digit X, second → X+1 mod 10, etc.)
+- `lex_first_seen_rev`
+- `ascii_sorted`, `ascii_sorted_rev`
+- `freq_asc`, `freq_desc`
+- `freq_asc_then_first_seen`, `freq_desc_then_first_seen`
+
+**Result:** **All 9 heuristics achieve 0/18 = 0% perfect-match.** Per-key partial match rates max at ~16% (random = 10%; weak signal at best).
+
+**Worked example — puzzle `02902eb3` (gold `>/`):** distinct symbols in first-seen order = `!&%}>/$)]`. Gold bijection digits = `[4,7,5,2,8,1,3,9,6]`. No discernible rule. Same pattern across all 18 testable puzzles.
+
+**First-principles conclusion:** **the puzzle generator's bijection is essentially `random.shuffle([0..9])` per puzzle.** No deterministic structural rule. The 70% "underdetermined" puzzles are GENUINELY so — their gold bijections cannot be derived from puzzle text by any procedure. Cross-puzzle generalization on the bijection step is fundamentally impossible.
+
+**Implication for Phase 1 SFT (this is the key insight):** the model cannot learn a "bijection-picking heuristic" because there isn't one. SFT must teach the *solving procedure* (parse → rule discovery → constraint propagation → bijection search → apply-to-query), NOT a shortcut. The realistic accuracy ceiling on cryptarithm_guess is ~20-30%, not 95%.
+
+**Artifacts:**
+- `scripts/find_gold_bijections.py` — enumerator (Z3-based)
+- `scripts/analyze_bijections.py` — heuristic tester
+- `scripts/run_solver_v3.py` — eval runner for concat-prior solver
+- `cryptag/solver_v3.py` — concat-prior solver (achieves 9/164 = 5.5%)
+- `data/gold_bijections.jsonl` — 164 rows of (rule, bijection, qsem) hits
+- `data/solver_v3_eval.json` — eval results
+- `docs/SOLVER_FINDINGS.md` — full investigation appendix
+
+**Recommendation for Phase 1 SFT CoT trace:**
+1. Explicitly state the bijection as a derived fact (don't try to derive it implicitly — show the constraint-propagation work)
+2. Show rule discovery first (`+` = add, `*` = mul, etc.) using example equations as constraints
+3. Apply rule + bijection to the query, encoding result back through the inverse mapping
+4. Default to concat fallback (a||b or b||a) when no rule fits
+5. Don't pretend to memorize bijections — that's impossible across puzzles
+
+---
+
 ## EXP-F2-DEEP — Comprehensive rule-grammar investigation — 2026-05-15
 
 **Status:** DONE_WITH_CONCERNS — only ~12-15% of puzzles explainable by rule grammar.
@@ -210,5 +249,357 @@ To approve, move from `queue/pending/` to `queue/approved/`. To reject, move to 
 - `docs/SOLVER_FINDINGS.md` — detailed findings
 
 **Recommendation:** Fall back to direct end-to-end SFT. The rule grammar caps at ~15% and the puzzles are mostly not solvable by symbolic search. SFT on (prompt, gold_answer) pairs is the path forward. The rule grammar may still be useful as a teacher CoT for the ~15% it can solve.
+
+---
+
+## EXP-PHASE1-PREP — Teacher CoT + SFT launcher + axis-S datasets landed — 2026-05-15
+
+**Status:** ✅ DONE (commits `9ca7f4f`, fix `270484d`).
+
+**What landed:**
+- `cryptag/teacher_cot.py` — 4 CoT styles: `default` (~190 tok), `compact` (~45), `verbose` (~320), `concat_aware` (~230). Each style teaches constraint-propagation to solve the bijection, NOT declaration of a known bijection.
+- `scripts/sft_4b_single_gpu.py` — single-GPU LoRA SFT launcher: r=32 α=32, bf16, CCE fused loss, AdamW-fp32, LR 2e-4 linear decay, plateau early-stop (3 evals <0.5pp), 400 steps.
+- 5 SFT datasets (10k records each): `sft_S0_answer_only.jsonl`, `sft_S1_default_cot.jsonl`, `sft_S2_compact_cot.jsonl`, `sft_S3_verbose_cot.jsonl`, `sft_S4_concat_aware.jsonl`.
+- 5 axis-S manifests in `queue/pending/`: JOB-S0 through JOB-S4.
+- 22 new tests; 60 total + 2 xfailed.
+
+**CoT quality fix (commit `270484d`):** Teacher CoT originally said "We KNOW the bijection because we generated this puzzle" — would teach fabrication. Fixed to "Solving the constraint system from the examples (each equation narrows the candidate bijection until exactly one fits) yields:" so the model learns derivation, not declaration.
+
+**Datasets were regenerated post-fix for S1 (default CoT) and S4 (concat-aware) which used the phrasing. S0/S2/S3 unaffected.**
+
+---
+
+## EXP-DISPATCH-WAVE1 — Phase 0+1 jobs dispatched to home server — 2026-05-15
+
+**Status:** 🚀 RUNNING (dispatched 2026-05-15 ~18:33 IST).
+
+**Context:** User granted autonomous GPU dispatch: "if the GPU is free, you can use it." GPUs 0 and 1 were occupied (mappo_a10 on GPU 0, unknown training on GPU 1). Free GPUs remapped: 2 (4090), 3 (4090), 4 (5090).
+
+**Dispatch map:**
+
+| tmux session | GPU | Jobs (chained) |
+|---|---|---|
+| `cg-gpu2` | 2 (4090, 24GB) | F0 eval → S0 SFT → S3 SFT |
+| `cg-gpu3` | 3 (4090, 24GB) | F8-4b eval → S1 SFT → S4 SFT |
+| `cg-gpu4-s2` | 4 (5090, 32GB) | S2 SFT |
+
+**Expected outputs:**
+- `runs/F0_4b_baseline/eval.json` — base 4B guess_test accuracy (23 rows)
+- `runs/F8_regression_baseline/4b.json` — per-category baseline (400 rows, 8 non-guess cats)
+- `runs/exp-s0/eval_accs.json` — answer-only SFT val acc (floor)
+- `runs/exp-s1/eval_accs.json` — default CoT SFT val acc
+- `runs/exp-s2/eval_accs.json` — compact CoT SFT val acc
+- `runs/exp-s3/eval_accs.json` — verbose CoT SFT val acc
+- `runs/exp-s4/eval_accs.json` — concat-aware CoT SFT val acc
+
+**Pass criteria for wave completion:** F0 and F8-4b `eval.json`/`4b.json` exist; S0-S4 all have `eval_accs.json` with `best_acc` > 0.
+
+**Next after wave completes:** Compare S1-S4 `best_acc` vs S0 to pick best CoT style → design axis-D (data mix: synth vs real ratio) and axis-H (hyperparameter sweep) manifests targeting the winning CoT style.
+
+---
+
+## EXP-F0-RESULT — 4B base accuracy floor: 0.0% on guess_test — 2026-05-15
+
+**Status:** ✅ DONE (ran 2026-05-15 ~18:33 IST on GPU 2 (4090), completed 18:35).
+
+**Setup:** `nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8`, vLLM, `guess_test` 23 rows, temp=0.0, max_tokens=7680.
+
+**Result:**
+- `overall_acc` = **0.0** (0/23 correct)
+- Wilson CI 95% = [0.000, 0.143]
+- `format_compliance_rate` = 0.565 (56.5% produce a `\boxed{}`)
+- `hallucinated_op_rate` = 0.478 (47.8% of outputs reference operators not in the puzzle)
+- Per-op accuracy: 0.0 for all operators
+
+**Interpretation:** Base 4B has zero signal on cryptarithm_guess. The 56% format compliance means the model tries but gets the cipher wrong every time. Hallucinated operators (47.8%) indicate the model isn't grounded in the puzzle's actual operator set — it generates plausible-looking but wrong bijection/operator applications.
+
+**Next:** SFT (S0-S4) must achieve >0 to show signal. Target from spec: **20-30%** after best SFT style.
+
+---
+
+## EXP-F8-RESULT — Regression monitor baseline (8 non-guess categories) — 2026-05-15
+
+**Status:** ✅ DONE (ran 2026-05-15 on GPU 3 (4090); output `runs/F8_regression_baseline/4b.json`).
+
+**Setup:** `nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8`, vLLM, 400-row stratified sample across 8 non-guess categories, max_tokens=7680.
+
+**Per-category accuracy (pre-SFT baseline):**
+
+| Category | Accuracy |
+|---|---|
+| numeral | 0.90 |
+| gravity | 0.90 |
+| unit_conversion | 0.94 |
+| equation_numeric_deduce | 0.32 |
+| equation_numeric_guess | 0.02 |
+| cipher | 0.08 |
+| bit_manipulation | 0.14 |
+| cryptarithm_deduce | 0.00 |
+
+**Interpretation:** The 4B base model is strong on numeral/gravity/unit_conversion (90-94%) and weak on the reasoning-heavy categories (equation_numeric_deduce 32%, bit_manipulation 14%, cipher 8%, cryptarithm_deduce 0%, equation_numeric_guess 2%). These are the pre-SFT reference numbers.
+
+**Rollback gate:** After any 4B SFT run, re-run `regression_monitor` and diff against this baseline. A drop of ≥5 pp on any category triggers a rollback review.
+
+**Next:** S0-S4 SFT completing on GPUs 2/3 — compare `best_acc` on `guess_val` to pick winning CoT style.
+
+---
+
+## EXP-SFT-WAVE1 — S0-S4 CoT-style SFT results — 2026-05-15
+
+**Status:** S0 ✅ DONE, S1 ✅ DONE, S3 ✅ DONE (crash at step 101), S4 ✅ DONE, S2 ⛔ SKIPPED.
+
+**Infrastructure bugs fixed during this wave (6 bugs total, 7 launch attempts):**
+1. FP8 model can't be loaded for training → BF16 model
+2. CCE patched forward crashes with labels=None during eval → delegate to original forward
+3. Unsloth gradient checkpointing CPU-device error in NemotronH backbone → disable grad checkpointing
+4. Gradient clipping max_norm=1e9 (disabled) → explosion at step 134, grad_norm=6.3M → set max_norm=1.0
+5. **(Bug 6) OOM in CCE patch after eval** — S3 verbose_cot crashed at step 101 with `torch.OutOfMemoryError` trying to allocate 784 MB. Root cause: `lm_weight = base_w + scaling * lora_B @ lora_A` creates 3× [vocab × hidden] intermediate allocations; after 23-sample eval the 4090's reserved-but-unallocated pool is fragmented to <500 MB contiguous. Fix: `torch.addmm(base_w, lora_B, lora_A, alpha=scaling)` (fused, 1 allocation) + `empty_cache()` both in the CCE patch and after every eval call. Committed `31ee2ed`.
+6. **(Bug 7) max_steps ignored for small datasets** — D0 (118 real examples) ran only 7 steps instead of 200 because `num_steps = min(max_steps, dataset_size // effective_batch) = min(200, 7) = 7`. Fix: `num_steps = args.max_steps` + `_cycling_batch_gen()` that reshuffles and cycles the dataset each epoch. Same commit `31ee2ed`.
+
+**S0 result (answer-only):** best_acc=0.0 @ all checkpoints (100/200/300/400)
+**S1 result (default_cot):** best_acc=0.0 @ all checkpoints (100/200/300/400)
+**S3 result (verbose_cot):** acc=0.0 @ step 100, then OOM crash at step 101 (Bug 6 above)
+**S4 result (concat_aware):** best_acc=0.0 @ all checkpoints (100/200/300/400)
+**S2 result (compact_cot):** SKIPPED — S0/S1/S3/S4 all confirmed 0%; S2 would be identical.
+
+**ROOT CAUSE — DATA DISTRIBUTION MISMATCH:**
+
+The training data (`synth_v1.jsonl`, 10k examples) uses **letter-based** symbols and operators:
+```
+cx<cS = xc   (letters: c, x, S; operator: <)
+WsS<Ds = sD  (letters: W, s, S, D)
+Answer: Sc
+```
+
+The actual Kaggle val/test puzzles (`dataset/train.csv`, 23 val + 23 test) use **special-character** symbols:
+```
+##*#$ = }'   (symbols: #, $, }; operator: *)
+$?*}^ = @?^  (symbols: ?, @, ^)
+Answer: @$^$
+```
+
+The model learns letter-substitution ciphers but is tested on symbol-substitution ciphers. Since the character sets don't overlap, learning from synthetic data does not transfer to actual evaluation. 0% is expected and not indicative of a training failure.
+
+**S-axis conclusions:** CoT style comparison is not possible from these runs — all styles show 0% because the training domain is wrong. Distribution mismatch is confirmed as one blocker. See EXP-D0-DIAGNOSTIC for the follow-up.
+
+**Next action:** Axis-D using REAL Kaggle training data. See EXP-D0-DIAGNOSTIC + EXP-D0-RESULT below.
+
+---
+
+## EXP-D0-DIAGNOSTIC — Real-data answer-only SFT: 0% (reasoning failure) — 2026-05-15
+
+**Hypothesis tested:** Training on the 118 actual Kaggle training examples (correct symbol format) would produce non-zero val accuracy, confirming distribution mismatch as the sole blocker.
+
+**Status:** ❌ HYPOTHESIS REJECTED — 0% at all eval checkpoints even with correct-format data.
+
+**Setup:**
+- Dataset: `data/real_answer_only.jsonl` (118 rows, answer-only: `\boxed{answer}`)
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Steps: 200, eval every 50 (Bug 7 fixed — script now cycles dataset correctly)
+- Val: `guess_val` (23 rows, same special-character format as training)
+- GPU: 2 (4090), session `cg-d0-rerun`, log `/tmp/cg-d0-rerun.log`
+- Commits for fixes: `31ee2ed`
+
+**Loss curve (training convergence confirmed):**
+- step 1: loss=8.06 (untrained)
+- step 50: loss=0.81
+- step 100: loss=0.009 (essentially memorized 118 training answers)
+- steps 101–200: loss stays near 0 (overfit stable)
+
+**Val accuracy:**
+| Checkpoint | correct/total | acc |
+|---|---|---|
+| eval@50 | 0/23 | 0.000 |
+| eval@100 | 0/23 | 0.000 |
+| eval@150 | 0/23 | 0.000 |
+| eval@200 | 0/23 | 0.000 |
+
+**Root cause — REASONING FAILURE, not format mismatch:**
+
+Distribution mismatch WAS the blocker for S0-S4 (synth letters ≠ real special chars). D0 eliminates that confound: the training and val data use the same special-character format. But even with the correct format, 0% accuracy persists despite training loss reaching 0.009.
+
+The model memorizes the gold answers for the 118 training puzzles but cannot generalize the *reasoning algorithm* to the 23 unseen val puzzles. Answer-only SFT teaches output format but not constraint propagation. The model produces `\boxed{answer}` but with wrong answers because it has no learned procedure to derive valid symbol-to-digit mappings from novel example sets.
+
+**Second blocker identified:** The task requires reasoning (parse examples → discover operator semantics → propagate bijection constraints → apply to query). Answer-only supervision cannot teach this; the model needs explicit reasoning traces.
+
+**Pass criterion result:** FAIL — 0/23 correct at all checkpoints.
+
+**Strategic conclusion:** Both blockers are now confirmed:
+1. ~~Distribution mismatch~~ — solved by using real training data
+2. **Reasoning gap** — answer-only SFT cannot teach cryptarithm solving; CoT supervision required
+
+**Next:** EXP-D1 — solver-verified CoT on real training data. See EXP-D1-PLAN below.
+
+---
+
+## EXP-D1-PLAN — Solver-verified CoT SFT on real data — 2026-05-15
+
+**Hypothesis:** SFT on solver-verified reasoning traces (for the ~15% of puzzles solver_v2 can explain) teaches the constraint-propagation procedure that generalises to unseen puzzles.
+
+**Why solver-verified, not Qwen3 teacher:**
+- Qwen3-80B-A3B requires ~40 GB VRAM; no 5090 is free now (all occupied by bitman/eqnum/mappo)
+- Solver-verified traces are GUARANTEED correct (prediction matches gold, rule verified)
+- Even 12-18 training examples with correct reasoning may be enough to teach the procedure
+- Can run immediately on CPU (no GPU needed for CoT generation)
+
+**Dataset generation:**
+- Script: `scripts/generate_real_cot.py`
+- Input: `data/real_answer_only.jsonl` (118 real puzzles)
+- Method: run `solver_v2.solve()` on each (10s budget); if prediction == gold AND rule is not None, build 4-step CoT trace (bijection → operator rule → verify → apply)
+- Output: `data/real_cot_d1.jsonl` (~12-18 examples expected based on solver hit rate)
+- Status: RUNNING (CPU, ~2-10 min)
+
+**SFT plan:**
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Steps: 400 (cycling over small dataset ~22-33× per epoch)
+- Eval every 50 steps, early-stop on plateau
+- GPU: 2 (4090, 24 GB; free)
+- Session: `cg-d1`
+- Output: `runs/exp-d1/`
+
+**Pass criterion:** ≥2/23 val correct at any checkpoint (≥8.7% — 2× solver ceiling on val)
+
+**Fallback if D1 < 2/23:** See EXP-D2-S1 below (already launched in parallel).
+
+---
+
+## EXP-D2-S1 — Synth_v2 S1 default-CoT SFT (real-format chars) — 2026-05-15
+
+**Hypothesis:** Replacing the synthetic symbol vocabulary (a-z, A-Z) with the same special-character set used in real Kaggle puzzles eliminates the distribution mismatch while retaining the scale (10k verified examples) and CoT reasoning traces.
+
+**Root cause addressed:** synth_v1 used letters as cipher symbols; real puzzles use special chars (`'`, `#`, `]`, `` ` ``, `[`, `)`, `\`, `$`, `}`, `"`, `{`, `(`, `@`, `?`, `!`). The model trained on letter-based ciphers generalises poorly to special-char ciphers because the tokeniser treats them very differently.
+
+**Fix:** `cryptag/synth.py` `_SYMBOL_POOL` changed from letters to:
+```python
+_SYMBOL_POOL = list("'#]`[)\\$}\"{(@?!")  # 14 special chars distinct from operators
+```
+
+**Dataset:**
+- `data/synth_v2.jsonl` — 10,000 puzzles with real-format symbols (generated seed=1337 in 1.2s)
+- `data/synth_v2/sft_S0_answer_only.jsonl` — 10k answer-only
+- `data/synth_v2/sft_S1_default_cot.jsonl` — 10k default CoT with special-char bijection display
+
+**SFT plan (D2):**
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Dataset: `synth_v2/sft_S1_default_cot.jsonl` (10k examples, default CoT style)
+- Steps: 400, eval every 100
+- GPU: 3 (4090, 24 GB; free), session `cg-d2`, log `/tmp/cg-d2.log`
+- Output: `runs/exp-d2-s1/`
+
+**Status:** 🔄 RELAUNCHED (first attempt OOM at step 1; relaunched 2026-05-15 ~21:30 IST with `--micro-batch 2 --grad-accum 8`)
+
+**OOM diagnosis:** sft_S1_default_cot sequences are much longer than answer-only (chars: min=1124, median=1306, p95=1559). With `--micro-batch 4` (default), combined activation tensors exceeded 24 GB on the 4090. Fix: `--micro-batch 2 --grad-accum 8` halves per-step activation memory while keeping effective_batch=16. Peak VRAM with micro_batch=2 is ~10.6 GB — well within budget.
+
+**Pass criterion:** ≥2/23 val correct at any checkpoint (≥8.7%)
+
+**Expected outcome:** If the distribution mismatch was truly the sole blocker for S1, D2 should show signal. If still 0%, then the CoT style / training regime needs adjustment (possibly: real CoT traces from solver_v2 for the 15% solvable subset of synth_v2).
+
+---
+
+## EXP-D1-RESULT — Solver-verified CoT on 5 real examples: 0% — 2026-05-15
+
+**Status:** ❌ DONE — 0% at all checkpoints (insufficient examples).
+
+**Setup:**
+- Dataset: `data/real_cot_d1.jsonl` (5 solver-verified CoT examples — solver_v2 verified only 5/118 real puzzles within 10s budget)
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Steps: 400, eval every 100, effective_batch=16
+- GPU: 2 (4090), session `cg-d1`, log `/tmp/cg-d1.log`
+
+**Val accuracy:**
+| Checkpoint | correct/total | acc |
+|---|---|---|
+| eval@100 | 0/23 | 0.000 |
+| eval@200 | 0/23 | 0.000 |
+| eval@300 | 0/23 | 0.000 |
+| eval@400 | 0/23 | 0.000 |
+
+**Training convergence:** final_loss=0.001104, peak_VRAM=14.49 GB — model memorized 5 examples (as expected), no generalization.
+
+**Root cause:** 5 examples is far too few. The model overfits to 5 specific puzzles and cannot generalize the reasoning pattern. CoT supervision requires volume — not just correct examples, but diverse coverage of operator semantics, bijection sizes, and transform types.
+
+**Conclusion:** solver_v2 cannot produce enough verified examples from real data (hit rate ~4%). Synthetic data is required to get volume. D2 (synth_v2 + S1 CoT) is the correct next step.
+
+---
+
+## EXP-D2-RESULT — Synth_v2 S1 CoT: 0% (operator/symbol role mismatch) — 2026-05-15
+
+**Status:** ❌ DONE — 0% at all eval checkpoints. Root cause identified: synth_v2 operator/symbol role mismatch.
+
+**Setup:**
+- Dataset: `data/synth_v2/sft_S1_default_cot.jsonl` (10k examples, S1 default CoT, special-char symbols)
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Steps: 400, eval every 100, effective_batch=16, micro_batch=2 (OOM fix)
+- GPU: 3 (4090, 24 GB), session `cg-d2`
+- Output: `runs/exp-d2-s1/`
+- Wall time: 38.6 min, throughput: 70,813 tok/s, peak VRAM: 14.92 GB
+
+**Val accuracy:**
+| Checkpoint | correct/total | acc |
+|---|---|---|
+| eval@100 | 0/23 | 0.000 |
+| eval@200 | 0/23 | 0.000 |
+| eval@300 | 0/23 | 0.000 |
+| eval@400 | 0/23 | 0.000 |
+
+**Training:** final_loss=0.149594 (healthy — not overfitting to noise). Early-stop triggered (3 non-improving evals at 0%).
+
+**ROOT CAUSE — OPERATOR/SYMBOL ROLE MISMATCH (third blocker found):**
+
+Synth_v2 fixed the character-set mismatch (special chars instead of letters) but introduced a new problem: `|`, `&`, `^`, `<`, `>` are **always operators** in synth_v2's `_PUZZLE_OPS`, but in real Kaggle puzzles these characters frequently appear as **cipher symbols** (digit proxies).
+
+Evidence from real val puzzle bijections (18 gold-verified):
+- Puzzle `680b66f2`: bijection `< → 5`, `^ → 4`, `| → 1`, `& → 9` — all are **symbols**, not operators
+- Puzzle `8a0c1aab`: bijection `< → 3`, `> → 2` — again symbols, not operators
+
+In a synth_v2 puzzle, `<` is always an operator (e.g. `'?< = "#` where `<` is the op). The model learns "`<` = operator". When it encounters real val puzzle `<{*^&` (where `<` is a symbol representing digit 5), it cannot parse the expression because its learned role for `<` is wrong.
+
+The model learns the wrong inductive bias: `|&^<>` → operator (from synth_v2), but real puzzles: `|&^<>` → cipher symbol (common).
+
+**Inspector attempt:** Tried standalone `PeftModel.from_pretrained` — incompatible with Unsloth's NemotronH patching (SSM/Mamba layers get missing LoRA keys, producing garbage output). Cannot inspect via standalone adapter loading; must use training script's eval path.
+
+**Solver ceiling on val:** only 2/23 val puzzles are solver_v2-solvable (`680b66f2` and `8a0c1aab`). Even a perfect synth-trained model has a theoretical ceiling of ~8.7% on this val set unless it learns to handle the role-ambiguity.
+
+**Conclusion:** Both prior blockers confirmed resolved (character set ✓, CoT volume ✓). New blocker: the model must be exposed to `|^<>&` in BOTH operator and symbol roles during training so it learns to determine the role from context, not from a fixed lookup.
+
+**Next:** EXP-D3 — synth_v3 with per-puzzle operator/symbol assignment.
+
+---
+
+## EXP-D3-PLAN — Synth_v3 per-puzzle operator/symbol assignment — 2026-05-15
+
+**Hypothesis:** Training on synth_v3 data (where `|&^<>` are assigned as operators OR symbols on a per-puzzle basis) teaches the model to determine character roles from context rather than from a fixed role assumption.
+
+**Root cause addressed:** Synth_v2 always assigns `|&^<>` as operators (`_PUZZLE_OPS = list("+-*/%|&^<>")`). Real puzzles frequently use them as cipher symbols. The model learns a fixed role that conflicts with the eval distribution.
+
+**Fix — synth_v3:**
+- `_PRIMARY_OPS = list("+-*/%")` — always operators, never symbols (unambiguous arithmetic chars)
+- `_DUAL_CHARS = list("|&^<>")` — randomly assigned as operator OR symbol per puzzle
+- `_PRIMARY_SYMS = list("'#]\`[)\\$}\"{(@?!:~")` — always symbols (18 chars)
+- Per-puzzle: sample `n_dual_as_ops ∈ [0, n_ex_ops+1]` dual chars to be operators; rest become symbols
+- Result: ~50% of puzzles have `|^<>&` as symbols, ~50% as operators, training the model to infer the role from context
+
+**Fixes required — `teacher_cot.py`:**
+- `_parse_prompt` and `_split_example_lhs` both scanned for operators using `_OP_CHARS` (hardcoded). For v3 puzzles where `|^<>` are symbols and appear in operands, this misidentified symbols as operators.
+- Fix: added `known_op_chars` parameter to `_parse_prompt` and `known_op` parameter to `_split_example_lhs`. In `generate_teacher_cot`, compute `true_op_chars = set(example_op_semantics.keys()) | {query_op_char}` from the rule and pass to the parser. Both `_style_default` and `_style_verbose` updated to pass `known_op=ex_op` to `_split_example_lhs`.
+- Verified: 20 v3 puzzles, 0 CoT generation errors.
+
+**Dataset:**
+- `data/synth_v3.jsonl` — 10,000 puzzles, seed=2024, v3_per_puzzle_ops=True (generated in 1.3s)
+  - mixed_op: 5064/10000 (50.6% multi-operator), confirms balanced distribution
+- `data/v3/sft_S1_default_cot.jsonl` — 10k S1 CoT records (generated in 0.3s, 0 skipped)
+  - Sequence stats: mean=1338 chars, p99=1671 chars ≈ 417 tokens
+
+**SFT plan (D3):**
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Dataset: `data/v3/sft_S1_default_cot.jsonl`
+- Steps: 400, eval every 100, early-stop on plateau
+- GPU: 3 (4090, 24 GB, free after D2), session `cg-d3`
+- Output: `runs/exp-d3-s1-v3/`
+- `--micro-batch 2 --grad-accum 8 --max-seq-len 1024`
+
+**Pass criterion:** ≥2/23 val correct at any checkpoint (≥8.7%)
+
+**Expected outcome:** If operator/symbol role disambiguation was the last blocker, D3 should show non-zero signal for the first time. The 2/23 solver-solvable val puzzles (`680b66f2`, `8a0c1aab`) are the leading indicator — if either is answered correctly, the model has learned to treat `<^|&` as symbols in cipher context.
 
 ---

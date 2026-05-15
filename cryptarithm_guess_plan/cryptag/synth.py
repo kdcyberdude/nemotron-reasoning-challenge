@@ -20,10 +20,15 @@ from typing import Optional
 
 from .solver_v2 import OP_FUNCS, EX_OP_SEMANTICS, ALL_QUERY_SEMANTICS, TRANSFORMS, _reverse_int
 
-# Symbol pool: simple ASCII letters, NOT operator chars
-_OP_CHARS = set("+-*/%|&^<>")
-_SYMBOL_POOL = [c for c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" if c not in _OP_CHARS]
-_PUZZLE_OPS = list("+-*/%|&^<>")
+# v2 (fixed): symbols use real special chars; operators strictly from +-*/%|&^<>
+# v3 (new): per-puzzle operator/symbol assignment so |&^<> can be EITHER role.
+# In real puzzles, |, &, ^, <, > often serve as digit symbols (not operators).
+# _DUAL_CHARS can be operator OR symbol depending on per-puzzle sampling.
+_OP_CHARS = set("+-*/%|&^<>")           # chars the teacher_cot can parse as ops
+_PRIMARY_OPS = list("+-*/%")             # always operators, never symbols (familiar arithmetic)
+_DUAL_CHARS = list("|&^<>")             # can be op OR symbol per puzzle
+_PRIMARY_SYMS = list("'#]`[)\\$}\"{(@?!:~")  # always symbols (cipher-like chars)
+_PUZZLE_OPS = list("+-*/%|&^<>")        # kept for backward-compat; use per-puzzle in v3
 
 # Semantics that are straightforward for the solver (no weird edge cases)
 _SAFE_EX_SEMANTICS = ["add", "sub", "abs_diff", "mul", "concat", "reverse_concat", "min", "max"]
@@ -40,6 +45,7 @@ class SynthConfig:
     max_retries: int = 50
     solver_verify: bool = False  # set True to attempt solver round-trip (slow)
     solver_time_budget_s: float = 3.0
+    v3_per_puzzle_ops: bool = False  # v3: per-puzzle operator assignment so |&^<> can be symbols
 
 
 def _apply_transform(a: int, b: int, op_sem: str, rev_ops: bool, rev_res: bool, drop_lz: bool) -> Optional[int]:
@@ -64,8 +70,10 @@ def _apply_transform(a: int, b: int, op_sem: str, rev_ops: bool, rev_res: bool, 
 
 
 def _forward_verify(prompt: str, answer: str, digit_map: dict, op_to_sem: dict,
-                    query_op_sem: str, rev_ops: bool, rev_res: bool, drop_lz: bool) -> bool:
+                    query_op_sem: str, rev_ops: bool, rev_res: bool, drop_lz: bool,
+                    puzzle_op_chars: Optional[set] = None) -> bool:
     """Re-decode the prompt and verify the gold answer is correct by construction."""
+    op_chars = puzzle_op_chars if puzzle_op_chars is not None else _OP_CHARS
     inv = {str(v): k for k, v in digit_map.items()}
     sym_to_digit = {k: str(v) for k, v in digit_map.items()}
 
@@ -83,16 +91,16 @@ def _forward_verify(prompt: str, answer: str, digit_map: dict, op_to_sem: dict,
     lines = prompt.split("\n")
     for line in lines:
         line = line.strip()
-        if not line or not any(c in line for c in _OP_CHARS):
+        if not line or not any(c in line for c in op_chars):
             continue
         if "Now, determine" in line:
             # This is the query line
             query_part = line.split("Now, determine the result for:")[1].strip() if "Now, determine" in line else None
             if query_part is None:
                 continue
-            # Find op char
+            # Find op char (use the known op_to_sem keys + query_op_char from context)
             op_char = None
-            for c in _PUZZLE_OPS:
+            for c in op_chars:
                 if c in query_part:
                     op_char = c
                     break
@@ -120,11 +128,33 @@ def _forward_verify(prompt: str, answer: str, digit_map: dict, op_to_sem: dict,
 def generate_puzzle(cfg: SynthConfig, rng: random.Random) -> Optional[dict]:
     """Generate one puzzle. Returns dict if successful, None if max_retries exhausted."""
     for attempt in range(cfg.max_retries):
-        # 1. Sample bijection (symbol -> digit)
-        symbols = rng.sample(_SYMBOL_POOL, cfg.n_symbols)
+        # 1. Sample bijection (symbol -> digit) + operator set (per-puzzle in v3)
+        if cfg.v3_per_puzzle_ops:
+            # v3: per-puzzle assignment — |&^<> can be either operator or symbol.
+            # Randomly assign some dual chars as operators, rest go to symbol pool.
+            mixed = rng.random() < cfg.mixed_op_fraction
+            n_ex_ops = 2 if mixed else 1
+            # Need n_ex_ops example op chars + 1 query op char (all different).
+            # Draw from _PRIMARY_OPS (always safe as ops) + some _DUAL_CHARS.
+            n_dual_as_ops = rng.randint(0, min(n_ex_ops + 1, len(_DUAL_CHARS)))
+            dual_as_ops = rng.sample(_DUAL_CHARS, n_dual_as_ops)
+            dual_as_syms = [c for c in _DUAL_CHARS if c not in dual_as_ops]
+            puzzle_op_pool = _PRIMARY_OPS + dual_as_ops
+            puzzle_sym_pool = _PRIMARY_SYMS + dual_as_syms
+            if len(puzzle_op_pool) < n_ex_ops + 1:
+                continue  # not enough distinct op chars — retry
+            example_op_chars = rng.sample(puzzle_op_pool, n_ex_ops)
+            symbols = rng.sample(puzzle_sym_pool, cfg.n_symbols)
+            puzzle_op_chars_set = set(puzzle_op_pool)
+        else:
+            # v2: fixed global pools
+            mixed = rng.random() < cfg.mixed_op_fraction
+            n_ex_ops = 2 if mixed else 1
+            example_op_chars = rng.sample(_PUZZLE_OPS, n_ex_ops)
+            symbols = rng.sample(_PRIMARY_SYMS, cfg.n_symbols)
+            puzzle_op_chars_set = _OP_CHARS
+
         # Avoid leading-zero issues by not using 0 as first digit in multi-digit numbers.
-        # Map symbols to digits 0-9 (first symbol always gets a non-zero digit).
-        digit_pool = list(range(1, 9 + 1))[:cfg.n_symbols]  # use 1-9 for n_symbols <= 9
         if cfg.n_symbols >= 10:
             digit_pool = list(range(10))
         else:
@@ -139,10 +169,7 @@ def generate_puzzle(cfg: SynthConfig, rng: random.Random) -> Optional[dict]:
         transform = rng.choices(TRANSFORMS, weights=tx_weights, k=1)[0]
         rev_ops, rev_res, drop_lz = transform
 
-        # 3. Pick example operators
-        mixed = rng.random() < cfg.mixed_op_fraction
-        n_ex_ops = 2 if mixed else 1
-        example_op_chars = rng.sample(_PUZZLE_OPS, n_ex_ops)
+        # 3. Op semantics for example operators
         op_to_sem = {c: rng.choice(_SAFE_EX_SEMANTICS) for c in example_op_chars}
 
         # 4. Generate examples
@@ -188,7 +215,10 @@ def generate_puzzle(cfg: SynthConfig, rng: random.Random) -> Optional[dict]:
             continue
 
         # 5. Pick query operator (NOT in example_op_chars — the "guess" property)
-        candidates = [c for c in _PUZZLE_OPS if c not in example_op_chars]
+        if cfg.v3_per_puzzle_ops:
+            candidates = [c for c in puzzle_op_pool if c not in example_op_chars]
+        else:
+            candidates = [c for c in _PUZZLE_OPS if c not in example_op_chars]
         if not candidates:
             continue
         query_op_char = rng.choice(candidates)
@@ -243,7 +273,7 @@ def generate_puzzle(cfg: SynthConfig, rng: random.Random) -> Optional[dict]:
         # 8. Forward-verify by construction (instant, 100% reliable)
         # Re-decode the prompt symbols and verify the rule applies correctly
         if not _forward_verify(prompt, answer, digit_map, op_to_sem, query_op_sem,
-                               rev_ops, rev_res, drop_lz):
+                               rev_ops, rev_res, drop_lz, puzzle_op_chars_set):
             continue  # construction bug — skip
 
         # 9. Optional solver round-trip (slow, best-effort quality filter)
