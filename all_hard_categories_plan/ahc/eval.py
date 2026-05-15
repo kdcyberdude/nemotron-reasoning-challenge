@@ -120,13 +120,22 @@ def make_hf_backend(model: str, adapter: str | None = None, device_map: str = "a
     return HFBackend()
 
 
-def make_vllm_backend(model: str, adapter: str | None = None, gpu_memory_utilization: float = 0.9) -> Backend:
+def make_vllm_backend(model: str, adapter: str | None = None, gpu_memory_utilization: float = 0.80, max_loras: int = 1) -> Backend:
+    """Build a vLLM backend.
+
+    NOTE: gpu_memory_utilization defaults to 0.80 (was 0.9). Empirically,
+    Nemotron-H + LoRA at 0.9 silently OOM-killed the engine on first prefill
+    when batched with 800+ prompts (observed in JOB-AHC-A1-* eval crashes).
+    A minimal reproducer at 0.80 succeeded; 0.85 may also work but 0.80
+    leaves comfortable headroom.
+    """
     from vllm import LLM, SamplingParams
     from vllm.lora.request import LoRARequest
 
     llm = LLM(
         model=model, trust_remote_code=True, gpu_memory_utilization=gpu_memory_utilization,
         enable_lora=bool(adapter), max_lora_rank=32 if adapter else None,
+        max_loras=max_loras if adapter else 1,
     )
     lora_req = LoRARequest("ahc_adapter", 1, adapter) if adapter else None
 
@@ -162,11 +171,15 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=7680)
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--store-per-row", action="store_true")
+    ap.add_argument("--gpu-memory-utilization", type=float, default=0.80, help="vLLM only; lower for headroom under LoRA")
     args = ap.parse_args()
 
     if args.backend == "mock":
         raise SystemExit("Mock backend is for tests only; use hf or vllm from CLI.")
-    backend = make_hf_backend(args.model, args.adapter) if args.backend == "hf" else make_vllm_backend(args.model, args.adapter)
+    if args.backend == "hf":
+        backend = make_hf_backend(args.model, args.adapter)
+    else:
+        backend = make_vllm_backend(args.model, args.adapter, gpu_memory_utilization=args.gpu_memory_utilization)
     run_eval(
         split=args.split, backend=backend, output=args.output, exp_id=args.exp_id,
         max_tokens=args.max_tokens, temperature=args.temperature, store_per_row=args.store_per_row,
