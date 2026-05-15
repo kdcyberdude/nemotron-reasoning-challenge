@@ -135,6 +135,16 @@ def main():
         action="store_true",
         help="DANGER: include held_out_real rows in training. Default: excluded.",
     )
+    ap.add_argument(
+        "--target-modules",
+        default="",
+        help="Comma-separated LoRA target modules. Default: huikang's recipe (includes Mamba in_proj/out_proj + lm_head). Pass to override.",
+    )
+    ap.add_argument(
+        "--save-merged",
+        action="store_true",
+        help="After saving the adapter, also merge LoRA into base and save merged model (sidesteps vLLM LoRA issues at inference).",
+    )
     args = ap.parse_args()
 
     if args.gpu_id >= 0:
@@ -182,12 +192,19 @@ def main():
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
+    # Huikang's target_modules for Nemotron-H — covers Mamba SSM layers (in_proj, out_proj)
+    # which are 23 of 29 layers. lm_head included per huikang. gate_proj NOT in huikang's set.
+    # Requires use_mamba_kernels=False (already set above) so out_proj LoRA-wrap is safe.
+    target_modules = args.target_modules.split(",") if args.target_modules else [
+        "k_proj", "o_proj", "in_proj", "q_proj", "up_proj", "v_proj", "down_proj", "out_proj", "lm_head",
+    ]
+    print(f"  target_modules: {target_modules}")
     lora_config = LoraConfig(
         r=args.rank,
         lora_alpha=args.alpha,
         lora_dropout=args.dropout,
         bias="none",
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        target_modules=target_modules,
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(model, lora_config)
@@ -229,6 +246,14 @@ def main():
     model.save_pretrained(str(adapter_out))
     tokenizer.save_pretrained(str(adapter_out))
     print(f"Saved adapter to: {adapter_out}")
+
+    if args.save_merged:
+        merged_out = args.output_dir / "merged"
+        print(f"Merging LoRA into base and saving to: {merged_out}")
+        merged = model.merge_and_unload()
+        merged.save_pretrained(str(merged_out))
+        tokenizer.save_pretrained(str(merged_out))
+        print(f"Saved merged model to: {merged_out}")
 
 
 if __name__ == "__main__":
