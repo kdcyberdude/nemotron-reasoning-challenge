@@ -144,3 +144,26 @@ This is the same regression risk cipher_plan logged in commit 2b00107 ("cipher-S
 - Move all 3 A1 manifests `approved/` → `done/` with FAIL gate noted.
 
 ---
+
+## EXP-suffix-AB — Inference suffix injection: necessary, not sabotaging — 2026-05-15T15:01:00Z
+
+- **Hypothesis (first-principles audit of A1 failure)**: chat template for Nemotron-3-Nano-4B under `enable_thinking=True + add_generation_prompt=True` ends with `<think>\n`; my `eval.py` then appends `Therefore, the final answer is \boxed{` *inside* the open `<think>` block. Suspected this forced premature commitment and sabotaged the F6 baseline + A1 lift measurements.
+- **Test**: 90 prompts (15/category × 6 hard categories) sampled from `holdout_all.parquet`; run baseline 4B (no LoRA) twice on GPU 2 — once with suffix (current protocol), once without. Compare per-category accuracy.
+- **Result**:
+
+| mode | overall | bit_manip | cipher | crypta_d | crypta_g | eq_num_d | eq_num_g | mean_chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| WITH suffix (F6 protocol) | **10.00%** | 20.0% | 0.0% | 0.0% | 0.0% | **33.3%** | 6.7% | 7319 |
+| NO suffix | **0.00%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 12882 |
+| Δ (no − with) | -10.00pp | -20pp | 0 | 0 | 0 | -33pp | -7pp | +5563 |
+
+- **Conclusion**: the suffix injection is **necessary**, not sabotaging. Without it the model either (a) emits proper reasoning that runs into an infinite verification loop and never closes (cipher case: model began correctly building `ipc → the`, `pdbbcl → hidden`, then descended into `f->a from "alice"? No.` repeated 50+ times until max_tokens=7680 was exhausted with no `\boxed{}`), or (b) emits a correct-magnitude answer but with a format-mismatched prefix (eq_num_d case: model reasoned to `45*32 → \boxed{*13}` but gold was `13`).
+- **What this means**:
+  - The F6 baseline measurement and the A1 lift calculations are NOT affected by a suffix bug. A1 genuinely failed because no-CoT training destroyed reasoning.
+  - The suffix is preventing two distinct failure modes (loops + format drift) at inference time.
+  - Any future axis must KEEP the suffix protocol at inference.
+- **Side observation**: without the suffix the model TRIES to reason (cipher case shows proper letter-alignment attempts). The capability isn't absent — it's collapsing into self-verification loops. This is consistent with the original baseline forensic finding that cryptarithm outputs hit max_tokens 8.6% of the time on F6.
+- **Artifacts**: `all_hard_categories_plan/runs/suffix_ab/{with_suffix.json,no_suffix.json,run.log}`
+- **Decision**: Suffix protocol confirmed correct. A1's failure analysis stands. Pivot to B3 self-RAFT remains the right next move; **add stop_strings + lower max_tokens** to the sampler to prevent runaway loops during the RAFT sampling pass.
+
+---
