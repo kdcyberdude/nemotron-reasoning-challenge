@@ -321,6 +321,8 @@ def _eq_candidates(a: int, b: int, sa: str, sb: str) -> list[tuple[str, str]]:
         ("mul",          str(a * b)),
         ("add_p1",       str(a + b + 1)),
         ("add_m1",       str(a + b - 1)),
+        ("mul_p1",       str(a * b + 1)),
+        ("mul_m1",       str(a * b - 1)),
         ("sub_ab_p1",    str(a - b + 1)),
         ("sub_ab_m1",    str(a - b - 1)),
         ("abs_diff_p1",  str(abs(a - b) + 1)),
@@ -438,6 +440,8 @@ def _op_expr(op_name: str) -> str:
         "mul":          "str(a * b)",
         "add_p1":       "str(a + b + 1)",
         "add_m1":       "str(a + b - 1)",
+        "mul_p1":       "str(a * b + 1)",
+        "mul_m1":       "str(a * b - 1)",
         "sub_ab_p1":    "str(a - b + 1)",
         "sub_ab_m1":    "str(a - b - 1)",
         "abs_diff_p1":  "str(abs(a - b) + 1)",
@@ -513,7 +517,8 @@ def solve(question: str, examples: list) -> str:
     def _cands(a, b, sa, sb):
         out = [("concat",sa+sb),("rconcat",sb+sa),("add",str(a+b)),
                ("abs_diff",str(abs(a-b))),("sub_ab",str(a-b)),("sub_ba",str(b-a)),
-               ("mul",str(a*b)),("add_p1",str(a+b+1)),("add_m1",str(a+b-1)),
+               ("mul",str(a*b)),("mul_p1",str(a*b+1)),("mul_m1",str(a*b-1)),
+               ("add_p1",str(a+b+1)),("add_m1",str(a+b-1)),
                ("sub_ab_p1",str(a-b+1)),("sub_ab_m1",str(a-b-1)),
                ("concat_int",str(int(sa+sb))),("rconcat_int",str(int(sb+sa)))]
         if b!=0: out+=[("fdiv_ab",str(a//b)),("mod_ab",str(a%b))]
