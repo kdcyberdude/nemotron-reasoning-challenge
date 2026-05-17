@@ -134,7 +134,7 @@ def make_hf_backend(model: str, adapter: str | None = None, device_map: str = "a
     return HFBackend()
 
 
-def make_vllm_backend(model: str, adapter: str | None = None, gpu_memory_utilization: float = 0.80, max_loras: int = 1) -> Backend:
+def make_vllm_backend(model: str, adapter: str | None = None, gpu_memory_utilization: float = 0.80, max_loras: int = 1, max_num_seqs: int | None = None) -> Backend:
     """Build a vLLM backend.
 
     NOTE: gpu_memory_utilization defaults to 0.80 (was 0.9). Empirically,
@@ -146,11 +146,14 @@ def make_vllm_backend(model: str, adapter: str | None = None, gpu_memory_utiliza
     from vllm import LLM, SamplingParams
     from vllm.lora.request import LoRARequest
 
-    llm = LLM(
+    llm_kwargs: dict = dict(
         model=model, trust_remote_code=True, gpu_memory_utilization=gpu_memory_utilization,
         enable_lora=bool(adapter), max_lora_rank=32 if adapter else None,
         max_loras=max_loras if adapter else 1,
     )
+    if max_num_seqs is not None:
+        llm_kwargs["max_num_seqs"] = max_num_seqs
+    llm = LLM(**llm_kwargs)
     lora_req = LoRARequest("ahc_adapter", 1, adapter) if adapter else None
 
     @dataclass
@@ -186,6 +189,7 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--store-per-row", action="store_true")
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.80, help="vLLM only; lower for headroom under LoRA")
+    ap.add_argument("--max-num-seqs", type=int, default=None, help="vLLM only; limit concurrent sequences to avoid KV cache OOM on 4090")
     args = ap.parse_args()
 
     if args.backend == "mock":
@@ -193,7 +197,7 @@ def main():
     if args.backend == "hf":
         backend = make_hf_backend(args.model, args.adapter)
     else:
-        backend = make_vllm_backend(args.model, args.adapter, gpu_memory_utilization=args.gpu_memory_utilization)
+        backend = make_vllm_backend(args.model, args.adapter, gpu_memory_utilization=args.gpu_memory_utilization, max_num_seqs=args.max_num_seqs)
     run_eval(
         split=args.split, backend=backend, output=args.output, exp_id=args.exp_id,
         max_tokens=args.max_tokens, temperature=args.temperature, store_per_row=args.store_per_row,

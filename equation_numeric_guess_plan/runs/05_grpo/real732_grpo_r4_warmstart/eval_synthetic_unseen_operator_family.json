@@ -1,0 +1,4591 @@
+{
+  "n_total": 500,
+  "n_correct": 39,
+  "accuracy": 0.078,
+  "wilson_low": 0.057581071819524224,
+  "wilson_high": 0.10485410622055823,
+  "per_operator": {
+    "@": {
+      "n_total": 42,
+      "n_correct": 2,
+      "accuracy": 0.047619047619047616,
+      "wilson_low": 0.013157248639206365,
+      "wilson_high": 0.1579013531547973
+    },
+    "&": {
+      "n_total": 43,
+      "n_correct": 3,
+      "accuracy": 0.06976744186046512,
+      "wilson_low": 0.024011153791962503,
+      "wilson_high": 0.18609268553034927
+    },
+    "%": {
+      "n_total": 43,
+      "n_correct": 1,
+      "accuracy": 0.023255813953488372,
+      "wilson_low": 0.004116981177419918,
+      "wilson_high": 0.12059267861216882
+    },
+    "$": {
+      "n_total": 59,
+      "n_correct": 5,
+      "accuracy": 0.0847457627118644,
+      "wilson_low": 0.036741491306199775,
+      "wilson_high": 0.1835202461416055
+    },
+    "#": {
+      "n_total": 37,
+      "n_correct": 4,
+      "accuracy": 0.10810810810810811,
+      "wilson_low": 0.04285120520506268,
+      "wilson_high": 0.24708846415167163
+    },
+    "*": {
+      "n_total": 64,
+      "n_correct": 6,
+      "accuracy": 0.09375,
+      "wilson_low": 0.04367765783128784,
+      "wilson_high": 0.1898309858327767
+    },
+    "^": {
+      "n_total": 33,
+      "n_correct": 3,
+      "accuracy": 0.09090909090909091,
+      "wilson_low": 0.03140337104926305,
+      "wilson_high": 0.23572943534351032
+    },
+    "?": {
+      "n_total": 42,
+      "n_correct": 3,
+      "accuracy": 0.07142857142857142,
+      "wilson_low": 0.024589963551172864,
+      "wilson_high": 0.19009713288525165
+    },
+    "!": {
+      "n_total": 60,
+      "n_correct": 3,
+      "accuracy": 0.05,
+      "wilson_low": 0.01714919117914121,
+      "wilson_high": 0.13700734625099836
+    },
+    "-": {
+      "n_total": 36,
+      "n_correct": 4,
+      "accuracy": 0.1111111111111111,
+      "wilson_low": 0.04406568908741834,
+      "wilson_high": 0.2531512901503632
+    },
+    "+": {
+      "n_total": 41,
+      "n_correct": 5,
+      "accuracy": 0.12195121951219512,
+      "wilson_low": 0.053232579973408245,
+      "wilson_high": 0.25544507648844866
+    }
+  },
+  "exp_id": "S05-grpo-r4-synthetic_unseen_operator_family",
+  "split_csv": "equation_numeric_guess_plan/eval/synthetic_unseen_operator_family.csv",
+  "wall_seconds": 3.241342067718506,
+  "preds": [
+    {
+      "id": "synth_unseen_0000",
+      "pred": "42",
+      "gold": "8",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0001",
+      "pred": "5",
+      "gold": "54",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0002",
+      "pred": "11",
+      "gold": "15",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{11}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0003",
+      "pred": "10",
+      "gold": "90",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0004",
+      "pred": "158",
+      "gold": "0",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{158}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0005",
+      "pred": "73",
+      "gold": "43",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0006",
+      "pred": "73",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0007",
+      "pred": "98",
+      "gold": "64",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{98}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0008",
+      "pred": "36",
+      "gold": "24",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{36}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0009",
+      "pred": "17",
+      "gold": "26",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0010",
+      "pred": "22",
+      "gold": "30",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0011",
+      "pred": "126",
+      "gold": "126",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{126}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0012",
+      "pred": "115",
+      "gold": "75",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{115}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0013",
+      "pred": "107",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0014",
+      "pred": "71",
+      "gold": "55",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{71}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0015",
+      "pred": "86",
+      "gold": "38",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0016",
+      "pred": "25",
+      "gold": "39",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{25}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0017",
+      "pred": "27",
+      "gold": "45",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0018",
+      "pred": "58",
+      "gold": "45",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{58}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0019",
+      "pred": "152",
+      "gold": "20",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{152}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0020",
+      "pred": "18",
+      "gold": "28",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{18}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0021",
+      "pred": "20",
+      "gold": "44",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0022",
+      "pred": "74",
+      "gold": "68",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{74}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0023",
+      "pred": "102",
+      "gold": "68",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0024",
+      "pred": "100",
+      "gold": "114",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0025",
+      "pred": "10",
+      "gold": "113",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0026",
+      "pred": "49",
+      "gold": "49",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{49}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0027",
+      "pred": "81",
+      "gold": "81",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{81}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0028",
+      "pred": "76",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{76}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0029",
+      "pred": "10",
+      "gold": "114",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0030",
+      "pred": "21",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{21}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0031",
+      "pred": "45",
+      "gold": "15",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{45}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0032",
+      "pred": "10",
+      "gold": "90",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0033",
+      "pred": "75",
+      "gold": "57",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0034",
+      "pred": "14",
+      "gold": "68",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0035",
+      "pred": "75",
+      "gold": "117",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0036",
+      "pred": "13",
+      "gold": "123",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0037",
+      "pred": "131",
+      "gold": "123",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{131}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0038",
+      "pred": "81",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{81}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0039",
+      "pred": "23",
+      "gold": "55",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0040",
+      "pred": "105",
+      "gold": "125",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{105}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0041",
+      "pred": "46",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{46}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0042",
+      "pred": "18",
+      "gold": "4",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{18}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0043",
+      "pred": "13",
+      "gold": "73",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0044",
+      "pred": "100",
+      "gold": "24",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0045",
+      "pred": "100",
+      "gold": "90",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0046",
+      "pred": "48",
+      "gold": "12",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{48}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0047",
+      "pred": "55",
+      "gold": "50",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{55}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0048",
+      "pred": "136",
+      "gold": "118",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{136}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0049",
+      "pred": "80",
+      "gold": "90",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{80}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0050",
+      "pred": "30",
+      "gold": "38",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{30}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0051",
+      "pred": "100",
+      "gold": "83",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0052",
+      "pred": "12",
+      "gold": "15",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0053",
+      "pred": "59",
+      "gold": "53",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{59}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0054",
+      "pred": "23",
+      "gold": "97",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0055",
+      "pred": "47",
+      "gold": "13",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{47}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0056",
+      "pred": "10",
+      "gold": "109",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0057",
+      "pred": "55",
+      "gold": "49",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{55}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0058",
+      "pred": "71",
+      "gold": "87",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{71}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0059",
+      "pred": "12",
+      "gold": "97",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0060",
+      "pred": "96",
+      "gold": "88",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{96}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0061",
+      "pred": "42",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0062",
+      "pred": "34",
+      "gold": "28",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{34}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0063",
+      "pred": "57",
+      "gold": "95",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0064",
+      "pred": "13",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0065",
+      "pred": "48",
+      "gold": "48",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{48}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0066",
+      "pred": "39",
+      "gold": "39",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{39}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0067",
+      "pred": "108",
+      "gold": "4",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{108}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0068",
+      "pred": "21",
+      "gold": "127",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{21}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0069",
+      "pred": "10",
+      "gold": "81",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0070",
+      "pred": "122",
+      "gold": "28",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{122}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0071",
+      "pred": "13",
+      "gold": "108",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0072",
+      "pred": "115",
+      "gold": "113",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{115}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0073",
+      "pred": "69",
+      "gold": "69",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{69}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0074",
+      "pred": "2",
+      "gold": "78",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0075",
+      "pred": "34",
+      "gold": "106",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{34}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0076",
+      "pred": "144",
+      "gold": "20",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{144}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0077",
+      "pred": "108",
+      "gold": "50",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{108}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0078",
+      "pred": "137",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{137}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0079",
+      "pred": "27",
+      "gold": "45",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0080",
+      "pred": "100",
+      "gold": "118",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0081",
+      "pred": "74",
+      "gold": "42",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{74}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0082",
+      "pred": "35",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{35}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0083",
+      "pred": "30",
+      "gold": "113",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{30}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0084",
+      "pred": "104",
+      "gold": "59",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{104}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0085",
+      "pred": "91",
+      "gold": "27",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{91}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0086",
+      "pred": "77",
+      "gold": "78",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{77}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0087",
+      "pred": "10",
+      "gold": "83",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0088",
+      "pred": "14",
+      "gold": "56",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0089",
+      "pred": "156",
+      "gold": "2",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{156}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0090",
+      "pred": "10",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0091",
+      "pred": "77",
+      "gold": "123",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{77}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0092",
+      "pred": "155",
+      "gold": "91",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{155}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0093",
+      "pred": "1",
+      "gold": "46",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0094",
+      "pred": "142",
+      "gold": "108",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{142}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0095",
+      "pred": "133",
+      "gold": "77",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{133}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0096",
+      "pred": "13",
+      "gold": "16",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0097",
+      "pred": "101",
+      "gold": "97",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{101}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0098",
+      "pred": "62",
+      "gold": "62",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{62}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0099",
+      "pred": "101",
+      "gold": "55",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{101}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0100",
+      "pred": "59",
+      "gold": "5",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{59}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0101",
+      "pred": "45",
+      "gold": "105",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{45}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0102",
+      "pred": "7",
+      "gold": "54",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0103",
+      "pred": "129",
+      "gold": "9",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{129}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0104",
+      "pred": "12",
+      "gold": "56",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0105",
+      "pred": "27",
+      "gold": "93",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0106",
+      "pred": "53",
+      "gold": "29",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{53}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0107",
+      "pred": "70",
+      "gold": "88",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{70}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0108",
+      "pred": "70",
+      "gold": "38",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{70}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0109",
+      "pred": "56",
+      "gold": "48",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{56}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0110",
+      "pred": "116",
+      "gold": "64",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{116}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0111",
+      "pred": "23",
+      "gold": "43",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0112",
+      "pred": "20",
+      "gold": "4",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0113",
+      "pred": "179",
+      "gold": "11",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{179}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0114",
+      "pred": "72",
+      "gold": "68",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{72}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0115",
+      "pred": "43",
+      "gold": "91",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{43}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0116",
+      "pred": "103",
+      "gold": "85",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{103}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0117",
+      "pred": "10",
+      "gold": "18",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0118",
+      "pred": "59",
+      "gold": "59",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{59}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0119",
+      "pred": "92",
+      "gold": "74",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{92}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0120",
+      "pred": "10",
+      "gold": "8",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0121",
+      "pred": "15",
+      "gold": "49",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0122",
+      "pred": "12",
+      "gold": "115",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0123",
+      "pred": "100",
+      "gold": "78",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0124",
+      "pred": "23",
+      "gold": "121",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0125",
+      "pred": "22",
+      "gold": "82",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0126",
+      "pred": "22",
+      "gold": "22",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0127",
+      "pred": "11",
+      "gold": "54",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{11}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0128",
+      "pred": "14",
+      "gold": "110",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0129",
+      "pred": "102",
+      "gold": "87",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0130",
+      "pred": "42",
+      "gold": "42",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0131",
+      "pred": "54",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0132",
+      "pred": "136",
+      "gold": "118",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{136}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0133",
+      "pred": "23",
+      "gold": "120",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0134",
+      "pred": "7",
+      "gold": "120",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0135",
+      "pred": "12",
+      "gold": "114",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0136",
+      "pred": "29",
+      "gold": "39",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{29}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0137",
+      "pred": "12",
+      "gold": "74",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0138",
+      "pred": "88",
+      "gold": "86",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{88}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0139",
+      "pred": "23",
+      "gold": "53",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0140",
+      "pred": "127",
+      "gold": "127",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{127}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0141",
+      "pred": "13",
+      "gold": "62",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0142",
+      "pred": "23",
+      "gold": "64",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0143",
+      "pred": "26",
+      "gold": "118",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{26}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0144",
+      "pred": "23",
+      "gold": "97",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0145",
+      "pred": "12",
+      "gold": "55",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0146",
+      "pred": "10",
+      "gold": "56",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0147",
+      "pred": "12",
+      "gold": "90",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0148",
+      "pred": "102",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0149",
+      "pred": "119",
+      "gold": "119",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{119}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0150",
+      "pred": "77",
+      "gold": "1",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{77}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0151",
+      "pred": "11",
+      "gold": "88",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{11}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0152",
+      "pred": "100",
+      "gold": "76",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0153",
+      "pred": "66",
+      "gold": "48",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{66}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0154",
+      "pred": "13",
+      "gold": "117",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0155",
+      "pred": "82",
+      "gold": "90",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{82}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0156",
+      "pred": "15",
+      "gold": "30",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0157",
+      "pred": "125",
+      "gold": "123",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{125}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0158",
+      "pred": "104",
+      "gold": "102",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{104}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0159",
+      "pred": "71",
+      "gold": "65",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{71}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0160",
+      "pred": "13",
+      "gold": "116",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0161",
+      "pred": "80",
+      "gold": "14",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{80}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0162",
+      "pred": "35",
+      "gold": "27",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{35}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0163",
+      "pred": "166",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{166}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0164",
+      "pred": "72",
+      "gold": "120",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{72}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0165",
+      "pred": "54",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0166",
+      "pred": "12",
+      "gold": "127",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0167",
+      "pred": "44",
+      "gold": "12",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{44}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0168",
+      "pred": "109",
+      "gold": "81",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{109}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0169",
+      "pred": "73",
+      "gold": "117",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0170",
+      "pred": "115",
+      "gold": "115",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{115}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0171",
+      "pred": "111",
+      "gold": "79",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{111}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0172",
+      "pred": "168",
+      "gold": "38",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{168}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0173",
+      "pred": "57",
+      "gold": "95",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0174",
+      "pred": "13",
+      "gold": "13",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0175",
+      "pred": "126",
+      "gold": "114",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{126}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0176",
+      "pred": "80",
+      "gold": "22",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{80}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0177",
+      "pred": "87",
+      "gold": "87",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{87}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0178",
+      "pred": "13",
+      "gold": "11",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0179",
+      "pred": "103",
+      "gold": "41",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{103}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0180",
+      "pred": "13",
+      "gold": "13",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0181",
+      "pred": "15",
+      "gold": "15",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0182",
+      "pred": "100",
+      "gold": "50",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0183",
+      "pred": "57",
+      "gold": "92",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0184",
+      "pred": "11",
+      "gold": "97",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{11}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0185",
+      "pred": "95",
+      "gold": "36",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{95}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0186",
+      "pred": "46",
+      "gold": "8",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{46}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0187",
+      "pred": "13",
+      "gold": "45",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0188",
+      "pred": "97",
+      "gold": "29",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{97}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0189",
+      "pred": "100",
+      "gold": "27",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0190",
+      "pred": "17",
+      "gold": "69",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0191",
+      "pred": "86",
+      "gold": "91",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0192",
+      "pred": "10",
+      "gold": "21",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0193",
+      "pred": "112",
+      "gold": "110",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{112}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0194",
+      "pred": "93",
+      "gold": "95",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{93}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0195",
+      "pred": "73",
+      "gold": "54",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0196",
+      "pred": "69",
+      "gold": "49",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{69}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0197",
+      "pred": "91",
+      "gold": "41",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{91}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0198",
+      "pred": "12",
+      "gold": "16",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0199",
+      "pred": "102",
+      "gold": "88",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0200",
+      "pred": "94",
+      "gold": "28",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{94}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0201",
+      "pred": "84",
+      "gold": "115",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{84}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0202",
+      "pred": "53",
+      "gold": "15",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{53}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0203",
+      "pred": "62",
+      "gold": "65",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{62}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0204",
+      "pred": "107",
+      "gold": "59",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0205",
+      "pred": "23",
+      "gold": "77",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0206",
+      "pred": "65",
+      "gold": "39",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{65}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0207",
+      "pred": "24",
+      "gold": "29",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{24}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0208",
+      "pred": "47",
+      "gold": "47",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{47}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0209",
+      "pred": "79",
+      "gold": "79",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{79}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0210",
+      "pred": "20",
+      "gold": "94",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0211",
+      "pred": "83",
+      "gold": "83",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{83}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0212",
+      "pred": "14",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0213",
+      "pred": "53",
+      "gold": "117",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{53}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0214",
+      "pred": "5",
+      "gold": "68",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0215",
+      "pred": "13",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0216",
+      "pred": "24",
+      "gold": "40",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{24}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0217",
+      "pred": "124",
+      "gold": "42",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{124}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0218",
+      "pred": "100",
+      "gold": "12",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0219",
+      "pred": "13",
+      "gold": "25",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0220",
+      "pred": "97",
+      "gold": "96",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{97}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0221",
+      "pred": "24",
+      "gold": "97",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{24}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0222",
+      "pred": "2",
+      "gold": "6",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0223",
+      "pred": "8",
+      "gold": "12",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{8}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0224",
+      "pred": "20",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0225",
+      "pred": "17",
+      "gold": "9",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0226",
+      "pred": "47",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{47}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0227",
+      "pred": "43",
+      "gold": "43",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{43}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0228",
+      "pred": "100",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0229",
+      "pred": "17",
+      "gold": "85",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0230",
+      "pred": "100",
+      "gold": "49",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0231",
+      "pred": "75",
+      "gold": "110",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0232",
+      "pred": "100",
+      "gold": "84",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0233",
+      "pred": "123",
+      "gold": "113",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{123}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0234",
+      "pred": "37",
+      "gold": "5",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0235",
+      "pred": "14",
+      "gold": "58",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0236",
+      "pred": "27",
+      "gold": "18",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0237",
+      "pred": "15",
+      "gold": "7",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0238",
+      "pred": "22",
+      "gold": "52",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0239",
+      "pred": "140",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{140}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0240",
+      "pred": "60",
+      "gold": "49",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{60}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0241",
+      "pred": "101",
+      "gold": "33",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{101}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0242",
+      "pred": "61",
+      "gold": "48",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{61}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0243",
+      "pred": "78",
+      "gold": "114",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{78}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0244",
+      "pred": "146",
+      "gold": "12",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{146}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0245",
+      "pred": "2",
+      "gold": "14",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0246",
+      "pred": "20",
+      "gold": "6",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0247",
+      "pred": "125",
+      "gold": "91",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{125}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0248",
+      "pred": "111",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{111}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0249",
+      "pred": "24",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{24}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0250",
+      "pred": "111",
+      "gold": "65",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{111}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0251",
+      "pred": "74",
+      "gold": "99",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{74}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0252",
+      "pred": "10",
+      "gold": "30",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0253",
+      "pred": "65",
+      "gold": "101",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{65}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0254",
+      "pred": "103",
+      "gold": "121",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{103}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0255",
+      "pred": "70",
+      "gold": "89",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{70}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0256",
+      "pred": "2",
+      "gold": "69",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0257",
+      "pred": "27",
+      "gold": "59",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0258",
+      "pred": "12",
+      "gold": "101",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0259",
+      "pred": "24",
+      "gold": "56",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{24}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0260",
+      "pred": "135",
+      "gold": "119",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{135}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0261",
+      "pred": "104",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{104}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0262",
+      "pred": "85",
+      "gold": "27",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0263",
+      "pred": "124",
+      "gold": "122",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{124}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0264",
+      "pred": "73",
+      "gold": "45",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0265",
+      "pred": "87",
+      "gold": "45",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{87}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0266",
+      "pred": "26",
+      "gold": "26",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{26}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0267",
+      "pred": "126",
+      "gold": "120",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{126}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0268",
+      "pred": "101",
+      "gold": "73",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{101}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0269",
+      "pred": "85",
+      "gold": "37",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0270",
+      "pred": "79",
+      "gold": "14",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{79}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0271",
+      "pred": "51",
+      "gold": "30",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{51}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0272",
+      "pred": "10",
+      "gold": "14",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0273",
+      "pred": "41",
+      "gold": "45",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{41}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0274",
+      "pred": "74",
+      "gold": "47",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{74}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0275",
+      "pred": "107",
+      "gold": "105",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0276",
+      "pred": "47",
+      "gold": "47",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{47}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0277",
+      "pred": "12",
+      "gold": "126",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0278",
+      "pred": "29",
+      "gold": "123",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{29}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0279",
+      "pred": "57",
+      "gold": "49",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0280",
+      "pred": "65",
+      "gold": "127",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{65}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0281",
+      "pred": "100",
+      "gold": "110",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0282",
+      "pred": "40",
+      "gold": "37",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{40}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0283",
+      "pred": "144",
+      "gold": "86",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{144}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0284",
+      "pred": "88",
+      "gold": "94",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{88}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0285",
+      "pred": "109",
+      "gold": "109",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{109}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0286",
+      "pred": "13",
+      "gold": "117",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0287",
+      "pred": "10",
+      "gold": "30",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0288",
+      "pred": "100",
+      "gold": "2",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0289",
+      "pred": "71",
+      "gold": "45",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{71}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0290",
+      "pred": "13",
+      "gold": "21",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0291",
+      "pred": "120",
+      "gold": "33",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{120}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0292",
+      "pred": "87",
+      "gold": "39",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{87}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0293",
+      "pred": "121",
+      "gold": "101",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{121}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0294",
+      "pred": "101",
+      "gold": "2",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{101}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0295",
+      "pred": "87",
+      "gold": "87",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{87}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0296",
+      "pred": "22",
+      "gold": "104",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0297",
+      "pred": "141",
+      "gold": "105",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{141}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0298",
+      "pred": "97",
+      "gold": "29",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{97}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0299",
+      "pred": "127",
+      "gold": "33",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{127}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0300",
+      "pred": "10",
+      "gold": "94",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0301",
+      "pred": "180",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{180}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0302",
+      "pred": "1",
+      "gold": "97",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0303",
+      "pred": "113",
+      "gold": "73",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{113}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0304",
+      "pred": "22",
+      "gold": "70",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0305",
+      "pred": "35",
+      "gold": "92",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{35}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0306",
+      "pred": "73",
+      "gold": "33",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0307",
+      "pred": "22",
+      "gold": "22",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0308",
+      "pred": "102",
+      "gold": "56",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0309",
+      "pred": "43",
+      "gold": "81",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{43}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0310",
+      "pred": "10",
+      "gold": "35",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0311",
+      "pred": "20",
+      "gold": "20",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0312",
+      "pred": "23",
+      "gold": "47",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0313",
+      "pred": "40",
+      "gold": "104",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{40}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0314",
+      "pred": "12",
+      "gold": "62",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0315",
+      "pred": "82",
+      "gold": "20",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{82}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0316",
+      "pred": "22",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0317",
+      "pred": "75",
+      "gold": "3",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0318",
+      "pred": "123",
+      "gold": "65",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{123}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0319",
+      "pred": "22",
+      "gold": "22",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0320",
+      "pred": "21",
+      "gold": "27",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{21}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0321",
+      "pred": "69",
+      "gold": "53",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{69}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0322",
+      "pred": "103",
+      "gold": "23",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{103}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0323",
+      "pred": "27",
+      "gold": "81",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0324",
+      "pred": "27",
+      "gold": "125",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0325",
+      "pred": "135",
+      "gold": "77",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{135}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0326",
+      "pred": "102",
+      "gold": "22",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0327",
+      "pred": "12",
+      "gold": "27",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0328",
+      "pred": "23",
+      "gold": "35",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0329",
+      "pred": "54",
+      "gold": "48",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0330",
+      "pred": "55",
+      "gold": "13",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{55}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0331",
+      "pred": "101",
+      "gold": "94",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{101}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0332",
+      "pred": "12",
+      "gold": "77",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0333",
+      "pred": "64",
+      "gold": "63",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{64}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0334",
+      "pred": "46",
+      "gold": "114",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{46}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0335",
+      "pred": "77",
+      "gold": "73",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{77}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0336",
+      "pred": "16",
+      "gold": "48",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{16}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0337",
+      "pred": "119",
+      "gold": "103",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{119}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0338",
+      "pred": "12",
+      "gold": "4",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0339",
+      "pred": "146",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{146}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0340",
+      "pred": "64",
+      "gold": "56",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{64}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0341",
+      "pred": "87",
+      "gold": "53",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{87}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0342",
+      "pred": "13",
+      "gold": "41",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0343",
+      "pred": "6",
+      "gold": "108",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{6}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0344",
+      "pred": "153",
+      "gold": "25",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{153}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0345",
+      "pred": "55",
+      "gold": "119",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{55}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0346",
+      "pred": "10",
+      "gold": "112",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0347",
+      "pred": "179",
+      "gold": "11",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{179}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0348",
+      "pred": "99",
+      "gold": "85",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{99}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0349",
+      "pred": "155",
+      "gold": "27",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{155}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0350",
+      "pred": "148",
+      "gold": "96",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{148}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0351",
+      "pred": "113",
+      "gold": "77",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{113}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0352",
+      "pred": "102",
+      "gold": "112",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0353",
+      "pred": "100",
+      "gold": "94",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0354",
+      "pred": "107",
+      "gold": "11",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0355",
+      "pred": "78",
+      "gold": "80",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{78}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0356",
+      "pred": "22",
+      "gold": "26",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0357",
+      "pred": "75",
+      "gold": "5",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0358",
+      "pred": "78",
+      "gold": "54",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{78}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0359",
+      "pred": "1",
+      "gold": "52",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0360",
+      "pred": "10",
+      "gold": "90",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0361",
+      "pred": "104",
+      "gold": "78",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{104}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0362",
+      "pred": "12",
+      "gold": "81",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0363",
+      "pred": "100",
+      "gold": "67",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0364",
+      "pred": "85",
+      "gold": "95",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0365",
+      "pred": "78",
+      "gold": "78",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{78}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0366",
+      "pred": "12",
+      "gold": "75",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0367",
+      "pred": "54",
+      "gold": "24",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0368",
+      "pred": "23",
+      "gold": "127",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0369",
+      "pred": "27",
+      "gold": "60",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0370",
+      "pred": "12",
+      "gold": "114",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0371",
+      "pred": "12",
+      "gold": "16",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0372",
+      "pred": "100",
+      "gold": "100",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0373",
+      "pred": "10",
+      "gold": "22",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0374",
+      "pred": "1",
+      "gold": "74",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0375",
+      "pred": "29",
+      "gold": "103",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{29}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0376",
+      "pred": "100",
+      "gold": "37",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0377",
+      "pred": "13",
+      "gold": "111",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0378",
+      "pred": "15",
+      "gold": "51",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0379",
+      "pred": "12",
+      "gold": "82",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0380",
+      "pred": "57",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0381",
+      "pred": "86",
+      "gold": "117",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0382",
+      "pred": "64",
+      "gold": "56",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{64}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0383",
+      "pred": "133",
+      "gold": "109",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{133}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0384",
+      "pred": "86",
+      "gold": "71",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0385",
+      "pred": "100",
+      "gold": "43",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0386",
+      "pred": "45",
+      "gold": "17",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{45}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0387",
+      "pred": "90",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{90}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0388",
+      "pred": "51",
+      "gold": "125",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{51}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0389",
+      "pred": "47",
+      "gold": "84",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{47}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0390",
+      "pred": "157",
+      "gold": "86",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{157}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0391",
+      "pred": "117",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{117}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0392",
+      "pred": "111",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{111}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0393",
+      "pred": "1",
+      "gold": "106",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0394",
+      "pred": "102",
+      "gold": "16",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0395",
+      "pred": "107",
+      "gold": "109",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0396",
+      "pred": "156",
+      "gold": "18",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{156}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0397",
+      "pred": "10",
+      "gold": "25",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0398",
+      "pred": "17",
+      "gold": "98",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0399",
+      "pred": "11",
+      "gold": "117",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{11}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0400",
+      "pred": "154",
+      "gold": "18",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{154}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0401",
+      "pred": "124",
+      "gold": "100",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{124}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0402",
+      "pred": "14",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0403",
+      "pred": "100",
+      "gold": "18",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0404",
+      "pred": "42",
+      "gold": "14",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0405",
+      "pred": "1",
+      "gold": "26",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0406",
+      "pred": "30",
+      "gold": "38",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{30}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0407",
+      "pred": "109",
+      "gold": "13",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{109}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0408",
+      "pred": "19",
+      "gold": "3",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{19}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0409",
+      "pred": "15",
+      "gold": "21",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0410",
+      "pred": "54",
+      "gold": "92",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0411",
+      "pred": "177",
+      "gold": "1",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{177}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0412",
+      "pred": "43",
+      "gold": "41",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{43}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0413",
+      "pred": "176",
+      "gold": "116",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{176}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0414",
+      "pred": "51",
+      "gold": "3",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{51}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0415",
+      "pred": "181",
+      "gold": "53",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{181}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0416",
+      "pred": "107",
+      "gold": "106",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0417",
+      "pred": "82",
+      "gold": "66",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{82}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0418",
+      "pred": "126",
+      "gold": "98",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{126}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0419",
+      "pred": "103",
+      "gold": "105",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{103}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0420",
+      "pred": "7",
+      "gold": "7",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{7}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0421",
+      "pred": "86",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0422",
+      "pred": "14",
+      "gold": "10",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0423",
+      "pred": "44",
+      "gold": "42",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{44}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0424",
+      "pred": "189",
+      "gold": "57",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{189}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0425",
+      "pred": "2",
+      "gold": "16",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0426",
+      "pred": "122",
+      "gold": "116",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{122}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0427",
+      "pred": "77",
+      "gold": "74",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{77}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0428",
+      "pred": "12",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0429",
+      "pred": "129",
+      "gold": "125",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{129}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0430",
+      "pred": "127",
+      "gold": "109",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{127}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0431",
+      "pred": "20",
+      "gold": "20",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0432",
+      "pred": "27",
+      "gold": "119",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0433",
+      "pred": "64",
+      "gold": "86",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{64}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0434",
+      "pred": "110",
+      "gold": "20",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{110}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0435",
+      "pred": "100",
+      "gold": "93",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0436",
+      "pred": "34",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{34}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0437",
+      "pred": "25",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{25}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0438",
+      "pred": "120",
+      "gold": "41",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{120}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0439",
+      "pred": "85",
+      "gold": "95",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0440",
+      "pred": "5",
+      "gold": "91",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0441",
+      "pred": "58",
+      "gold": "57",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{58}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0442",
+      "pred": "52",
+      "gold": "58",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{52}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0443",
+      "pred": "12",
+      "gold": "71",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0444",
+      "pred": "127",
+      "gold": "73",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{127}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0445",
+      "pred": "102",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{102}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0446",
+      "pred": "42",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0447",
+      "pred": "74",
+      "gold": "72",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{74}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0448",
+      "pred": "19",
+      "gold": "84",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{19}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0449",
+      "pred": "25",
+      "gold": "27",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{25}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0450",
+      "pred": "133",
+      "gold": "121",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{133}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0451",
+      "pred": "22",
+      "gold": "40",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0452",
+      "pred": "113",
+      "gold": "75",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{113}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0453",
+      "pred": "1",
+      "gold": "1",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0454",
+      "pred": "1257",
+      "gold": "53",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{1257}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0455",
+      "pred": "15",
+      "gold": "104",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0456",
+      "pred": "10",
+      "gold": "24",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0457",
+      "pred": "15",
+      "gold": "15",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0458",
+      "pred": "19",
+      "gold": "51",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{19}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0459",
+      "pred": "1",
+      "gold": "25",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0460",
+      "pred": "173",
+      "gold": "41",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{173}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0461",
+      "pred": "79",
+      "gold": "47",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{79}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0462",
+      "pred": "10",
+      "gold": "44",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0463",
+      "pred": "70",
+      "gold": "101",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{70}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0464",
+      "pred": "27",
+      "gold": "31",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0465",
+      "pred": "20",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0466",
+      "pred": "97",
+      "gold": "89",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{97}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0467",
+      "pred": "25",
+      "gold": "125",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{25}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0468",
+      "pred": "88",
+      "gold": "25",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{88}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0469",
+      "pred": "30",
+      "gold": "28",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{30}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0470",
+      "pred": "13",
+      "gold": "11",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0471",
+      "pred": "107",
+      "gold": "70",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{107}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0472",
+      "pred": "123",
+      "gold": "72",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{123}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0473",
+      "pred": "27",
+      "gold": "107",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0474",
+      "pred": "2",
+      "gold": "100",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0475",
+      "pred": "83",
+      "gold": "81",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{83}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0476",
+      "pred": "91",
+      "gold": "65",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{91}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0477",
+      "pred": "15",
+      "gold": "75",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0478",
+      "pred": "37",
+      "gold": "106",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0479",
+      "pred": "100",
+      "gold": "28",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{100}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0480",
+      "pred": "10",
+      "gold": "90",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0481",
+      "pred": "52",
+      "gold": "116",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{52}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0482",
+      "pred": "66",
+      "gold": "58",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{66}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0483",
+      "pred": "103",
+      "gold": "103",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{103}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0484",
+      "pred": "12",
+      "gold": "12",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0485",
+      "pred": "62",
+      "gold": "23",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{62}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0486",
+      "pred": "62",
+      "gold": "62",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{62}",
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0487",
+      "pred": "124",
+      "gold": "120",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{124}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0488",
+      "pred": "20",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0489",
+      "pred": "27",
+      "gold": "115",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0490",
+      "pred": "40",
+      "gold": "104",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{40}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0491",
+      "pred": "87",
+      "gold": "83",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{87}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0492",
+      "pred": "187",
+      "gold": "106",
+      "operator": "#",
+      "subtype": "guess",
+      "completion": "\\boxed{187}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0493",
+      "pred": "165",
+      "gold": "38",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{165}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0494",
+      "pred": "17",
+      "gold": "5",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0495",
+      "pred": "22",
+      "gold": "38",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{22}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0496",
+      "pred": "10",
+      "gold": "72",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0497",
+      "pred": "12",
+      "gold": "74",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0498",
+      "pred": "68",
+      "gold": "58",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{68}",
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0499",
+      "pred": "85",
+      "gold": "101",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{85}",
+      "correct": false
+    }
+  ]
+}

@@ -1,0 +1,2570 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8",
+  "adapter": null,
+  "split": "equation_numeric_guess_plan/eval/holdout_real.csv",
+  "params": {
+    "n_samples": 8,
+    "temperature": 0.7,
+    "max_tokens": 512
+  },
+  "predictions": [
+    {
+      "id": "6f37d7be",
+      "voted": "100",
+      "gold": "01",
+      "correct": false,
+      "samples_extracted": [
+        "190",
+        "103",
+        "9192",
+        "8392",
+        "81",
+        "83",
+        "0",
+        "100"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "2e2d60b2",
+      "voted": "96",
+      "gold": "07",
+      "correct": false,
+      "samples_extracted": [
+        "74",
+        "13",
+        "96",
+        "96",
+        "07",
+        "22",
+        "96",
+        "96"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "49743645",
+      "voted": "9871",
+      "gold": "1396",
+      "correct": false,
+      "samples_extracted": [
+        "9807",
+        "98",
+        "9871",
+        "907",
+        "9887",
+        "90",
+        "9871",
+        "9807"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "f2fa334a",
+      "voted": "51",
+      "gold": "545",
+      "correct": false,
+      "samples_extracted": [
+        "53",
+        "75",
+        "74",
+        "22",
+        "21",
+        "55",
+        "52",
+        "51"
+      ],
+      "operator": "{"
+    },
+    {
+      "id": "7c72ad99",
+      "voted": "2733",
+      "gold": "2733",
+      "correct": true,
+      "samples_extracted": [
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "cc800930",
+      "voted": "11",
+      "gold": "131",
+      "correct": false,
+      "samples_extracted": [
+        "43",
+        "24",
+        "11",
+        "28",
+        "95",
+        "21",
+        "11",
+        "107"
+      ],
+      "operator": "/"
+    },
+    {
+      "id": "0cd170a0",
+      "voted": "9814",
+      "gold": "9814",
+      "correct": true,
+      "samples_extracted": [
+        "9814",
+        "9814",
+        "9814",
+        "9814",
+        "9814",
+        "9814",
+        "9814",
+        "9814"
+      ],
+      "operator": "^"
+    },
+    {
+      "id": "2f5959c9",
+      "voted": "7225",
+      "gold": "7141",
+      "correct": false,
+      "samples_extracted": [
+        "71",
+        "7225",
+        "4624",
+        "4321",
+        "8485",
+        "7225",
+        "3333",
+        "21"
+      ],
+      "operator": "`"
+    },
+    {
+      "id": "691f2f76",
+      "voted": "142",
+      "gold": "331",
+      "correct": false,
+      "samples_extracted": [
+        "142",
+        "132",
+        "137",
+        "137",
+        "142",
+        "142",
+        "132",
+        "142"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "9d4ae6b8",
+      "voted": "24",
+      "gold": "16",
+      "correct": false,
+      "samples_extracted": [
+        "152",
+        "184",
+        "13",
+        "54",
+        "5135",
+        "12",
+        "82",
+        "24"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "45582be0",
+      "voted": "56",
+      "gold": "104",
+      "correct": false,
+      "samples_extracted": [
+        "23",
+        "287",
+        "65",
+        "38",
+        "64",
+        "84",
+        "46",
+        "56"
+      ],
+      "operator": "/"
+    },
+    {
+      "id": "cd149ff8",
+      "voted": "923",
+      "gold": "921",
+      "correct": false,
+      "samples_extracted": [
+        "923",
+        "823",
+        "821",
+        "714",
+        "923",
+        "92",
+        "102",
+        "544"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "44398869",
+      "voted": "0079",
+      "gold": "5913",
+      "correct": false,
+      "samples_extracted": [
+        "1024",
+        "1352",
+        "0742",
+        "2547",
+        "0254",
+        "0257",
+        "4978",
+        "0079"
+      ],
+      "operator": "^"
+    },
+    {
+      "id": "ca8929f5",
+      "voted": "137",
+      "gold": "49",
+      "correct": false,
+      "samples_extracted": [
+        "108",
+        "20",
+        "194",
+        "21",
+        "97",
+        "49",
+        "2401",
+        "137"
+      ],
+      "operator": "@"
+    },
+    {
+      "id": "eb68289b",
+      "voted": "-23",
+      "gold": "-82",
+      "correct": false,
+      "samples_extracted": [
+        "-23",
+        "-12",
+        "-83",
+        "-83",
+        "-23",
+        "1873",
+        "-5",
+        "-23"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "4c6cf9d9",
+      "voted": "04",
+      "gold": "63",
+      "correct": false,
+      "samples_extracted": [
+        "04",
+        "84",
+        "65",
+        "05",
+        "45",
+        "04",
+        "74",
+        "86"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "58b9492e",
+      "voted": "29",
+      "gold": "1",
+      "correct": false,
+      "samples_extracted": [
+        "29",
+        "29",
+        "29",
+        "29",
+        "14",
+        "29",
+        "16",
+        "1"
+      ],
+      "operator": "\\"
+    },
+    {
+      "id": "e9b69bf8",
+      "voted": "89",
+      "gold": "15",
+      "correct": false,
+      "samples_extracted": [
+        "89",
+        null,
+        "84",
+        "49",
+        "45",
+        "83",
+        "89",
+        "84]71"
+      ],
+      "operator": "]"
+    },
+    {
+      "id": "6c9e4485",
+      "voted": "8118",
+      "gold": "6253",
+      "correct": false,
+      "samples_extracted": [
+        "8965",
+        "7201",
+        "8118",
+        "7182",
+        "8118",
+        "828",
+        "6201",
+        "98"
+      ],
+      "operator": "%"
+    },
+    {
+      "id": "50c0b6f8",
+      "voted": "95",
+      "gold": "921",
+      "correct": false,
+      "samples_extracted": [
+        "9606",
+        "69",
+        "9606",
+        "95",
+        "9606",
+        "95",
+        "95",
+        "136"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "8321a400",
+      "voted": "6915",
+      "gold": "6915",
+      "correct": true,
+      "samples_extracted": [
+        "6915",
+        "6915",
+        "6915",
+        "6915",
+        "6915",
+        "6915",
+        "6915",
+        "6915"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "118889da",
+      "voted": "16",
+      "gold": "10",
+      "correct": false,
+      "samples_extracted": [
+        "66",
+        "22",
+        null,
+        "62",
+        "12",
+        "24",
+        "26",
+        "16"
+      ],
+      "operator": "{"
+    },
+    {
+      "id": "1f445c5e",
+      "voted": "4321",
+      "gold": "1564",
+      "correct": false,
+      "samples_extracted": [
+        "354",
+        "4123",
+        "1428",
+        "4046",
+        "583",
+        "1204",
+        "4054",
+        "4321"
+      ],
+      "operator": "?"
+    },
+    {
+      "id": "2d3e809c",
+      "voted": "2374",
+      "gold": "9264",
+      "correct": false,
+      "samples_extracted": [
+        "5070",
+        "2437",
+        "384",
+        "7062",
+        "205",
+        "235",
+        "49",
+        "2374"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "759cbdde",
+      "voted": "42",
+      "gold": "211",
+      "correct": false,
+      "samples_extracted": [
+        "1200",
+        "64",
+        "420",
+        "145",
+        "884",
+        "8421",
+        "11",
+        "42"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "f2afd89d",
+      "voted": "480",
+      "gold": "6102",
+      "correct": false,
+      "samples_extracted": [
+        "198",
+        "197",
+        "202",
+        "384",
+        "480",
+        "2025",
+        "480",
+        "504"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "31eb8247",
+      "voted": "25",
+      "gold": "\"12",
+      "correct": false,
+      "samples_extracted": [
+        "2",
+        "25",
+        "53",
+        "2513",
+        "25",
+        "2",
+        "3",
+        "24"
+      ],
+      "operator": "\""
+    },
+    {
+      "id": "9b458fbc",
+      "voted": "2647",
+      "gold": "39",
+      "correct": false,
+      "samples_extracted": [
+        "8",
+        "84",
+        "307",
+        "3734",
+        "3473",
+        "73",
+        "85",
+        "2647"
+      ],
+      "operator": "["
+    },
+    {
+      "id": "9a5b6b28",
+      "voted": "48",
+      "gold": "^22",
+      "correct": false,
+      "samples_extracted": [
+        "^{27",
+        "729",
+        "57",
+        "^40",
+        "^27",
+        "40",
+        "^14",
+        "48"
+      ],
+      "operator": "^"
+    },
+    {
+      "id": "d4483d51",
+      "voted": "2913",
+      "gold": "3752",
+      "correct": false,
+      "samples_extracted": [
+        "2913",
+        "1733",
+        "4052",
+        "2913",
+        "2910",
+        "2787",
+        "876",
+        "2913"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "f3cecf2f",
+      "voted": "0051",
+      "gold": "031",
+      "correct": false,
+      "samples_extracted": [
+        "75",
+        "0023",
+        "92",
+        "8741",
+        "81",
+        "18",
+        "42",
+        "0051"
+      ],
+      "operator": "<"
+    },
+    {
+      "id": "d21c7677",
+      "voted": "83>61",
+      "gold": "8544",
+      "correct": false,
+      "samples_extracted": [
+        "33",
+        "452",
+        "8044",
+        "1394",
+        "59",
+        "85>52",
+        "88>43",
+        "83>61"
+      ],
+      "operator": "#"
+    },
+    {
+      "id": "42cb233d",
+      "voted": "88",
+      "gold": "881",
+      "correct": false,
+      "samples_extracted": [
+        "230",
+        "88",
+        "892",
+        "88",
+        "79",
+        "84",
+        "88",
+        "882"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "21519be7",
+      "voted": "011",
+      "gold": "35",
+      "correct": false,
+      "samples_extracted": [
+        "011",
+        "021",
+        "020",
+        "022",
+        "011",
+        "011",
+        "011",
+        "40"
+      ],
+      "operator": "@"
+    },
+    {
+      "id": "552e14d7",
+      "voted": "1756",
+      "gold": "1756",
+      "correct": true,
+      "samples_extracted": [
+        "1756",
+        "1756",
+        "1756",
+        "1756",
+        "1756",
+        "1756",
+        "1756",
+        "1756"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "8158a14c",
+      "voted": "0349",
+      "gold": "46",
+      "correct": false,
+      "samples_extracted": [
+        "4903",
+        ")",
+        "0349",
+        "0349",
+        "0349",
+        "4903",
+        "49)03",
+        "3490"
+      ],
+      "operator": ")"
+    },
+    {
+      "id": "3580648f",
+      "voted": "2640",
+      "gold": "2640",
+      "correct": true,
+      "samples_extracted": [
+        "2640",
+        "2640",
+        "2640",
+        "2640",
+        "2640",
+        "2640",
+        "2640",
+        "2640"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "5bc9b870",
+      "voted": "76",
+      "gold": "621",
+      "correct": false,
+      "samples_extracted": [
+        "92",
+        "33",
+        "62",
+        "44",
+        "336",
+        "72",
+        "812",
+        "76"
+      ],
+      "operator": "<"
+    },
+    {
+      "id": "cb796a2b",
+      "voted": "114",
+      "gold": "114",
+      "correct": true,
+      "samples_extracted": [
+        "114",
+        "12",
+        "124",
+        "100",
+        "13",
+        "112",
+        "114",
+        "104"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "5c008804",
+      "voted": "21",
+      "gold": "52",
+      "correct": false,
+      "samples_extracted": [
+        "95",
+        "44",
+        "34",
+        "94",
+        "19",
+        "57",
+        "12",
+        "21"
+      ],
+      "operator": "@"
+    },
+    {
+      "id": "81c7ba7a",
+      "voted": "55",
+      "gold": "?14",
+      "correct": false,
+      "samples_extracted": [
+        "169",
+        "76?90",
+        "1024",
+        "166",
+        "736",
+        "140",
+        "143",
+        "55"
+      ],
+      "operator": "?"
+    },
+    {
+      "id": "65c52214",
+      "voted": "?",
+      "gold": "1593",
+      "correct": false,
+      "samples_extracted": [
+        "5807",
+        "1294",
+        "047",
+        "?",
+        "4716",
+        "77",
+        "5412",
+        "?"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "9d7af57b",
+      "voted": "41",
+      "gold": "89",
+      "correct": false,
+      "samples_extracted": [
+        "109",
+        "44",
+        "716",
+        "842",
+        "804",
+        "20",
+        "112",
+        "41"
+      ],
+      "operator": "`"
+    },
+    {
+      "id": "87711597",
+      "voted": "32",
+      "gold": "01",
+      "correct": false,
+      "samples_extracted": [
+        "25",
+        "32",
+        "25",
+        "32",
+        "32",
+        null,
+        "30",
+        "33"
+      ],
+      "operator": "!"
+    },
+    {
+      "id": "5eea60e7",
+      "voted": "791",
+      "gold": "791",
+      "correct": true,
+      "samples_extracted": [
+        "1079",
+        "791",
+        "791",
+        "791",
+        "791",
+        "1079",
+        "1079",
+        "1079"
+      ],
+      "operator": "`"
+    },
+    {
+      "id": "aa8c76a1",
+      "voted": "0861",
+      "gold": "0861",
+      "correct": true,
+      "samples_extracted": [
+        "0861",
+        "0861",
+        "0861",
+        "0861",
+        "0861",
+        "0861",
+        "0861",
+        "0861"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "ec694941",
+      "voted": "126",
+      "gold": "1261",
+      "correct": false,
+      "samples_extracted": [
+        "105",
+        "77",
+        "003",
+        "100",
+        "597",
+        "247",
+        "04",
+        "126"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "2bc2a65a",
+      "voted": "68",
+      "gold": "701",
+      "correct": false,
+      "samples_extracted": [
+        "82",
+        "18",
+        "100",
+        "68",
+        "92",
+        "80",
+        "68",
+        "20"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "27cec7a9",
+      "voted": "3341",
+      "gold": "3341",
+      "correct": true,
+      "samples_extracted": [
+        "3341",
+        "3341",
+        "3341",
+        "3341",
+        "3341",
+        "3341",
+        "3341",
+        "3341"
+      ],
+      "operator": ":"
+    },
+    {
+      "id": "3ec77e36",
+      "voted": "061",
+      "gold": "601",
+      "correct": false,
+      "samples_extracted": [
+        "089",
+        "061",
+        "061",
+        "619",
+        "217",
+        "706",
+        "061",
+        "649"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "26b716ed",
+      "voted": "42",
+      "gold": "36",
+      "correct": false,
+      "samples_extracted": [
+        "8022",
+        "621",
+        "42",
+        "72",
+        null,
+        "202",
+        "222",
+        "42"
+      ],
+      "operator": "'"
+    },
+    {
+      "id": "6f1211e2",
+      "voted": "6745",
+      "gold": "6745",
+      "correct": true,
+      "samples_extracted": [
+        "6745",
+        "6745",
+        "6745",
+        "6745",
+        "6745",
+        "6745",
+        "6745",
+        "6745"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "1019ee55",
+      "voted": "15",
+      "gold": "1162",
+      "correct": false,
+      "samples_extracted": [
+        "2121",
+        "34",
+        "7",
+        "1355",
+        "82",
+        "24",
+        "1234",
+        "15"
+      ],
+      "operator": "]"
+    },
+    {
+      "id": "c37a2a23",
+      "voted": "560",
+      "gold": "5850",
+      "correct": false,
+      "samples_extracted": [
+        "5070",
+        "541",
+        "5295",
+        "5016",
+        "6915",
+        "5040",
+        "594",
+        "560"
+      ],
+      "operator": "\""
+    },
+    {
+      "id": "3383d4ec",
+      "voted": "7239",
+      "gold": "66",
+      "correct": false,
+      "samples_extracted": [
+        "7239",
+        "7239",
+        "7239",
+        "7239",
+        "7239",
+        "7239",
+        "7239",
+        "7239"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "f94810f5",
+      "voted": "1592",
+      "gold": "1592",
+      "correct": true,
+      "samples_extracted": [
+        "1592",
+        "1592",
+        "1592",
+        "1592",
+        "1592",
+        "1592",
+        "1592",
+        "1592"
+      ],
+      "operator": "{"
+    },
+    {
+      "id": "ce7138bf",
+      "voted": "31",
+      "gold": "3",
+      "correct": false,
+      "samples_extracted": [
+        "39",
+        "52",
+        "75",
+        "240",
+        "24",
+        "150",
+        "31",
+        null
+      ],
+      "operator": "%"
+    },
+    {
+      "id": "2049f01d",
+      "voted": "23",
+      "gold": "23",
+      "correct": true,
+      "samples_extracted": [
+        "427",
+        "23",
+        "188",
+        "23",
+        "73",
+        "27",
+        "41",
+        "203"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "3bf0875d",
+      "voted": "59",
+      "gold": "1065",
+      "correct": false,
+      "samples_extracted": [
+        "8547",
+        "150",
+        "5923",
+        "190",
+        "5623",
+        "76",
+        "1849",
+        "59"
+      ],
+      "operator": "/"
+    },
+    {
+      "id": "320d8d2b",
+      "voted": "7638",
+      "gold": "3913",
+      "correct": false,
+      "samples_extracted": [
+        "133",
+        "35",
+        "95",
+        "?",
+        "29",
+        "124",
+        "89",
+        "7638"
+      ],
+      "operator": ">"
+    },
+    {
+      "id": "9ff6e9d2",
+      "voted": "11",
+      "gold": "11",
+      "correct": true,
+      "samples_extracted": [
+        "11",
+        "11",
+        "11",
+        "11",
+        "12",
+        "11",
+        "11",
+        "11"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "1f0fbe5f",
+      "voted": "-14",
+      "gold": "14",
+      "correct": false,
+      "samples_extracted": [
+        "12",
+        "14",
+        "44",
+        "-14",
+        "-14",
+        "82",
+        "15",
+        "22"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "66c5974c",
+      "voted": "43",
+      "gold": "80",
+      "correct": false,
+      "samples_extracted": [
+        "16",
+        "79",
+        "1124",
+        "1425",
+        "1152",
+        "59",
+        "47",
+        "43"
+      ],
+      "operator": "^"
+    },
+    {
+      "id": "224efda1",
+      "voted": "6154",
+      "gold": "7",
+      "correct": false,
+      "samples_extracted": [
+        "45",
+        "6154",
+        "63",
+        "47]27",
+        "53]99",
+        "6154",
+        null,
+        "56"
+      ],
+      "operator": "]"
+    },
+    {
+      "id": "a1523a63",
+      "voted": "921",
+      "gold": "87",
+      "correct": false,
+      "samples_extracted": [
+        "921",
+        "921",
+        "001",
+        "74",
+        "023",
+        "070",
+        "153",
+        "011"
+      ],
+      "operator": "%"
+    },
+    {
+      "id": "74fff108",
+      "voted": "81",
+      "gold": "49",
+      "correct": false,
+      "samples_extracted": [
+        "3039",
+        "39",
+        "33",
+        "108",
+        "81",
+        "81",
+        "57",
+        "77"
+      ],
+      "operator": "^"
+    },
+    {
+      "id": "c5b058d6",
+      "voted": "12",
+      "gold": "134",
+      "correct": false,
+      "samples_extracted": [
+        "22",
+        "6",
+        "12",
+        "99",
+        "22",
+        "5",
+        "12",
+        "15"
+      ],
+      "operator": ")"
+    },
+    {
+      "id": "791056ce",
+      "voted": "78",
+      "gold": "4922",
+      "correct": false,
+      "samples_extracted": [
+        "87",
+        "78",
+        "78",
+        "2708",
+        "72",
+        "7208",
+        null,
+        "78"
+      ],
+      "operator": "{"
+    },
+    {
+      "id": "e70d5739",
+      "voted": "6257",
+      "gold": "6257",
+      "correct": true,
+      "samples_extracted": [
+        "6257",
+        "6257",
+        "6257",
+        "6257",
+        "6257",
+        "6257",
+        "6257",
+        "6257"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "1ef51442",
+      "voted": "1326",
+      "gold": "8002",
+      "correct": false,
+      "samples_extracted": [
+        "1324",
+        "1356",
+        "1326",
+        "1336",
+        "1326",
+        "1306",
+        "1356",
+        "1681"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "93f3ae6b",
+      "voted": "68",
+      "gold": "701",
+      "correct": false,
+      "samples_extracted": [
+        "27",
+        "71",
+        "68",
+        "68",
+        "70",
+        "12",
+        "10",
+        "13"
+      ],
+      "operator": "["
+    },
+    {
+      "id": "3013265c",
+      "voted": "612",
+      "gold": "36",
+      "correct": false,
+      "samples_extracted": [
+        "312",
+        "47",
+        "601",
+        "612",
+        "331",
+        "603",
+        "612",
+        "023"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "dd626fd0",
+      "voted": "176",
+      "gold": "1671",
+      "correct": false,
+      "samples_extracted": [
+        "174",
+        "178",
+        "176",
+        "176",
+        "184",
+        "176",
+        null,
+        "202"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "84030b0b",
+      "voted": "23",
+      "gold": "24",
+      "correct": false,
+      "samples_extracted": [
+        "36",
+        "34",
+        "24",
+        "23",
+        "69",
+        "23",
+        "12",
+        "65"
+      ],
+      "operator": ")"
+    },
+    {
+      "id": "db5a5b71",
+      "voted": "7",
+      "gold": "31",
+      "correct": false,
+      "samples_extracted": [
+        "97",
+        "8",
+        "7",
+        "1",
+        "13",
+        "67",
+        "3",
+        "7"
+      ],
+      "operator": "\""
+    },
+    {
+      "id": "dbd0e3c9",
+      "voted": "5631",
+      "gold": "5631",
+      "correct": true,
+      "samples_extracted": [
+        "5631",
+        "5631",
+        "5631",
+        "5631",
+        "5631",
+        "5631",
+        "5631",
+        "5631"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "3b51288b",
+      "voted": "9505",
+      "gold": "0592",
+      "correct": false,
+      "samples_extracted": [
+        "504",
+        "905",
+        "9505",
+        "405",
+        "9505",
+        "900",
+        "9505",
+        "9505"
+      ],
+      "operator": "%"
+    },
+    {
+      "id": "58c4ced1",
+      "voted": "15",
+      "gold": "9",
+      "correct": false,
+      "samples_extracted": [
+        "55",
+        "77",
+        "15",
+        "79",
+        "72",
+        "?4",
+        "15",
+        "46"
+      ],
+      "operator": "?"
+    },
+    {
+      "id": "921da788",
+      "voted": "873",
+      "gold": "5403",
+      "correct": false,
+      "samples_extracted": [
+        "4152",
+        "0176",
+        "873",
+        "2643",
+        "0219",
+        "7325",
+        "873",
+        "793"
+      ],
+      "operator": "|"
+    },
+    {
+      "id": "620c2521",
+      "voted": "964",
+      "gold": "936",
+      "correct": false,
+      "samples_extracted": [
+        "962",
+        "751",
+        "94",
+        "94",
+        "106",
+        "271",
+        "964",
+        "964"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "1d92ba5d",
+      "voted": "25",
+      "gold": "511",
+      "correct": false,
+      "samples_extracted": [
+        "26",
+        "0297",
+        "14",
+        "20",
+        "97",
+        "51",
+        "35",
+        "25"
+      ],
+      "operator": "&"
+    },
+    {
+      "id": "330d5ef1",
+      "voted": "3456",
+      "gold": "0864",
+      "correct": false,
+      "samples_extracted": [
+        "4208",
+        "8140",
+        "41024",
+        "7150",
+        "7704",
+        "1528",
+        "3116",
+        "3456"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "26dbd20d",
+      "voted": "3740",
+      "gold": "0374",
+      "correct": false,
+      "samples_extracted": [
+        "27832",
+        "15140",
+        "3740",
+        "3740",
+        "3740",
+        "3740",
+        "3550",
+        "3740"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "0f0536de",
+      "voted": "236",
+      "gold": "2376",
+      "correct": false,
+      "samples_extracted": [
+        "26",
+        "44",
+        "53",
+        "176",
+        "114",
+        "42",
+        "22",
+        "236"
+      ],
+      "operator": "}"
+    },
+    {
+      "id": "92471ca4",
+      "voted": "3802",
+      "gold": "36",
+      "correct": false,
+      "samples_extracted": [
+        "702",
+        "7",
+        "7",
+        "8",
+        "7",
+        "3802",
+        "3802",
+        "3802"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "a7d582da",
+      "voted": "-41",
+      "gold": "51",
+      "correct": false,
+      "samples_extracted": [
+        "91",
+        "51",
+        "-51",
+        "51",
+        "-41",
+        "-51",
+        "9241",
+        "-41"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "26168be6",
+      "voted": "99",
+      "gold": "99",
+      "correct": true,
+      "samples_extracted": [
+        "59",
+        "27",
+        "17",
+        "99",
+        "49",
+        "99",
+        "95",
+        "99"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "605e1c08",
+      "voted": "1020",
+      "gold": "1020",
+      "correct": true,
+      "samples_extracted": [
+        "12",
+        "1020",
+        "10020",
+        "100",
+        "1020",
+        "1020",
+        "12",
+        "1020"
+      ],
+      "operator": "\""
+    },
+    {
+      "id": "d6a2e332",
+      "voted": "0282",
+      "gold": "582",
+      "correct": false,
+      "samples_extracted": [
+        "0282",
+        "1712",
+        "17",
+        "0611",
+        "0586",
+        "0282",
+        "0282",
+        "6231"
+      ],
+      "operator": "%"
+    },
+    {
+      "id": "69aa57b3",
+      "voted": "4472",
+      "gold": "4472",
+      "correct": true,
+      "samples_extracted": [
+        "4472",
+        "4472",
+        "4472",
+        "4472",
+        "4472",
+        "4472",
+        "4472",
+        "4472"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "4c19c1cb",
+      "voted": "3509",
+      "gold": "0774",
+      "correct": false,
+      "samples_extracted": [
+        "0359",
+        "3509",
+        "035",
+        "42",
+        "204",
+        "3050",
+        "603",
+        "3509"
+      ],
+      "operator": "?"
+    },
+    {
+      "id": "fb623471",
+      "voted": "3",
+      "gold": "-21",
+      "correct": false,
+      "samples_extracted": [
+        "3",
+        "8",
+        "10",
+        "83",
+        "20",
+        "61",
+        "9",
+        "3"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "c2199ff2",
+      "voted": "1651",
+      "gold": "1807",
+      "correct": false,
+      "samples_extracted": [
+        "96",
+        "79",
+        null,
+        "258",
+        "56",
+        "48",
+        "317",
+        "1651"
+      ],
+      "operator": "("
+    },
+    {
+      "id": "f93475e9",
+      "voted": "672",
+      "gold": "4443",
+      "correct": false,
+      "samples_extracted": [
+        "219",
+        "108",
+        "672",
+        "672",
+        "1176",
+        "728",
+        "672",
+        "672"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "d1bd7478",
+      "voted": "13",
+      "gold": "30",
+      "correct": false,
+      "samples_extracted": [
+        "108",
+        "10",
+        "97",
+        "14",
+        "99",
+        "73",
+        "71",
+        "13"
+      ],
+      "operator": ":"
+    },
+    {
+      "id": "11f62c83",
+      "voted": "79",
+      "gold": "951",
+      "correct": false,
+      "samples_extracted": [
+        "007",
+        "79",
+        "7098",
+        "0798",
+        "907",
+        "79",
+        "80",
+        "78"
+      ],
+      "operator": "$"
+    },
+    {
+      "id": "026106f5",
+      "voted": "74",
+      "gold": "631",
+      "correct": false,
+      "samples_extracted": [
+        "140",
+        "74",
+        "72",
+        "74",
+        "47",
+        "162",
+        "34",
+        "33"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "743a293d",
+      "voted": "2432",
+      "gold": "2432",
+      "correct": true,
+      "samples_extracted": [
+        "2432",
+        "2432",
+        "54",
+        "2432",
+        "2432",
+        "56",
+        "2432",
+        "2432"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "b193f06a",
+      "voted": "3182",
+      "gold": "3182",
+      "correct": true,
+      "samples_extracted": [
+        "129",
+        "3182",
+        "3182",
+        "1132",
+        "3182",
+        "3182",
+        "3182",
+        "103"
+      ],
+      "operator": "}"
+    },
+    {
+      "id": "b1bc3731",
+      "voted": "40",
+      "gold": "63",
+      "correct": false,
+      "samples_extracted": [
+        "41",
+        "40",
+        "31",
+        "07",
+        "45",
+        "40",
+        "40",
+        "46"
+      ],
+      "operator": "\""
+    },
+    {
+      "id": "5f6b6ea3",
+      "voted": "009",
+      "gold": "6",
+      "correct": false,
+      "samples_extracted": [
+        "0520",
+        "63",
+        "009",
+        "0009",
+        "009",
+        "0162",
+        "5163",
+        "009"
+      ],
+      "operator": "("
+    },
+    {
+      "id": "4684abe0",
+      "voted": "8674",
+      "gold": "-12",
+      "correct": false,
+      "samples_extracted": [
+        "8746",
+        "1825",
+        "6274",
+        "8674",
+        "67",
+        "8674",
+        "706",
+        "7684"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "44a57762",
+      "voted": "131",
+      "gold": "5011",
+      "correct": false,
+      "samples_extracted": [
+        "137",
+        "132",
+        "115",
+        "14",
+        "001",
+        "071",
+        null,
+        "131"
+      ],
+      "operator": "["
+    },
+    {
+      "id": "abbb5d43",
+      "voted": "30",
+      "gold": "8513",
+      "correct": false,
+      "samples_extracted": [
+        "100",
+        "62",
+        "47",
+        "23",
+        "42",
+        "105",
+        "27",
+        "30"
+      ],
+      "operator": "{"
+    },
+    {
+      "id": "be5971d7",
+      "voted": "-14",
+      "gold": "-85",
+      "correct": false,
+      "samples_extracted": [
+        "0743",
+        "142",
+        "05",
+        "-14",
+        "1832",
+        "32-18",
+        "-14",
+        "3218"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "c6da25af",
+      "voted": "9165",
+      "gold": "121",
+      "correct": false,
+      "samples_extracted": [
+        "21",
+        "9516",
+        "158",
+        "7594",
+        "59",
+        "69",
+        "5965",
+        "9165"
+      ],
+      "operator": "}"
+    },
+    {
+      "id": "078df00e",
+      "voted": "5602",
+      "gold": "1031",
+      "correct": false,
+      "samples_extracted": [
+        "562",
+        "5602",
+        "28",
+        "562",
+        "0256",
+        "5602",
+        "252",
+        "14"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "9ef98294",
+      "voted": "264",
+      "gold": "64]",
+      "correct": false,
+      "samples_extracted": [
+        "74",
+        "56",
+        "25",
+        "97",
+        "802",
+        "291",
+        "52",
+        "264"
+      ],
+      "operator": "]"
+    },
+    {
+      "id": "4e840a1a",
+      "voted": "65",
+      "gold": "38",
+      "correct": false,
+      "samples_extracted": [
+        "48",
+        "124",
+        "78",
+        "8",
+        "25",
+        "70",
+        "68",
+        "65"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "592107c3",
+      "voted": "7562",
+      "gold": "/13",
+      "correct": false,
+      "samples_extracted": [
+        "7562",
+        "7562",
+        "125",
+        "7562",
+        "7562",
+        "7562",
+        "7562",
+        "1247"
+      ],
+      "operator": "/"
+    },
+    {
+      "id": "20f0fac9",
+      "voted": "7",
+      "gold": "2976",
+      "correct": false,
+      "samples_extracted": [
+        "25",
+        "29",
+        "35",
+        "2",
+        "7",
+        "7",
+        "7",
+        "30"
+      ],
+      "operator": "%"
+    },
+    {
+      "id": "d17632d2",
+      "voted": "23",
+      "gold": "571",
+      "correct": false,
+      "samples_extracted": [
+        "10",
+        "407",
+        "8",
+        "51",
+        "0000",
+        "23",
+        "2938",
+        "23"
+      ],
+      "operator": "\\"
+    },
+    {
+      "id": "899e7ce8",
+      "voted": "92",
+      "gold": "1@",
+      "correct": false,
+      "samples_extracted": [
+        "51",
+        "77",
+        "10",
+        "221",
+        "84",
+        null,
+        "72",
+        "92"
+      ],
+      "operator": "@"
+    },
+    {
+      "id": "c885e697",
+      "voted": "152",
+      "gold": "8234",
+      "correct": false,
+      "samples_extracted": [
+        "152",
+        "593",
+        "283",
+        "152",
+        "152",
+        "082",
+        "1462",
+        "-44"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "356e927c",
+      "voted": "32",
+      "gold": "421",
+      "correct": false,
+      "samples_extracted": [
+        "462",
+        "4236",
+        "72",
+        "82",
+        "4572",
+        "1234",
+        "61",
+        "32"
+      ],
+      "operator": "#"
+    },
+    {
+      "id": "549f5220",
+      "voted": "103",
+      "gold": "5548",
+      "correct": false,
+      "samples_extracted": [
+        "777",
+        "103",
+        "127",
+        "103",
+        "973",
+        "637",
+        "749",
+        "628"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "6be00ae9",
+      "voted": "40",
+      "gold": "401",
+      "correct": false,
+      "samples_extracted": [
+        "40",
+        "40",
+        "42",
+        "04",
+        "12",
+        "42",
+        "232",
+        "40"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "bce10d97",
+      "voted": "14",
+      "gold": "2",
+      "correct": false,
+      "samples_extracted": [
+        "43",
+        "45",
+        "14",
+        "-14",
+        "16",
+        "11",
+        "86",
+        "14"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "e7dfe7d3",
+      "voted": "447",
+      "gold": "0",
+      "correct": false,
+      "samples_extracted": [
+        "246",
+        "621",
+        "432",
+        "642",
+        "821",
+        "42",
+        "842",
+        "447"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "8ae8e12a",
+      "voted": "1708",
+      "gold": "9",
+      "correct": false,
+      "samples_extracted": [
+        "-0817",
+        null,
+        "1708",
+        "1708",
+        "7108",
+        "1708",
+        "1708",
+        "10-07"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "b075e716",
+      "voted": "110",
+      "gold": "2400",
+      "correct": false,
+      "samples_extracted": [
+        "11",
+        "110",
+        "110",
+        "20",
+        "82",
+        "110",
+        "210",
+        "70"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "3bf05c35",
+      "voted": "173",
+      "gold": "641",
+      "correct": false,
+      "samples_extracted": [
+        null,
+        "54",
+        "173",
+        "64",
+        "173",
+        "57",
+        "173",
+        "245"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "d809394c",
+      "voted": "<18",
+      "gold": "9099",
+      "correct": false,
+      "samples_extracted": [
+        "<81",
+        "<9>",
+        null,
+        "<19",
+        "5",
+        "0",
+        "<2",
+        "<18"
+      ],
+      "operator": "/"
+    },
+    {
+      "id": "32a31236",
+      "voted": "5296",
+      "gold": "44",
+      "correct": false,
+      "samples_extracted": [
+        "5296",
+        "5296",
+        "5296",
+        "5296",
+        "5296",
+        "5296",
+        "5296",
+        "5296"
+      ],
+      "operator": "["
+    },
+    {
+      "id": "272bde97",
+      "voted": "-17",
+      "gold": "55",
+      "correct": false,
+      "samples_extracted": [
+        "-17",
+        "33",
+        "-17",
+        "-18",
+        "45",
+        "45",
+        "55",
+        "-17"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "5a0d5d2a",
+      "voted": "133",
+      "gold": "341",
+      "correct": false,
+      "samples_extracted": [
+        "133",
+        "143",
+        "937",
+        "223",
+        "-55",
+        "123",
+        "39",
+        "133"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "c561264c",
+      "voted": "7902",
+      "gold": "0279",
+      "correct": false,
+      "samples_extracted": [
+        "27",
+        "0279",
+        "0279",
+        "7902",
+        "7902",
+        "27",
+        "7902",
+        "279"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "e4cc7639",
+      "voted": "100",
+      "gold": "113",
+      "correct": false,
+      "samples_extracted": [
+        "277",
+        "80",
+        "24",
+        "192",
+        "416",
+        "48*64",
+        "1248",
+        "100"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "ea6d926a",
+      "voted": "87",
+      "gold": "87",
+      "correct": true,
+      "samples_extracted": [
+        "87",
+        "87",
+        "97",
+        "87",
+        "8",
+        "12",
+        "87",
+        "48"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "5541d35c",
+      "voted": "111",
+      "gold": "2803",
+      "correct": false,
+      "samples_extracted": [
+        "184",
+        "829",
+        "316",
+        "463",
+        "171",
+        "235",
+        "94",
+        "111"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "124db55f",
+      "voted": "47",
+      "gold": "4447",
+      "correct": false,
+      "samples_extracted": [
+        "23",
+        null,
+        "44",
+        "45",
+        "2",
+        "47",
+        "7",
+        "47"
+      ],
+      "operator": "{"
+    },
+    {
+      "id": "672029b2",
+      "voted": "53",
+      "gold": "31",
+      "correct": false,
+      "samples_extracted": [
+        "155",
+        "51",
+        "3289",
+        "1547",
+        "1572",
+        "3168",
+        "53",
+        null
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "a361a1b7",
+      "voted": "5399",
+      "gold": ":46",
+      "correct": false,
+      "samples_extracted": [
+        "5399",
+        "2274",
+        "4917",
+        "5399",
+        "5399",
+        "5399",
+        "5399",
+        "5399"
+      ],
+      "operator": ":"
+    },
+    {
+      "id": "fb4bc935",
+      "voted": "391",
+      "gold": "-6",
+      "correct": false,
+      "samples_extracted": [
+        "391",
+        "391",
+        "391",
+        "391",
+        "541",
+        "391",
+        "391",
+        "393"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "dcaf44c4",
+      "voted": "9524",
+      "gold": "8742",
+      "correct": false,
+      "samples_extracted": [
+        "9524",
+        "9524",
+        "9524",
+        "9524",
+        "9524",
+        "9524",
+        "9524",
+        "9524"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "053f4545",
+      "voted": "70",
+      "gold": "731",
+      "correct": false,
+      "samples_extracted": [
+        "?",
+        "73",
+        "70",
+        "6017",
+        "48",
+        "71",
+        "44",
+        "70"
+      ],
+      "operator": "@"
+    },
+    {
+      "id": "83f2724b",
+      "voted": "698",
+      "gold": "22",
+      "correct": false,
+      "samples_extracted": [
+        "54",
+        "504",
+        "87",
+        "48",
+        "0317",
+        "77",
+        "104",
+        "698"
+      ],
+      "operator": ">"
+    },
+    {
+      "id": "528ec0d8",
+      "voted": "1149",
+      "gold": "-39",
+      "correct": false,
+      "samples_extracted": [
+        "404",
+        "1150",
+        "20",
+        "501",
+        "50",
+        "90",
+        "49",
+        "1149"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "ed80cf3e",
+      "voted": "44",
+      "gold": "1431",
+      "correct": false,
+      "samples_extracted": [
+        "44",
+        "43",
+        "235",
+        "1231",
+        "1431",
+        "44",
+        "44",
+        "3114"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "e1728524",
+      "voted": "00",
+      "gold": "1089",
+      "correct": false,
+      "samples_extracted": [
+        "00",
+        "99",
+        "00",
+        "00",
+        "2",
+        "00",
+        "01",
+        "00"
+      ],
+      "operator": "/"
+    },
+    {
+      "id": "6c402bb7",
+      "voted": "71",
+      "gold": "44",
+      "correct": false,
+      "samples_extracted": [
+        "732",
+        "71",
+        "22",
+        "34",
+        "71",
+        "21",
+        "24",
+        "17"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "e7b87b82",
+      "voted": "180",
+      "gold": "10",
+      "correct": false,
+      "samples_extracted": [
+        "808",
+        "119",
+        "538",
+        "58",
+        "147",
+        "118",
+        "232",
+        "180"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "707fd23a",
+      "voted": "119",
+      "gold": "3235",
+      "correct": false,
+      "samples_extracted": [
+        "119",
+        "19",
+        "44",
+        "50",
+        null,
+        "77",
+        "137",
+        "119"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "7a9711b1",
+      "voted": "56",
+      "gold": "1838",
+      "correct": false,
+      "samples_extracted": [
+        "65",
+        "56",
+        "56",
+        "56",
+        "56",
+        "46",
+        "49",
+        "42"
+      ],
+      "operator": "}"
+    },
+    {
+      "id": "21dff465",
+      "voted": "155",
+      "gold": "@9",
+      "correct": false,
+      "samples_extracted": [
+        "155",
+        "155",
+        "155",
+        "155",
+        "128",
+        "153",
+        "155",
+        "155"
+      ],
+      "operator": "@"
+    },
+    {
+      "id": "7d9f6c40",
+      "voted": "22",
+      "gold": "461",
+      "correct": false,
+      "samples_extracted": [
+        "5",
+        "-15",
+        "31",
+        "13",
+        "45",
+        "51",
+        "-5",
+        "22"
+      ],
+      "operator": "+"
+    },
+    {
+      "id": "8df3daad",
+      "voted": "4511",
+      "gold": "34",
+      "correct": false,
+      "samples_extracted": [
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511"
+      ],
+      "operator": "|"
+    },
+    {
+      "id": "be877da5",
+      "voted": "0109",
+      "gold": "02",
+      "correct": false,
+      "samples_extracted": [
+        "0109",
+        "9391",
+        "0109",
+        "0109",
+        "0802",
+        "9109",
+        "0208",
+        "0108"
+      ],
+      "operator": "-"
+    },
+    {
+      "id": "c2945f2c",
+      "voted": "7",
+      "gold": "1976",
+      "correct": false,
+      "samples_extracted": [
+        "7",
+        "7",
+        "150",
+        "7",
+        "7",
+        "7",
+        "23",
+        "41"
+      ],
+      "operator": "*"
+    },
+    {
+      "id": "d096a492",
+      "voted": "6555",
+      "gold": "-65",
+      "correct": false,
+      "samples_extracted": [
+        "3398",
+        "65",
+        "6565",
+        "6555",
+        "2541",
+        "2561",
+        "6555",
+        "655"
+      ],
+      "operator": "-"
+    }
+  ],
+  "score": {
+    "n_total": 150,
+    "n_correct": 21,
+    "accuracy": 0.14,
+    "wilson_lower": 0.09342578874476014,
+    "wilson_upper": 0.20455343144015736
+  },
+  "wall_s": 47.50032019615173
+}

@@ -26,17 +26,17 @@ export SIMPLE_HF_LOSS=0                   # use CCE — REQUIRED for MAX_SEQ=160
 export BATCH_SIZE=1 MICRO_BATCH=1         # bump for real data via gradient accumulation
 
 # ───── winning HPs from sweep ─────
-export LORA_R=64
-export LORA_ALPHA=128                     # alpha = 2r consistently beats alpha = r at every rank
+export LORA_R=32
+export LORA_ALPHA=64                     # alpha = 2r consistently beats alpha = r at every rank
 export LORA_DROPOUT=0.0
 export LR=5e-4                            # constant beat cosine at this short horizon; 2e-4 was unstable
 export LR_SCHEDULER=constant
-export WARMUP_STEPS=2
+export WARMUP_STEPS=32
 export WEIGHT_DECAY=0.0
 export BETA1=0.9 BETA2=0.95
-export OPTIMIZER=adamw_fp32               # marginal win over adamw8bit; spend the VRAM for stability
+export OPTIMIZER=adamw8bit               # marginal win over adamw8bit; spend the VRAM for stability
 
-export MAX_SEQ=16000
+export MAX_SEQ=12000
 export NUM_STEPS=999999                   # cap by wall-time on real data
 export WALL_SEC=3600                      # 1-hour budget; adjust for your dataset
 

@@ -1,22 +1,117 @@
+# ── IDE / editor ──────────────────────────────────────────────────────────────
 .claude/
 .cursor/
+.idea/
+.vscode/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Python bytecode & caches ──────────────────────────────────────────────────
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Python virtual environments ───────────────────────────────────────────────
+.venv/
+.venv-*/
+venv/
+env/
+*.egg-info/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Training run outputs (bulk, re-runnable) ──────────────────────────────────
 runs/
-# Keep cryptarithm_plan run artifacts tracked
+
+# Keep specific plan run directories (diagnostic outputs that are small + valuable)
 !cryptarithm_plan/runs/
 !cryptarithm_plan/runs/**
-# Keep all_hard_categories_plan run artifacts tracked (per-row outputs are valuable for axis diagnostics)
 !all_hard_categories_plan/runs/
 !all_hard_categories_plan/runs/**
-# Keep equation_numeric_guess_plan run artifacts tracked
 !equation_numeric_guess_plan/runs/
 !equation_numeric_guess_plan/runs/**
 
-# bit_manipulation_plan: raw bulk data (re-syncable via scripts/sync_from_home.sh)
+# ── Model weight files (large binary, re-downloadable) ────────────────────────
+# Covers HuggingFace safetensors, PyTorch .bin, and GGUF / GGML formats
+*.safetensors
+*.bin
+*.gguf
+*.ggml
+# PyTorch checkpoint state files (optimizer, scheduler, RNG — for training resume only)
+*.pt
+*.pth
+# HuggingFace tokenizer vocabulary (17MB+ each, always re-downloadable from HF hub)
+tokenizer.json
+# Downloaded model directories (typically multi-GB each)
+models/
+
+# ── Inference completion shards (bulk parquet output) ─────────────────────────
+completions/
+
+# ── ML framework caches (GPU-compiled kernels, all re-generatable) ────────────
+unsloth_compiled_cache/
+# Triton GPU kernel cache
+.triton/
+# HuggingFace in-repo caches
+.cache/
+# Weights & Biases experiment tracking
+wandb/
+# TensorBoard / Lightning logs
+tensorboard_logs/
+lightning_logs/
+
+# ── nohup / background process output ─────────────────────────────────────────
+nohup.out
+
+# ── Duplicate problem set (same content as dataset/problems/) ─────────────────
+problems/
+
+# ── Dataset: large upstream data (12GB, downloaded from Kaggle/HuggingFace) ───
+dataset/huikang-upstream/
+dataset/problems/
+
+# ── Bit manipulation plan: raw + generated corpora ────────────────────────────
 bit_manipulation_plan/data/raw/*.jsonl
 bit_manipulation_plan/data/raw/*.csv
-
-# bit_manipulation_plan: large generated corpora (re-buildable from scripts)
 bit_manipulation_plan/data/huikang_cot_corpus.jsonl
 bit_manipulation_plan/data/synth/*.jsonl
+
+# ── Cipher plan: generated corpora (large, re-buildable) ──────────────────────
+cipher_plan/data/corpora/
+cipher_plan/data/synth/
+
+# ── Cryptarithm plan: generated training corpora ──────────────────────────────
+cryptarithm_plan/data/synth/
+
+# ── Cryptarithm guess plan: generated SFT data ────────────────────────────────
+# sft_*.jsonl and synth*.jsonl are directly in data/ (not data/sft/ subdir)
+cryptarithm_guess_plan/data/sft*.jsonl
+cryptarithm_guess_plan/data/synth*.jsonl
+cryptarithm_guess_plan/data/synth_v2/
+cryptarithm_guess_plan/data/v3/
+cryptarithm_guess_plan/data/splits/
+
+# ── Equation numeric guess plan: generated corpora ────────────────────────────
+equation_numeric_guess_plan/data/corpora/
+
+# ── All hard categories plan: large generated pools & splits ──────────────────
+# Parquet splits and pools are rebuilt by compose.py / eval.py
+all_hard_categories_plan/data/splits/
+all_hard_categories_plan/data/raft/
+all_hard_categories_plan/data/synth/
+# Keep the anchor pool since it's the hand-curated seed
+!all_hard_categories_plan/data/easy_anchor_pool.parquet
+# RAFT sample files inside plan runs are large (100MB+) and re-buildable
+all_hard_categories_plan/runs/*/samples.jsonl
+
+# ── nemotron_data: exploration workspace (moved from sibling dir) ──────────────
+# Timestamped backup files
+nemotron_data/*.bak_*

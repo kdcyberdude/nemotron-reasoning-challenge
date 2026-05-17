@@ -1,0 +1,1318 @@
+{
+  "correct": 8,
+  "total": 164,
+  "results": [
+    {
+      "id": "01ef1e3e",
+      "gold": "[](",
+      "pred": "<'",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.222858905792236
+    },
+    {
+      "id": "02902eb3",
+      "gold": ">/",
+      "pred": "]",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.07072925567627
+    },
+    {
+      "id": "02e871e4",
+      "gold": "$'",
+      "pred": "'",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.33338189125061
+    },
+    {
+      "id": "055a8b01",
+      "gold": "'",
+      "pred": "'",
+      "correct": true,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.057832956314087
+    },
+    {
+      "id": "0bb591e6",
+      "gold": "%?<",
+      "pred": "$",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 8.334080934524536
+    },
+    {
+      "id": "0c30f561",
+      "gold": "-]",
+      "pred": "]",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.647587060928345
+    },
+    {
+      "id": "0da1841f",
+      "gold": "(\\#%",
+      "pred": "(\\#%",
+      "correct": true,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.091830968856812
+    },
+    {
+      "id": "15950a46",
+      "gold": "}@<[",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.723403930664062e-05
+    },
+    {
+      "id": "17d40290",
+      "gold": "$:",
+      "pred": "}\"}!",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.219351053237915
+    },
+    {
+      "id": "18bce168",
+      "gold": "@&`{",
+      "pred": "}:))",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.362008094787598
+    },
+    {
+      "id": "1a112a8f",
+      "gold": ">?",
+      "pred": "\"",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.965145826339722
+    },
+    {
+      "id": "1a493b13",
+      "gold": "-]",
+      "pred": "]",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.218825101852417
+    },
+    {
+      "id": "1cce5949",
+      "gold": "[?}",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.794929504394531e-05
+    },
+    {
+      "id": "20e6b2d1",
+      "gold": "''",
+      "pred": "@`](",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.010416984558105
+    },
+    {
+      "id": "21ee162c",
+      "gold": "'&{",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.00032401084899902344
+    },
+    {
+      "id": "258b796b",
+      "gold": "`]|[",
+      "pred": "]",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 13.761094808578491
+    },
+    {
+      "id": "25e89624",
+      "gold": "[\"$",
+      "pred": ">)\\|",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.069005012512207
+    },
+    {
+      "id": "25ee72c3",
+      "gold": "#\"<<",
+      "pred": "@<",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.075682163238525
+    },
+    {
+      "id": "2d624cab",
+      "gold": "![)]",
+      "pred": ")`#'",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.156988859176636
+    },
+    {
+      "id": "2db53c85",
+      "gold": ")//:",
+      "pred": "{{|'",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.529255867004395
+    },
+    {
+      "id": "2e8fc884",
+      "gold": "<[$",
+      "pred": "|<?{",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.664397954940796
+    },
+    {
+      "id": "2e9973b7",
+      "gold": ")\\?%",
+      "pred": "|\\",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.061248064041138
+    },
+    {
+      "id": "303fc16b",
+      "gold": "'?",
+      "pred": "}",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.641743183135986
+    },
+    {
+      "id": "31678582",
+      "gold": "<:)",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 4.1961669921875e-05
+    },
+    {
+      "id": "31b8db52",
+      "gold": "<{|?",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.621246337890625e-05
+    },
+    {
+      "id": "32bb8ff5",
+      "gold": "`&",
+      "pred": "`&",
+      "correct": true,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.028805017471313
+    },
+    {
+      "id": "34d1d16f",
+      "gold": "^|!",
+      "pred": "'/?@",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.055114030838013
+    },
+    {
+      "id": "38a49ff0",
+      "gold": "&/>?",
+      "pred": "}$\\!",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.031974077224731
+    },
+    {
+      "id": "398478f6",
+      "gold": ":[",
+      "pred": "|)@)",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.93367600440979
+    },
+    {
+      "id": "3b7148f6",
+      "gold": "&&$",
+      "pred": "&)",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 13.300509929656982
+    },
+    {
+      "id": "3cc03e36",
+      "gold": "}|(#",
+      "pred": "#/|#",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.479326248168945
+    },
+    {
+      "id": "3f8d5299",
+      "gold": "^\\>",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.00017213821411132812
+    },
+    {
+      "id": "40ba1b6f",
+      "gold": "$(",
+      "pred": "$",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.537586212158203
+    },
+    {
+      "id": "48817fa0",
+      "gold": "##:%",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.008148193359375e-05
+    },
+    {
+      "id": "4bb8c6cd",
+      "gold": "]}\\!",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.6941299438476562e-05
+    },
+    {
+      "id": "4f2351e5",
+      "gold": "<`",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.7881393432617188e-05
+    },
+    {
+      "id": "51174a9d",
+      "gold": "[/<",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 15.037623882293701
+    },
+    {
+      "id": "5128831c",
+      "gold": "&[$",
+      "pred": "[^{&",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.413351774215698
+    },
+    {
+      "id": "51352792",
+      "gold": "`\"<`",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.985664367675781e-05
+    },
+    {
+      "id": "54e8c553",
+      "gold": "$$<<",
+      "pred": "\"\"\"]",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.085779905319214
+    },
+    {
+      "id": "5501c054",
+      "gold": "[#>#",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.00013399124145507812
+    },
+    {
+      "id": "55f4fa64",
+      "gold": "{{!?",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.0967254638671875e-05
+    },
+    {
+      "id": "563bf8f9",
+      "gold": "-'/",
+      "pred": ":%",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.000128984451294
+    },
+    {
+      "id": "5998ac05",
+      "gold": "\"<",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 5.888938903808594e-05
+    },
+    {
+      "id": "5b2523e6",
+      "gold": "&&",
+      "pred": "&&",
+      "correct": true,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.022749900817871
+    },
+    {
+      "id": "5d35ee2e",
+      "gold": "&/{",
+      "pred": "[&[[",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.026811122894287
+    },
+    {
+      "id": "5e989cc5",
+      "gold": "$$",
+      "pred": ">{$^",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.027036190032959
+    },
+    {
+      "id": "62896e95",
+      "gold": "]]%&",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 5.2928924560546875e-05
+    },
+    {
+      "id": "62fc7798",
+      "gold": "}&",
+      "pred": "}&",
+      "correct": true,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.209676027297974
+    },
+    {
+      "id": "685be3a7",
+      "gold": ">$$",
+      "pred": "!?`:",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.41255807876587
+    },
+    {
+      "id": "6cc5dafb",
+      "gold": ")(",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.508827209472656e-05
+    },
+    {
+      "id": "6fc35fc2",
+      "gold": "/}'",
+      "pred": "^'",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.200608015060425
+    },
+    {
+      "id": "70851afe",
+      "gold": "@\"",
+      "pred": "\":`@",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.379108905792236
+    },
+    {
+      "id": "73e0994b",
+      "gold": ")<'",
+      "pred": "'(})",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.929367065429688
+    },
+    {
+      "id": "74914eac",
+      "gold": "::",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.9087066650390625e-05
+    },
+    {
+      "id": "767174e8",
+      "gold": "]}",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.5020370483398438e-05
+    },
+    {
+      "id": "76c48f67",
+      "gold": "']#|",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.0967254638671875e-05
+    },
+    {
+      "id": "7933172a",
+      "gold": "^/&`",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.0013580322265625e-05
+    },
+    {
+      "id": "7cb3089e",
+      "gold": "}%",
+      "pred": "%",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.95730185508728
+    },
+    {
+      "id": "82b32563",
+      "gold": "^\\%\\",
+      "pred": "$",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 9.231383085250854
+    },
+    {
+      "id": "82baf39f",
+      "gold": "`<@",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.5033950805664062e-05
+    },
+    {
+      "id": "8326116b",
+      "gold": "{{@?",
+      "pred": "@\"",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 12.00251293182373
+    },
+    {
+      "id": "83d7dcd4",
+      "gold": "?|`",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 4.7206878662109375e-05
+    },
+    {
+      "id": "861cb0b2",
+      "gold": "%",
+      "pred": "/>/>",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.97979187965393
+    },
+    {
+      "id": "8d9a062b",
+      "gold": "^!",
+      "pred": "^}",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.396271228790283
+    },
+    {
+      "id": "90f00d9b",
+      "gold": "{#",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 7.414817810058594e-05
+    },
+    {
+      "id": "9243dd78",
+      "gold": "\"<",
+      "pred": "}}@?",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.036391019821167
+    },
+    {
+      "id": "93c9b36b",
+      "gold": ">^[",
+      "pred": ")}%)",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.116490125656128
+    },
+    {
+      "id": "94b3156f",
+      "gold": ")''",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.6702880859375e-05
+    },
+    {
+      "id": "97abca56",
+      "gold": "`#::",
+      "pred": "(:`'",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.065971851348877
+    },
+    {
+      "id": "9935aa11",
+      "gold": "-`#",
+      "pred": "<`",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.810477018356323
+    },
+    {
+      "id": "99b7018f",
+      "gold": ">\\:",
+      "pred": "|'$'",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.558643102645874
+    },
+    {
+      "id": "9dfe5ac9",
+      "gold": "'\\%\"",
+      "pred": "'\\%\"",
+      "correct": true,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.939793109893799
+    },
+    {
+      "id": "9eacc9a2",
+      "gold": "%?}%",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.00014901161193847656
+    },
+    {
+      "id": "9f1015a1",
+      "gold": "-$\\",
+      "pred": "\\)&#",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.134165048599243
+    },
+    {
+      "id": "9ff449aa",
+      "gold": "%\">",
+      "pred": "(>'\"",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.152407169342041
+    },
+    {
+      "id": "a40497f9",
+      "gold": "%]\\<",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 9.322166442871094e-05
+    },
+    {
+      "id": "aa2e27a3",
+      "gold": "$(",
+      "pred": "{",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.030781030654907
+    },
+    {
+      "id": "b16d6db2",
+      "gold": ":\"<",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 3.0994415283203125e-05
+    },
+    {
+      "id": "b271a61c",
+      "gold": "*@^",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.3113021850585938e-05
+    },
+    {
+      "id": "b47e8621",
+      "gold": "><<",
+      "pred": "((<'",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.090889930725098
+    },
+    {
+      "id": "b5a936a9",
+      "gold": "-\"(",
+      "pred": "^>>`",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.398438930511475
+    },
+    {
+      "id": "b8432f69",
+      "gold": ":&&",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.0006320476531982422
+    },
+    {
+      "id": "bbcd608d",
+      "gold": "''[",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.4781951904296875e-05
+    },
+    {
+      "id": "bc1ef494",
+      "gold": "#)]",
+      "pred": ")(\\#",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.076815128326416
+    },
+    {
+      "id": "bf2220e7",
+      "gold": ":",
+      "pred": "(:",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.801099061965942
+    },
+    {
+      "id": "c24074a8",
+      "gold": "&/",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.00011897087097167969
+    },
+    {
+      "id": "c32681cb",
+      "gold": "<&",
+      "pred": "&$)|",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.67303204536438
+    },
+    {
+      "id": "c7844441",
+      "gold": ":/$^",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.00011801719665527344
+    },
+    {
+      "id": "c922dbb4",
+      "gold": ">@",
+      "pred": "<&:@",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.924621820449829
+    },
+    {
+      "id": "c9e16aff",
+      "gold": "]:(]",
+      "pred": "#",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.965843915939331
+    },
+    {
+      "id": "ca109b5e",
+      "gold": "?#?",
+      "pred": "!`[^",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.040895938873291
+    },
+    {
+      "id": "ca43107b",
+      "gold": "?",
+      "pred": "{^}^",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.152063846588135
+    },
+    {
+      "id": "cb7bb0d0",
+      "gold": "}!",
+      "pred": "@>[@",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.211786985397339
+    },
+    {
+      "id": "cca64860",
+      "gold": "(",
+      "pred": "\"!??",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.001160860061646
+    },
+    {
+      "id": "cd1c5cc3",
+      "gold": "!`",
+      "pred": "``",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.414084911346436
+    },
+    {
+      "id": "cef4c8a9",
+      "gold": "]`",
+      "pred": "[{##",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.350430250167847
+    },
+    {
+      "id": "d407570e",
+      "gold": ")}}&",
+      "pred": "))",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.075378179550171
+    },
+    {
+      "id": "d45dc67f",
+      "gold": "(%(",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 8.511543273925781e-05
+    },
+    {
+      "id": "d6f18fc8",
+      "gold": "-}",
+      "pred": "![&}",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.046273231506348
+    },
+    {
+      "id": "da10a947",
+      "gold": "^$!^",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.0002181529998779297
+    },
+    {
+      "id": "da931308",
+      "gold": "-(]",
+      "pred": "^}",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.593837261199951
+    },
+    {
+      "id": "dad3bf21",
+      "gold": "-}}",
+      "pred": "`&$[",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.577111721038818
+    },
+    {
+      "id": "db564ba9",
+      "gold": "(`#",
+      "pred": "-",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.036400079727173
+    },
+    {
+      "id": "dba045b0",
+      "gold": "`",
+      "pred": "}<}`",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.03689980506897
+    },
+    {
+      "id": "deed3497",
+      "gold": "\\^]]",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 0.0008311271667480469
+    },
+    {
+      "id": "e126a1e3",
+      "gold": "<\":",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 5.7220458984375e-05
+    },
+    {
+      "id": "e38c423b",
+      "gold": "\"(@\"",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 7.414817810058594e-05
+    },
+    {
+      "id": "e4ca4f9e",
+      "gold": "'#{",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 3.886222839355469e-05
+    },
+    {
+      "id": "e5d6e090",
+      "gold": "#<@",
+      "pred": "@@><",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.088993072509766
+    },
+    {
+      "id": "e6af1658",
+      "gold": ")})/",
+      "pred": ")]][",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.837057828903198
+    },
+    {
+      "id": "efc9691d",
+      "gold": "+$(",
+      "pred": "<?#/",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.005608797073364
+    },
+    {
+      "id": "f1680db9",
+      "gold": ":|#>",
+      "pred": ":",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.366621017456055
+    },
+    {
+      "id": "f45dd620",
+      "gold": "-??",
+      "pred": "??",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 16.03011989593506
+    },
+    {
+      "id": "f4f92956",
+      "gold": "(`))",
+      "pred": "}",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.089131116867065
+    },
+    {
+      "id": "f519ace9",
+      "gold": "-(",
+      "pred": "\"'\"(",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.027847290039062
+    },
+    {
+      "id": "f9799a68",
+      "gold": "&:/?",
+      "pred": ":^",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.282982110977173
+    },
+    {
+      "id": "fc3982df",
+      "gold": "#\\[\"",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.985664367675781e-05
+    },
+    {
+      "id": "07b440f0",
+      "gold": "@$^$",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.47955322265625e-05
+    },
+    {
+      "id": "303c84ea",
+      "gold": "#$$",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.811981201171875e-05
+    },
+    {
+      "id": "305a3436",
+      "gold": "&{'",
+      "pred": "'{@`",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.591942071914673
+    },
+    {
+      "id": "30e4b199",
+      "gold": "|:|",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 7.200241088867188e-05
+    },
+    {
+      "id": "36b5df1b",
+      "gold": "%\\/",
+      "pred": "`'|!",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.022276163101196
+    },
+    {
+      "id": "468bf9fc",
+      "gold": ">!%",
+      "pred": "!!:!",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.865429162979126
+    },
+    {
+      "id": "4fd29059",
+      "gold": "'%%[",
+      "pred": ":[':",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.269901990890503
+    },
+    {
+      "id": "5e0c542f",
+      "gold": "/",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 3.409385681152344e-05
+    },
+    {
+      "id": "680b66f2",
+      "gold": "}$",
+      "pred": "!<",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.045259952545166
+    },
+    {
+      "id": "6b2e0c5a",
+      "gold": "!(:'",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 5.1975250244140625e-05
+    },
+    {
+      "id": "6c30f260",
+      "gold": "-\\(",
+      "pred": "\\(",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.01328706741333
+    },
+    {
+      "id": "715e0259",
+      "gold": "$|?",
+      "pred": "]!{?",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.009485960006714
+    },
+    {
+      "id": "7a65a8eb",
+      "gold": "}'#'",
+      "pred": "'(",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.011329889297485
+    },
+    {
+      "id": "82109e34",
+      "gold": "-@>",
+      "pred": "@>",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.164521932601929
+    },
+    {
+      "id": "8a0c1aab",
+      "gold": "<",
+      "pred": "<",
+      "correct": true,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.036926984786987
+    },
+    {
+      "id": "8bd4b4c8",
+      "gold": "??[",
+      "pred": "']`#",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 1.1557068824768066
+    },
+    {
+      "id": "98eed496",
+      "gold": "^[}`",
+      "pred": "^",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.487907886505127
+    },
+    {
+      "id": "9fdb18b7",
+      "gold": "^}",
+      "pred": "|%",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.232439041137695
+    },
+    {
+      "id": "a9d91ec1",
+      "gold": ":'%?",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.9087066650390625e-05
+    },
+    {
+      "id": "af0e4262",
+      "gold": "]{",
+      "pred": "\"@/$",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.73506474494934
+    },
+    {
+      "id": "d56a1b4c",
+      "gold": "{/\"",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 7.081031799316406e-05
+    },
+    {
+      "id": "da51295d",
+      "gold": "@]`",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.002716064453125e-05
+    },
+    {
+      "id": "f7e8ca63",
+      "gold": ">}{`",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.811981201171875e-05
+    },
+    {
+      "id": "0625f633",
+      "gold": "@@//",
+      "pred": "))!(",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.358776807785034
+    },
+    {
+      "id": "0c0c6320",
+      "gold": "\":!|",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.914138793945312e-05
+    },
+    {
+      "id": "0fcf912a",
+      "gold": "|#&!",
+      "pred": "|#&!",
+      "correct": true,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.00226092338562
+    },
+    {
+      "id": "27fdca03",
+      "gold": "@!",
+      "pred": "}",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 10.996303081512451
+    },
+    {
+      "id": "432b1110",
+      "gold": "%[:?",
+      "pred": "\\{",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.75176191329956
+    },
+    {
+      "id": "4a02017f",
+      "gold": "'&}",
+      "pred": "-",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.449265003204346
+    },
+    {
+      "id": "60d928d0",
+      "gold": "@}'",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.699562072753906e-05
+    },
+    {
+      "id": "69771374",
+      "gold": "#}(",
+      "pred": "<')#",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 8.852858781814575
+    },
+    {
+      "id": "72413b7f",
+      "gold": "\"/#",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 2.8848648071289062e-05
+    },
+    {
+      "id": "77365caf",
+      "gold": "$|",
+      "pred": "$",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.810816049575806
+    },
+    {
+      "id": "7924844c",
+      "gold": "-(",
+      "pred": "(",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.754674911499023
+    },
+    {
+      "id": "837a6ae7",
+      "gold": "<>\\>",
+      "pred": "<{:\"",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.311176061630249
+    },
+    {
+      "id": "86088a1b",
+      "gold": "&",
+      "pred": "!}^`",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.6525239944458
+    },
+    {
+      "id": "8753cdcc",
+      "gold": "'\"\"",
+      "pred": "%%)\"",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.100746870040894
+    },
+    {
+      "id": "8f1af066",
+      "gold": "-`[",
+      "pred": "$`!`",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.0277099609375
+    },
+    {
+      "id": "adcc6292",
+      "gold": "-}^",
+      "pred": "@:[^",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.14710807800293
+    },
+    {
+      "id": "b1181806",
+      "gold": "|>>",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 8.487701416015625e-05
+    },
+    {
+      "id": "d8126121",
+      "gold": "$$(:",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 1.7881393432617188e-05
+    },
+    {
+      "id": "dc93896e",
+      "gold": "[?<",
+      "pred": "?<//",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.653452157974243
+    },
+    {
+      "id": "eb1a62f7",
+      "gold": ">!>}",
+      "pred": null,
+      "correct": false,
+      "outcome": "unsolvable",
+      "elapsed_s": 6.103515625e-05
+    },
+    {
+      "id": "f3959455",
+      "gold": ":$",
+      "pred": "%%%/",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.604362964630127
+    },
+    {
+      "id": "f5126d48",
+      "gold": "${&@",
+      "pred": "/@",
+      "correct": false,
+      "outcome": "ambiguous",
+      "elapsed_s": 15.938246250152588
+    },
+    {
+      "id": "fa4d703a",
+      "gold": "^^\"\"",
+      "pred": "^)))",
+      "correct": false,
+      "outcome": "concat_fallback",
+      "elapsed_s": 15.809133052825928
+    }
+  ]
+}

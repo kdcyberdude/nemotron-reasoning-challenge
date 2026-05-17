@@ -1,0 +1,6 @@
+V8: tiered (56/514/5121 rules), budgets=(10, 30, 120), 138 problems, 46 workers
+  [25/138] fits=4 verified=1 elapsed=38s
+  [50/138] fits=6 verified=1 elapsed=154s
+  [75/138] fits=6 verified=1 elapsed=184s
+  [100/138] fits=8 verified=1 elapsed=209s
+  [125/138] fits=9 verified=1 elapsed=315s

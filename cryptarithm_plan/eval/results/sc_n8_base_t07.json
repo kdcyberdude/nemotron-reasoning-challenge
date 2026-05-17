@@ -1,0 +1,3979 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+  "adapter": null,
+  "split": "/home/kd/Desktop/proj/kaggle/nemotron/cryptarithm_plan/data/splits/holdout_test.parquet",
+  "n_samples": 8,
+  "temperature": 0.7,
+  "max_tokens": 7680,
+  "score": {
+    "n": 233,
+    "n_sc_correct": 50,
+    "sc_accuracy": 0.2145922746781116,
+    "wilson_lower": 0.16187745359347303,
+    "n_pass8": 55,
+    "pass8_accuracy": 0.23605150214592274
+  },
+  "results": [
+    {
+      "id": "00457d26",
+      "gold": "@&",
+      "vote": "[[-!']",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "[[-!']",
+        null,
+        "`",
+        "[[",
+        null,
+        null,
+        "[\""
+      ]
+    },
+    {
+      "id": "0133bcec",
+      "gold": "\\([#",
+      "vote": "([]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "([]",
+        "[[\\(?]",
+        "#*",
+        "(#[",
+        "([#",
+        "????",
+        "[#]",
+        null
+      ]
+    },
+    {
+      "id": "01b2aa67",
+      "gold": "+}",
+      "vote": "@:",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "@:",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "02664ad5",
+      "gold": ":}'",
+      "vote": "(]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "(]",
+        "[",
+        "! [ !",
+        null,
+        null,
+        "[(",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "02902eb3",
+      "gold": ">/",
+      "vote": "?????",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        "?????",
+        null,
+        "??",
+        "???",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "02e871e4",
+      "gold": "$'",
+      "vote": "^?^'",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        "^?^'",
+        null,
+        null,
+        null,
+        "^??",
+        null
+      ]
+    },
+    {
+      "id": "03a3437f",
+      "gold": "-!",
+      "vote": ">",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ">/>",
+        ">",
+        null,
+        "'>'/",
+        ">",
+        ">",
+        null,
+        ">"
+      ]
+    },
+    {
+      "id": "042f1e53",
+      "gold": "-}",
+      "vote": "|\\!",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "|\\!",
+        "[[|]",
+        "[|]",
+        null,
+        "||",
+        "[[?]",
+        "?",
+        null
+      ]
+    },
+    {
+      "id": "0625f633",
+      "gold": "@@//",
+      "vote": "^^/",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "^^/",
+        "^^//",
+        "??",
+        null,
+        "^^",
+        "''/",
+        "^$",
+        null
+      ]
+    },
+    {
+      "id": "0641ef58",
+      "gold": "-35",
+      "vote": "-35",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "-35",
+        null
+      ]
+    },
+    {
+      "id": "08111d57",
+      "gold": ")\"",
+      "vote": "(?^?)",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        "(?^?)",
+        null,
+        null,
+        null,
+        "(????)",
+        null
+      ]
+    },
+    {
+      "id": "0a2b9109",
+      "gold": "-?:",
+      "vote": "?$???",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "?$???",
+        null,
+        null,
+        "?",
+        "??$??",
+        null,
+        "?:!"
+      ]
+    },
+    {
+      "id": "0a3ee7c7",
+      "gold": "\\@)]",
+      "vote": "@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "\\\\\\\\@",
+        "@",
+        "@",
+        null,
+        "@",
+        "@",
+        ")"
+      ]
+    },
+    {
+      "id": "0b0a3643",
+      "gold": "\"\"",
+      "vote": "@\\\"\\.",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "@\\\"\\.",
+        "/-%).",
+        null,
+        "@#",
+        "-@#",
+        null,
+        "@-",
+        "@#\\%"
+      ]
+    },
+    {
+      "id": "0cdb0aae",
+      "gold": ":::",
+      "vote": "$$",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "$$?",
+        "$$",
+        ":? :$?",
+        "$$",
+        "$$",
+        null,
+        "/:\\,",
+        "$$"
+      ]
+    },
+    {
+      "id": "0d90736f",
+      "gold": ":",
+      "vote": "[]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "[]",
+        "|/",
+        "[|",
+        null,
+        "?",
+        ":[\\,?]",
+        "$$-/",
+        "[|]"
+      ]
+    },
+    {
+      "id": "0df82d52",
+      "gold": "\"!!",
+      "vote": "\\#",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "\\#",
+        "?",
+        "#",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "0f01cece",
+      "gold": "@^",
+      "vote": "::?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "::?",
+        ":?",
+        "?:?",
+        "::)",
+        "::()",
+        "?: ^",
+        ":?(\\,",
+        ":??"
+      ]
+    },
+    {
+      "id": "0f0536de",
+      "gold": "2376",
+      "vote": "2376",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "2376",
+        "2376",
+        "3600",
+        "2376",
+        "2376",
+        "703357",
+        "2376",
+        "2376"
+      ]
+    },
+    {
+      "id": "0fe53bac",
+      "gold": "(\"",
+      "vote": "()",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "()",
+        ")",
+        "@",
+        "?)",
+        "? (?)",
+        "^()@( |",
+        "!!",
+        "()@"
+      ]
+    },
+    {
+      "id": "11e77bf9",
+      "gold": "@'",
+      "vote": "\\\\^?&#",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "\\\\^?&#",
+        "\\^&",
+        "\\ \\ ^\\",
+        "\\^\\%&:",
+        "\\^\\^?",
+        null,
+        "? ^ ? : #",
+        "?\\!::#"
+      ]
+    },
+    {
+      "id": "11f62c83",
+      "gold": "951",
+      "vote": "68",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "56",
+        "68",
+        "68",
+        "89",
+        "78",
+        "68",
+        "99"
+      ]
+    },
+    {
+      "id": "1322241b",
+      "gold": "61",
+      "vote": "61",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61"
+      ]
+    },
+    {
+      "id": "1450fbc4",
+      "gold": "96",
+      "vote": "96",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "96",
+        "96",
+        "96",
+        "96",
+        "96",
+        "96",
+        "96",
+        "96"
+      ]
+    },
+    {
+      "id": "1526c35d",
+      "gold": "2475",
+      "vote": "2475",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "2475",
+        "2475",
+        "2475",
+        "2475",
+        "2475",
+        "2475",
+        "2475",
+        "2475"
+      ]
+    },
+    {
+      "id": "157228d7",
+      "gold": "35",
+      "vote": "35",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "35",
+        "*-35",
+        "*82",
+        "78",
+        "*-35",
+        null,
+        "35",
+        "*15"
+      ]
+    },
+    {
+      "id": "15950a46",
+      "gold": "}@<[",
+      "vote": "<\\$*",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "<\\$*&",
+        "-$*",
+        "-[",
+        "!$*[",
+        "*&",
+        "<\\$*",
+        "-\\[",
+        "<\\$*"
+      ]
+    },
+    {
+      "id": "164b3241",
+      "gold": "52",
+      "vote": "52",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "52",
+        "52",
+        "52",
+        "52",
+        "52",
+        "52",
+        "52",
+        "52"
+      ]
+    },
+    {
+      "id": "1a112a8f",
+      "gold": ">?",
+      "vote": "???|?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "???|?",
+        "||",
+        "????",
+        null,
+        "??|?",
+        "?",
+        "???",
+        "|?|?"
+      ]
+    },
+    {
+      "id": "1ab54795",
+      "gold": "%",
+      "vote": "(\\ /--/)",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "(\\ /--/)",
+        "(|",
+        "(-\\.\\.)",
+        "(|-|)",
+        null,
+        "(|'|)",
+        "(%)",
+        "(\\\\%)"
+      ]
+    },
+    {
+      "id": "1b3beb8f",
+      "gold": "108",
+      "vote": "21",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "8722",
+        "1",
+        null,
+        "19",
+        "21",
+        "65",
+        "21"
+      ]
+    },
+    {
+      "id": "1d10ccaf",
+      "gold": "<({&",
+      "vote": "?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?",
+        "<( &",
+        null,
+        null,
+        "?!?",
+        "!",
+        null,
+        "-?`!\\["
+      ]
+    },
+    {
+      "id": "1d6c587d",
+      "gold": "6163",
+      "vote": "271",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "141",
+        "1",
+        "271",
+        "51",
+        "631",
+        "11",
+        "631",
+        "271"
+      ]
+    },
+    {
+      "id": "1d92ba5d",
+      "gold": "511",
+      "vote": "57",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "6",
+        null,
+        null,
+        "115",
+        "57",
+        "57",
+        "57",
+        "-180"
+      ]
+    },
+    {
+      "id": "209c43f0",
+      "gold": "101",
+      "vote": "101",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "101",
+        null,
+        "101",
+        "101",
+        "101",
+        "132",
+        "101",
+        "101"
+      ]
+    },
+    {
+      "id": "212e792d",
+      "gold": ")//",
+      "vote": "?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?",
+        "???",
+        null,
+        "?",
+        "???",
+        "???",
+        "????",
+        "?"
+      ]
+    },
+    {
+      "id": "239771fb",
+      "gold": "|)}",
+      "vote": "$$",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "$$",
+        null,
+        null,
+        ")",
+        ".)\\",
+        "./",
+        null,
+        "$"
+      ]
+    },
+    {
+      "id": "23b0eb54",
+      "gold": "]/:)",
+      "vote": "/:?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "/:?",
+        "(\\ / : ()",
+        "))",
+        "(()/?-)",
+        "]/*:)",
+        "/:*):",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "26e48e98",
+      "gold": "){|",
+      "vote": "<@%>",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "<@%>",
+        "ALIC",
+        null,
+        "@",
+        "@@@@##",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "2a5e45a4",
+      "gold": "`@}",
+      "vote": ":",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?",
+        ":",
+        "[@]",
+        "[@\\@]",
+        ":",
+        "<@\\@$",
+        "??",
+        "??"
+      ]
+    },
+    {
+      "id": "2afebbc3",
+      "gold": "16",
+      "vote": "34",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "34",
+        "34",
+        "34",
+        "34",
+        "34",
+        "34",
+        "34",
+        "34"
+      ]
+    },
+    {
+      "id": "2affe39c",
+      "gold": "(]",
+      "vote": "<'",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "<'",
+        "?:",
+        "<:('",
+        "?'(",
+        "?'(\\?",
+        "?",
+        "?:(",
+        null
+      ]
+    },
+    {
+      "id": "2e2d60b2",
+      "gold": "07",
+      "vote": "96",
+      "sc_correct": false,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        null,
+        "96",
+        "00",
+        "07",
+        "97",
+        "91"
+      ]
+    },
+    {
+      "id": "2e9b1b9d",
+      "gold": "<)",
+      "vote": ">>?!",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ">>?!",
+        ">??",
+        "?@?!",
+        "??!",
+        "???",
+        "?",
+        "?@?",
+        "?!?"
+      ]
+    },
+    {
+      "id": "2ee39f5f",
+      "gold": "0621",
+      "vote": "621",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "621",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "2f485a40",
+      "gold": "1867",
+      "vote": "1867",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "1867",
+        "1867",
+        "1867",
+        "1867",
+        "1867",
+        "1867",
+        "1867",
+        "1867"
+      ]
+    },
+    {
+      "id": "303fc16b",
+      "gold": "'?",
+      "vote": "><",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "><",
+        "??",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "30ac5c8e",
+      "gold": ")#?",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?:\\",
+        "??",
+        "@:??",
+        "???",
+        "??",
+        null,
+        "??",
+        "@@?"
+      ]
+    },
+    {
+      "id": "31b8db52",
+      "gold": "<{|?",
+      "vote": "(:)",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "(:)",
+        "-\\% \\[",
+        null,
+        "-[",
+        "[(\\?",
+        "-?",
+        "-?[??",
+        "-\\?"
+      ]
+    },
+    {
+      "id": "324f918b",
+      "gold": "108",
+      "vote": "15",
+      "sc_correct": false,
+      "pass8": true,
+      "samples": [
+        "15",
+        "22",
+        "22",
+        "15",
+        "108",
+        "15",
+        "15",
+        "49"
+      ]
+    },
+    {
+      "id": "32a812cd",
+      "gold": "444",
+      "vote": "444",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "444",
+        "444",
+        "-25",
+        "-25",
+        "-25",
+        "444",
+        "444",
+        "444"
+      ]
+    },
+    {
+      "id": "340321c8",
+      "gold": "-!:",
+      "vote": "->$",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "!$%!-",
+        "?-?",
+        "->$",
+        "->",
+        "?&&?",
+        "-\\$?",
+        "->$",
+        "??&??"
+      ]
+    },
+    {
+      "id": "348d6225",
+      "gold": "98",
+      "vote": "98",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "98",
+        "58",
+        "98",
+        "5433",
+        null,
+        "98",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "34d1d16f",
+      "gold": "^|!",
+      "vote": "@?@|",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "@?",
+        "@|[",
+        "@?@|",
+        "@?@",
+        "@|?",
+        "@?@|",
+        "@?@|"
+      ]
+    },
+    {
+      "id": "3687b4bb",
+      "gold": "4602",
+      "vote": "63110",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "63110",
+        null,
+        null,
+        "4324",
+        null,
+        "945",
+        null
+      ]
+    },
+    {
+      "id": "372bb422",
+      "gold": "7560",
+      "vote": "7560",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "7560",
+        "7560",
+        "7560",
+        "7560",
+        "7560",
+        "7560",
+        "7560",
+        "7560"
+      ]
+    },
+    {
+      "id": "38e98135",
+      "gold": "5017",
+      "vote": "5017",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "5017",
+        "5017",
+        "5017",
+        null,
+        "5017",
+        "5017",
+        "5017",
+        "5017"
+      ]
+    },
+    {
+      "id": "3acfa7a4",
+      "gold": "6651",
+      "vote": "6720",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "6720",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "3b51288b",
+      "gold": "0592",
+      "vote": "475",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "475",
+        "475",
+        null,
+        "475",
+        "475",
+        null,
+        "475",
+        "475"
+      ]
+    },
+    {
+      "id": "3d40a271",
+      "gold": ":/>{",
+      "vote": ":@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        ":@",
+        null,
+        null,
+        null,
+        null,
+        "/@@@'"
+      ]
+    },
+    {
+      "id": "3e42c4f9",
+      "gold": "2",
+      "vote": "2",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "2",
+        "20",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "20"
+      ]
+    },
+    {
+      "id": "3e5c7d9b",
+      "gold": "-(|",
+      "vote": "<",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "<",
+        "(\"",
+        "<",
+        "||",
+        "(())",
+        "<",
+        "?",
+        "<-[ ]"
+      ]
+    },
+    {
+      "id": "41554020",
+      "gold": "?:",
+      "vote": "-",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-",
+        "||:",
+        null,
+        "||?",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "420d5352",
+      "gold": "&?",
+      "vote": ")",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ")",
+        "]')]('",
+        "?!?",
+        "] )(",
+        null,
+        "] ) ] (",
+        ")])')])('",
+        "]?)"
+      ]
+    },
+    {
+      "id": "434ca68a",
+      "gold": "%&&",
+      "vote": "][",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "[)<] )",
+        "<]",
+        "][",
+        "))<()",
+        "][",
+        "]()",
+        "][",
+        "]["
+      ]
+    },
+    {
+      "id": "43837c5b",
+      "gold": "4572",
+      "vote": "4572",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4572",
+        "4572",
+        "4572",
+        "4572",
+        "4572",
+        "4572",
+        "4572",
+        "4572"
+      ]
+    },
+    {
+      "id": "43ac121f",
+      "gold": "-!]",
+      "vote": "-''",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "'\\''",
+        "-''",
+        "(]",
+        null,
+        "-''",
+        null,
+        "(]",
+        "']['"
+      ]
+    },
+    {
+      "id": "4530aff6",
+      "gold": "111",
+      "vote": "111",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "111",
+        "111",
+        "111",
+        "111",
+        "111",
+        "111",
+        "111",
+        "111"
+      ]
+    },
+    {
+      "id": "45582be0",
+      "gold": "104",
+      "vote": "104",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "104",
+        "104",
+        "104",
+        "104",
+        "104",
+        "104",
+        "104",
+        "104"
+      ]
+    },
+    {
+      "id": "4612258e",
+      "gold": "-[!",
+      "vote": "-[",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-[",
+        ")#-@",
+        ")",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "4626d641",
+      "gold": "@>\")",
+      "vote": "@@@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "/@@@",
+        "\\@/@@",
+        "@@@",
+        "!?)",
+        null,
+        "?@",
+        "&@?@",
+        "@@@"
+      ]
+    },
+    {
+      "id": "46c0e367",
+      "gold": "##[",
+      "vote": "[\\\\]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "[\\\\]",
+        "@?]??",
+        "?@#",
+        "@#",
+        "@@#?",
+        "@]##",
+        "?@]#?",
+        "@>]#"
+      ]
+    },
+    {
+      "id": "48817fa0",
+      "gold": "##:%",
+      "vote": "[@]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "[@]",
+        "[]\\?",
+        "??",
+        "~!",
+        "?",
+        "?!",
+        "?\\,["
+      ]
+    },
+    {
+      "id": "4aeed935",
+      "gold": "1455",
+      "vote": "1455",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "1455",
+        "1455",
+        "1455",
+        "1455",
+        "1455",
+        "1455",
+        "1455",
+        "1455"
+      ]
+    },
+    {
+      "id": "4cb5e927",
+      "gold": "-20",
+      "vote": "20",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "20",
+        "20",
+        "20",
+        null,
+        null,
+        "20",
+        "20",
+        "20"
+      ]
+    },
+    {
+      "id": "4d92de08",
+      "gold": "819",
+      "vote": "473",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "473",
+        null,
+        "6851",
+        null,
+        "519",
+        "4732",
+        "69"
+      ]
+    },
+    {
+      "id": "4fd29059",
+      "gold": "'%%[",
+      "vote": "-\\%()",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-\\%()",
+        "-[*]'",
+        "-\\%",
+        "-\\\\%",
+        "[:[*]",
+        "-(\\%",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "4ff92c73",
+      "gold": "62",
+      "vote": "11",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "11",
+        "37",
+        "26",
+        "30",
+        "29",
+        null,
+        "11"
+      ]
+    },
+    {
+      "id": "50630ad8",
+      "gold": "$85",
+      "vote": "14",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "22",
+        "14",
+        "14",
+        "22",
+        "14",
+        "14",
+        "14",
+        "14"
+      ]
+    },
+    {
+      "id": "50c0b6f8",
+      "gold": "921",
+      "vote": "966",
+      "sc_correct": false,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        null,
+        "966",
+        "921",
+        "9606",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "528ec0d8",
+      "gold": "-39",
+      "vote": "-39",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "-39",
+        "-39",
+        "39",
+        "1156",
+        null,
+        "-39",
+        "550",
+        null
+      ]
+    },
+    {
+      "id": "5501c054",
+      "gold": "[#>#",
+      "vote": "^>",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "^>>>",
+        "^>",
+        "?[",
+        "^>",
+        "^!>",
+        "^^$^>",
+        "^>",
+        "^[]>"
+      ]
+    },
+    {
+      "id": "55f19327",
+      "gold": "1",
+      "vote": "39",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "39",
+        null,
+        "39",
+        null,
+        "39",
+        "39",
+        "39",
+        null
+      ]
+    },
+    {
+      "id": "5690981d",
+      "gold": "-](",
+      "vote": "||",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-(\\?",
+        "|||-",
+        "`-&\\%",
+        "||",
+        "||",
+        "|(",
+        "||",
+        "||"
+      ]
+    },
+    {
+      "id": "592107c3",
+      "gold": "/13",
+      "vote": "7562",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "13",
+        "7562",
+        "7562",
+        "7562",
+        "7562",
+        "7562",
+        "7562",
+        "13"
+      ]
+    },
+    {
+      "id": "5a0d5d2a",
+      "gold": "341",
+      "vote": "133",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "133",
+        "241",
+        "866",
+        "766",
+        null,
+        "241",
+        "133"
+      ]
+    },
+    {
+      "id": "5bd9919c",
+      "gold": "]']`",
+      "vote": "]]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "['][']",
+        "] ) ]",
+        "]/)",
+        "]]",
+        "]]",
+        "]\\))]",
+        ")]",
+        "<<`"
+      ]
+    },
+    {
+      "id": "5d89a09c",
+      "gold": "0",
+      "vote": "0",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        "0",
+        null,
+        null,
+        null,
+        "0",
+        "0",
+        null
+      ]
+    },
+    {
+      "id": "5e95a417",
+      "gold": "](>?",
+      "vote": "???",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "???",
+        "?]&",
+        null,
+        "&&&",
+        "??$?",
+        ":?$?",
+        "???",
+        "??\\$"
+      ]
+    },
+    {
+      "id": "610bf536",
+      "gold": "^",
+      "vote": "&",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "&",
+        "#",
+        "&^\\,",
+        null,
+        "&",
+        "&",
+        "&",
+        "&"
+      ]
+    },
+    {
+      "id": "61766c6f",
+      "gold": "2572",
+      "vote": "710",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "710",
+        "80",
+        null,
+        null,
+        "3454",
+        "4272",
+        "4341",
+        "3424"
+      ]
+    },
+    {
+      "id": "6183bab7",
+      "gold": "@@",
+      "vote": "[/]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "[/]",
+        "[]",
+        "[:]",
+        null,
+        null,
+        null,
+        "[/]",
+        "[]"
+      ]
+    },
+    {
+      "id": "620c2521",
+      "gold": "936",
+      "vote": "935",
+      "sc_correct": false,
+      "pass8": true,
+      "samples": [
+        null,
+        "1836",
+        null,
+        "2916",
+        "936",
+        "935",
+        "935",
+        "935"
+      ]
+    },
+    {
+      "id": "62fc7798",
+      "gold": "}&",
+      "vote": "?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "(:]",
+        ">",
+        null,
+        "::",
+        "?",
+        null,
+        "()",
+        "?"
+      ]
+    },
+    {
+      "id": "6402d0ee",
+      "gold": "\\93",
+      "vote": "6",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "6",
+        "6",
+        null,
+        null,
+        "14",
+        "6",
+        "6",
+        null
+      ]
+    },
+    {
+      "id": "64b2cbb6",
+      "gold": "*^#",
+      "vote": "#:",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "#:",
+        "?(\\,",
+        "(^<:)",
+        "((?\\\"?)?",
+        "##",
+        "#?",
+        "\\#:",
+        "??"
+      ]
+    },
+    {
+      "id": "65add53a",
+      "gold": "]}%",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "???\\%?",
+        "??",
+        "?\\!+?\\%",
+        "????",
+        "[?]",
+        "?\\!",
+        "??"
+      ]
+    },
+    {
+      "id": "66a0856f",
+      "gold": "38",
+      "vote": "7436",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "7436",
+        "7436",
+        "7436",
+        "7436",
+        "7436",
+        "7436",
+        "7436",
+        "7436"
+      ]
+    },
+    {
+      "id": "67f1bc8a",
+      "gold": "1321",
+      "vote": "16",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "16",
+        "8216",
+        "8162",
+        "4469",
+        "9153",
+        "311",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "680f19b3",
+      "gold": "9756",
+      "vote": "9756",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "9756",
+        "9756",
+        "9756",
+        "9756",
+        "9756",
+        "9756",
+        "9756",
+        "9756"
+      ]
+    },
+    {
+      "id": "6848a4e8",
+      "gold": "\\$",
+      "vote": "?$[?]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?$[?]",
+        "^|",
+        null,
+        "'][$'",
+        "?$[<<",
+        "?[]",
+        "[$[[",
+        "$["
+      ]
+    },
+    {
+      "id": "68b9b9a8",
+      "gold": "4734",
+      "vote": "4734",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4734",
+        "873",
+        null,
+        "18",
+        null,
+        null,
+        null,
+        "4734"
+      ]
+    },
+    {
+      "id": "69fe4b0d",
+      "gold": "59",
+      "vote": "59",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        "81",
+        null,
+        "59",
+        null,
+        "59",
+        "59",
+        "769"
+      ]
+    },
+    {
+      "id": "6cd73bdd",
+      "gold": "6895",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "6d3b9da4",
+      "gold": "99",
+      "vote": "42",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "42",
+        null,
+        "42",
+        "42",
+        "45",
+        null,
+        "42",
+        "41"
+      ]
+    },
+    {
+      "id": "6da9eb9a",
+      "gold": "2664",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "6e56b39a",
+      "gold": "-/#",
+      "vote": "-]/",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-]/",
+        "> ] /",
+        null,
+        "-]>",
+        null,
+        "?#/?",
+        "-\\#/",
+        "-]"
+      ]
+    },
+    {
+      "id": "6eb85496",
+      "gold": ">^]",
+      "vote": "-'",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-'",
+        ">",
+        "-']/'",
+        "-'/@:",
+        "-]/.",
+        "-']:",
+        ">:]",
+        "<]/?"
+      ]
+    },
+    {
+      "id": "707fd23a",
+      "gold": "3235",
+      "vote": "119",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "119",
+        "119",
+        "119",
+        "119",
+        "119",
+        "119",
+        "119",
+        "119"
+      ]
+    },
+    {
+      "id": "71d91445",
+      "gold": "}",
+      "vote": "@\\",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "@\\",
+        "/@|",
+        "@",
+        "@|",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "747dd795",
+      "gold": "?}{",
+      "vote": "?(@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "?(@",
+        "?@???",
+        "@???",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "75032b65",
+      "gold": "27",
+      "vote": "27",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "27",
+        "27",
+        null,
+        "27",
+        "27",
+        "27",
+        "27",
+        "27"
+      ]
+    },
+    {
+      "id": "750adc0c",
+      "gold": "^/",
+      "vote": "%(",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "%(",
+        "!@",
+        null,
+        null,
+        null,
+        null,
+        "?@",
+        "!?"
+      ]
+    },
+    {
+      "id": "758308ea",
+      "gold": "(",
+      "vote": "??'",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "??'",
+        "[[/']",
+        "/< ?/<'",
+        "[ ' ? [",
+        "??",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "75eaf687",
+      "gold": "96",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "7660ac93",
+      "gold": "{&",
+      "vote": "!&*>!",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "(&]>",
+        "|(&>!",
+        "!&*>!",
+        "!&*>!",
+        "?",
+        "|]?>'|",
+        "?",
+        "!&*>!"
+      ]
+    },
+    {
+      "id": "76d2ee64",
+      "gold": "9402",
+      "vote": "9402",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "9402",
+        "9402",
+        "9402",
+        "9402",
+        "9402",
+        "9402",
+        "9402",
+        "9402"
+      ]
+    },
+    {
+      "id": "7a17137f",
+      "gold": "{{&",
+      "vote": ">",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ">",
+        ">",
+        "->",
+        "-\\>",
+        null,
+        null,
+        "%>\\\\",
+        "-?"
+      ]
+    },
+    {
+      "id": "7c0e238e",
+      "gold": "*^:",
+      "vote": "[@[]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?@",
+        "[@[]",
+        ":@",
+        null,
+        null,
+        "[@@]",
+        "[@[]",
+        ":@"
+      ]
+    },
+    {
+      "id": "7c6fce02",
+      "gold": ":<",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "????",
+        null,
+        "??",
+        null,
+        null,
+        "??",
+        "\\%?%:"
+      ]
+    },
+    {
+      "id": "7c72ad99",
+      "gold": "2733",
+      "vote": "2733",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733",
+        "2733"
+      ]
+    },
+    {
+      "id": "7d8f22b1",
+      "gold": "#)>|",
+      "vote": "\\#)*>|",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "#)*>|",
+        "#!*",
+        "\\#)*>|",
+        "-\\> >?",
+        "\\#)*>|",
+        "#>/|",
+        "\\#)*>|",
+        "!/"
+      ]
+    },
+    {
+      "id": "7f4fc924",
+      "gold": "+[`",
+      "vote": "+:\\",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "+:\\",
+        "+:",
+        ">>+#()",
+        ">>+::",
+        ">>+>:\\",
+        "+:\\",
+        ">>+:\\",
+        ">+:\\"
+      ]
+    },
+    {
+      "id": "8011cb24",
+      "gold": ":64",
+      "vote": ":64",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "64",
+        ":64",
+        ":64",
+        ":64",
+        ":64",
+        ":64",
+        ":64",
+        ":64"
+      ]
+    },
+    {
+      "id": "806eba07",
+      "gold": "321",
+      "vote": "321",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "9348",
+        "321",
+        "9981",
+        "321",
+        null,
+        "5535",
+        "901",
+        null
+      ]
+    },
+    {
+      "id": "808a8f62",
+      "gold": "62",
+      "vote": "43",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "43",
+        "43",
+        "-43",
+        "43",
+        null,
+        "63",
+        "43",
+        "37"
+      ]
+    },
+    {
+      "id": "80c4ae05",
+      "gold": "}$\"",
+      "vote": "@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "\\%$\\%",
+        "@",
+        "@",
+        "??",
+        "?",
+        "@\\%$^\\circ",
+        "?",
+        "\\$"
+      ]
+    },
+    {
+      "id": "812c12cb",
+      "gold": "-1",
+      "vote": "-10",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "-10",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "836d6c4a",
+      "gold": "5643",
+      "vote": "8675",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "8675",
+        null,
+        "7425",
+        null
+      ]
+    },
+    {
+      "id": "8395d060",
+      "gold": "?'@!",
+      "vote": "??&??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "|?&( |",
+        "&&?|",
+        "?@*?|",
+        "??&??",
+        "?@&|",
+        "||&?",
+        "?|&( |",
+        "??&??"
+      ]
+    },
+    {
+      "id": "861cb154",
+      "gold": "2271",
+      "vote": "24",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "8717829120024",
+        null,
+        "10",
+        "24",
+        "24",
+        "14!24",
+        null,
+        "-10"
+      ]
+    },
+    {
+      "id": "87711597",
+      "gold": "01",
+      "vote": "47",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "47",
+        "33",
+        "-33",
+        "-33",
+        "24",
+        "33",
+        "24",
+        "47"
+      ]
+    },
+    {
+      "id": "8962872b",
+      "gold": "%`&",
+      "vote": "\\`^\\\"",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "\\`^\\\"",
+        "\\ ^\\",
+        "%^",
+        "]",
+        "\\`?",
+        "\\%?",
+        "]()",
+        "%`?"
+      ]
+    },
+    {
+      "id": "8a800607",
+      "gold": "2",
+      "vote": "2",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "2",
+        "2",
+        null,
+        "4355",
+        "2",
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "id": "8b7c2ea4",
+      "gold": "][@",
+      "vote": "@)]@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "@)]@",
+        "c_>c",
+        null,
+        "?",
+        null,
+        "? ) ?",
+        "<@>[@]"
+      ]
+    },
+    {
+      "id": "8bebef83",
+      "gold": "3388",
+      "vote": "3388",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "3388",
+        null,
+        "3388",
+        "3388",
+        "3388",
+        "3388",
+        null,
+        "3388"
+      ]
+    },
+    {
+      "id": "8df3daad",
+      "gold": "34",
+      "vote": "4511",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511",
+        "4511"
+      ]
+    },
+    {
+      "id": "8e6d01f1",
+      "gold": "{}",
+      "vote": ">>>",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ">>>",
+        "-\\to??",
+        "?>>?",
+        "?\\>\"\"",
+        ">",
+        null,
+        null,
+        ">>>"
+      ]
+    },
+    {
+      "id": "8ff1151c",
+      "gold": "&(\"&",
+      "vote": "'\\'\\%'('",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "'\\'\\%'('",
+        null,
+        "()",
+        null,
+        "( %''%\"",
+        null,
+        "???((?"
+      ]
+    },
+    {
+      "id": "9081e954",
+      "gold": "}{#",
+      "vote": "`\"`.",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "`\"`.",
+        "(@)",
+        "? ( #",
+        null,
+        "'#?@'",
+        "%@",
+        "`?`"
+      ]
+    },
+    {
+      "id": "90d57388",
+      "gold": "2615",
+      "vote": "2615",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "2615",
+        "2615",
+        "2615",
+        "2615",
+        "2615",
+        "2615",
+        "2615",
+        "2615"
+      ]
+    },
+    {
+      "id": "90feb0c5",
+      "gold": ":<]",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "??",
+        null,
+        null,
+        null,
+        "\\?'''",
+        "??`",
+        ">````"
+      ]
+    },
+    {
+      "id": "9250a0a8",
+      "gold": "3",
+      "vote": "9",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "40",
+        null,
+        "-3",
+        null,
+        "9",
+        "5",
+        "9",
+        null
+      ]
+    },
+    {
+      "id": "93d1c7eb",
+      "gold": "0154",
+      "vote": "027",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "[027]",
+        null,
+        "0400",
+        "027",
+        "027",
+        "042",
+        null,
+        "047"
+      ]
+    },
+    {
+      "id": "94367b1d",
+      "gold": "|'",
+      "vote": "content",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "content",
+        null,
+        null,
+        "your answer",
+        null,
+        null,
+        "-<"
+      ]
+    },
+    {
+      "id": "9461b22b",
+      "gold": "3",
+      "vote": "43",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "43",
+        "43",
+        "43",
+        "43",
+        "43",
+        "43",
+        "43",
+        "43"
+      ]
+    },
+    {
+      "id": "94bf323a",
+      "gold": "671",
+      "vote": "77",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "77",
+        "77",
+        "77",
+        "77",
+        "77",
+        "77",
+        "77",
+        "77"
+      ]
+    },
+    {
+      "id": "95def4c4",
+      "gold": "\\|",
+      "vote": "@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "@",
+        "@?",
+        "??",
+        "**?\\",
+        "!'",
+        "'",
+        "??@",
+        "?"
+      ]
+    },
+    {
+      "id": "9760032a",
+      "gold": "9372",
+      "vote": "9372",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "9372",
+        "9372",
+        "9372",
+        "9372",
+        "9372",
+        "9372",
+        "9372",
+        "9372"
+      ]
+    },
+    {
+      "id": "99cc2e07",
+      "gold": "/92",
+      "vote": "/92",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        "/92",
+        null,
+        "/37",
+        null,
+        "/92",
+        "54"
+      ]
+    },
+    {
+      "id": "99e2cf41",
+      "gold": "4415",
+      "vote": "4415",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4415",
+        "4415",
+        null,
+        null,
+        null,
+        "4415",
+        "4415",
+        "4415"
+      ]
+    },
+    {
+      "id": "9afe43b4",
+      "gold": "//(}",
+      "vote": "?)",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "]^\\?\\?",
+        "/^?",
+        "^%^%",
+        "?)",
+        "<^)/",
+        "?)",
+        "] / ) ^",
+        "/)"
+      ]
+    },
+    {
+      "id": "9b1ea308",
+      "gold": "261",
+      "vote": "135",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "135",
+        "135",
+        null,
+        null,
+        "135",
+        "135",
+        "135",
+        "26"
+      ]
+    },
+    {
+      "id": "9b820b4e",
+      "gold": "4419",
+      "vote": "4419",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4419",
+        "4419",
+        "4419",
+        "4419",
+        "4419",
+        "4419",
+        "4419",
+        "4419"
+      ]
+    },
+    {
+      "id": "9d575da5",
+      "gold": "111",
+      "vote": "1110",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "811",
+        "1110",
+        "1110",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "9dd8adaa",
+      "gold": "4308",
+      "vote": "4308",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4308",
+        "4308",
+        "4308",
+        "4308",
+        "4308",
+        "4308",
+        "4308",
+        null
+      ]
+    },
+    {
+      "id": "9f1015a1",
+      "gold": "-$\\",
+      "vote": ":#",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ":#",
+        ":-#",
+        ":))\\",
+        "#?",
+        "+=#0",
+        "?????",
+        ":)-,-#",
+        "?"
+      ]
+    },
+    {
+      "id": "9f8fda8a",
+      "gold": "\\#",
+      "vote": "!!",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "<!!",
+        "!!",
+        "!<<",
+        "!!",
+        "!<<",
+        "!!!",
+        "-|'",
+        "!!"
+      ]
+    },
+    {
+      "id": "9fbd6a44",
+      "gold": "::''",
+      "vote": "$$*",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "$$*",
+        "$$[/]",
+        "$$[?]",
+        "??",
+        "$$*$",
+        "$$@>",
+        ">[]"
+      ]
+    },
+    {
+      "id": "9fc69c17",
+      "gold": "#':@",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "??",
+        "\\#",
+        "?@:",
+        "#'::@",
+        "\\#'':",
+        ":@",
+        "#@",
+        "#"
+      ]
+    },
+    {
+      "id": "9ff6e9d2",
+      "gold": "11",
+      "vote": "11",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11"
+      ]
+    },
+    {
+      "id": "a1230047",
+      "gold": "%&",
+      "vote": ">!>:@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ">!>:@",
+        ">! :&",
+        ">>:&",
+        ">.p:&",
+        ">>:> &",
+        ">! : > \\&",
+        null,
+        ">[::]"
+      ]
+    },
+    {
+      "id": "a12f00f4",
+      "gold": "$:[",
+      "vote": "<[",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "`\\<[`",
+        "$$+",
+        "<[`]",
+        "?<",
+        "<[",
+        "[$<]",
+        "<[",
+        "']\\?"
+      ]
+    },
+    {
+      "id": "a2ca3aae",
+      "gold": "\\<?/",
+      "vote": ")/",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ")/",
+        "][",
+        null,
+        ")[",
+        "/:?[",
+        null,
+        "?[",
+        ")-\\*\\\\-"
+      ]
+    },
+    {
+      "id": "a361a1b7",
+      "gold": ":46",
+      "vote": "5399",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "5248",
+        "5399",
+        "5248",
+        "5399",
+        "5399",
+        "5248",
+        "5399",
+        "5399"
+      ]
+    },
+    {
+      "id": "a40497f9",
+      "gold": "%]\\<",
+      "vote": "-<",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-<",
+        "\\%$#",
+        "\\$<[\\",
+        "-\\,",
+        "<%*]\\",
+        "-#$",
+        "\\<%*\\]",
+        "$%*##"
+      ]
+    },
+    {
+      "id": "a5124cb4",
+      "gold": "-24",
+      "vote": "-24",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "-24",
+        "-24",
+        "-24",
+        "-24",
+        null,
+        "-24",
+        "-24",
+        "-24"
+      ]
+    },
+    {
+      "id": "a610040a",
+      "gold": ":(|:",
+      "vote": "?:",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?:",
+        null,
+        "&|||?",
+        null,
+        "&@|@|",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "a8323497",
+      "gold": "$`",
+      "vote": "$$",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "$`/",
+        "$`/",
+        "`",
+        ". $ . $",
+        "$$",
+        "$$",
+        null,
+        "$$"
+      ]
+    },
+    {
+      "id": "a85864a9",
+      "gold": "(\\}:",
+      "vote": "(",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ")(]['",
+        "(] )",
+        "(,\\ ,/",
+        "(",
+        "(",
+        "(\\%",
+        null,
+        "(%,?)"
+      ]
+    },
+    {
+      "id": "a8e5eca1",
+      "gold": "4274",
+      "vote": "4274",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4274",
+        "4274",
+        "4274",
+        null,
+        "4274",
+        "4274",
+        "4274",
+        "4274"
+      ]
+    },
+    {
+      "id": "a928ad6e",
+      "gold": "611",
+      "vote": "111",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        "111",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "abbb5d43",
+      "gold": "8513",
+      "vote": "8699",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "8699",
+        "8514",
+        "13",
+        "8699",
+        "185",
+        "185",
+        "185",
+        "8699"
+      ]
+    },
+    {
+      "id": "adcc6292",
+      "gold": "-}^",
+      "vote": "@:-[^]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "@:-[^]",
+        null,
+        null,
+        "@:[[",
+        "@:/?^",
+        "@\\%^\\%",
+        "@:-[^",
+        null
+      ]
+    },
+    {
+      "id": "ae4aef23",
+      "gold": "%<<",
+      "vote": "?<!",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?<!",
+        "?[",
+        "?",
+        "??--",
+        "? [?-",
+        "?-",
+        "||<",
+        "?<"
+      ]
+    },
+    {
+      "id": "afa9a53b",
+      "gold": "&%|",
+      "vote": "???",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "???",
+        "!![\":?",
+        "^^&:",
+        "! \\& : ! \\& :",
+        "!!:&",
+        "!!:&&",
+        "!![::]",
+        "!![&:]"
+      ]
+    },
+    {
+      "id": "afdb7326",
+      "gold": "%\\",
+      "vote": "@^%(^",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "@^%(^",
+        "@%@^",
+        "@^%(\"^",
+        "@^%(^",
+        "@^^$$",
+        null,
+        null,
+        "^\\%@\\%\\%"
+      ]
+    },
+    {
+      "id": "b193f06a",
+      "gold": "3182",
+      "vote": "3182",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "3182"
+      ]
+    },
+    {
+      "id": "b1b10e83",
+      "gold": "|\"#$",
+      "vote": "|#$",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "|#$",
+        "|#$",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "b4a15ca6",
+      "gold": "301",
+      "vote": "05",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "05",
+        "05",
+        "50",
+        "50",
+        null,
+        null,
+        "05"
+      ]
+    },
+    {
+      "id": "b69391b8",
+      "gold": "66",
+      "vote": "66",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "66",
+        "66",
+        "66",
+        "66",
+        null,
+        null,
+        null,
+        "66"
+      ]
+    },
+    {
+      "id": "b69d2e78",
+      "gold": "|)\\",
+      "vote": "?\\",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "?\\",
+        "??/?",
+        "??",
+        null,
+        "?#",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "b7b1d1a8",
+      "gold": "57",
+      "vote": "57",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        "57",
+        "57",
+        "57",
+        "57",
+        null,
+        "57"
+      ]
+    },
+    {
+      "id": "b989c740",
+      "gold": "8618",
+      "vote": "8618",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "8618",
+        "8618",
+        "8618",
+        "8618",
+        "8618",
+        "8618",
+        "8618",
+        "8618"
+      ]
+    },
+    {
+      "id": "bb9dd0ad",
+      "gold": "/^//",
+      "vote": "?\\,\\?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "?\\,\\?",
+        "\\?",
+        ">\\%`",
+        "?\\!>",
+        "??>?",
+        ">?]*",
+        "?"
+      ]
+    },
+    {
+      "id": "bbcd608d",
+      "gold": "''[",
+      "vote": ")'<(%",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ")",
+        ")'<(%",
+        "&(%)",
+        ")",
+        ")'<(%",
+        ")'<(%",
+        "&",
+        "'"
+      ]
+    },
+    {
+      "id": "bd4c584a",
+      "gold": "0491",
+      "vote": "851",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "851",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "154"
+      ]
+    },
+    {
+      "id": "be5971d7",
+      "gold": "-85",
+      "vote": "26",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "401",
+        "26",
+        "58",
+        "14",
+        "262",
+        null,
+        "26",
+        null
+      ]
+    },
+    {
+      "id": "be7a9eb1",
+      "gold": "[]`'",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "??%?",
+        null,
+        "??",
+        ":%",
+        "%?",
+        "??",
+        "?",
+        "???"
+      ]
+    },
+    {
+      "id": "c2945f2c",
+      "gold": "1976",
+      "vote": "063",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "063",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "c5bf415c",
+      "gold": ">:[",
+      "vote": ">^>",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ">^>",
+        "<^[",
+        ">^>^",
+        ">[^]",
+        ">^^",
+        "><",
+        ">^[\\",
+        null
+      ]
+    },
+    {
+      "id": "c6e60b82",
+      "gold": "@)",
+      "vote": ":>",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        ":>",
+        ":>",
+        ":#>",
+        ":>",
+        ":>",
+        "?",
+        ":>",
+        "(%)(=)"
+      ]
+    },
+    {
+      "id": "c7420a23",
+      "gold": "33",
+      "vote": "33",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "33",
+        "-33",
+        null,
+        null,
+        "33",
+        "33",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "c81411a2",
+      "gold": "05",
+      "vote": "51",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "51",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "cc735e46",
+      "gold": "4482",
+      "vote": "38",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "38",
+        null,
+        null,
+        "126",
+        null,
+        "82",
+        "38",
+        "38"
+      ]
+    },
+    {
+      "id": "cd9d50e2",
+      "gold": "5293",
+      "vote": "5293",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "5293",
+        "5293",
+        "5293",
+        "5293",
+        "5293",
+        "5293",
+        "5293",
+        "5293"
+      ]
+    },
+    {
+      "id": "cf4c04c0",
+      "gold": "-[",
+      "vote": "@|-#|",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "@|-#|",
+        "@|(($)",
+        "? (",
+        "@|-#|",
+        "@|?|",
+        null,
+        "(?:",
+        null
+      ]
+    },
+    {
+      "id": "cfd312b1",
+      "gold": "{[\\?",
+      "vote": ":-:",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        ":-:",
+        "?:[?]",
+        null,
+        "&[?",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "d23f4166",
+      "gold": "{|)@",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "d56a1b4c",
+      "gold": "{/\"",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "d67cbe5f",
+      "gold": "'@",
+      "vote": "?)-)@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        "?)-)@",
+        "? (? (?)",
+        "?)-)@",
+        "???",
+        "?)(>"
+      ]
+    },
+    {
+      "id": "d6f18fc8",
+      "gold": "-}",
+      "vote": "??`|",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "??`|",
+        "![-&",
+        "?[!?]",
+        "?|-||",
+        "??`|",
+        "![-(\\;",
+        "?|-?`",
+        "??`|"
+      ]
+    },
+    {
+      "id": "d7aec90d",
+      "gold": "^>\\",
+      "vote": "::\\%",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "<\\:\\:\\%",
+        "<\\^\\%",
+        "::\\%",
+        "\\^\\%",
+        "?<?\\%",
+        ":<\\^<",
+        ":??",
+        "::\\%"
+      ]
+    },
+    {
+      "id": "da3f727d",
+      "gold": "/14",
+      "vote": "-14",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-14",
+        "59",
+        "-14",
+        "59",
+        "-14",
+        "-14",
+        "-14",
+        "-14"
+      ]
+    },
+    {
+      "id": "dafd11de",
+      "gold": "('",
+      "vote": "???",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "???\\ ?",
+        "??(\\,",
+        "???",
+        "??",
+        "????",
+        "?|?",
+        "???",
+        "??|("
+      ]
+    },
+    {
+      "id": "dc7a5e7b",
+      "gold": "4445",
+      "vote": "4445",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "4445",
+        "4445",
+        "4445",
+        "4445",
+        "4445",
+        null,
+        "4445",
+        "4445"
+      ]
+    },
+    {
+      "id": "deed3497",
+      "gold": "\\^]]",
+      "vote": "?]",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?]",
+        "!!\\\\",
+        "/???",
+        "^\\??",
+        "\\#",
+        "\\^\\?",
+        "?\\",
+        "!^?"
+      ]
+    },
+    {
+      "id": "e07fffa6",
+      "gold": "04",
+      "vote": "4",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        "4",
+        null,
+        null,
+        "4",
+        "4"
+      ]
+    },
+    {
+      "id": "e102a09d",
+      "gold": "-02",
+      "vote": "-2",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "-2",
+        "2",
+        "-2",
+        "-2",
+        "-2",
+        "-2",
+        "2",
+        "-2"
+      ]
+    },
+    {
+      "id": "e126a1e3",
+      "gold": "<\":",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "???",
+        "??",
+        "?",
+        "::",
+        "??",
+        "<<????",
+        null
+      ]
+    },
+    {
+      "id": "e1c0ae13",
+      "gold": "4968",
+      "vote": "4968",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        "4968",
+        "4968",
+        "4968",
+        null,
+        null,
+        "4968",
+        "4968"
+      ]
+    },
+    {
+      "id": "e307429d",
+      "gold": "6523",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "e582df31",
+      "gold": "}@",
+      "vote": "?##?",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "?##?",
+        "#?@",
+        null,
+        null,
+        "?@??",
+        "?@?",
+        null,
+        "?@#"
+      ]
+    },
+    {
+      "id": "e7b87b82",
+      "gold": "10",
+      "vote": "1131",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "1130",
+        "1131",
+        "1131",
+        "1130",
+        "1131",
+        "1130",
+        "1131",
+        null
+      ]
+    },
+    {
+      "id": "e8de8b47",
+      "gold": "1",
+      "vote": "0",
+      "sc_correct": false,
+      "pass8": true,
+      "samples": [
+        "0",
+        null,
+        "1",
+        null,
+        null,
+        null,
+        "0",
+        null
+      ]
+    },
+    {
+      "id": "e9aece37",
+      "gold": "[`\"`",
+      "vote": "\\,\\?##",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "\\,\\?##",
+        null,
+        "\"\"*((",
+        "your answer",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ea6d926a",
+      "gold": "87",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ea829b32",
+      "gold": "151",
+      "vote": "43",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "43",
+        "43",
+        "43",
+        "43",
+        "43",
+        "]43",
+        "]43",
+        "43"
+      ]
+    },
+    {
+      "id": "eb0dcb97",
+      "gold": "${",
+      "vote": "#",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "#",
+        "#",
+        null,
+        null,
+        null,
+        "-<[>",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ed561f79",
+      "gold": "38",
+      "vote": "38",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        "38",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "99",
+        null
+      ]
+    },
+    {
+      "id": "edb43422",
+      "gold": "@^$",
+      "vote": ":\\$",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        ":\\$",
+        null,
+        null,
+        null,
+        null,
+        null,
+        ":./"
+      ]
+    },
+    {
+      "id": "efa7edc3",
+      "gold": "//:}",
+      "vote": "(] > > [)",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "(] > > [)",
+        "([[/ [)",
+        null,
+        null,
+        ":!",
+        "([])/",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "efc9691d",
+      "gold": "+$(",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "f06547b1",
+      "gold": "[%\"",
+      "vote": "><",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        "?)",
+        "><",
+        "><",
+        null,
+        "><",
+        null
+      ]
+    },
+    {
+      "id": "f09672d3",
+      "gold": "@]",
+      "vote": "/[-",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "/[-",
+        ">@'@>",
+        null,
+        "] [+] ]",
+        ">@+@",
+        "/>-",
+        ">+'>",
+        "]]]>>"
+      ]
+    },
+    {
+      "id": "f463ee16",
+      "gold": "78",
+      "vote": "7671",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        "7671",
+        "621",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "f624f57c",
+      "gold": "[",
+      "vote": "|'@",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "$@:$(.",
+        "|'@",
+        "@@|",
+        null,
+        "|'@",
+        "\\$@:$(",
+        "$@:$(",
+        "@$]"
+      ]
+    },
+    {
+      "id": "f66f0fe0",
+      "gold": "7793",
+      "vote": "5284",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        "5284",
+        null,
+        null,
+        null,
+        "736",
+        null
+      ]
+    },
+    {
+      "id": "f8d6abd1",
+      "gold": "5543",
+      "vote": "5543",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        "5543",
+        null,
+        "5543",
+        null,
+        "5543",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "f9983eb7",
+      "gold": "1983",
+      "vote": "1983",
+      "sc_correct": true,
+      "pass8": true,
+      "samples": [
+        null,
+        null,
+        null,
+        "588",
+        null,
+        null,
+        "1983",
+        "1983"
+      ]
+    },
+    {
+      "id": "fa4d703a",
+      "gold": "^^\"\"",
+      "vote": "??&&",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        "??&&",
+        "&&&>",
+        "?&?",
+        null,
+        "?&",
+        "&?&",
+        null
+      ]
+    },
+    {
+      "id": "fa5dfa46",
+      "gold": "-^}",
+      "vote": "??",
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        "??",
+        "!!??$?",
+        "<@!",
+        "!!",
+        "-?!$?",
+        "!!???",
+        null,
+        "your answer"
+      ]
+    },
+    {
+      "id": "fc3982df",
+      "gold": "#\\[\"",
+      "vote": null,
+      "sc_correct": false,
+      "pass8": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

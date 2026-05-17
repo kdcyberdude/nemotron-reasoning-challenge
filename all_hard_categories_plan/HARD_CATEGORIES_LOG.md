@@ -188,3 +188,48 @@ Cipher prefers no-suffix because the model genuinely needs thinking budget to bu
 Plan: do path 1 first (self-RAFT with current protocol) — fast win for 3 cats. Queue path 2 (teacher for cipher + cryptarithm) as a follow-up once self-RAFT validates the training infrastructure end-to-end.
 
 ---
+
+## EXP-B3-all-regression — RAFT B3* root-cause: doom-loop amplification — 2026-05-16T00:00:00Z
+
+- **Hypothesis tested**: B3 RAFT variants (smoke, full, B3b, B3c) should lift accuracy by training on (prompt, full-CoT) pairs where the base model answered correctly on synth data. Instead all regressed vs baseline_v2 (7.06%).
+- **Results (real holdout, 864 rows)**:
+
+| exp | overall | no_boxed_rate | avg_len |
+|---|---:|---:|---:|
+| baseline_v2 (no LoRA, new protocol) | **7.06%** | 67.9% | 11,141 chars |
+| B3_raft_smoke (2ep, r=32, max_seq=3072) | 4.05% | 80.2% | 18,726 chars |
+| B3_raft_full (2ep, r=32, max_seq=2304) | 3.01% | 37.7% | 8,753 chars |
+| B3b_raft_1ep (1ep, r=32, max_seq=2304) | 2.43% | 71.9% | 17,197 chars |
+
+- **Root cause — doom-loop amplification**: All RAFT variants share the same failure mode as the **cipher_plan independently diagnosed**: the bottleneck is not reasoning quality but **commitment failure**.
+
+  Of 864 real holdout rows, **693 (80.2%)** of B3_raft_smoke outputs have no `\boxed{...}` at all. Of the 171 that do commit, precision is 20.5% (vs baseline 22%). RAFT training doesn't improve precision — it only changes the loop/commit ratio. The model is taught to "reason through these puzzles" by imitating the RAFT positive CoT traces, but on hard real problems it loops forever because it cannot find an answer to commit to.
+
+  Confirming evidence:
+  1. **Output length explosion**: B3_raft_smoke avg 18,726 chars (vs baseline 11,141 chars). p50 = 20,305 chars; p99 = 37,491 chars.
+  2. **No `</think>` in 692/693 no-boxed outputs**: model generates pure open-ended thinking with no termination signal.
+  3. **Sample output tail**: `"Maybe output is XOR of input with its reverse, then take bits where result is 1 and rotate right 1 then rotate left 1? Not.\nMaybe..."` — repeating pattern with no boxed answer.
+
+- **B3_raft_full anomaly**: lower no_boxed_rate (37.7%) because max_seq=2304 truncated many training sequences mid-completion → model learned shorter outputs. But precision collapsed (4.8% of committed outputs are correct vs 22% baseline). Shorter ≠ better.
+
+- **Cipher-plan cross-validation**: Cipher plan independently found the same numbers: 78.3% no-boxed at 17,224 chars median, 34.9% precision when boxed. Cipher plan also found that CoT-bearing SFT variants (JOB-003…007) all regressed; only r=4 answer-only SFT (JOB-008) gave lift (+2.5pp, 7.58% vs 5.05%).
+
+- **Decision: RAFT axis is closed.** Self-RAFT from the 4B base model cannot produce improvement because:
+  (a) RAFT positives come from easy-synth problems; model can't solve hard real problems → loops.
+  (b) Training on "generate long reasoning" amplifies the loop tendency already present in the base model.
+  - ❌ Drop B3c_raft_noeq eval (low rank + low lr changes character but not the fundamental loop issue).
+  - ✅ **Pivot to D1: minimal-supervision r=4 answer-only SFT** — cipher_plan validated recipe.
+
+---
+
+## EXP-D1-minimal_r4 — Minimal-supervision r=4 answer-only SFT on 3869 real rows — 2026-05-16T00:00:00Z
+
+- **Hypothesis**: LoRA r=4 (vs r=32 in A1) is too small to distort the model's reasoning prior, but large enough to gently bias the model toward emitting `</think>\n\boxed{answer}` earlier. This lifts boxed-commit rate without destroying reasoning (the A1 failure mode) and without teaching the model to loop (the RAFT failure mode).
+  - If boxed-commit rate goes from 32% → 50% while holding precision at ~22%, expected overall acc: 50% × 22% = 11% vs current 7%.
+- **Training data**: `all_hard_categories_plan/data/splits/train_all_hard.parquet` — 3869 real hard-category rows (1402 bit_manip, 1376 cipher, 462 crypta_d, 418 eq_num_d, 115 crypta_g, 96 eq_num_g). No synth, no CoT traces. Assistant text = `\boxed{answer}` only.
+- **Config**: `all_hard_categories_plan/runs/D1_minimal_r4/config.yaml` — r=4, α=8, 2ep, lr=2e-4, max_seq=4096, all-linear targets.
+- **Launcher**: `all_hard_categories_plan/scripts/run_d1_minimal_r4.sh`
+- **Gate**: ≥ +5pp real overall AND ≥ +5pp synth overall vs baseline_v2 (7.06% real) — OR — no_boxed rate drops below 55% while precision holds ≥20%.
+- **Result**: PENDING (run with `CUDA_VISIBLE_DEVICES=4 bash all_hard_categories_plan/scripts/run_d1_minimal_r4.sh`)
+
+---

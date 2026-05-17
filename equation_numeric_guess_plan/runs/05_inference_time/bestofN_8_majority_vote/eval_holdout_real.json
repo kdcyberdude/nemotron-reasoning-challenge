@@ -1,0 +1,3050 @@
+{
+  "n_total": 150,
+  "n_correct": 7,
+  "accuracy": 0.04666666666666667,
+  "wilson_low": 0.02278625890187786,
+  "wilson_high": 0.09318757392357377,
+  "per_operator": {
+    "*": {
+      "n_total": 30,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.113517091390478
+    },
+    "+": {
+      "n_total": 25,
+      "n_correct": 3,
+      "accuracy": 0.12,
+      "wilson_low": 0.04166741357068093,
+      "wilson_high": 0.2995619218337349
+    },
+    "{": {
+      "n_total": 6,
+      "n_correct": 1,
+      "accuracy": 0.16666666666666666,
+      "wilson_low": 0.03005258587173032,
+      "wilson_high": 0.563509436563646
+    },
+    "/": {
+      "n_total": 6,
+      "n_correct": 1,
+      "accuracy": 0.16666666666666666,
+      "wilson_low": 0.03005258587173032,
+      "wilson_high": 0.563509436563646
+    },
+    "^": {
+      "n_total": 5,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.43449149475208104
+    },
+    "`": {
+      "n_total": 3,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615060804490177
+    },
+    "-": {
+      "n_total": 20,
+      "n_correct": 1,
+      "accuracy": 0.05,
+      "wilson_low": 0.008881219432873136,
+      "wilson_high": 0.23613589351256675
+    },
+    "@": {
+      "n_total": 6,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3903430336530645
+    },
+    "\\": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "]": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "%": {
+      "n_total": 6,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.3903430336530645
+    },
+    "?": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "\"": {
+      "n_total": 5,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.43449149475208104
+    },
+    "[": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "<": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "#": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    ")": {
+      "n_total": 3,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615060804490177
+    },
+    "!": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    },
+    ":": {
+      "n_total": 3,
+      "n_correct": 1,
+      "accuracy": 0.3333333333333333,
+      "wilson_low": 0.0614903152761605,
+      "wilson_high": 0.7923450448735121
+    },
+    "'": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    },
+    ">": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "|": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "&": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    },
+    "}": {
+      "n_total": 4,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.48990002040399916
+    },
+    "(": {
+      "n_total": 2,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.6576280471103807
+    },
+    "$": {
+      "n_total": 1,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.7934567085261071
+    }
+  },
+  "exp_id": "S05-holdout_real",
+  "split_csv": "equation_numeric_guess_plan/eval/holdout_real.csv",
+  "wall_seconds": 79.62046146392822,
+  "n_samples": 8,
+  "temperature": 0.7,
+  "aggregator": "majority",
+  "mean_agreement": 0.02666666666666667,
+  "preds": [
+    {
+      "id": "6f37d7be",
+      "pred": "",
+      "gold": "01",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "2e2d60b2",
+      "pred": "",
+      "gold": "07",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "49743645",
+      "pred": "063",
+      "gold": "1396",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "063",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "f2fa334a",
+      "pred": "413",
+      "gold": "545",
+      "operator": "{",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "413",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "7c72ad99",
+      "pred": "",
+      "gold": "2733",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "cc800930",
+      "pred": "",
+      "gold": "131",
+      "operator": "/",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "0cd170a0",
+      "pred": "",
+      "gold": "9814",
+      "operator": "^",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "2f5959c9",
+      "pred": "",
+      "gold": "7141",
+      "operator": "`",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "691f2f76",
+      "pred": "133",
+      "gold": "331",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "133"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "9d4ae6b8",
+      "pred": "",
+      "gold": "16",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "45582be0",
+      "pred": "104",
+      "gold": "104",
+      "operator": "/",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "104",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "cd149ff8",
+      "pred": "",
+      "gold": "921",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "44398869",
+      "pred": "",
+      "gold": "5913",
+      "operator": "^",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "ca8929f5",
+      "pred": "",
+      "gold": "49",
+      "operator": "@",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "eb68289b",
+      "pred": "",
+      "gold": "-82",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "4c6cf9d9",
+      "pred": "",
+      "gold": "63",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "58b9492e",
+      "pred": "14",
+      "gold": "1",
+      "operator": "\\",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "14"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "e9b69bf8",
+      "pred": "",
+      "gold": "15",
+      "operator": "]",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "6c9e4485",
+      "pred": "",
+      "gold": "6253",
+      "operator": "%",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "50c0b6f8",
+      "pred": "",
+      "gold": "921",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "8321a400",
+      "pred": "",
+      "gold": "6915",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "118889da",
+      "pred": "10",
+      "gold": "10",
+      "operator": "{",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "10",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "1f445c5e",
+      "pred": "",
+      "gold": "1564",
+      "operator": "?",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "2d3e809c",
+      "pred": "",
+      "gold": "9264",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "759cbdde",
+      "pred": "",
+      "gold": "211",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "f2afd89d",
+      "pred": "",
+      "gold": "6102",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "31eb8247",
+      "pred": "",
+      "gold": "\"12",
+      "operator": "\"",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "9b458fbc",
+      "pred": "",
+      "gold": "39",
+      "operator": "[",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "9a5b6b28",
+      "pred": "",
+      "gold": "^22",
+      "operator": "^",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "d4483d51",
+      "pred": "1801",
+      "gold": "3752",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "1801",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "f3cecf2f",
+      "pred": "29291",
+      "gold": "031",
+      "operator": "<",
+      "subtype": "deduce",
+      "samples": [
+        "29291",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "d21c7677",
+      "pred": "",
+      "gold": "8544",
+      "operator": "#",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "42cb233d",
+      "pred": "",
+      "gold": "881",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "21519be7",
+      "pred": "",
+      "gold": "35",
+      "operator": "@",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "552e14d7",
+      "pred": "",
+      "gold": "1756",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "8158a14c",
+      "pred": "",
+      "gold": "46",
+      "operator": ")",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "3580648f",
+      "pred": "2640",
+      "gold": "2640",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "2640",
+        "",
+        "2640"
+      ],
+      "agreement": 0.25,
+      "correct": true
+    },
+    {
+      "id": "5bc9b870",
+      "pred": "",
+      "gold": "621",
+      "operator": "<",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "cb796a2b",
+      "pred": "114",
+      "gold": "114",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "114",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "5c008804",
+      "pred": "",
+      "gold": "52",
+      "operator": "@",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "81c7ba7a",
+      "pred": "",
+      "gold": "?14",
+      "operator": "?",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "65c52214",
+      "pred": "",
+      "gold": "1593",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "9d7af57b",
+      "pred": "",
+      "gold": "89",
+      "operator": "`",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "87711597",
+      "pred": "4982",
+      "gold": "01",
+      "operator": "!",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "4982",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "5eea60e7",
+      "pred": "",
+      "gold": "791",
+      "operator": "`",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "aa8c76a1",
+      "pred": "",
+      "gold": "0861",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "ec694941",
+      "pred": "",
+      "gold": "1261",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "2bc2a65a",
+      "pred": "",
+      "gold": "701",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "27cec7a9",
+      "pred": "",
+      "gold": "3341",
+      "operator": ":",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "3ec77e36",
+      "pred": "",
+      "gold": "601",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "26b716ed",
+      "pred": "",
+      "gold": "36",
+      "operator": "'",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "6f1211e2",
+      "pred": "",
+      "gold": "6745",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "1019ee55",
+      "pred": "",
+      "gold": "1162",
+      "operator": "]",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "c37a2a23",
+      "pred": "209",
+      "gold": "5850",
+      "operator": "\"",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "209",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "3383d4ec",
+      "pred": "-33",
+      "gold": "66",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "-33"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "f94810f5",
+      "pred": "",
+      "gold": "1592",
+      "operator": "{",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "ce7138bf",
+      "pred": "25",
+      "gold": "3",
+      "operator": "%",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "25",
+        "",
+        "",
+        "9",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "2049f01d",
+      "pred": "",
+      "gold": "23",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "3bf0875d",
+      "pred": "",
+      "gold": "1065",
+      "operator": "/",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "320d8d2b",
+      "pred": "",
+      "gold": "3913",
+      "operator": ">",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "9ff6e9d2",
+      "pred": "",
+      "gold": "11",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "1f0fbe5f",
+      "pred": "",
+      "gold": "14",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "66c5974c",
+      "pred": "",
+      "gold": "80",
+      "operator": "^",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "224efda1",
+      "pred": "",
+      "gold": "7",
+      "operator": "]",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "a1523a63",
+      "pred": "",
+      "gold": "87",
+      "operator": "%",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "74fff108",
+      "pred": "",
+      "gold": "49",
+      "operator": "^",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "c5b058d6",
+      "pred": "54",
+      "gold": "134",
+      "operator": ")",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "54",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "791056ce",
+      "pred": "",
+      "gold": "4922",
+      "operator": "{",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "e70d5739",
+      "pred": "6257",
+      "gold": "6257",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "6257",
+        "",
+        "911",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "1ef51442",
+      "pred": "1316",
+      "gold": "8002",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "1316",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "93f3ae6b",
+      "pred": "",
+      "gold": "701",
+      "operator": "[",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "3013265c",
+      "pred": "",
+      "gold": "36",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "dd626fd0",
+      "pred": "",
+      "gold": "1671",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "84030b0b",
+      "pred": "",
+      "gold": "24",
+      "operator": ")",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "db5a5b71",
+      "pred": "",
+      "gold": "31",
+      "operator": "\"",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "dbd0e3c9",
+      "pred": "",
+      "gold": "5631",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "3b51288b",
+      "pred": "",
+      "gold": "0592",
+      "operator": "%",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "58c4ced1",
+      "pred": "",
+      "gold": "9",
+      "operator": "?",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "921da788",
+      "pred": "",
+      "gold": "5403",
+      "operator": "|",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "620c2521",
+      "pred": "",
+      "gold": "936",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "1d92ba5d",
+      "pred": "",
+      "gold": "511",
+      "operator": "&",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "330d5ef1",
+      "pred": "",
+      "gold": "0864",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "26dbd20d",
+      "pred": "1485",
+      "gold": "0374",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "1485",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "0f0536de",
+      "pred": "",
+      "gold": "2376",
+      "operator": "}",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "92471ca4",
+      "pred": "",
+      "gold": "36",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "a7d582da",
+      "pred": "",
+      "gold": "51",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "26168be6",
+      "pred": "",
+      "gold": "99",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "605e1c08",
+      "pred": "",
+      "gold": "1020",
+      "operator": "\"",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "d6a2e332",
+      "pred": "",
+      "gold": "582",
+      "operator": "%",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "69aa57b3",
+      "pred": "4472",
+      "gold": "4472",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "4472",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "4c19c1cb",
+      "pred": "",
+      "gold": "0774",
+      "operator": "?",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "fb623471",
+      "pred": "",
+      "gold": "-21",
+      "operator": "-",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "c2199ff2",
+      "pred": "",
+      "gold": "1807",
+      "operator": "(",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "f93475e9",
+      "pred": "218",
+      "gold": "4443",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "218",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "d1bd7478",
+      "pred": "30",
+      "gold": "30",
+      "operator": ":",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "30"
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "11f62c83",
+      "pred": "",
+      "gold": "951",
+      "operator": "$",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "026106f5",
+      "pred": "12",
+      "gold": "631",
+      "operator": "*",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "12",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "743a293d",
+      "pred": "",
+      "gold": "2432",
+      "operator": "+",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "b193f06a",
+      "pred": "",
+      "gold": "3182",
+      "operator": "}",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "b1bc3731",
+      "pred": "",
+      "gold": "63",
+      "operator": "\"",
+      "subtype": "deduce",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "5f6b6ea3",
+      "pred": "5865",
+      "gold": "6",
+      "operator": "(",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "5865",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "4684abe0",
+      "pred": "",
+      "gold": "-12",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "44a57762",
+      "pred": "",
+      "gold": "5011",
+      "operator": "[",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "abbb5d43",
+      "pred": "",
+      "gold": "8513",
+      "operator": "{",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "be5971d7",
+      "pred": "14",
+      "gold": "-85",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "14",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "c6da25af",
+      "pred": "",
+      "gold": "121",
+      "operator": "}",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "078df00e",
+      "pred": "",
+      "gold": "1031",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "9ef98294",
+      "pred": "",
+      "gold": "64]",
+      "operator": "]",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "4e840a1a",
+      "pred": "69",
+      "gold": "38",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "69",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "592107c3",
+      "pred": "",
+      "gold": "/13",
+      "operator": "/",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "20f0fac9",
+      "pred": "",
+      "gold": "2976",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "d17632d2",
+      "pred": "",
+      "gold": "571",
+      "operator": "\\",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "899e7ce8",
+      "pred": "",
+      "gold": "1@",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "c885e697",
+      "pred": "",
+      "gold": "8234",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "356e927c",
+      "pred": "",
+      "gold": "421",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "549f5220",
+      "pred": "",
+      "gold": "5548",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "6be00ae9",
+      "pred": "",
+      "gold": "401",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "bce10d97",
+      "pred": "41",
+      "gold": "2",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "41",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "e7dfe7d3",
+      "pred": "",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "8ae8e12a",
+      "pred": "",
+      "gold": "9",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "b075e716",
+      "pred": "",
+      "gold": "2400",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "3bf05c35",
+      "pred": "",
+      "gold": "641",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "d809394c",
+      "pred": "",
+      "gold": "9099",
+      "operator": "/",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "32a31236",
+      "pred": "",
+      "gold": "44",
+      "operator": "[",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "272bde97",
+      "pred": "54",
+      "gold": "55",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "54",
+        "45",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "5a0d5d2a",
+      "pred": "",
+      "gold": "341",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "c561264c",
+      "pred": "",
+      "gold": "0279",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "e4cc7639",
+      "pred": "",
+      "gold": "113",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "ea6d926a",
+      "pred": "",
+      "gold": "87",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "5541d35c",
+      "pred": "",
+      "gold": "2803",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "124db55f",
+      "pred": "42",
+      "gold": "4447",
+      "operator": "{",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "42",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "672029b2",
+      "pred": "",
+      "gold": "31",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "a361a1b7",
+      "pred": "",
+      "gold": ":46",
+      "operator": ":",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "fb4bc935",
+      "pred": "",
+      "gold": "-6",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "dcaf44c4",
+      "pred": "",
+      "gold": "8742",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "053f4545",
+      "pred": "",
+      "gold": "731",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "83f2724b",
+      "pred": "",
+      "gold": "22",
+      "operator": ">",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "528ec0d8",
+      "pred": "61",
+      "gold": "-39",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "61",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "ed80cf3e",
+      "pred": "",
+      "gold": "1431",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "e1728524",
+      "pred": "",
+      "gold": "1089",
+      "operator": "/",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "6c402bb7",
+      "pred": "",
+      "gold": "44",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "e7b87b82",
+      "pred": "",
+      "gold": "10",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "707fd23a",
+      "pred": "",
+      "gold": "3235",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "7a9711b1",
+      "pred": "18",
+      "gold": "1838",
+      "operator": "}",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "18",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "21dff465",
+      "pred": "",
+      "gold": "@9",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "7d9f6c40",
+      "pred": "",
+      "gold": "461",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "8df3daad",
+      "pred": "4511",
+      "gold": "34",
+      "operator": "|",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "4511",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "be877da5",
+      "pred": "",
+      "gold": "02",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "c2945f2c",
+      "pred": "",
+      "gold": "1976",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "d096a492",
+      "pred": "",
+      "gold": "-65",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    }
+  ]
+}

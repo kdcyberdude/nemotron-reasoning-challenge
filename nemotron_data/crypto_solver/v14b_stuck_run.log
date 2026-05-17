@@ -1,0 +1,129 @@
+[v14] Built 23984 rules
+V14b: 23984 rules, 125 problems, 46 workers, budget 600s
+  [60d928d0] candidate counts: {'-': 85}
+  [51352792] candidate counts: {'-': 3045, '+': 17282}
+  [2ff200fb] candidate counts: {'*': 196, '-': 14469}
+  [52395e9a] candidate counts: {'{': 14472, '|': 302}
+  [48194d70] candidate counts: {'*': 6981, '/': 170}
+  [1cce5949] candidate counts: {'/': 280, '-': 8994}
+  [035c4c40] candidate counts: {'*': 284, '-': 3420}
+  [08111d57] candidate counts: {'*': 262, '+': 11520}
+  [0cdb0aae] candidate counts: {'-': 1745, '+': 8153}
+  [3424f037] candidate counts: {'*': 282, '-': 7833, '+': 15387}
+  [321ef6ba] candidate counts: {'*': 48, '-': 2239}
+  [5/125] fits=0 elapsed=248s
+  [05bd2dab] candidate counts: {'{': 15383, '^': 225, '[': 17246}
+  [5f9f0ed7] candidate counts: {'*': 238, '+': 14477, '-': 5521}
+  [5e989cc5] candidate counts: {'-': 5495, '*': 53}
+  [2d7edafd] candidate counts: {'$': 286, '}': 2377}
+  [59733f94] candidate counts: {'*': 270, '-': 3376}
+  [00c032a8] candidate counts: {']': 9079, '<': 14602, '!': 302}
+  [2e8fc884] candidate counts: {'-': 2319, '*': 182}
+  [536d9cca] candidate counts: {'*': 270, '-': 14469, '+': 11520}
+  [10/125] fits=0 elapsed=271s
+  [16cf827a] candidate counts: {'$': 17285, '-': 279, '>': 10590}
+  [208d7838] candidate counts: {'+': 6903, '*': 228, '-': 14609}
+  [3ef9ab02] candidate counts: {'-': 3765, '*': 2}
+  [1153ce4a] candidate counts: {'*': 240, '+': 11520, '-': 5521}
+  [2a5e45a4] candidate counts: {'\\': 10142, '*': 10578, '-': 9336}
+  [5b673564] candidate counts: {"'": 8182, '/': 14485, '`': 255}
+  [05c36467] candidate counts: {'<': 4800, '/': 202}
+  [2b1a109a] candidate counts: {'+': 10580, '-': 2585, '*': 209}
+  [141a881e] candidate counts: {'-': 1799, '+': 10580, '*': 9095}
+  [012cab1f] candidate counts: {']': 279, '>': 10205, "'": 10582}
+  [6848a4e8] candidate counts: {'*': 241, '+': 9096}
+  [46c0e367] candidate counts: {'-': 17283, '+': 5353, '*': 302}
+  [43674aea] candidate counts: {'+': 7888, '-': 2725, '*': 11}
+  [28827821] candidate counts: {'*': 301, '+': 7523, '-': 3775}
+  [15/125] fits=0 elapsed=326s
+  [2613a77b] candidate counts: {'+': 10107, '*': 286, '-': 4800}
+  [6c7231ac] candidate counts: {'+': 9045}
+  [053b4c86] candidate counts: {'*': 206, '-': 2229, '+': 9019}
+  [69771374] candidate counts: {'*': 214}
+  [4dcd1b40] candidate counts: {'`': 2287, '<': 11512, '\\': 255}
+  [82b32563] candidate counts: {'*': 8}
+  [6e6c2ce8] candidate counts: {'*': 257, '+': 9096}
+  [72413b7f] candidate counts: {'-': 4800, '*': 213}
+  [7f21620f] candidate counts: {'`': 10222, '(': 278}
+  [20/125] fits=0 elapsed=516s
+  [802c3591] candidate counts: {'<': 78, '$': 17285, '&': 4849}
+  [712fe3e4] candidate counts: {'+': 8923, '-': 5521, '*': 279}
+  [85dc976c] candidate counts: {'*': 279, '-': 17283, '+': 8508}
+  [865eca43] candidate counts: {'*': 238, '-': 10219, '+': 17282}
+  [8b1af00e] candidate counts: {'`': 277, '+': 9376}
+  [25/125] fits=0 elapsed=600s
+  [30/125] fits=0 elapsed=600s
+  [35/125] fits=0 elapsed=600s
+  [40/125] fits=0 elapsed=600s
+  [45/125] fits=0 elapsed=600s
+  [50/125] fits=0 elapsed=600s
+  [55/125] fits=0 elapsed=600s
+  [92135360] candidate counts: {'\\': 229}
+  [ba7d54c4] candidate counts: {']': 17242, '&': 302}
+  [96e8be73] candidate counts: {'>': 7744, '(': 2005}
+  [8fdf7ccf] candidate counts: {'*': 11398, '+': 5521, '?': 302}
+  [d129b085] candidate counts: {'+': 9376, '*': 302}
+  [9346686a] candidate counts: {'+': 15326, '*': 277, '-': 12609}
+  [94e41495] candidate counts: {'+': 14612, '*': 302, '-': 5521}
+  [9a19fc2d] candidate counts: {'-': 10260, '+': 9235}
+  [cca882b8] candidate counts: {'`': 50, '$': 11400}
+  [cf4c04c0] candidate counts: {'*': 253, '-': 12609}
+  [9d20c8a7] candidate counts: {'\\': 244, "'": 11108}
+  [b9f1d959] candidate counts: {'+': 9235, '-': 2281}
+  [60/125] fits=0 elapsed=807s
+  [9b4cffb2] candidate counts: {'*': 190, '-': 17283, '+': 11520}
+  [c76fc189] candidate counts: {'*': 263, '-': 5521}
+  [b391ffe1] candidate counts: {'+': 10129, '*': 302}
+  [9634f949] candidate counts: {'`': 286, ']': 7762, '/': 15117}
+  [b4eab219] candidate counts: {'+': 6823, '-': 14481}
+  [cfd312b1] candidate counts: {'-': 5521, '*': 286}
+  [a1220274] candidate counts: {'-': 3692, '*': 30}
+  [a2b66927] candidate counts: {'-': 11173, '+': 17282, '*': 286}
+  [65/125] fits=0 elapsed=848s
+  [ae4aef23] candidate counts: {'+': 3971, '-': 4859}
+  [cef4c8a9] candidate counts: {'*': 102, '+': 10239}
+  [982c0b42] candidate counts: {'+': 9798, '-': 12609, '*': 286}
+  [70/125] fits=0 elapsed=864s
+  [b1733f3e] candidate counts: {'-': 14481, '+': 8168, '*': 279}
+  [b0206bb7] candidate counts: {'+': 17282, '*': 302, '-': 5521}
+  [c5bf415c] candidate counts: {'+': 8136, '*': 45}
+  [75/125] fits=0 elapsed=892s
+  [b3745e98] candidate counts: {'*': 286, '-': 4929, '+': 11520}
+  [b16d6db2] candidate counts: {'*': 279, '-': 2465}
+  [9a4f2f47] candidate counts: {'+': 7740, '-': 12335, '*': 286}
+  [d250fcc5] candidate counts: {'*': 279, '-': 14609}
+  [cc3ea471] candidate counts: {'-': 4315, '+': 10239, '*': 275}
+  [afb53516] candidate counts: {'-': 5521, '+': 8923, '*': 286}
+  [a0db1e75] candidate counts: {'+': 10189, '-': 4859, '*': 286}
+  [80/125] fits=0 elapsed=949s
+  [d25a49a0] candidate counts: {'+': 17282, '-': 15114, '*': 282}
+  [da353dee] candidate counts: {'+': 6708, '*': 274}
+  [85/125] fits=0 elapsed=1055s
+  [da61dedc] candidate counts: {']': 3506, '`': 244}
+  [edb43422] candidate counts: {'*': 193, '+': 10251}
+  [d67cbe5f] candidate counts: {'*': 45, '+': 14612, '-': 5521}
+  [e38c423b] candidate counts: {'*': 227, '-': 4929}
+  [ec8b4875] candidate counts: {'*': 239, '-': 5495}
+  [efa7edc3] candidate counts: {'|': 59, '{': 7641}
+  [e82ed6be] candidate counts: {'+': 6714, '@': 15382, '*': 286}
+  [efc95486] candidate counts: {'-': 10999, '*': 48}
+  [f7e8ca63] candidate counts: {'+': 8551, '<': 5521}
+  [ec2099f5] candidate counts: {'-': 1883, '*': 282}
+  [f9a33aa1] candidate counts: {'\\': 273, "'": 4859}
+  [dcb9e01d] candidate counts: {'^': 76, '\\': 10569, '%': 12354}
+  [90/125] fits=0 elapsed=1146s
+  [f3c73290] candidate counts: {'-': 1529, '*': 197}
+  [fc3982df] candidate counts: {'+': 4918, '-': 4315}
+  [f01f112b] candidate counts: {'+': 7516, '-': 10306, '*': 286}
+  [efc9691d] candidate counts: {'!': 3744, '-': 280}
+  [95/125] fits=0 elapsed=1196s
+  [100/125] fits=0 elapsed=1200s
+  [105/125] fits=0 elapsed=1200s
+  [110/125] fits=0 elapsed=1200s
+  [fa5dfa46] candidate counts: {'*': 48, '-': 5521, '+': 8177}
+  [f7d26b8d] candidate counts: {'-': 1735, '+': 9108, '*': 257}
+  [115/125] fits=0 elapsed=1350s
+  [120/125] fits=0 elapsed=1455s
+  [125/125] fits=0 elapsed=1537s
+
+Done in 1537s

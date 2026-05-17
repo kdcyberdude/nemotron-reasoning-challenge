@@ -1,0 +1,10 @@
+V11: smart ordering, 134 problems, 46 workers, budgets=(20, 40, 120)
+  [25/134] fits=6 verified=1 elapsed=118s
+  [50/134] fits=7 verified=1 elapsed=176s
+  [75/134] fits=7 verified=1 elapsed=200s
+  [100/134] fits=9 verified=1 elapsed=276s
+  [125/134] fits=9 verified=1 elapsed=361s
+  [134/134] fits=9 verified=1 elapsed=399s
+
+Done in 399.3s
+Fits: 9/134 (6.7%)

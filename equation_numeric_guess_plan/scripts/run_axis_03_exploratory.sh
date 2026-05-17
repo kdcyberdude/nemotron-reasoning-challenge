@@ -18,18 +18,19 @@ echo "=== JOB-004 stage 1: prepare 5k subset ==="
 head -n 5000 equation_numeric_guess_plan/data/synth_v1.jsonl > "$OUT/train_5k.jsonl"
 
 echo "=== JOB-004 stage 2: SFT 5k puzzles, rank 16, 1 epoch ==="
-uv run python equation_numeric_guess_plan/scripts/train_eqnum.py \
-  --data-jsonl  "$OUT/train_5k.jsonl" \
-  --output-dir  "$OUT/adapter" \
+uv run python -m equation_numeric_guess_plan.sft.train_eqnum_4b \
+  --corpus      "$OUT/train_5k.jsonl" \
+  --output-dir  "$OUT" \
+  --model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 \
   --rank 16 \
-  --lora-alpha 32 \
-  --max-seq 4096 \
+  --alpha 32 \
+  --max-seq 1024 \
   --epochs 1 \
   --lr 2e-4 \
   --warmup-steps 50 \
-  --grad-accum 8 \
+  --batch-size 4 \
+  --grad-accum 2 \
   --seed 42 \
-  --cuda-device "${CUDA_VISIBLE_DEVICES}" \
   2>&1 | tee "$OUT/train.log"
 
 echo
@@ -43,7 +44,8 @@ for split in holdout_real synthetic_seen_operator synthetic_unseen_operator_fami
     --adapter "$OUT/adapter" \
     --backend vllm \
     --temperature 0.0 \
-    --max-new-tokens 1024 \
+    --max-new-tokens 256 \
+    --max-model-len 2048 \
     2>&1 | tee -a "$OUT/eval.log"
 done
 

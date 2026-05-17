@@ -1,0 +1,17 @@
+[v13] Built 12816 extra rules
+V13: tiered with 17937 total rules, budgets=(10, 30, 90), 125 problems, 46 workers
+  [10/125] fits=0 verified=0 elapsed=67s
+  [20/125] fits=0 verified=0 elapsed=124s
+  [30/125] fits=0 verified=0 elapsed=131s
+  [40/125] fits=0 verified=0 elapsed=138s
+  [50/125] fits=0 verified=0 elapsed=148s
+  [60/125] fits=0 verified=0 elapsed=160s
+  [70/125] fits=0 verified=0 elapsed=183s
+  [80/125] fits=0 verified=0 elapsed=215s
+  [90/125] fits=0 verified=0 elapsed=258s
+  [100/125] fits=0 verified=0 elapsed=273s
+  [110/125] fits=0 verified=0 elapsed=288s
+  [120/125] fits=0 verified=0 elapsed=313s
+  [125/125] fits=0 verified=0 elapsed=409s
+
+Done in 409s

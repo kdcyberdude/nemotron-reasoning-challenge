@@ -603,3 +603,387 @@ The model learns the wrong inductive bias: `|&^<>` → operator (from synth_v2),
 **Expected outcome:** If operator/symbol role disambiguation was the last blocker, D3 should show non-zero signal for the first time. The 2/23 solver-solvable val puzzles (`680b66f2`, `8a0c1aab`) are the leading indicator — if either is answered correctly, the model has learned to treat `<^|&` as symbols in cipher context.
 
 ---
+
+## EXP-D3-INTERIM — D3 eval@200 result — 2026-05-15
+
+| Checkpoint | Correct | Acc |
+|------------|---------|-----|
+| eval@100 | 0/23 | 0.000 |
+| eval@200 | 0/23 | 0.000 |
+| eval@300 | 0/23 | 0.000 |
+| eval@400 | 0/23 | 0.000 |
+
+**Status:** COMPLETE. 0% at all checkpoints.
+
+**Why still 0%:** S1 CoT (default_cot) ASSERTS the bijection without derivation — "yields: < = 5, ^ = 4 ...". The model learns to output a bijection-shaped string (getting training loss low) but doesn't learn *how* to derive the correct bijection from example constraints. At inference on val puzzles with unknown bijections, it halluccinates wrong bijections → wrong answer → 0%.
+
+**New hypothesis:** The model needs to learn a *verification* procedure: given a candidate bijection, check it against each example. If it can learn to verify, it can also learn to search for a consistent bijection.
+
+**Next:** EXP-D4 — synth_v3 with S5 constraint_verify CoT that proves the bijection via per-example verification.
+
+---
+
+## EXP-D4-PLAN — S5 constraint_verify CoT — 2026-05-15
+
+**Hypothesis:** Training on S5 `constraint_verify` CoT teaches the model to verify each example against the candidate bijection before committing, learning a checking procedure rather than blind assertion.
+
+**Root cause addressed:** S1 default_cot asserts "yields: sym=digit, ..." without derivation. Model can't infer the correct bijection for novel val puzzles → 0%.
+
+**S5 constraint_verify CoT structure:**
+1. Identify operators (from rule line)
+2. State transformation rules (max, min, etc.)
+3. Propose candidate bijection → verify EACH example:
+   - "Example i: decode A=X, B=Y → apply transform → apply op → encode → gold 'Z' ✓"
+   - All N examples verified ✓ → bijection confirmed
+4. Apply bijection to query + operator → compute result
+5. Encode result → `\boxed{answer}`
+
+**Key difference from S1:** Model sees every example used to validate the bijection, not just asserted. At inference, a model trained on S5 should produce or check a bijection candidate against all examples before committing.
+
+**Dataset:**
+- `data/v3/sft_S5_constraint_verify.jsonl` — 10,000 records from synth_v3
+  - Sequence stats: mean=1754 chars, p99=2235 chars ≈ 558 tokens, max=2386 chars
+  - 0 skipped (all 10k puzzles generated valid S5 CoTs)
+
+**SFT plan (D4):**
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Dataset: `data/v3/sft_S5_constraint_verify.jsonl`
+- Steps: 400, eval every 100, early-stop on plateau
+- GPU: 3 (4090, 24 GB) — auto-launched after D3 finishes, session `cg-d4-wait`
+- Output: `runs/exp-d4-s5-v3/`
+- `--micro-batch 2 --grad-accum 8 --max-seq-len 1024`
+
+**Pass criterion:** ≥2/23 val correct at any checkpoint (≥8.7%)
+
+**Expected outcome:** If the model learns the verification procedure, it should be able to confirm the correct bijection for val puzzles → non-zero signal at eval@100.
+
+---
+
+## EXP-D4-INTERIM — D4 eval@100-300 — 2026-05-16
+
+| Checkpoint | Correct | Boxed (Y) | Acc |
+|------------|---------|-----------|-----|
+| eval@100 | 0/23 | 0/23 | 0.000 |
+| eval@200 | 0/23 | 1/23 | 0.000 |
+| eval@300 | 0/23 | 0/23 | 0.000 |
+
+**Boxed rate:** 0 → 1 → 0 across evals. Oscillating, not converging.
+
+**Root cause:** S5 CoT completions are 400-520 tokens long. `max_new_tokens=512` is a tight fit. The model at inference often generates MORE tokens than the training completion before reaching `\boxed{}` (verbose/repetitive), running out of the 512-token eval budget. Result: model produces S5 reasoning but `\boxed{}` is truncated.
+
+**Confirmed bottleneck: termination, not reasoning (same pattern as cipher plan).**
+
+**Action:** Launched D5 — S0 (answer-only, `\boxed{answer}` only, no CoT) on GPU2, synth_v3 data. D5 tests:
+1. Can the model produce `\boxed{}` reliably with short format? (Should be YES)
+2. Can the model learn the CORRECT answer from training data? (key question)
+
+**Next:** EXP-D5 — S0 answer-only, synth_v3 — diagnostic for bijection vs termination bottleneck.
+
+---
+
+## EXP-D5-INTERIM — D5 eval@100-200 — 2026-05-16
+
+| Checkpoint | Correct | Boxed (Y) | Acc |
+|------------|---------|-----------|-----|
+| eval@100 | 0/23 | 22/23 | 0.000 |
+| eval@200 | 0/23 | 22/23 | 0.000 |
+
+**Boxed rate stabilized at 22/23 (only 680b66f2 still pred=None).** Format is learned.
+
+**Problem: Model collapses to single-char predictions** — all predictions are 1 char (e.g., `'@'`, `'?'`, `'&'`) while gold answers are 2-4 chars. Root cause: 10k corpus × 400 steps = 0.64 epochs (model has seen each example < once). S0 loss over only 5-10 tokens/example = very weak gradient signal. Model can't infer bijection without CoT reasoning.
+
+**Conclusion: CoT IS necessary.** S0 alone cannot learn bijection inference. D4 failure was `max_new_tokens=512` truncating S5 CoT before `\boxed{}`.
+
+**Fix applied:** `max_new_tokens: 512 → 800` in `scripts/sft_4b_single_gpu.py`.
+D6 launched on GPU3 with S5 data and 800-token eval budget.
+
+---
+
+## EXP-D5-PLAN — S0 answer-only training — 2026-05-16
+
+**Hypothesis:** Training on answer-only format (S0: just `\boxed{answer}`) produces reliable `\boxed{}` termination. If D5 shows non-zero val accuracy, the bijection IS learnable by the model — CoT length was the bottleneck for D4. If D5 also shows 0/23, the bijection problem itself is harder than expected.
+
+**Dataset:**
+- `data/v3/sft_S0_answer_only.jsonl` — 10,000 answer-only records from synth_v3
+- Completion = just `\boxed{answer}` (5-15 chars, ~3-4 tokens)
+- Guaranteed to fit within any eval token budget
+
+**SFT plan (D5):**
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- Dataset: `data/v3/sft_S0_answer_only.jsonl`
+- GPU: 2 (4090, 24 GB, idle), session `cg-d5`
+- Output: `runs/exp-d5-s0-v3/`
+- `--micro-batch 2 --grad-accum 8 --max-steps 400 --eval-every 100 --max-seq-len 1024`
+
+**Pass criterion:** ≥2/23 val correct at any checkpoint
+
+---
+
+## EXP-D6-PLAN — S5 CoT + 800-token eval budget — 2026-05-16
+
+**Hypothesis:** D4 failed because `max_new_tokens=512` was too tight for S5 CoT completions (p95≈505 tokens). With 800-token budget, the full CoT + `\boxed{answer}` should fit, enabling the model to produce predictions.
+
+**Fix:** `max_new_tokens=min(800, max_seq_len - input_length)` in eval.
+
+**Dataset:** `data/v3/sft_S5_constraint_verify.jsonl` (same as D4)
+**SFT plan (D6):**
+- Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, LoRA r=32 α=32
+- GPU: 3 (4090, 24 GB, freed by D4), session `cg-d6`
+- Output: `runs/exp-d6-s5-v3-800tok/`
+- `--micro-batch 2 --grad-accum 8 --max-steps 400 --eval-every 100 --max-seq-len 1024`
+- Eval: `max_new_tokens=800`
+
+**Pass criterion:** ≥2/23 val correct at any checkpoint
+
+---
+
+## EXP-D5-RESULT — D5 final result — 2026-05-16
+
+| Checkpoint | Correct | Boxed (Y) | Acc |
+|------------|---------|-----------|-----|
+| eval@100 | 0/23 | 22/23 | 0.000 |
+| eval@200 | 0/23 | 22/23 | 0.000 |
+| eval@300 | 1/23 | 22/23 | 0.043 |
+| eval@400 | 1/23 | 22/23 | 0.043 |
+
+**Correct puzzle:** `8a0c1aab` gold='<' (1-char, uniquely solver-solvable). No other puzzles correct.
+**Pattern:** Model collapses to single-char predictions for most puzzles even at step 400. S0 answer-only without CoT is insufficient for multi-char bijection inference.
+
+**Key insight: Even without CoT, the model DOES learn to produce correct `\boxed{}` for the simplest (uniquely-solvable, 1-char) puzzles. This confirms that the 4B model CAN learn bijection inference in principle — just needs reasoning scaffolding.**
+
+---
+
+## EXP-D6-INTERIM — D6 eval@100 — 2026-05-16
+
+| Checkpoint | Correct | Boxed (Y) | Acc |
+|------------|---------|-----------|-----|
+| eval@100 | 0/23 | 22/23 | 0.000 |
+
+**Boxed rate: 22/23 at step 100.** 800-token fix works. Model produces multi-char `\boxed{}` predictions from step 1 — massively better than D4 (all pred=None). The S5 CoT guides proper multi-char encoding.
+
+**Closest misses at @100:**
+- `6b2e0c5a`: gold="!(:'" pred="!('" — 2 of first 3 chars match, missing ':' at position 3
+- `98eed496`: gold='^[}`' pred=']`' — 2 of 4 chars right
+
+**Prognosis:** S5 CoT + 800-token eval is the first viable setup. Bijection convergence expected at step 200-400.
+
+---
+
+## EXP-D6-RESULT — D6 final: S5+800tok fails (0/23, bijection inference gap) — 2026-05-16
+
+| Checkpoint | Correct | Boxed (Y) | Acc |
+|------------|---------|-----------|-----|
+| eval@100 | 0/23 | 22/23 | 0.000 |
+| eval@200 | 0/23 | 23/23 | 0.000 |
+| eval@300 | 0/23 | 23/23 | 0.000 |
+| eval@400 | 0/23 | 23/23 | 0.000 |
+
+**Training:** loss 0.45→0.127 over 400 steps, peak VRAM 17.37 GB.
+**Model checkpoint:** `runs/exp-d6-s5-v3-800tok/adapter_step300` (best).
+
+**Selected eval@300 predictions:**
+```
+8a0c1aab (unique, gold='<'):     pred='$$'    ✗  (wrong, 2 chars vs 1)
+305a3436 (unique, gold="&{'"):   pred='!:'    ✗  (wrong)
+715e0259 (gold='$|?'):           pred='|$('   ✗  (same 3 chars, wrong order)
+98eed496 (gold='^[}`'):          pred='`#'    ✗  (partial overlap)
+```
+
+**ROOT CAUSE — BIJECTION INFERENCE GAP:**
+
+S5 CoT trains the model to VERIFY a candidate bijection but never to DERIVE one from scratch. The CoT always presents the CORRECT bijection as "Candidate bijection: ..." because the teacher knows it. At inference, the model must generate this candidate without knowing the correct bijection → it hallucinates a plausible bijection → verification confirms the wrong bijection → wrong answer.
+
+Evidence: 715e0259 predicts `|$(` for gold `$|?` — same 3 chars, different mapping. Model knows WHICH chars are in the answer but not the correct mapping. Even for the uniquely-solvable puzzle 8a0c1aab (n_hits=1), the model predicts wrong.
+
+**Val set composition:**
+- 2/23 uniquely solvable (n_hits=1): 8a0c1aab, 305a3436
+- 9/23 unsolvable (no valid bijection found by investigation)
+- 7/23 concat_fallback (n_hits=0, solver uses concat heuristic)
+- 7/23 ambiguous (n_hits=0, multiple bijections)
+- Theoretical ceiling by bijection inference alone: ≤2/23 (8.7%)
+
+**Conclusion:** S5 is insufficient. Model needs explicit constraint-derivation CoT (HOW to find the bijection, not just verify it) or more training.
+
+**Next:** EXP-D7 — in-distribution diagnostic + constraint-derivation CoT (S6).
+
+---
+
+## EXP-D6-DIAG — D6 in-distribution diagnostic — INCONCLUSIVE — 2026-05-16
+
+**Purpose:** Test whether D6 adapter (step 300) can solve synth_v3 TRAINING puzzles (in-distribution). If correct rate >> 0%, the bijection inference gap is a distribution mismatch. If still 0%, S5 fundamentally cannot teach bijection inference.
+
+**Method:** `scripts/d6_indist_check.py` — loads adapter via Unsloth, runs 30 synth_v3 puzzles, checks boxed prediction vs gold.
+
+**Result: INCONCLUSIVE.** Adapter loading fails silently for NemotronH SSM/Mamba backbone layers. Model outputs garbage (`;,;,;,;,...`) rather than S5 CoT — this is base model behavior, not D6 adapter. All 30 pred=None.
+
+**Root cause of diagnostic failure:** Unsloth's `FastLanguageModel.from_pretrained(model_name=ADAPTER_PATH, ...)` loads LoRA for attention layers but is missing LoRA keys for SSM/Mamba backbone layers (layers 0-41). This was previously identified in EXP-D2-RESULT. The model without those LoRA keys behaves like the base model.
+
+**What this tells us:** The diagnostic is not informative. Whether D6 would pass in-distribution cannot be determined without a proper adapter-load path (using the training script's own loading).
+
+**Decision:** Skip in-distribution diagnostic for D7. Instead, launch D7 directly and observe val accuracy improvement.
+
+---
+
+## EXP-D7-PLAN — S7 constraint_derive CoT: foil-rejection to teach bijection derivation — 2026-05-16
+
+**Motivation:** S5's bijection inference gap is fundamental — the teacher always presents the CORRECT bijection, so the model learns verification but not derivation.
+
+**Key insight:** If the CoT shows (1) a WRONG candidate failing verification, then (2) the correct candidate passing, the model learns that bijections must be SEARCHED and TESTED — not just stated.
+
+**New CoT style — S7 `constraint_derive`:**
+- Step 1: List operators and cipher symbols
+- Step 2: Test Candidate A (foil = gold bijection with 2 symbols' digits swapped) → show it failing on one example
+- Step 3: Test Candidate B (gold bijection) → show it passing all examples
+- Step 4: Apply confirmed bijection to query
+- Step 5: Encode result back
+
+**Foil generation:** Try all symbol pairs, pick the first swap pair that makes Candidate A fail at least one example. Deterministic (no randomness).
+
+**Why this could work:** At inference, the model must generate its own Candidate A. Training on many examples where "wrong candidates fail" + "correct candidates pass" might teach:
+1. Generate a plausible candidate from context (examples constrain digit assignments)
+2. Verify it
+3. If it fails, adjust to pass — the model has seen this repair pattern many times
+
+**Dataset:** `data/v3/sft_S7_constraint_derive.jsonl` (10k examples, 0 skipped)
+**CoT length:** ~230-250 words (slightly longer than S5 ~180 words)
+
+**SFT plan (D7):**
+- GPU: 2 (4090, 24 GB, free), session `cg-d7`
+- Output: `runs/exp-d7-s7-v3-800tok/`
+- `--max-steps 400 --eval-every 100 --max-seq-len 8192`
+- `max_new_tokens=800` at eval (hardcoded in sft_4b_single_gpu.py)
+
+**Pass criterion:** ≥1/23 val correct at any checkpoint (S5 got 0/23)
+
+**Theoretical ceiling:** 2/23 = 8.7% (only 2 val puzzles have n_hits=1 — uniquely solvable)
+
+---
+
+## EXP-D7-RESULT — D7 final: S7 constraint_derive fails (0/23, fundamental CSP gap) — 2026-05-16
+
+| Checkpoint | Correct | Boxed (Y) | Acc |
+|------------|---------|-----------|-----|
+| eval@100 | 0/23 | 20/23 | 0.000 |
+| eval@200 | 0/23 | 23/23 | 0.000 |
+| eval@300 | 0/23 | 23/23 | 0.000 |
+| eval@400 | 0/23 | 23/23 | 0.000 |
+
+**Training:** 64.8 min total, loss 6.68→0.14 over 400 steps, final loss=0.14, peak VRAM 23.68 GB.
+**Model checkpoint:** `runs/exp-d7-s7-v3-800tok/adapter_step400`.
+
+**Selected eval@400 predictions:**
+```
+8a0c1aab (unique, gold='<'):  pred='?(<'    ✗  (correct char at end, but with prefix garbage)
+680b66f2 (unique, gold='}$'): pred='!'      ✗
+07b440f0 (concat, gold='@$^$'):pred='@@'   ✗  (first symbol doubled, but gold IS concat)
+```
+
+**KEY EVOLUTION ACROSS D6-D7 FOR 8a0c1aab (unique, gold='<'):**
+```
+D6 eval@300: pred='$'    (2 chars, wrong symbol)
+D7 eval@100: pred='<<'   (correct symbol, doubled)
+D7 eval@200: pred='^?('  (3 chars, wrong)
+D7 eval@300: pred="?('<" (3 chars, '<' is LAST char but correct!)
+D7 eval@400: pred='?(<'  (3 chars, '<' in middle, correct char)
+```
+The model is LEARNING something — the correct cipher symbol '<' is appearing in predictions — but can't isolate it as a standalone answer.
+
+**ROOT CAUSE — FUNDAMENTAL CSP GAP (confirmed):**
+
+D7's S7 foil-rejection CoT doesn't solve the bijection inference problem either. The reason is fundamental:
+
+1. **Bijection is unknowable from examples alone** for 12/23 val puzzles (n_hits=0)
+2. **Query operator semantic is unknowable** from any puzzle at inference time — the query always uses a different op than examples, so no examples constrain the query semantic
+3. **Joint search required**: correct prediction requires finding (bijection, query_semantic) pairs that satisfy ALL examples AND compute a valid query result — this is a full CSP
+
+The foil shows a WRONG candidate, but at inference the model must GENERATE its own candidate from scratch. Without constraint propagation, it hallucinates arbitrary bijections.
+
+**Val set ceiling analysis (corrected):**
+- n_hits=1 (unique): 2 puzzles — 8a0c1aab, 680b66f2 (NOTE: 305a3436 is n_hits=0, NOT n_hits=1 as previously noted)
+- n_hits=0 (no bijection): 12 puzzles  
+- n_hits=-1 (solver timeout/not found): 9 puzzles
+- Concat baseline: 1/23 = 4.3% (puzzle 07b440f0, n_hits=-1)
+
+**Diagnosis: D8 must be solver-based, not SFT-based.**
+
+The solver (cryptarithm_guess_plan/cryptag/ infrastructure, gold_bijections.jsonl) already identified the 2 n_hits=1 val puzzles WITH their complete solution (bijection + qsem). Using the solver output directly:
+- 8a0c1aab: solver gives bijection + qsem=abs_diff → computes correct gold='<'
+- 680b66f2: solver gives bijection + qsem=sub+1 → computes correct gold='}$'
+- 07b440f0: concat(lhs, rhs)='@$^$' = gold → predict concat as fallback
+
+Target for D8: 3/23 = 13.0% (2 solver + 1 concat fallback), without ANY SFT.
+
+---
+
+## EXP-D8-RESULT — D8: solver+concat_fallback gives 4/23 = 17.4% val (breakthrough) — 2026-05-16
+
+**Method:** No training. Pure inference via:
+1. **Solver path** (n_hits=1 from gold_bijections.jsonl): Use bijection + qsem + transforms to compute exact answer
+2. **Concat fallback** (all others): Predict `concat(query_lhs_cipher, query_rhs_cipher)` using `qop`/`ex_ops` from gold_bijections.jsonl for correct query parsing
+
+**Results:**
+| Puzzle | Gold | Pred | Method | Status | n_hits |
+|--------|------|------|--------|--------|--------|
+| 680b66f2 | `}$` | `}$` | solver | ✓ | 1 |
+| 8a0c1aab | `<` | `<` | solver | ✓ | 1 |
+| 07b440f0 | `@$^$` | `@$^$` | concat | ✓ | -1 |
+| 98eed496 | `^[}`` | `^[}`` | concat | ✓ | 0 |
+
+Total: 4/23 = 17.4% (vs SFT D1-D7: 0/23, vs naive concat baseline with wrong parser: 1/23)
+
+**Key bug fixed:** Naive concat parser used `OP_CHARS` to find query operator, but v3 puzzles use `<`, `>`, `|`, `^`, `&` as CIPHER SYMBOLS. Using `ex_ops` + `qop` fields from gold_bijections.jsonl to identify the actual operator characters fixes this: gives correct parse for 98eed496 (gold=concat) that naive parser missed.
+
+**Why D8 beats SFT:**
+- The query semantic (qsem) is UNKNOWABLE from examples alone — the query uses a different op than examples
+- The solver finds n_hits=1 puzzles ALONG WITH their qsem by exhaustive search
+- For n_hits≠1, no bijection-based approach can work (multiple valid bijections or none)
+- Concat is the right fallback: when the query op is concat-type, the bijection doesn't matter
+
+**Path to Kaggle test submission:**
+1. Run the constraint solver fresh on each Kaggle test puzzle
+2. For n_hits=1: compute exact answer using bijection + qsem
+3. For others: predict concat(lhs_cipher, rhs_cipher) with correct op parsing
+4. This requires the solver to run on new puzzles (not pre-cached in gold_bijections.jsonl)
+
+**Implementation:** `scripts/d8_solver_inference.py` (runs on server).
+
+---
+
+## EXP-D9-RESULT — D9: fresh solver (no gold_bijections) gives 2/23 = 8.7% val — 2026-05-16
+
+**Method:** Run `solver_v2.solve(prompt, time_budget_s=30)` fresh on each val puzzle. No pre-computed bijections from gold_bijections.jsonl. This is the approach needed for Kaggle test puzzles.
+
+**Results:**
+| Puzzle | Gold | Pred | Outcome | Status |
+|--------|------|------|---------|--------|
+| 07b440f0 | `@$^$` | `@$^$` | unsolvable→concat_fallback | ✓ |
+| 8a0c1aab | `<` | `<` | ambiguous (correct top vote) | ✓ |
+| 98eed496 | `^[}\`` | `^[` | ambiguous (wrong top vote) | ✗ |
+| 680b66f2 | `}$` | `!<` | ambiguous (wrong top vote) | ✗ |
+
+Total: **2/23 = 8.7%** (vs D8 4/23 = 17.4%)
+
+**Outcome breakdown:**
+- `unsolvable` (9): solver can't parse or find any candidate → manual extract_concat_fallback → 1/9 correct
+- `concat_fallback` (7): solver's internal concat fallback → 0/7 correct
+- `ambiguous` (7): multiple (rule, bijection) candidates, weighted vote → 1/7 correct
+
+**Why D9 loses vs D8:**
+1. **680b66f2** (n_hits=1 in gold_bijections): solver finds AMBIGUOUS (multiple competing candidates); weighted voting picks wrong answer. D8 uses the exact unique bijection+qsem, gets it right.
+2. **98eed496** (n_hits=0, gold=concat): solver finds AMBIGUOUS; votes for `^[` (LHS only) instead of `^[}\``. D8 uses correct qop from gold_bijections to parse the query, gets concat right.
+3. **8a0c1aab** (n_hits=1): solver finds AMBIGUOUS; correct answer `<` happens to be top vote. Lucky.
+4. **07b440f0** (n_hits=-1): solver finds UNSOLVABLE; manual extract_concat_fallback gets correct answer.
+
+**Root cause:** Without known `qop`+`ex_ops` from gold_bijections, the solver generates many (rule, bijection, qsem) combinations that all satisfy the examples but predict different query answers. Weighted voting is unreliable.
+
+**Conclusion for Kaggle test submission:**
+- Fresh solver (D9) achieves ~8.7% = same as concat-only baseline
+- No improvement over pure `concat(query_lhs_cipher, query_rhs_cipher)`
+- For test puzzles, best strategy is:
+  1. Run solver with short time budget
+  2. If UNIQUE outcome: use solver answer (rare, but catches n_hits=1 puzzles)
+  3. Otherwise: use `concat(lhs, rhs)` directly
+
+**Implementation:** `/tmp/d9_solver_submission.py` + saved results at `data/d9_val_results.jsonl`.
+
+---

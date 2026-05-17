@@ -1,0 +1,37 @@
+V11: smart ordering, 823 problems, 46 workers, budgets=(8, 15, 60)
+  [25/823] fits=25 verified=6 elapsed=2s
+  [50/823] fits=50 verified=14 elapsed=9s
+  [75/823] fits=72 verified=20 elapsed=18s
+  [100/823] fits=90 verified=24 elapsed=69s
+  [125/823] fits=101 verified=26 elapsed=87s
+  [150/823] fits=119 verified=30 elapsed=93s
+  [175/823] fits=138 verified=37 elapsed=97s
+  [200/823] fits=155 verified=42 elapsed=108s
+  [225/823] fits=172 verified=46 elapsed=118s
+  [250/823] fits=189 verified=54 elapsed=131s
+  [275/823] fits=207 verified=60 elapsed=155s
+  [300/823] fits=225 verified=66 elapsed=167s
+  [325/823] fits=238 verified=72 elapsed=177s
+  [350/823] fits=255 verified=75 elapsed=188s
+  [375/823] fits=270 verified=81 elapsed=196s
+  [400/823] fits=289 verified=82 elapsed=205s
+  [425/823] fits=310 verified=90 elapsed=215s
+  [450/823] fits=326 verified=94 elapsed=238s
+  [475/823] fits=340 verified=101 elapsed=259s
+  [500/823] fits=357 verified=107 elapsed=273s
+  [525/823] fits=374 verified=115 elapsed=282s
+  [550/823] fits=387 verified=116 elapsed=291s
+  [575/823] fits=404 verified=122 elapsed=296s
+  [600/823] fits=422 verified=128 elapsed=308s
+  [625/823] fits=438 verified=130 elapsed=320s
+  [650/823] fits=456 verified=135 elapsed=334s
+  [675/823] fits=474 verified=142 elapsed=345s
+  [700/823] fits=493 verified=148 elapsed=361s
+  [725/823] fits=510 verified=156 elapsed=371s
+  [750/823] fits=521 verified=159 elapsed=380s
+  [775/823] fits=539 verified=166 elapsed=388s
+  [800/823] fits=545 verified=167 elapsed=424s
+  [823/823] fits=545 verified=167 elapsed=495s
+
+Done in 494.8s
+Fits: 545/823 (66.2%)

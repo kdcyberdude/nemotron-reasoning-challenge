@@ -11,7 +11,12 @@ from typing import Iterable
 
 
 def extract_boxed(text: str) -> str | None:
-    """Return the contents of the LAST \\boxed{...} in `text`, brace-balanced.
+    """Return the contents of the LAST \\boxed{...} in `text`.
+
+    Takes everything on the same line as the last \\boxed{ and strips one
+    trailing '}'. This correctly handles answers that themselves contain or
+    start with '}' (e.g. equation_numeric_deduce uses '}' as a unary-minus
+    prefix), which the previous brace-balanced approach incorrectly zeroed out.
 
     Returns None if no \\boxed{ found.
     """
@@ -19,18 +24,10 @@ def extract_boxed(text: str) -> str | None:
     idx = text.rfind(needle)
     if idx < 0:
         return None
-    start = idx + len(needle)
-    depth = 1
-    i = start
-    while i < len(text) and depth > 0:
-        if text[i] == "{":
-            depth += 1
-        elif text[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return text[start:i]
-        i += 1
-    return None
+    line = text[idx + len(needle):].split('\n', 1)[0]
+    close = line.rfind('}')
+    result = line[:close].strip() if close != -1 else line.strip()
+    return result or None
 
 
 def _try_float(s: str) -> float | None:

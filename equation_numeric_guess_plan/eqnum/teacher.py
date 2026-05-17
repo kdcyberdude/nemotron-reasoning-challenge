@@ -156,6 +156,28 @@ def generate_traces(
     }
 
 
+def _apply_qwen3_thinking_template(prompt: str, tokenizer) -> str:
+    """Wrap a raw puzzle prompt in Qwen3's chat template with thinking enabled."""
+    messages = [{"role": "user", "content": prompt}]
+    return tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+        enable_thinking=True,
+    )
+
+
+def _apply_chat_template(prompt: str, tokenizer) -> str:
+    """Wrap a raw puzzle prompt in the model's standard chat template (no Qwen3-specific flags).
+    Works with DeepSeek-R1-Distill and other instruct-tuned models."""
+    messages = [{"role": "user", "content": prompt}]
+    return tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--puzzles", required=True, help="JSONL with id/prompt/answer")
@@ -173,9 +195,29 @@ def main() -> None:
                     help="JSONL flush granularity — survives mid-run crashes")
     ap.add_argument("--no-reject", action="store_true",
                     help="Keep all traces (do NOT filter by correctness).")
+    ap.add_argument("--thinking", action="store_true",
+                    help="Apply Qwen3 chat template with enable_thinking=True before inference.")
+    ap.add_argument("--chat", action="store_true",
+                    help="Apply model's standard chat template (for DeepSeek-R1-Distill and similar).")
     args = ap.parse_args()
 
     puzzles = [json.loads(line) for line in open(args.puzzles)]
+
+    if args.thinking:
+        from transformers import AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+        for p in puzzles:
+            p["prompt"] = _apply_qwen3_thinking_template(p["prompt"], tok)
+        print(f"Applied Qwen3 thinking template to {len(puzzles)} prompts.")
+        print(f"Sample prompt[:200]: {puzzles[0]['prompt'][:200]}")
+    elif args.chat:
+        from transformers import AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+        for p in puzzles:
+            p["prompt"] = _apply_chat_template(p["prompt"], tok)
+        print(f"Applied chat template to {len(puzzles)} prompts.")
+        print(f"Sample prompt[:200]: {puzzles[0]['prompt'][:200]}")
+
     backend = vllm_teacher_backend(
         model_id=args.model,
         tensor_parallel_size=args.tensor_parallel_size,

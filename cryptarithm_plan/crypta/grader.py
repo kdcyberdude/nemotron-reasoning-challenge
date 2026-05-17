@@ -17,7 +17,6 @@ import math
 import re
 
 
-_BOXED_RE = re.compile(r"\\boxed\{([^{}]*)\}")
 _FALLBACK_PATTERNS = [
     re.compile(r"Final answer is:\s*([^\n]+)"),
     re.compile(r"Final answer\s*[:：]\s*([^\n]+)"),
@@ -32,10 +31,14 @@ def extract_answer(text: str) -> str:
     if not text:
         return "NOT_FOUND"
 
-    # 1. \boxed{} wins
-    boxed = _BOXED_RE.findall(text)
-    if boxed:
-        return boxed[-1].strip()
+    # 1. \boxed{} wins — find the LAST \boxed{ and take to the last '}' on
+    # that line. Handles '}'-prefixed answers AND post-closing content.
+    needle = r"\boxed{"
+    idx = text.rfind(needle)
+    if idx != -1:
+        line = text[idx + len(needle):].split('\n', 1)[0]
+        close = line.rfind('}')
+        return line[:close].strip() if close != -1 else line.strip()
 
     # 2. Final-answer patterns
     for pat in _FALLBACK_PATTERNS:

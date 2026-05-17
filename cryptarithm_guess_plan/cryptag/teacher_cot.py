@@ -258,6 +258,22 @@ def generate_teacher_cot(puzzle: dict, style: str = "default") -> str:
             sym_to_digit, digit_to_sym, example_op_semantics,
             query_op_sem, rev_ops, rev_res, drop_lz,
         )
+    elif style == "constraint_verify":
+        return _style_constraint_verify(
+            examples, query_lhs, q_lhs_sym, q_rhs_sym, qop,
+            a_val, b_val, a_for_op, b_for_op,
+            raw_result, result_after_rev, result_str, encoded_result, answer,
+            sym_to_digit, digit_to_sym, example_op_semantics,
+            query_op_sem, rev_ops, rev_res, drop_lz,
+        )
+    elif style == "constraint_derive":
+        return _style_constraint_derive(
+            examples, query_lhs, q_lhs_sym, q_rhs_sym, qop,
+            a_val, b_val, a_for_op, b_for_op,
+            raw_result, result_after_rev, result_str, encoded_result, answer,
+            sym_to_digit, digit_to_sym, example_op_semantics,
+            query_op_sem, rev_ops, rev_res, drop_lz,
+        )
     else:  # "default"
         return _style_default(
             examples, query_lhs, q_lhs_sym, q_rhs_sym, qop,
@@ -522,6 +538,308 @@ def _style_verbose(
         sym = digit_to_sym.get(int(d), "?")
         lines.append(f"  digit '{d}' → symbol '{sym}'  [because {sym}={d} from our bijection]")
     lines.append(f"  Final encoded answer: '{encoded_result}'")
+    lines.append("")
+
+    lines.append(f"\\boxed{{{answer}}}")
+    return "\n".join(lines)
+
+
+def _style_constraint_verify(
+    examples, query_lhs, q_lhs_sym, q_rhs_sym, qop,
+    a_val, b_val, a_for_op, b_for_op,
+    raw_result, result_after_rev, result_str, encoded_result, answer,
+    sym_to_digit, digit_to_sym, example_op_semantics,
+    query_op_sem, rev_ops, rev_res, drop_lz,
+) -> str:
+    """Constraint-derivation CoT: proves the bijection by verifying each example.
+
+    Step 3 shows the bijection is CORRECT (not just asserted) by checking every
+    example equation against it. The model learns: 'candidate bijection → verify
+    all examples → confirmed.' At inference this trains enumeration reasoning.
+    """
+    lines = []
+
+    # Step 1: Identify operators
+    ex_ops_used = sorted({op for _, _, op in examples})
+    ex_op_names = ", ".join(
+        f"'{op}' → {_sem_name(example_op_semantics.get(op, '?'))}"
+        for op in ex_ops_used
+    )
+    lines.append("Step 1: Identify operator characters in examples.")
+    lines.append(f"Examples use: {ex_op_names}")
+    lines.append(f"Query uses: '{qop}' (different operator — semantics unknown from examples alone)")
+    lines.append("")
+
+    # Step 2: Transformation rules
+    tx_desc = _transform_description(rev_ops, rev_res, drop_lz)
+    lines.append("Step 2: State the transformation rules.")
+    lines.append(f"Active transform: {tx_desc}.")
+    lines.append("")
+
+    # Step 3: Derive bijection via example verification
+    lines.append("Step 3: Find the digit-symbol bijection by testing a candidate against all examples.")
+    lines.append(f"Candidate bijection: " + ", ".join(f"'{s}'={d}" for s, d in sorted(sym_to_digit.items())))
+    lines.append("")
+    all_pass = True
+    for i, (ex_lhs, ex_rhs, ex_op) in enumerate(examples, 1):
+        a_sym, _, b_sym = _split_example_lhs(ex_lhs, known_op=ex_op)
+        ex_sem = example_op_semantics.get(ex_op, "?")
+        a_digits = "".join(sym_to_digit.get(c, "?") for c in a_sym)
+        b_digits = "".join(sym_to_digit.get(c, "?") for c in b_sym)
+        try:
+            ex_a = int(a_digits)
+            ex_b = int(b_digits)
+        except ValueError:
+            lines.append(f"  Example {i}: {ex_lhs} = {ex_rhs}  [decode error — skip]")
+            continue
+        ex_a_op = _reverse_int(ex_a) if rev_ops and ex_a > 0 else ex_a
+        ex_b_op = _reverse_int(ex_b) if rev_ops and ex_b > 0 else ex_b
+        ex_r = _apply_op(ex_a_op, ex_b_op, ex_sem)
+        if ex_r is None:
+            lines.append(f"  Example {i}: {ex_lhs} = {ex_rhs}  [op undefined — skip]")
+            continue
+        if rev_res:
+            ex_r = _reverse_int(ex_r)
+        ex_r_str = str(ex_r)
+        if drop_lz:
+            ex_r_str = ex_r_str.lstrip("0") or "0"
+        try:
+            ex_encoded = "".join(digit_to_sym[int(d)] for d in ex_r_str)
+        except KeyError:
+            ex_encoded = "[encode-err]"
+            all_pass = False
+        match = ex_encoded == ex_rhs
+        if not match:
+            all_pass = False
+        verdict = "✓ consistent" if match else "✗ MISMATCH"
+        rev_note = f" [rev_ops→{ex_a_op},{ex_b_op}]" if rev_ops else ""
+        lines.append(
+            f"  Example {i}: {ex_lhs} = {ex_rhs}"
+            f" → decode {a_sym}={ex_a}, {b_sym}={ex_b}{rev_note}"
+            f" → {_sem_name(ex_sem)} = {ex_r}"
+            f" → encode '{ex_encoded}' (gold '{ex_rhs}') {verdict}"
+        )
+    lines.append("")
+    if all_pass:
+        lines.append(f"All {len(examples)} examples verified ✓. Bijection is confirmed.")
+    else:
+        lines.append("Warning: at least one example did not verify — bijection may be incorrect.")
+    lines.append("")
+
+    # Bijection summary
+    lines.append("Confirmed bijection:")
+    for sym, digit in sorted(sym_to_digit.items()):
+        lines.append(f"  '{sym}' = {digit}")
+    lines.append("")
+
+    # Step 4: Apply to query
+    lines.append("Step 4: Apply bijection and query operator to compute the result.")
+    lines.append(f"Query: {query_lhs}")
+    lines.append(f"  Decode '{q_lhs_sym}': {' '.join(sym_to_digit.get(c, '?') for c in q_lhs_sym)} → {a_val}")
+    if q_rhs_sym:
+        lines.append(f"  Decode '{q_rhs_sym}': {' '.join(sym_to_digit.get(c, '?') for c in q_rhs_sym)} → {b_val}")
+    if rev_ops:
+        lines.append(f"  Apply rev_ops: {a_val} → {a_for_op}" + (f", {b_val} → {b_for_op}" if b_val is not None else ""))
+    if b_for_op is not None:
+        lines.append(f"  Query op '{qop}' ({_sem_name(query_op_sem)}): {a_for_op} op {b_for_op} = {raw_result}")
+    if rev_res:
+        lines.append(f"  Apply rev_res: {raw_result} → {result_after_rev}")
+    if drop_lz:
+        lines.append(f"  Strip leading zeros: → '{result_str}'")
+    lines.append(f"  Numeric result: {result_str}")
+    lines.append("")
+
+    # Step 5: Encode result
+    lines.append("Step 5: Encode result back to symbols.")
+    for d in result_str:
+        sym = digit_to_sym.get(int(d), "?")
+        lines.append(f"  {d} → '{sym}'")
+    lines.append(f"  Answer: '{encoded_result}'")
+    lines.append("")
+
+    lines.append(f"\\boxed{{{answer}}}")
+    return "\n".join(lines)
+
+
+def _style_constraint_derive(
+    examples, query_lhs, q_lhs_sym, q_rhs_sym, qop,
+    a_val, b_val, a_for_op, b_for_op,
+    raw_result, result_after_rev, result_str, encoded_result, answer,
+    sym_to_digit, digit_to_sym, example_op_semantics,
+    query_op_sem, rev_ops, rev_res, drop_lz,
+) -> str:
+    """S7: bijection derivation via foil rejection + gold confirmation.
+
+    Shows the model that bijections must be TESTED against examples:
+    - Candidate A (foil with two swapped digits) → fails on one example
+    - Candidate B (gold bijection) → passes all examples
+    At inference the model learns to generate and test candidates.
+    """
+    lines = []
+
+    # Step 1: Identify operators and symbols
+    ex_ops_used = sorted({op for _, _, op in examples})
+    all_symbols = sorted(sym_to_digit.keys())
+    ex_op_names = ", ".join(
+        f"'{op}' → {_sem_name(example_op_semantics.get(op, '?'))}"
+        for op in ex_ops_used
+    )
+    lines.append("Step 1: Identify operators and cipher symbols.")
+    lines.append(f"Examples use: {ex_op_names}")
+    lines.append(f"Query uses: '{qop}'")
+    lines.append(f"Cipher symbols: {', '.join(repr(s) for s in all_symbols)}")
+    lines.append("")
+
+    # Build foil: find a swap pair whose foil fails on some example
+    syms = sorted(sym_to_digit.keys())
+    foil = None
+    foil_fail_str = ""
+
+    def _verify_candidate(cand: dict[str, str]) -> tuple[bool, str]:
+        """Return (all_pass, first_fail_description)."""
+        cand_digit_to_sym = {}
+        for s, d in cand.items():
+            di = int(d)
+            if di in cand_digit_to_sym:
+                return False, "collision in bijection — two symbols share the same digit"
+            cand_digit_to_sym[di] = s
+        for i, (ex_lhs, ex_rhs, ex_op) in enumerate(examples, 1):
+            a_sym, _, b_sym = _split_example_lhs(ex_lhs, known_op=ex_op)
+            ex_sem = example_op_semantics.get(ex_op, "?")
+            try:
+                ex_a = int("".join(cand.get(c, "?") for c in a_sym))
+                ex_b = int("".join(cand.get(c, "?") for c in b_sym))
+            except (ValueError, KeyError):
+                return False, f"Example {i}: symbol decode error"
+            ex_a_op = _reverse_int(ex_a) if rev_ops and ex_a > 0 else ex_a
+            ex_b_op = _reverse_int(ex_b) if rev_ops and ex_b > 0 else ex_b
+            ex_r = _apply_op(ex_a_op, ex_b_op, ex_sem)
+            if ex_r is None:
+                continue
+            if rev_res:
+                ex_r = _reverse_int(ex_r)
+            ex_r_str = str(ex_r)
+            if drop_lz:
+                ex_r_str = ex_r_str.lstrip("0") or "0"
+            if any(c not in "0123456789" for c in ex_r_str):
+                return False, (
+                    f"Example {i}: result {ex_r} is negative/invalid — cannot encode"
+                )
+            try:
+                ex_encoded = "".join(cand_digit_to_sym[int(d)] for d in ex_r_str)
+            except (KeyError, ValueError):
+                return False, (
+                    f"Example {i}: '{ex_lhs} = {ex_rhs}'"
+                    f" → {a_sym}={ex_a}, {b_sym}={ex_b}"
+                    f" → {ex_r} → '[digit not in bijection]' ≠ '{ex_rhs}' ✗"
+                )
+            if ex_encoded != ex_rhs:
+                return False, (
+                    f"Example {i}: '{ex_lhs} = {ex_rhs}'"
+                    f" → {a_sym}={ex_a}, {b_sym}={ex_b}"
+                    f" → {ex_r} → '{ex_encoded}' ≠ '{ex_rhs}' ✗"
+                )
+        return True, ""
+
+    # Try all pairs to find one whose foil fails
+    for i in range(len(syms)):
+        for j in range(i + 1, len(syms)):
+            candidate = dict(sym_to_digit)
+            candidate[syms[i]], candidate[syms[j]] = candidate[syms[j]], candidate[syms[i]]
+            ok, fail_str = _verify_candidate(candidate)
+            if not ok:
+                foil = candidate
+                foil_fail_str = fail_str
+                break
+        if foil is not None:
+            break
+
+    # Step 2: Show foil failing (or skip if no foil found)
+    if foil is not None:
+        foil_str = ", ".join(f"'{s}'={d}" for s, d in sorted(foil.items()))
+        lines.append("Step 2: Test a candidate bijection against the examples.")
+        lines.append(f"Candidate A: {foil_str}")
+        lines.append(f"  → {foil_fail_str}")
+        lines.append("  Candidate A rejected.")
+        lines.append("")
+        lines.append("Step 3: Adjust and test a new candidate.")
+    else:
+        # Bijection is ambiguous — just go straight to gold
+        lines.append("Step 2: Test a candidate bijection against the examples.")
+        lines.append("  (Multiple bijections consistent — selecting by systematic search)")
+        lines.append("")
+        lines.append("Step 3: Gold candidate passes all examples.")
+
+    # Show gold bijection passing all examples
+    gold_str = ", ".join(f"'{s}'={d}" for s, d in sorted(sym_to_digit.items()))
+    lines.append(f"Candidate B: {gold_str}")
+    all_pass = True
+    for i, (ex_lhs, ex_rhs, ex_op) in enumerate(examples, 1):
+        a_sym, _, b_sym = _split_example_lhs(ex_lhs, known_op=ex_op)
+        ex_sem = example_op_semantics.get(ex_op, "?")
+        try:
+            ex_a = int("".join(sym_to_digit.get(c, "?") for c in a_sym))
+            ex_b = int("".join(sym_to_digit.get(c, "?") for c in b_sym))
+        except (ValueError, KeyError):
+            continue
+        ex_a_op = _reverse_int(ex_a) if rev_ops and ex_a > 0 else ex_a
+        ex_b_op = _reverse_int(ex_b) if rev_ops and ex_b > 0 else ex_b
+        ex_r = _apply_op(ex_a_op, ex_b_op, ex_sem)
+        if ex_r is None:
+            continue
+        if rev_res:
+            ex_r = _reverse_int(ex_r)
+        ex_r_str = str(ex_r)
+        if drop_lz:
+            ex_r_str = ex_r_str.lstrip("0") or "0"
+        try:
+            ex_encoded = "".join(digit_to_sym[int(d)] for d in ex_r_str)
+        except KeyError:
+            ex_encoded = "[?]"
+            all_pass = False
+        if ex_encoded != ex_rhs:
+            all_pass = False
+        verdict = "✓" if ex_encoded == ex_rhs else "✗"
+        rev_note = f" [rev_ops→{ex_a_op},{ex_b_op}]" if rev_ops else ""
+        lines.append(
+            f"  Example {i}: '{ex_lhs} = {ex_rhs}'"
+            f" → {a_sym}={ex_a}, {b_sym}={ex_b}{rev_note}"
+            f" → {ex_r} → '{ex_encoded}' {verdict}"
+        )
+    lines.append("")
+    if all_pass:
+        lines.append(f"  All {len(examples)} examples pass ✓. Bijection confirmed.")
+    else:
+        lines.append("  Warning: gold bijection did not verify cleanly.")
+    lines.append("")
+
+    # Step 4: Confirmed bijection summary
+    lines.append("Confirmed bijection: " + ", ".join(f"'{s}'={d}" for s, d in sorted(sym_to_digit.items())))
+    lines.append("")
+
+    # Step 5: Apply to query
+    lines.append("Step 4: Apply confirmed bijection to query.")
+    lines.append(f"Query: {query_lhs}")
+    lines.append(f"  Decode '{q_lhs_sym}': {' '.join(sym_to_digit.get(c, '?') for c in q_lhs_sym)} → {a_val}")
+    if q_rhs_sym:
+        lines.append(f"  Decode '{q_rhs_sym}': {' '.join(sym_to_digit.get(c, '?') for c in q_rhs_sym)} → {b_val}")
+    if rev_ops:
+        lines.append(f"  Apply rev_ops: {a_val} → {a_for_op}" + (f", {b_val} → {b_for_op}" if b_val is not None else ""))
+    if b_for_op is not None:
+        lines.append(f"  Query '{qop}' ({_sem_name(query_op_sem)}): {a_for_op} op {b_for_op} = {raw_result}")
+    if rev_res:
+        lines.append(f"  Apply rev_res: {raw_result} → {result_after_rev}")
+    if drop_lz:
+        lines.append(f"  Strip leading zeros: → '{result_str}'")
+    lines.append(f"  Numeric result: {result_str}")
+    lines.append("")
+
+    # Step 6: Encode back
+    lines.append("Step 5: Encode result back to symbols.")
+    for d in result_str:
+        sym = digit_to_sym.get(int(d), "?")
+        lines.append(f"  {d} → '{sym}'")
+    lines.append(f"  Answer: '{encoded_result}'")
     lines.append("")
 
     lines.append(f"\\boxed{{{answer}}}")

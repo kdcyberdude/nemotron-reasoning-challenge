@@ -1,0 +1,38 @@
+V7: 5121 rules, 823 problems, 46 workers, 30s/problem
+  [25/823] fits=21 verified=7 elapsed=8s
+  [50/823] fits=37 verified=10 elapsed=30s
+  [75/823] fits=48 verified=12 elapsed=34s
+  [100/823] fits=62 verified=14 elapsed=48s
+  [125/823] fits=76 verified=18 elapsed=64s
+  [150/823] fits=88 verified=20 elapsed=77s
+  [175/823] fits=104 verified=22 elapsed=86s
+  [200/823] fits=116 verified=25 elapsed=108s
+  [225/823] fits=123 verified=26 elapsed=120s
+  [250/823] fits=138 verified=32 elapsed=138s
+  [275/823] fits=149 verified=35 elapsed=152s
+  [300/823] fits=162 verified=38 elapsed=165s
+  [325/823] fits=171 verified=41 elapsed=181s
+  [350/823] fits=186 verified=42 elapsed=198s
+  [375/823] fits=200 verified=44 elapsed=212s
+  [400/823] fits=214 verified=47 elapsed=227s
+  [425/823] fits=226 verified=49 elapsed=241s
+  [450/823] fits=237 verified=50 elapsed=261s
+  [475/823] fits=252 verified=56 elapsed=269s
+  [500/823] fits=265 verified=61 elapsed=285s
+  [525/823] fits=280 verified=65 elapsed=295s
+  [550/823] fits=292 verified=67 elapsed=311s
+  [575/823] fits=311 verified=72 elapsed=324s
+  [600/823] fits=324 verified=74 elapsed=339s
+  [625/823] fits=337 verified=76 elapsed=352s
+  [650/823] fits=347 verified=80 elapsed=369s
+  [675/823] fits=361 verified=82 elapsed=380s
+  [700/823] fits=375 verified=85 elapsed=389s
+  [725/823] fits=389 verified=88 elapsed=405s
+  [750/823] fits=402 verified=94 elapsed=416s
+  [775/823] fits=415 verified=97 elapsed=427s
+  [800/823] fits=427 verified=98 elapsed=445s
+  [823/823] fits=431 verified=99 elapsed=567s
+
+Done in 567.1s
+Fits: 431/823 (52.4%)
+Verified (correct prediction): 99/823 (12.0%)

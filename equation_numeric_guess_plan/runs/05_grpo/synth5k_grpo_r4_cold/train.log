@@ -1,0 +1,109 @@
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/__init__.py:22: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/vllm_client.py:40: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py:36: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+GPU: CUDA_VISIBLE_DEVICES=2
+LoRA r=4 α=8  max_steps=300  lr=5e-05
+Rollouts: 8×512 tok @ T=0.9  vllm=False
+Loaded 5000 equation_numeric problems
+Sample prompt[:120]: "<|im_start|>system\n<|im_end|>\n<|im_start|>user\nIn Alice's Wonderland, a secret set of transformation rules is applied to"
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/263 [00:00<00:02, 106.31it/s]Loading weights:  16%|█▋        | 43/263 [00:00<00:01, 219.72it/s]Loading weights:  30%|███       | 80/263 [00:00<00:00, 282.43it/s]Loading weights:  44%|████▎     | 115/263 [00:00<00:00, 297.29it/s]Loading weights:  56%|█████▋    | 148/263 [00:00<00:00, 300.23it/s]Loading weights:  70%|███████   | 185/263 [00:00<00:00, 316.85it/s]Loading weights:  86%|████████▌ | 225/263 [00:00<00:00, 342.82it/s]Loading weights:  99%|█████████▉| 260/263 [00:00<00:00, 340.12it/s]Loading weights: 100%|██████████| 263/263 [00:00<00:00, 281.73it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 11, 'pad_token_id': 11}.
+Generation sanity check: '1000  0  00 000  000'  (\n frac=0.00)
+Cache fix verified.
+trainable params: 2,529,792 || all params: 3,976,086,624 || trainable%: 0.0636
+Starting GRPO training...
+  0%|          | 0/300 [00:00<?, ?it/s][transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+  0%|          | 1/300 [01:49<9:05:50, 109.53s/it]                                                    0%|          | 1/300 [01:49<9:05:50, 109.53s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '0', 'num_tokens': '3437', 'completions/mean_length': '321.6', 'completions/min_length': '43', 'completions/max_length': '512', 'completions/clipped_ratio': '0.25', 'completions/mean_terminated_length': '258.2', 'completions/min_terminated_length': '43', 'completions/max_terminated_length': '431', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '5.01', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '109.4', 'epoch': '0.0002'}
+╭─────────────────────────────────── Step 1 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                ┃ Completion            ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                │  several loses ( (    │         0.00 │      0.00 │ │
+│ │                       │ -:7 Y6 or which2 and  │              │           │ │
+│ │ user                  │ 27 ( /2 which:        │              │           │ │
+│ │ In Alice's            │ bizarre enough when   │              │           │ │
+│ │ Wonderland, a secret  │    => =":~:           │              │           │ │
+│ │ set of transformation │                       │              │           │ │
+│ │ rules is applied to   │ ... **?; ( ? //       │              │           │ │
+│ │ equations. Below are  │ ?3ations2??;          │              │           │ │
+│ │ a few examples:       │ ?q then99 and (? (98  │              │           │ │
+│ │ 51/63 = 6351          │ choice and2 $61;      │              │           │ │
+│ │ 68/03 = 368           │ �UR?08...)? with?”    │              │           │ │
+│ │ 87-08 = 887           │ ...6 +? -?4 or......  │              │           │ │
+│ │ Now, determine the    │ That was your …?      │              │           │ │
+│ │ result for: 44|86     │ 0  on (.M             │              │           │ │
+│ │ Please put your final │ followedX0?2007 -:.1? │              │           │ │
+│ │ answer inside         │ ?� with2              │              │           │ │
+│ │ `\boxed{}`. For       │ =00?7.030...: ...2    │              │           │ │
+│ │ example: `\boxed{42}` │ (…7                   │              │           │ │
+│ │ assistant             │ 03 >=′ n07..063;0?    │              │           │ │
+│ │ <think></think>       │ (00 but0 ( ... -1 ?   │              │           │ │
+│ │                       │ q05 (7?... though     │              │           │ │
+│ │                       │ (087 0z 5 (;06:...    │              │           │ │
+│ │                       │ is723… and etc6 and   │              │           │ │
+│ │                       │ not                   │              │           │ │
+│ │                       │ individual,7?�•07……'… │              │           │ │
+│ │                       │ and2 (# &&   0  ->0 > │              │           │ │
+│ │                       │ $2 10 (_B8… in (...   │              │           │ │
+│ │                       │ -0 R - (?3 a3 /02? (0 │              │           │ │
+│ │                       │ ( - ..…?... No id     │              │           │ │
+│ │                       │ from."06?…%. (? =0    │              │           │ │
+│ │                       │ from the0 or thirteen │              │           │ │
+│ │                       │ …q (0 ( how the3!     │              │           │ │
+│ │                       │ theor-- (HowsCREATE52 │              │           │ │
+│ │                       │ (\ a…0 at << ... and  │              │           │ │
+│ │                       │ of2 We -..0 3O = B](  │              │           │ │
+│ │                       │ (3... some (…3 (0 ... │              │           │ │
+│ │                       │ [0314 (…52039 ( (0    │              │           │ │
+│ │                       │ …0008 (… using [?20.  │              │           │ │
+│ │                       │ →LP℃ by es0� ( x      │              │           │ │
+│ │                       │ for.??Bench ? 0 01 $2 │              │           │ │
+│ │                       │ =?00 (⋅;...? the /    │              │           │ │
+│ │                       │ Across’s$ (0  π (     │              │           │ │
+│ │                       │ (TB. (… x..... · and  │              │           │ │
+│ │                       │ pr (  (?0_(1077       │              │           │ │
+│ │                       │ duringY3×... then     │              │           │ │
+│ │                       │ ]0... and -  (..      │              │           │ │
+│ │                       │ -...1 (� 26?102       │              │           │ │
+│ │                       │ that1.. ... unl as…7  │              │           │ │
+│ │                       │ - three​'s??…...​$( (   │              │           │ │
+│ │                       │ 냄새:**.fl (2 -       │              │           │ │
+│ │                       │ (\\(st0 − •9 (2;...   │              │           │ │
+│ │                       │ is… and  v7 ... {     │              │           │ │
+│ │                       │  $....0 after and2    │              │           │ │
+│ │                       │ (... till (?3  72€    │              │           │ │
+│ │                       │ (... of hours of;0  9 │              │           │ │
+│ │                       │ 0:08… (? ... etc’s    │              │           │ │
+│ │                       │ And... of             │              │           │ │
+│ ├───────────────────────┼───────────────────────┼──────────────┼───────────┤ │
+│ │ system                │  if at?`:             │         0.00 │      0.00 │ │
+│ │                       │                       │              │           │ │
+│ │ user                  │  **,                  │              │           │ │
+│ │ In Alice's            │                       │              │           │ │
+│ │ Wonderland, a secret  │      =7 −? this (37   │              │           │ │
+│ │ set of transformation │                       │              │           │ │
+│ │ rules is applied to   │  B4                   │              │           │ │
+│ │ equations. Below are  │                       │              │           │ │
+│ │ a few examples:       │                       │              │           │ │
+│ │ 51/63 = 6351          │ 3?06,6×2 ( }).        │              │           │ │
+│ │ 68/03 = 368           │ altern:):             │              │           │ │
+│ │ 87-08 = 887           │  ` or; ?3?            │              │           │ │
+│ │ Now, determine the    │                       │              │           │ │
+│ │ result for: 44|86     │  8 +?                 │              │           │ │
+│ │ Please put your final │                       │              │           │ │
+│ │ answer inside         │          35 3 (63),,  │              │           │ │
+│ │ `\boxed{}`. For       │ , (4 :=– ? // think   │              │           │ │
+│ │ example: `\boxed{42}` │ Solution2 with -3 + ( │              │           │ │
+│ │ assistant             │ as (423 for7?2? !hors │              │           │ │
+│ │ <think></think>       │ therefore this in we  │              │           │ │
+│ │                       │ let:                  │              │           │ │
+│ │                       │ ; since Dup or =      │              │           │ │
+│ │                       │ (?--------2d advice a │              │           │ │
+│ │                       │ } go system (         │              │           │ │
+│ └───────────────────────┴───────────────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯

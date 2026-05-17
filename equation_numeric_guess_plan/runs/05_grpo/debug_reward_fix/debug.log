@@ -1,0 +1,297 @@
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/__init__.py:22: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/vllm_client.py:40: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py:36: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+GPU: CUDA_VISIBLE_DEVICES=0
+LoRA r=4 α=8  max_steps=5  lr=5e-05
+Rollouts: 8×512 tok @ T=1.5  vllm=False
+Loaded 50000 equation_numeric problems (enable_thinking=False)
+Sample prompt[:120]: "<|im_start|>system\n<|im_end|>\n<|im_start|>user\nIn Alice's Wonderland, a secret set of transformation rules is applied to"
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   9%|▊         | 23/263 [00:00<00:01, 216.52it/s]Loading weights:  26%|██▌       | 68/263 [00:00<00:00, 343.78it/s]Loading weights:  46%|████▋     | 122/263 [00:00<00:00, 400.82it/s]Loading weights:  67%|██████▋   | 175/263 [00:00<00:00, 436.47it/s]Loading weights:  88%|████████▊ | 231/263 [00:00<00:00, 459.84it/s]Loading weights: 100%|██████████| 263/263 [00:00<00:00, 384.72it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 11, 'pad_token_id': 11}.
+Generation sanity check: '                    '  (\n frac=0.00)
+Cache fix verified.
+Merging SFT adapter from equation_numeric_guess_plan/runs/03_synthetic_data/synth5k_r16_e1/adapter (warm start)
+SFT adapter merged (50 LoRA layers)
+trainable params: 2,529,792 || all params: 3,976,086,624 || trainable%: 0.0636
+Starting GRPO training...
+  0%|          | 0/5 [00:00<?, ?it/s][transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+
+[DEBUG step=1] completions[0] repr: '}'
+[DEBUG step=1] gold[0]: '44'
+ 20%|██        | 1/5 [00:04<00:19,  4.77s/it]                                              20%|██        | 1/5 [00:04<00:19,  4.77s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '0', 'num_tokens': '864', 'completions/mean_length': '2', 'completions/min_length': '2', 'completions/max_length': '2', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '2', 'completions/min_terminated_length': '2', 'completions/max_terminated_length': '2', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '0.5981', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '4.698', 'epoch': '2e-05'}
+╭─────────────────────────────────── Step 1 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                           ┃ Completion ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 64@96 = 160                      │            │              │           │ │
+│ │ 80%08 = 88                       │            │              │           │ │
+│ │ 87-27 = 114                      │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 44#00                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ ├──────────────────────────────────┼────────────┼──────────────┼───────────┤ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 64@96 = 160                      │            │              │           │ │
+│ │ 80%08 = 88                       │            │              │           │ │
+│ │ 87-27 = 114                      │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 44#00                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ └──────────────────────────────────┴────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[DEBUG step=2] completions[0] repr: '}=15}'
+[DEBUG step=2] gold[0]: '15'
+ 40%|████      | 2/5 [00:05<00:07,  2.64s/it]                                              40%|████      | 2/5 [00:05<00:07,  2.64s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '2.5e-06', 'num_tokens': '1801', 'completions/mean_length': '3.125', 'completions/min_length': '2', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '3.125', 'completions/min_terminated_length': '2', 'completions/max_terminated_length': '7', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '1.61', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '1.132', 'epoch': '4e-05'}
+╭─────────────────────────────────── Step 2 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                           ┃ Completion ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 43-53 = 10                       │            │              │           │ │
+│ │ 25-70 = 45                       │            │              │           │ │
+│ │ 91-46 = 45                       │            │              │           │ │
+│ │ 58-02 = 56                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 47-62                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ ├──────────────────────────────────┼────────────┼──────────────┼───────────┤ │
+│ │ system                           │ boxed{47}  │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 43-53 = 10                       │            │              │           │ │
+│ │ 25-70 = 45                       │            │              │           │ │
+│ │ 91-46 = 45                       │            │              │           │ │
+│ │ 58-02 = 56                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 47-62                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ └──────────────────────────────────┴────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[DEBUG step=3] completions[0] repr: '}'
+[DEBUG step=3] gold[0]: '9'
+ 60%|██████    | 3/5 [00:07<00:03,  1.96s/it]                                              60%|██████    | 3/5 [00:07<00:03,  1.96s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '5e-06', 'num_tokens': '2702', 'completions/mean_length': '2.625', 'completions/min_length': '2', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '2.625', 'completions/min_terminated_length': '2', 'completions/max_terminated_length': '7', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '1.019', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '1.144', 'epoch': '6e-05'}
+╭─────────────────────────────────── Step 3 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                           ┃ Completion ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                           │ }\         │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 60?28 = 8                        │            │              │           │ │
+│ │ 70?84 = 4                        │            │              │           │ │
+│ │ 54?39 = 3                        │            │              │           │ │
+│ │ 78?38 = 6                        │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 53?56                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ ├──────────────────────────────────┼────────────┼──────────────┼───────────┤ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 60?28 = 8                        │            │              │           │ │
+│ │ 70?84 = 4                        │            │              │           │ │
+│ │ 54?39 = 3                        │            │              │           │ │
+│ │ 78?38 = 6                        │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 53?56                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ └──────────────────────────────────┴────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ 80%|████████  | 4/5 [00:08<00:01,  1.56s/it]                                              80%|████████  | 4/5 [00:08<00:01,  1.56s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '7.5e-06', 'num_tokens': '3544', 'completions/mean_length': '2.25', 'completions/min_length': '2', 'completions/max_length': '4', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '2.25', 'completions/min_terminated_length': '2', 'completions/max_terminated_length': '4', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '1.178', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '0.9386', 'epoch': '8e-05'}
+╭─────────────────────────────────── Step 4 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                           ┃ Completion ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 33{36 = 3                        │            │              │           │ │
+│ │ 49{60 = 11                       │            │              │           │ │
+│ │ 88{13 = 75                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 36{29                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ ├──────────────────────────────────┼────────────┼──────────────┼───────────┤ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 33{36 = 3                        │            │              │           │ │
+│ │ 49{60 = 11                       │            │              │           │ │
+│ │ 88{13 = 75                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 36{29                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ └──────────────────────────────────┴────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+100%|██████████| 5/5 [00:08<00:00,  1.33s/it]                                             100%|██████████| 5/5 [00:08<00:00,  1.33s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '1e-05', 'num_tokens': '4552', 'completions/mean_length': '2', 'completions/min_length': '2', 'completions/max_length': '2', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '2', 'completions/min_terminated_length': '2', 'completions/max_terminated_length': '2', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '1.051', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '0.8994', 'epoch': '0.0001'}
+╭─────────────────────────────────── Step 5 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                           ┃ Completion ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                           │ }}         │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 42!32 = 74                       │            │              │           │ │
+│ │ 98!86 = 74                       │            │              │           │ │
+│ │ 57!82 = 39                       │            │              │           │ │
+│ │ 13!04 = 17                       │            │              │           │ │
+│ │ 58!43 = 91                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 17!04                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ ├──────────────────────────────────┼────────────┼──────────────┼───────────┤ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 42!32 = 74                       │            │              │           │ │
+│ │ 98!86 = 74                       │            │              │           │ │
+│ │ 57!82 = 39                       │            │              │           │ │
+│ │ 13!04 = 17                       │            │              │           │ │
+│ │ 58!43 = 91                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 17!04                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ └──────────────────────────────────┴────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                             100%|██████████| 5/5 [00:10<00:00,  1.33s/it]{'train_runtime': '10.28', 'train_samples_per_second': '3.89', 'train_steps_per_second': '0.486', 'train_loss': '0', 'epoch': '0.0001'}
+╭─────────────────────────────────── Step 5 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                           ┃ Completion ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 42!32 = 74                       │            │              │           │ │
+│ │ 98!86 = 74                       │            │              │           │ │
+│ │ 57!82 = 39                       │            │              │           │ │
+│ │ 13!04 = 17                       │            │              │           │ │
+│ │ 58!43 = 91                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 17!04                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ ├──────────────────────────────────┼────────────┼──────────────┼───────────┤ │
+│ │ system                           │ }          │         0.00 │      0.00 │ │
+│ │                                  │            │              │           │ │
+│ │ user                             │            │              │           │ │
+│ │ In Alice's Wonderland, a secret  │            │              │           │ │
+│ │ set of transformation rules is   │            │              │           │ │
+│ │ applied to equations. Below are  │            │              │           │ │
+│ │ a few examples:                  │            │              │           │ │
+│ │ 42!32 = 74                       │            │              │           │ │
+│ │ 98!86 = 74                       │            │              │           │ │
+│ │ 57!82 = 39                       │            │              │           │ │
+│ │ 13!04 = 17                       │            │              │           │ │
+│ │ 58!43 = 91                       │            │              │           │ │
+│ │ Now, determine the result for:   │            │              │           │ │
+│ │ 17!04                            │            │              │           │ │
+│ │ Please put your final answer     │            │              │           │ │
+│ │ inside \boxed{}. For example:    │            │              │           │ │
+│ │ \boxed{your answer}              │            │              │           │ │
+│ │ assistant                        │            │              │           │ │
+│ │ <think></think>                  │            │              │           │ │
+│ └──────────────────────────────────┴────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+100%|██████████| 5/5 [00:10<00:00,  2.06s/it]
+Saved adapter to: equation_numeric_guess_plan/runs/05_grpo/debug_reward_fix/adapter

@@ -1,0 +1,3185 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+  "adapter": "cipher_plan/sft/runs/run-20260516-022301-star-r4-e3/adapter",
+  "eval_set": "/home/kd/Desktop/proj/kaggle/nemotron/cipher_plan/eval/held_out_real.csv",
+  "n_samples": 8,
+  "temperature": 0.7,
+  "max_tokens": 7680,
+  "score": {
+    "n": 198,
+    "n_correct": 22,
+    "accuracy": 0.1111111111111111,
+    "wilson_lower": 0.0745290848046365,
+    "n_boxed": 197
+  },
+  "results": [
+    {
+      "id": "017a161b",
+      "gold": "rabbit creates in ocean",
+      "vote": "rabbit creates in ocean",
+      "correct": true,
+      "samples": [
+        "rabbit creates in ocean",
+        "rabbit creates in ocean",
+        "rabbit creates in ocean",
+        "rabbit creates the secret",
+        "rabbit follows the ancient door",
+        "s",
+        "rabbit creates the ancient",
+        "rabbit creates race a"
+      ]
+    },
+    {
+      "id": "028fed0d",
+      "gold": "cat draws inside castle",
+      "vote": "wizard",
+      "correct": false,
+      "samples": [
+        "dras",
+        "wizard",
+        "wizard",
+        "cat draws inside castle",
+        "cat dragon inside castel",
+        "cat insides the golden crystal",
+        "cgt rge",
+        "wizard draws inside castle"
+      ]
+    },
+    {
+      "id": "03249403",
+      "gold": "dragon imagines the dark treasure",
+      "vote": "mgaa??",
+      "correct": false,
+      "samples": [
+        "mgaa??",
+        "through",
+        "writes",
+        "im",
+        "bqdizh sndishkt lmk bdqj lqkdtoqk",
+        "drao n h",
+        "dream imagines the dark mirror",
+        "book"
+      ]
+    },
+    {
+      "id": "03deaa1c",
+      "gold": "the silver mouse imagines",
+      "vote": "imagineins",
+      "correct": false,
+      "samples": [
+        "imagineins",
+        "the iouse secretin",
+        "the silver mouse imains",
+        "mouse",
+        "the code yju se",
+        "secret",
+        "the silence garden",
+        "hypwhzmd"
+      ]
+    },
+    {
+      "id": "049be61b",
+      "gold": "the mysterious student imagines",
+      "vote": "the curious turtle dreams",
+      "correct": false,
+      "samples": [
+        "imagine",
+        "zmm",
+        "mysterious turtle stunder imagines",
+        "the teacher found",
+        "the curious turtle dreams",
+        "the curious turtle dreams",
+        "mysteryous",
+        "the clever rabbit draws the door"
+      ]
+    },
+    {
+      "id": "058b2d19",
+      "gold": "king follows through ocean",
+      "vote": "sees creates through alice",
+      "correct": false,
+      "samples": [
+        "sees creates through alice",
+        "the ancient mouse ocean",
+        "dark creates through sees",
+        "king colloques oc e a n",
+        "allots",
+        "sees ancient through mountain",
+        "king looloos through go",
+        "sees creates through mouse"
+      ]
+    },
+    {
+      "id": "071d7301",
+      "gold": "rabbit studies near tower",
+      "vote": "ihyjtzi",
+      "correct": false,
+      "samples": [
+        "ihyjtzi",
+        "rabbit stables near tarn",
+        "rabbit X tdie s near toner",
+        "alice explores mirror something",
+        "fhwwtb ibyjtzi lzhf beszf",
+        "rabbit study near tower",
+        "rabbit sth d i e s near torf",
+        "seared"
+      ]
+    },
+    {
+      "id": "0866671e",
+      "gold": "the strange alice follows",
+      "vote": "the ltabnae bimbe follows key",
+      "correct": false,
+      "samples": [
+        "the ltabnae bimbe follows key",
+        "the queen explores follows",
+        "stra nge",
+        "the stra ng e alice knillows",
+        "the knight studies the magical",
+        "kljfhm",
+        "the strange alice follows",
+        "the secret code"
+      ]
+    },
+    {
+      "id": "08ad3b0b",
+      "gold": "the silver cat reads",
+      "vote": "the silver cat is",
+      "correct": false,
+      "samples": [
+        "discovecrc",
+        "hatter found the silver crystal",
+        "the silver cat reads",
+        "the silver cat bright",
+        "the silver cat is",
+        "found",
+        "covers",
+        "the silver cat is"
+      ]
+    },
+    {
+      "id": "08bc3a02",
+      "gold": "rabbit sees near cave",
+      "vote": "rabbit sees near cave",
+      "correct": true,
+      "samples": [
+        "raises sees a ear cave",
+        "rabbit sees near cave",
+        "rabbit sees near cave",
+        "Rare cat sees near cave",
+        "rabbit sees near cave",
+        "sauubc sees neas caee",
+        "the cat sees near cave",
+        "rabbit sees near cave"
+      ]
+    },
+    {
+      "id": "09b6b813",
+      "gold": "wizard watches the silver puzzle",
+      "vote": "iie a tches the silver belle",
+      "correct": false,
+      "samples": [
+        "iie a tches the silver belle",
+        "aueeg e",
+        "mouse discovers the secret garden",
+        "xzvopd",
+        "rabbit discovers near forest",
+        "xzv",
+        "mouse chases the mysterious forest",
+        "kieran\\ batches\\ the\\ shy\\ her\\ due\\ eye"
+      ]
+    },
+    {
+      "id": "0a1d7306",
+      "gold": "student chases the bright garden",
+      "vote": "zyga",
+      "correct": false,
+      "samples": [
+        "zyga",
+        "whr",
+        "teacher turtle sees bright bright",
+        "sident chase the bird it irader",
+        "stunden chases the bright garden",
+        "secret image teacher the bright garden",
+        "teacher",
+        "stude?t shas es the iarden n"
+      ]
+    },
+    {
+      "id": "0d753b10",
+      "gold": "dragon draws inside village",
+      "vote": "bn sbde",
+      "correct": false,
+      "samples": [
+        "bn sbde",
+        "alice follows beyond forest",
+        "drango drasy inynide billag",
+        "dragon dress inside garden",
+        "dragon draws inside village",
+        "dragon draws inside jillage",
+        "dragons drags insired aillage",
+        "dragon drason lhnlom glbbwjm"
+      ]
+    },
+    {
+      "id": "0e46fd1d",
+      "gold": "the clever student chases",
+      "vote": "the clever student chases",
+      "correct": true,
+      "samples": [
+        "the clever student chases",
+        "the clever stunder chases",
+        "the clever mouse studies the curious garden",
+        "the clever student chases",
+        "studies",
+        "the clever cat chases",
+        "finds",
+        "the clever satyr chases"
+      ]
+    },
+    {
+      "id": "0eba0e15",
+      "gold": "the bright turtle writes",
+      "vote": "axoacu",
+      "correct": false,
+      "samples": [
+        "axoacu",
+        "clever",
+        "the clever knight draws",
+        "the magic trute writes",
+        "the right turtle writes",
+        "the wizard draws sees",
+        "the magical knight draws",
+        "to the clever cat sees"
+      ]
+    },
+    {
+      "id": "0fa58210",
+      "gold": "the golden student chases",
+      "vote": "the rabbit dreams potion",
+      "correct": false,
+      "samples": [
+        "je",
+        "udn",
+        "garden",
+        "the magic story hides in the dark",
+        "the rabbit dreams potion",
+        "the lazy rabbit dreams pot",
+        "the rabbit dreams potion",
+        "cat explorer studies the dark puzzl"
+      ]
+    },
+    {
+      "id": "100c650a",
+      "gold": "rabbit creates around ocean",
+      "vote": "rabbit creates the dark potion",
+      "correct": false,
+      "samples": [
+        "rabbit creates arkund ocean",
+        "oc e a n",
+        "rabbit creates arond ocean",
+        "fab creates the dark potion",
+        "knight sees castle",
+        "rabbit creates the dark potion",
+        "rabbit creates the dark potion",
+        "rabbit creates the dark potion"
+      ]
+    },
+    {
+      "id": "103b4e09",
+      "gold": "teacher follows the wise door",
+      "vote": "teach\\ cr\\ kollows\\ the\\ wises\\ door",
+      "correct": false,
+      "samples": [
+        "teach\\ cr\\ kollows\\ the\\ wises\\ door",
+        "teaches colossus wis e door",
+        "under",
+        "the silver rabbit reads",
+        "teachers the wise dccr",
+        "teacher zipped the wise door",
+        "The silver rabbit under the rabbit reads",
+        "teach the wise door"
+      ]
+    },
+    {
+      "id": "11a8af02",
+      "gold": "student discovers under tower",
+      "vote": "student\\ discovers\\ under\\ twere",
+      "correct": false,
+      "samples": [
+        "student\\ discovers\\ under\\ twere",
+        "czrhdgzo",
+        "nsxzg",
+        "mouse creates the ancient book",
+        "",
+        "the secret tower under",
+        "stout ot reads the stout",
+        "student discovers the under tower"
+      ]
+    },
+    {
+      "id": "12a79912",
+      "gold": "mouse draws the curious story",
+      "vote": "scoru",
+      "correct": false,
+      "samples": [
+        "scoru",
+        "fewod dragon the curious book",
+        "secret\\ dragon\\ the\\ curious\\ potion",
+        "the curious book creates",
+        "sg??",
+        "the curious book",
+        "curious",
+        "couse\\ draws\\ the\\ curious\\ strou"
+      ]
+    },
+    {
+      "id": "14c7561e",
+      "gold": "the mysterious king found",
+      "vote": "the mysterious bird dreams",
+      "correct": false,
+      "samples": [
+        "the mysterious bird dreams",
+        "knfg",
+        "us terics ds ??",
+        "the mysterious cat key",
+        "the mysterious bird dreams",
+        "the mysterious knifed fox",
+        "the mysterious bird dreams",
+        "the mysterious is a"
+      ]
+    },
+    {
+      "id": "14d74a0b",
+      "gold": "dragon draws the dark book",
+      "vote": "curious curious the dreams book",
+      "correct": false,
+      "samples": [
+        "curious curious the dreams book",
+        "n",
+        "something",
+        "vpubfm",
+        "princess",
+        "princess sees in wonderland",
+        "iragon iraws the air book",
+        "darl"
+      ]
+    },
+    {
+      "id": "16056413",
+      "gold": "hatter creates beyond palace",
+      "vote": "secret creature below s",
+      "correct": false,
+      "samples": [
+        "secret creature below s",
+        "sec",
+        "flvnpm",
+        "hatter creates beyond alice",
+        "hatter creates be o dal e",
+        "hatter creates bevond balcae",
+        "=",
+        "hatter cat beyond the acace"
+      ]
+    },
+    {
+      "id": "16642d10",
+      "gold": "king found in valley",
+      "vote": "ing fond in alley",
+      "correct": false,
+      "samples": [
+        "ing fond in alley",
+        "wizard",
+        "?ingfon din ally?",
+        "the wizard watches in garden",
+        "wing wound in garden",
+        "wizard watches in siffpn",
+        "the colorful hatter watches",
+        "shing found in salle"
+      ]
+    },
+    {
+      "id": "18962913",
+      "gold": "cat watches the magical castle",
+      "vote": "cat oatches follows the magical castles",
+      "correct": false,
+      "samples": [
+        "cat oatches follows the magical castles",
+        "cat oatches the magic castle",
+        "cat watches the agical castle",
+        "cab",
+        "cat watches the iagoacl catasle",
+        "cat watch ds thd inagical castld",
+        "cat watched the dragon castle",
+        ""
+      ]
+    },
+    {
+      "id": "190c6205",
+      "gold": "the silver hatter sees",
+      "vote": "the bright turtle writes",
+      "correct": false,
+      "samples": [
+        "the bright turtle writes",
+        "ebzcocf",
+        "the bright turtle",
+        "the silver hatter sees",
+        "the bright turtle writes",
+        "hatt er",
+        "the silent hatter sees",
+        "s i g x e r"
+      ]
+    },
+    {
+      "id": "1a7a041f",
+      "gold": "cat writes forest",
+      "vote": "cat writes forest",
+      "correct": true,
+      "samples": [
+        "cat writes xores t",
+        "cae nri eas forest",
+        "cat rises at east",
+        "cht wwites foreast",
+        "cet abates foeest",
+        "cat under at rest",
+        "cat writes forest",
+        "cat writes forest"
+      ]
+    },
+    {
+      "id": "1b616202",
+      "gold": "the strange rabbit discovers",
+      "vote": "the starg strabio disco y eers",
+      "correct": false,
+      "samples": [
+        "the starg strabio disco y eers",
+        "dosc oler s",
+        "the st rage rabbit discovers",
+        "the secret cat found",
+        "the strange cat follows near tower",
+        "the secret follows knight",
+        "knight",
+        "secret"
+      ]
+    },
+    {
+      "id": "1e18df16",
+      "gold": "student follows crystal",
+      "vote": "student follows crystal",
+      "correct": true,
+      "samples": [
+        "stundnt",
+        "khboclp",
+        "strent t",
+        "student follows crystal",
+        "stunderet",
+        "the",
+        "imagine watches castle",
+        "student follows crystal"
+      ]
+    },
+    {
+      "id": "1e378206",
+      "gold": "the curious alice draws",
+      "vote": "the curious alice draws",
+      "correct": true,
+      "samples": [
+        "the secret knight draws",
+        "hlrkzly",
+        "the crystal us drast",
+        "the curious alice draws",
+        "the secret alice knight",
+        "the crures alice draws",
+        "the curious alice fair",
+        "the curious alice draws"
+      ]
+    },
+    {
+      "id": "1e3e930a",
+      "gold": "dragon creates potion",
+      "vote": "dragon creates potion",
+      "correct": true,
+      "samples": [
+        "dragone crate as potion",
+        "dragon crates potion",
+        "dragon crate as luthirn",
+        "dragon creates potion",
+        "dragon creates potion",
+        "dranged creates potion",
+        "dragon draws potion",
+        "dragon draws secret"
+      ]
+    },
+    {
+      "id": "215edb1a",
+      "gold": "the colorful princess dreams",
+      "vote": "the curious turtle explores",
+      "correct": false,
+      "samples": [
+        "psylksb",
+        "tbsywo",
+        "the curious turtle explores",
+        "the curious turtle explores",
+        "explores",
+        "the curious turtle explores",
+        "lbs",
+        "the curious turtle explores"
+      ]
+    },
+    {
+      "id": "22045c05",
+      "gold": "queen found key",
+      "vote": "pikko vmiou akx",
+      "correct": false,
+      "samples": [
+        "story knows key",
+        "pikeen",
+        "lueen k o u n d i r",
+        "pikko vmiou akx",
+        "p o u n d k e y",
+        "pikko vmiou akx",
+        "dr...",
+        "tw wf baf vft nwc"
+      ]
+    },
+    {
+      "id": "22844f06",
+      "gold": "wizard found mirror",
+      "vote": "w i u a r e",
+      "correct": false,
+      "samples": [
+        "w i u a r e",
+        "wizard found the wizard mirror",
+        "king imagines the wise mirror",
+        "windard found mirror",
+        "wizard found the mirror",
+        "magic ae",
+        "wise r f found mirror",
+        "wiraj\\ found\\ mirror"
+      ]
+    },
+    {
+      "id": "23eca41d",
+      "gold": "queen found key",
+      "vote": "garden is beautiful",
+      "correct": false,
+      "samples": [
+        "garden is beautiful",
+        "green l gnd goe",
+        "wizard creates the forest",
+        "zgwwl njglh qwy",
+        "story knight the",
+        "xkoov lokvu koy",
+        "zg o o l",
+        "kingdom"
+      ]
+    },
+    {
+      "id": "249ec418",
+      "gold": "the wise teacher reads",
+      "vote": "the imagination teaches reads",
+      "correct": false,
+      "samples": [
+        "the imagination teaches reads",
+        "the cise teacher reads",
+        "the rise crystal reads",
+        "the is taught reads",
+        "the cat imagines the silver treasure",
+        "the silver treasure",
+        "the hises teaches treasure",
+        "the reads the silver treasure"
+      ]
+    },
+    {
+      "id": "27140c09",
+      "gold": "queen studies beyond forest",
+      "vote": "queen studies beyond aorest",
+      "correct": false,
+      "samples": [
+        "queen studies beyond aorest",
+        "stoudis",
+        "queen discovers under ocean",
+        "arest",
+        "queen discovers under ocean silver",
+        "queen studies beneh d aores t",
+        "castle",
+        "queen studyed beyond office"
+      ]
+    },
+    {
+      "id": "27f3491e",
+      "gold": "turtle creates the secret map",
+      "vote": "cr?etes",
+      "correct": false,
+      "samples": [
+        "cr?etes",
+        "turtle carets the secret map",
+        "turtle discovers the secret forest",
+        "turtle cares the secret map",
+        "jfejbl yelijld jul dlyelj apt",
+        "turtle crate the secret at",
+        "turtle creates the secret forest map",
+        "turtle finds the secret door"
+      ]
+    },
+    {
+      "id": "2a3f9108",
+      "gold": "dragon reads door",
+      "vote": "dii r",
+      "correct": false,
+      "samples": [
+        "dii r",
+        "zemqoy",
+        "the\\ strange\\ queen",
+        "xtuof",
+        "dragon reads deer",
+        "makes\\ curious\\ something",
+        "fugain uoafs fiiu",
+        "crazy crazy cat"
+      ]
+    },
+    {
+      "id": "2aac7118",
+      "gold": "the mysterious bird chases",
+      "vote": "the writes princess",
+      "correct": false,
+      "samples": [
+        "the writes princess",
+        "the mystery bird chases",
+        "the my s tereous bird chess",
+        "pr",
+        "sees",
+        "vjsnqoxews",
+        "the bird around cave",
+        "ngqvjsnqoxewspxahgzsqs"
+      ]
+    },
+    {
+      "id": "2b709308",
+      "gold": "mouse discovers door",
+      "vote": "mouse reads the hidden key",
+      "correct": false,
+      "samples": [
+        "mouse sees the dark secret",
+        "mouse the hidden door",
+        "mouse writes the key",
+        "mouse reads the hidden key",
+        "mouse reads secret",
+        "mouse reads the hidden key",
+        "door",
+        "door"
+      ]
+    },
+    {
+      "id": "2d8c0e01",
+      "gold": "queen studies the strange door",
+      "vote": "student",
+      "correct": false,
+      "samples": [
+        "student",
+        "????n\\ students\\ the\\ stcanel\\ door",
+        "t u e e n studies the strange door",
+        "tunee student explores the strange door",
+        "mouse follows ancient dark",
+        "mouse studies the strange door",
+        "tqeep vaqjsev aie vacopwe jrrc",
+        "opfsepa"
+      ]
+    },
+    {
+      "id": "2f129e0e",
+      "gold": "the golden dragon creates",
+      "vote": "cevsft",
+      "correct": false,
+      "samples": [
+        "cevsft",
+        "curious",
+        "prince",
+        "prince",
+        "cevsft",
+        "the\\ garden\\ is\\ dragon's\\ erates",
+        "the curious garden creates",
+        "the curious garden pride"
+      ]
+    },
+    {
+      "id": "2f3ebe0b",
+      "gold": "turtle discovers the dark key",
+      "vote": "chases",
+      "correct": false,
+      "samples": [
+        "chases",
+        "turtle discovers the dare lee",
+        "the curious queen chases puzzle",
+        "turtle curious student studies the ancient puzzle",
+        "curious queen dances the",
+        "=",
+        "a\\ a\\ sees\\ the\\ curious\\ queen\\ tea",
+        "rabbit\\ chases\\ puzzle"
+      ]
+    },
+    {
+      "id": "31f2ed10",
+      "gold": "the colorful mouse chases",
+      "vote": "the",
+      "correct": false,
+      "samples": [
+        "apv",
+        "->",
+        "the",
+        "the mysterious puzzle",
+        ". That is",
+        "the",
+        "the chlhruls l chase s",
+        ". So"
+      ]
+    },
+    {
+      "id": "32c6db19",
+      "gold": "hatter follows puzzle",
+      "vote": "hatter follows dream",
+      "correct": false,
+      "samples": [
+        "hatter follows dream",
+        "follows",
+        "hatter follows the",
+        "the magical hatter follows",
+        "the follows inside inside",
+        "hatter prooloe pooloe",
+        "hatter follows inside",
+        "ptaadi"
+      ]
+    },
+    {
+      "id": "3385340a",
+      "gold": "the curious king imagines",
+      "vote": "the curious",
+      "correct": false,
+      "samples": [
+        "the curious",
+        "ima cines",
+        null,
+        "colorful",
+        ": a->p, c->r, i->i, t->n, w->s, j->e, j->e, e->s. So a->p, c->r, i->i, t->n, w->s, j->e, e->s. But e->s, w->s, so e and w both map to s. That's a problem. Unless the mapping is not correct. Perhaps the mapping is not correct because the ciphertext might have been misread. Let's check the original problem.\n\nThe problem says:",
+        "valleys",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "34ced001",
+      "gold": "rabbit creates the bright puzzle",
+      "vote": "ANWI A",
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "ANWI A"
+      ]
+    },
+    {
+      "id": "354cac01",
+      "gold": "teacher found above cave",
+      "vote": ".$ E scav In In A If In LetUint A  A A In The In For- E can lawyers In In In ASegundo Term Eheimer A Inside reports Ene A In In In In In In In A The In In Given Ebonne In For c A A A A A A In A A In In The Sol vs In The In In E cathedral\r  A E context},ft For Let-select ATPase. A Let={< dem\u00e1s In In The In The In Given In Given A Let probl\u2026\u2026\u3002 E of E R For A A What A A In Two E opticalels Compute Bij A Let\u0c95\u0ccd\ufffd A A A In What a A In The Sol In Let \u0627\u0644\u0645\u064a\u0644 Gardens incentive E in",
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        null,
+        ".$ E scav In In A If In LetUint A  A A In The In For- E can lawyers In In In ASegundo Term Eheimer A Inside reports Ene A In In In In In In In A The In In Given Ebonne In For c A A A A A A In A A In In The Sol vs In The In In E cathedral\r  A E context},ft For Let-select ATPase. A Let={< dem\u00e1s In In The In The In Given In Given A Let probl\u2026\u2026\u3002 E of E R For A A What A A In Two E opticalels Compute Bij A Let\u0c95\u0ccd\ufffd A A A In What a A In The Sol In Let \u0627\u0644\u0645\u064a\u0644 Gardens incentive E in",
+        "rabbit",
+        "unknown",
+        "abode",
+        "around above key"
+      ]
+    },
+    {
+      "id": "39180e01",
+      "gold": "hatter dreams the magical book",
+      "vote": "hidden dreams the studies door",
+      "correct": false,
+      "samples": [
+        "hidden dreams the studies door",
+        "hazzer dreams the magic lamp",
+        "school dreams the hidden key",
+        "hatter dreams the above book",
+        "wizard?",
+        "hatter dreams the question book",
+        "rabbit",
+        "wizard dreams the hidden key"
+      ]
+    },
+    {
+      "id": "39232d05",
+      "gold": "turtle reads story",
+      "vote": "turtle reads story",
+      "correct": true,
+      "samples": [
+        "tur tle real sad story",
+        "?:?], It seems's meaning.",
+        "tur tle reads store",
+        "turtle reads story",
+        "turtle reads story",
+        "turtle rasds secret",
+        "varvdg rgklu uvwrq",
+        "tutlte reas stjri"
+      ]
+    },
+    {
+      "id": "40979402",
+      "gold": "rabbit found forest",
+      "vote": "imagines",
+      "correct": false,
+      "samples": [
+        "imagines",
+        "rabibt or rest or est",
+        "write magic",
+        "v o u n d",
+        "raeeti ioudb iornst",
+        "teacher writes the silver story",
+        "rabbit\\ found\\ forest",
+        "rabbit voqnd vorest"
+      ]
+    },
+    {
+      "id": "433e671c",
+      "gold": "student watches the wise story",
+      "vote": "student watched the wise story",
+      "correct": false,
+      "samples": [
+        "student watched the wise story",
+        "sdwden d vndches the vfse sdgru",
+        "the watcher's wise story",
+        "mya",
+        "writes",
+        "qrabdk",
+        "efaap",
+        "mysterious"
+      ]
+    },
+    {
+      "id": "4925c815",
+      "gold": "king creates around ocean",
+      "vote": "a wund",
+      "correct": false,
+      "samples": [
+        "a wund",
+        "king creates rabbit palace",
+        "kang criatis art nu cian",
+        "vxwnyo",
+        "creates",
+        "king crate around ocean",
+        "studies",
+        "stud y s"
+      ]
+    },
+    {
+      "id": "4a29c80c",
+      "gold": "king writes secret",
+      "vote": "king his r... secret",
+      "correct": false,
+      "samples": [
+        "king his r... secret",
+        "king white mamic a",
+        "king\\ draws\\ secret\\ i",
+        "writes",
+        "king writes secret",
+        "king k r i t e s secret",
+        "teacher",
+        "mwykik"
+      ]
+    },
+    {
+      "id": "4a550d12",
+      "gold": "the secret wizard imagines",
+      "vote": "the secret wizard imaines",
+      "correct": false,
+      "samples": [
+        "the secret wizard imaines",
+        "the curious wizard curious map",
+        "the secret civard imagines",
+        "cfe leshec wizard imov iwel",
+        "the wizard draws book",
+        "the draws wizard book",
+        "curious",
+        "the secret wizard imarisdes"
+      ]
+    },
+    {
+      "id": "4bc2ac16",
+      "gold": "rabbit dreams the ancient map",
+      "vote": "oxdest",
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        null,
+        "oxdest",
+        "prince",
+        "teudel",
+        "rainit\\ dreams\\ the\\ ancient\\ map",
+        "knight writes the watches map"
+      ]
+    },
+    {
+      "id": "4db54201",
+      "gold": "turtle reads story",
+      "vote": "turtsr\\ reads\\ story",
+      "correct": false,
+      "samples": [
+        "turtsr\\ reads\\ story",
+        "teacher watches the silver forest",
+        "the gold",
+        "tutor le redas story",
+        "the golden tree",
+        "teacher reads story",
+        "dog golden writes",
+        "cat\\ found\\ under"
+      ]
+    },
+    {
+      "id": "4dd98412",
+      "gold": "dragon watches garden",
+      "vote": "princess watches near cave",
+      "correct": false,
+      "samples": [
+        "princess watches near cave",
+        "knight watches princess",
+        "the strange teacher draws",
+        "",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "4e1a4d0e",
+      "gold": "dragon watches through forest",
+      "vote": "ghro nth",
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        "ghro nth",
+        "mirror silver mouse creates",
+        "something",
+        "mirror creates silver queen",
+        "queue\\ goes\\ over\\ the\\ gate",
+        "quickly create through create"
+      ]
+    },
+    {
+      "id": "4f115811",
+      "gold": "turtle imagines the curious door",
+      "vote": "turtle imagines the ancient key",
+      "correct": false,
+      "samples": [
+        "turtle imagines the ancient key",
+        "turtle imagines the knight creates",
+        "turtle the bright knight creates",
+        "turtle sees beyond village",
+        "turtle imagines the curious door",
+        "turtle imagines the ancient key",
+        "alice imagines the bright knight creates",
+        "ancient"
+      ]
+    },
+    {
+      "id": "54f74901",
+      "gold": "the secret queen watches",
+      "vote": "wthhs",
+      "correct": false,
+      "samples": [
+        "wheel",
+        "wthhs",
+        "w u e e n",
+        "wthhs",
+        "the secret mouse draws",
+        "the secret queen watched",
+        "the secher t wieve watches",
+        "wq? is"
+      ]
+    },
+    {
+      "id": "590dd50f",
+      "gold": "alice found story",
+      "vote": "alice fond story",
+      "correct": false,
+      "samples": [
+        "alice fond story",
+        "cjiy",
+        "p",
+        "alice found story",
+        "alice forest story",
+        "pfnayef",
+        "mountain",
+        "alice fond story"
+      ]
+    },
+    {
+      "id": "59407f0d",
+      "gold": "mouse studies the clever mirror",
+      "vote": "mouse studies the hidden mirror",
+      "correct": false,
+      "samples": [
+        "mouse studies the looks mirror",
+        "the",
+        "mouse studies the hidden mirror",
+        "mirror",
+        "mouse studies the hidden mirror",
+        "mouse studies the strange door",
+        "mouse studies the strange door",
+        "student studies the kourl ik ooc"
+      ]
+    },
+    {
+      "id": "5a343705",
+      "gold": "rabbit imagines door",
+      "vote": "rabbit discovers door",
+      "correct": false,
+      "samples": [
+        "ptmdxvj",
+        "i? r g i n e s",
+        "rabbit watches the",
+        "rabbit aaganes door",
+        "rabbit discovers door",
+        "rabbit\\ knight\\ door",
+        "rabbit\\;knight\\;discovers\\;door",
+        "rabbit discovers door"
+      ]
+    },
+    {
+      "id": "5aa83f14",
+      "gold": "king sees inside cave",
+      "vote": "king sees inside cage",
+      "correct": false,
+      "samples": [
+        "king sees inside cage",
+        "write sees inside write",
+        "thek sees i eside ca e",
+        "dark bird secret bird",
+        "king sees inside tale",
+        "king joke",
+        "king sees inside cafe",
+        "king sees inside the"
+      ]
+    },
+    {
+      "id": "5adb7719",
+      "gold": "hatter draws the silver door",
+      "vote": "rafter draes tre silcer door",
+      "correct": false,
+      "samples": [
+        "rafter draes tre silcer door",
+        "shyter",
+        "ngsslj",
+        "prince prince pri queen pric",
+        "hatt er dras",
+        "sivere",
+        "natter dragon mirror silence sin ck j l door",
+        "mouse dreams in valley"
+      ]
+    },
+    {
+      "id": "5b3a4603",
+      "gold": "turtle dreams beyond cave",
+      "vote": "queen dreams crown puzzle",
+      "correct": false,
+      "samples": [
+        "queen dreams crown puzzle",
+        "puzzle dreams wizard the",
+        "student dreams teacher chases",
+        "uses plain letters, not cipher. So mapping works:",
+        "student dreams the wizard",
+        "truter hec ler lava",
+        "turtle dreams teacher cave",
+        "prince"
+      ]
+    },
+    {
+      "id": "5cc25518",
+      "gold": "the mysterious dragon follows",
+      "vote": "the dark hatter follows",
+      "correct": false,
+      "samples": [
+        "the dark hatter follows",
+        "princess",
+        "the princess dark in potion",
+        "urszkei",
+        "the dark hatter follows",
+        "the cat follows the dark hatter",
+        "the dark hatter follows",
+        "the dark potion follows"
+      ]
+    },
+    {
+      "id": "5e84cf1a",
+      "gold": "princess explores potion",
+      "vote": "discovers",
+      "correct": false,
+      "samples": [
+        "discovers",
+        "magic imagination under tower",
+        "arsvadyc",
+        "brincess",
+        "soaiy",
+        "alice imagines under tower",
+        "?ricaness",
+        "knight imagines beyond"
+      ]
+    },
+    {
+      "id": "60e14216",
+      "gold": "dragon watches above school",
+      "vote": "dragons at chess above shold",
+      "correct": false,
+      "samples": [
+        "dragons at chess above shold",
+        "dragon magic cat discovers",
+        "drag on watched ankove school",
+        "dragons bright above school",
+        "drgkn anetyo nkjqt sdjlq",
+        "dragon watched above school",
+        "dranged aatches ncve e syhvvl",
+        "ug matches key secret"
+      ]
+    },
+    {
+      "id": "60f7501d",
+      "gold": "the silver cat imagines",
+      "vote": "the strange wizard reads images",
+      "correct": false,
+      "samples": [
+        "the strange wizard reads images",
+        "strange",
+        "the wizard creates map",
+        "the\\ strange\\ map\\ mountain",
+        "the stiver cat imaginees",
+        "the cat imagine",
+        "the spy cat imagines",
+        "inacned"
+      ]
+    },
+    {
+      "id": "61abed03",
+      "gold": "princess studies key",
+      "vote": "princess studies the",
+      "correct": false,
+      "samples": [
+        "princess studies secret",
+        "d",
+        "princess studies the",
+        "princess studies around",
+        "around castle",
+        "princess studies the",
+        "yes",
+        "princess imagines the silver around around"
+      ]
+    },
+    {
+      "id": "621eb10d",
+      "gold": "teacher follows potion",
+      "vote": "teacher gollows glows knows",
+      "correct": false,
+      "samples": [
+        "teacher gollows glows knows",
+        "teacher gottsows xiti on",
+        "teacher wons",
+        "wolows",
+        "?ytyon",
+        "b o t i o n",
+        "teacher owls x o t i o n",
+        "teach her clever queen"
+      ]
+    },
+    {
+      "id": "62208a0a",
+      "gold": "rabbit writes door",
+      "vote": "rabbit writes door",
+      "correct": true,
+      "samples": [
+        "the cat watches",
+        "rabbit writes door",
+        "king explores the dark book",
+        "ogpptw",
+        "rainit writes door",
+        "rabbit writes door",
+        "rabbit write s door",
+        "ra??ht"
+      ]
+    },
+    {
+      "id": "6253521c",
+      "gold": "cat imagines story",
+      "vote": "jnd\\ cleaves\\ the\\ wizard",
+      "correct": false,
+      "samples": [
+        "jnd\\ cleaves\\ the\\ wizard",
+        "the hidden story",
+        "otp mirrors spore",
+        "the clever potion story",
+        "teacher sees the clever potion",
+        "edge store immediate",
+        "imadies",
+        "forest"
+      ]
+    },
+    {
+      "id": "648eba1a",
+      "gold": "knight draws in village",
+      "vote": "knight reads near village",
+      "correct": false,
+      "samples": [
+        "knight reads near village",
+        "knight queen explores near village",
+        "snigth",
+        "zaleof jrpus qa village",
+        "knight drasw in village",
+        "knight in drasw village",
+        "knight treasure near village",
+        "caigh t d r a w s in village"
+      ]
+    },
+    {
+      "id": "64943206",
+      "gold": "cat studies the golden message",
+      "vote": "cat strides the inside beyond",
+      "correct": false,
+      "samples": [
+        "cat strides the inside beyond",
+        "sfaaqi",
+        "easasg",
+        "hatter watches beyond school",
+        "princess rabbit the inside beyond",
+        "the strange queen sees",
+        "cat's inside kingdom beyond school",
+        "a rabbit inside the island"
+      ]
+    },
+    {
+      "id": "64a4121a",
+      "gold": "the magical rabbit studies",
+      "vote": "qmsgte",
+      "correct": false,
+      "samples": [
+        "qmsgte",
+        "the golden princess mirrors",
+        "yaqnlas",
+        "the sagical r?t?ies",
+        "over you map out voice",
+        "the sag icad ra? ?it stcdies",
+        "the",
+        "the magic princess drst"
+      ]
+    },
+    {
+      "id": "673d0b1b",
+      "gold": "the colorful turtle explores",
+      "vote": "jyfoxyn",
+      "correct": false,
+      "samples": [
+        "teacher",
+        "the colorful teacher creates",
+        "jyfoxyn",
+        "the colorful turtle secret",
+        "the colorful queen creates",
+        "the colorful queen creates",
+        "jyfoxyn onyfjyv",
+        "jyfoxyn"
+      ]
+    },
+    {
+      "id": "6c236f0b",
+      "gold": "teacher dreams the clever puzzle",
+      "vote": "prunes",
+      "correct": false,
+      "samples": [
+        "prunes",
+        "vehhbx",
+        "ivy the",
+        "dragon imagines forest",
+        "queen imagines story",
+        "teaches reams the clevers tower",
+        "sel ree",
+        "rabbit imagines the under map"
+      ]
+    },
+    {
+      "id": "6fd6e409",
+      "gold": "the dark queen creates",
+      "vote": "the golden forest",
+      "correct": false,
+      "samples": [
+        "the golden forest",
+        "the dark queen explores the golden forest",
+        "forest",
+        "the cave queen explores the golden forest",
+        "the dard creates quest",
+        "the darn queen creates",
+        "gold",
+        "se nases"
+      ]
+    },
+    {
+      "id": "70a42118",
+      "gold": "knight follows the dark secret",
+      "vote": "clever follows the sees queen",
+      "correct": false,
+      "samples": [
+        "clever follows the sees queen",
+        "teacher follows the dert sharth",
+        "inijht follows the adom secret",
+        "dar?",
+        "mirror\\ finds\\ the\\ door\\ sees",
+        "wise",
+        "sees follows the adom qukouv",
+        "snitch follows the sees secret"
+      ]
+    },
+    {
+      "id": "7291b804",
+      "gold": "the ancient king discovers",
+      "vote": "the ancient king discovers",
+      "correct": true,
+      "samples": [
+        "the ancient king discovers",
+        "the inninnt aini disnovers",
+        "prince s",
+        "the",
+        "the intelligent draws diqnoves",
+        "jzrbfpz",
+        "?ing",
+        "the wise queen imagines princess studies door king dinosaurs"
+      ]
+    },
+    {
+      "id": "73cd9008",
+      "gold": "mouse watches the bright secret",
+      "vote": "see",
+      "correct": false,
+      "samples": [
+        "see",
+        "ocean",
+        "knight watches the bright secret",
+        "the wise dragon sees rabbit draws near forest knight studies through ocean alice watches near school dragon found the strange map",
+        "n",
+        "nouse watches the brief secret",
+        "loca oge",
+        "moses watches the bring secret map"
+      ]
+    },
+    {
+      "id": "73eac211",
+      "gold": "king watches under cave",
+      "vote": "mvdp",
+      "correct": false,
+      "samples": [
+        "mvdp",
+        "mvdp",
+        "ancient",
+        "the watches the golden story",
+        "sing watches under cave",
+        "bing watches under cade",
+        "thing utches under cage",
+        "bing watches under care"
+      ]
+    },
+    {
+      "id": "7445911f",
+      "gold": "princess creates beyond garden",
+      "vote": "bftyltm",
+      "correct": false,
+      "samples": [
+        "bftyltm",
+        "the quick brown fox jumps over the lazy dog",
+        "treasure teacher writes castle",
+        "quest creates covers around",
+        "question secret window caden",
+        "ltybdtf",
+        "worlds",
+        "qfgobtmm"
+      ]
+    },
+    {
+      "id": "74fee606",
+      "gold": "alice chases garden",
+      "vote": "alice chases garden",
+      "correct": true,
+      "samples": [
+        "alice chases garden",
+        "alice chases garden",
+        "alice challenges garden",
+        "alice chates garden",
+        "the",
+        "alice reads the strange garden",
+        "alice chases garden",
+        "Alice chases garden"
+      ]
+    },
+    {
+      "id": "782e9e0f",
+      "gold": "rabbit creates the colorful puzzle",
+      "vote": "rabbit creates the colored l puzzle",
+      "correct": false,
+      "samples": [
+        "rabbit creates the colored l puzzle",
+        "rabbit craets the colorful castle",
+        "rabbit creates the colored puzzle",
+        "golden ancient the princess explores puzzle",
+        "the",
+        "rabbit creates the colourful puzzle",
+        "castle",
+        "aoffkc"
+      ]
+    },
+    {
+      "id": "784f2608",
+      "gold": "the wise queen writes",
+      "vote": "valley",
+      "correct": false,
+      "samples": [
+        "valley",
+        "through",
+        "the vihe knight v oiteh",
+        "teacher",
+        "the s isce s uene srites",
+        "qrwfyh",
+        "the mysterious alice discovers",
+        "valley"
+      ]
+    },
+    {
+      "id": "78fd8106",
+      "gold": "cat follows mirror",
+      "vote": "cat follows mirror",
+      "correct": true,
+      "samples": [
+        "cave follows mirror",
+        "curious follows golden mirror",
+        "cat follows mirror",
+        "cat follows mirror",
+        "the follows mirror",
+        "the follows mirror",
+        "the curious mirror",
+        "forest"
+      ]
+    },
+    {
+      "id": "7d37ca05",
+      "gold": "dragon sees above cave",
+      "vote": "dragon creates the dark",
+      "correct": false,
+      "samples": [
+        "dragon creates the dark",
+        "key",
+        "crystal",
+        "dragon\\ sees\\ a\\ noise",
+        "dragon a the colorful",
+        "dragon secret the secret",
+        "dragon creates the colorful key",
+        "dragon sees acoue caue"
+      ]
+    },
+    {
+      "id": "7df5f409",
+      "gold": "hatter explores story",
+      "vote": "hatter explores story",
+      "correct": true,
+      "samples": [
+        "libr...",
+        "hatter explores story",
+        "hatter explores story",
+        "hatter explores story",
+        "queen explores door",
+        "hatter explores story",
+        "hatter explores story",
+        "hatter explores story"
+      ]
+    },
+    {
+      "id": "7f3ad303",
+      "gold": "king writes the dark castle",
+      "vote": "king writer the dark castle",
+      "correct": false,
+      "samples": [
+        "king writer the dark castle",
+        "king writes the dark castle",
+        "ridr wfsyd sthedafa rrcastle ?",
+        "the",
+        "king reads the garden cat",
+        "kvig writes the dark casket",
+        "avbbyt",
+        "tg"
+      ]
+    },
+    {
+      "id": "7f56ce0a",
+      "gold": "knight chases through valley",
+      "vote": "follows",
+      "correct": false,
+      "samples": [
+        "hidden",
+        "puzzle",
+        "wizard watches secret puzzle",
+        "pocjgr",
+        "alice writes inside village",
+        "r a b b i t",
+        "follows",
+        "follows"
+      ]
+    },
+    {
+      "id": "7f9faa17",
+      "gold": "cat discovers the bright treasure",
+      "vote": null,
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "802a0b0d",
+      "gold": "cat studies the hidden garden",
+      "vote": "cat studies the hidden garden",
+      "correct": true,
+      "samples": [
+        null,
+        null,
+        null,
+        null,
+        "studies the wise golden key",
+        "cat studies the hidden garden",
+        "cat studies the hidden garden",
+        "the studies the golden key"
+      ]
+    },
+    {
+      "id": "83c4301f",
+      "gold": "dragon creates puzzle",
+      "vote": "student draws puzzle",
+      "correct": false,
+      "samples": [
+        "student draws puzzle",
+        "the chases puzzle",
+        "draws student bright crystal",
+        "prince",
+        "vpadszp",
+        "drago n crate eh puzzle",
+        "ubqmkp",
+        "the"
+      ]
+    },
+    {
+      "id": "8516d41e",
+      "gold": "the mysterious turtle dreams",
+      "vote": "mys t e r i o u s",
+      "correct": false,
+      "samples": [
+        "mys t e r i o u s",
+        "the turtle dark as my treasure",
+        "turlt e",
+        "",
+        "my s t e r i s u s",
+        "tur tle",
+        "fxvnhbowgv",
+        "the mysecretous turtle draws"
+      ]
+    },
+    {
+      "id": "85b9bc03",
+      "gold": "the dark wizard explores",
+      "vote": "the draw through magical treasure",
+      "correct": false,
+      "samples": [
+        "the draw through magical treasure",
+        "fcxlbz",
+        "dcx",
+        "kheyobka",
+        "tlwcqly",
+        "bright",
+        "the dars wizard ehs lores",
+        "zblfa"
+      ]
+    },
+    {
+      "id": "87eb6301",
+      "gold": "mouse studies the magical puzzle",
+      "vote": "tiger",
+      "correct": false,
+      "samples": [
+        "tiger",
+        "yagica",
+        "above studies the wizard chases in cave",
+        "Muse studies the muggle",
+        "rabbit studies the mysterious",
+        "tlafp",
+        ". Not match.\n\nThus maybe the phrase is",
+        "the"
+      ]
+    },
+    {
+      "id": "88f6a807",
+      "gold": "student sees near valley",
+      "vote": "hatter reads the dark secret",
+      "correct": false,
+      "samples": [
+        "hatter reads the dark secret",
+        "tlqqzd plqutzk qtdxcat ekrlhj -> hatter watches through island",
+        "is",
+        "student sees near calley",
+        "study the alarm hear",
+        "iall?",
+        "student sees hear the secret",
+        "hidd e"
+      ]
+    },
+    {
+      "id": "8995b70e",
+      "gold": "teacher follows the magical treasure",
+      "vote": "teacher",
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        null,
+        "teacher",
+        "svbvgtlb",
+        "= u n d e r, no f. f appears as plain letter in",
+        "teacher reads the ancient colorful map",
+        "teacher explores the colorful map"
+      ]
+    },
+    {
+      "id": "8b3f0912",
+      "gold": "the secret teacher found",
+      "vote": "zcwpgcq bolsd rsardc kweech -> teacher found inside valley",
+      "correct": false,
+      "samples": [
+        null,
+        null,
+        "zcwpgcq bolsd rsardc kweech -> teacher found inside valley",
+        "the secret teaches found",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "8eafcc14",
+      "gold": "knight sees the secret door",
+      "vote": "knight sees the secret door",
+      "correct": true,
+      "samples": [
+        "knight sees the secret door",
+        "knight sees the secret door",
+        "knight sees the dark story",
+        "knight sees the secret door",
+        ". So djx->",
+        "njaral veazy ylfha ypehel vffh",
+        "knight",
+        "rhikjd lnxwco odynf"
+      ]
+    },
+    {
+      "id": "8ef8b70f",
+      "gold": "wizard watches around mountain",
+      "vote": "yields a around around question",
+      "correct": false,
+      "samples": [
+        "yields a around around question",
+        "?outan?n",
+        "ideal eacces around ountain",
+        null,
+        null,
+        "cle er",
+        null,
+        "maps to"
+      ]
+    },
+    {
+      "id": "9108ad00",
+      "gold": "teacher found beyond castle",
+      "vote": "vhne",
+      "correct": false,
+      "samples": [
+        null,
+        "vhne",
+        null,
+        "es",
+        null,
+        "teacher follows the magical door",
+        null,
+        null
+      ]
+    },
+    {
+      "id": "925f3e06",
+      "gold": "cat watches message",
+      "vote": "ybt wbtyced nemdbfe",
+      "correct": false,
+      "samples": [
+        "ybt wbtyced nemdbfe",
+        "hissagi",
+        "iesse o e",
+        "anyfmf",
+        "?",
+        "cat water che s is iso e",
+        "the hidden alice chases",
+        "hmffyum"
+      ]
+    },
+    {
+      "id": "928b4916",
+      "gold": "bird reads beyond forest",
+      "vote": "trwx",
+      "correct": false,
+      "samples": [
+        "trwx",
+        "near\\ draws\\ student\\ key",
+        "ih",
+        "knight draws near silver",
+        "irlhtv",
+        "jird reads jeyond forest",
+        "teast",
+        "explor"
+      ]
+    },
+    {
+      "id": "9350d51f",
+      "gold": "the secret queen chases",
+      "vote": "the secret queen chats the golden treasure",
+      "correct": false,
+      "samples": [
+        "the secret queen chats the golden treasure",
+        "tcrbet",
+        "the secret queen chases treasure",
+        "the secret queen chases",
+        "the secret golden treasure",
+        "the secret queen chases wizard",
+        "the queen treasure",
+        "the queen writes wizard"
+      ]
+    },
+    {
+      "id": "9483f712",
+      "gold": "student imagines the clever crystal",
+      "vote": "Creates the orc mirror prince discovers",
+      "correct": false,
+      "samples": [
+        "Creates the orc mirror prince discovers",
+        "student imagine the clue er crystal",
+        "cres tal",
+        "study meets imagines the clever create",
+        "cres t a ?",
+        "stun it makes through school",
+        "student imagine clever crystal",
+        "through discovers or school mirror queen"
+      ]
+    },
+    {
+      "id": "9497f712",
+      "gold": "wizard creates in castle",
+      "vote": "the hidden cat studies",
+      "correct": false,
+      "samples": [
+        "the hidden cat studies",
+        "garden hidden cat beyond",
+        "the hidden cat studies",
+        "the hidden cat studies",
+        "the hidden cat studies",
+        "the hidden cat studies",
+        "the hidden cat studies",
+        "studies"
+      ]
+    },
+    {
+      "id": "94b7db05",
+      "gold": "teacher found the strange treasure",
+      "vote": "teach er t ound the strange treat",
+      "correct": false,
+      "samples": [
+        "teach er t ound the strange treat",
+        "sonud",
+        "teacher reads in tower treasure",
+        "found the strange treasure",
+        "teacfer",
+        "xsohlnu",
+        "teacher soned the star treats",
+        "secretly discovers the golden map"
+      ]
+    },
+    {
+      "id": "94bcba0e",
+      "gold": "the colorful bird watches",
+      "vote": "cktl",
+      "correct": false,
+      "samples": [
+        "the creative ...",
+        "cktl",
+        "btrvmoa",
+        "the\\ cold\\ tales",
+        "the\\ colorful\\ bird\\ jaches",
+        "the colourful watch bird",
+        "cktl",
+        "the creates the garden"
+      ]
+    },
+    {
+      "id": "97d07b1c",
+      "gold": "bird chases above garden",
+      "vote": "mirf chase prince treasure",
+      "correct": false,
+      "samples": [
+        "mirf chase prince treasure",
+        "sees",
+        "queen",
+        "the chases garden",
+        "mord\\ chae\\ ej\\ aose\\ gadern",
+        "hir d chases queen treasure",
+        "agoe chases dragon treasure",
+        "queen\\ chases\\ garden"
+      ]
+    },
+    {
+      "id": "98a85413",
+      "gold": "the curious wizard sees",
+      "vote": "the curious silver sees",
+      "correct": false,
+      "samples": [
+        "the curious silver sees",
+        "the durable under fox sees",
+        "the curious inside sees",
+        "the hides inside forest",
+        "the curious cat sees",
+        "kuzrtl",
+        "the",
+        "the curious silver sees"
+      ]
+    },
+    {
+      "id": "99371400",
+      "gold": "the bright dragon explores",
+      "vote": "the bright dark isb explores",
+      "correct": false,
+      "samples": [
+        "the bright dark isb explores",
+        "the knight explores the",
+        "the knight creates explores",
+        "the secret",
+        "the hidden princess draws",
+        "bird",
+        "is not explores.\n\nThus phrase",
+        "xgrreq"
+      ]
+    },
+    {
+      "id": "9a568d08",
+      "gold": "the clever mouse chases",
+      "vote": "mudse",
+      "correct": false,
+      "samples": [
+        "mudse",
+        "t",
+        "pwnnln",
+        "the clever mouse chases",
+        "the hidden turtle writes",
+        "the clever makes sense",
+        "awne",
+        "the magical knight sees"
+      ]
+    },
+    {
+      "id": "9b732c0c",
+      "gold": "dragon creates beyond garden",
+      "vote": "draooy\\ cras\\ tss\\ gsoyd\\ oard\\ sy",
+      "correct": false,
+      "samples": [
+        "draooy\\ cras\\ tss\\ gsoyd\\ oard\\ sy",
+        "xnjzvna",
+        "drago n craetes ? o n d garden",
+        "drag o n",
+        "organ\\ cares\\ it\\ something",
+        "dragon creates a garden",
+        "warg ncreates aez rnw garwen",
+        "through"
+      ]
+    },
+    {
+      "id": "9dfec106",
+      "gold": "mouse reads inside castle",
+      "vote": "found secret in hidden",
+      "correct": false,
+      "samples": [
+        "found secret in hidden",
+        "kous e",
+        "isides",
+        "muse reads iside cat",
+        "student sees the hidden crystal",
+        "the ancient knight ? ? ? u n d",
+        "mojes rells insile clstpe",
+        "knight reads inside vast"
+      ]
+    },
+    {
+      "id": "9f5fb703",
+      "gold": "bird dreams around school",
+      "vote": "mcxnijeshx",
+      "correct": false,
+      "samples": [
+        "mcxnijeshx",
+        "aroutd",
+        "the curious key",
+        "jird\\ dreams\\ arottd\\ scooe",
+        "jird drezms zrxucd schxxw",
+        "rejw",
+        "xirnneremasshttternagounschggx",
+        "jird dreams zruucd xusxwd"
+      ]
+    },
+    {
+      "id": "9f7fc002",
+      "gold": "alice creates above tower",
+      "vote": "alice creates above tower",
+      "correct": true,
+      "samples": [
+        "fox\\ jumps\\ over\\ the",
+        "alice crates above tower",
+        "turt l e",
+        "alice creates above tower",
+        "o",
+        "alice creates above tower",
+        "vrbqn ...",
+        "alice creater above tower"
+      ]
+    },
+    {
+      "id": "a2bdb410",
+      "gold": "teacher explores garden",
+      "vote": "tea i hre eobkres garben",
+      "correct": false,
+      "samples": [
+        "tea i hre eobkres garben",
+        "teach er study garden",
+        "tjgpbity",
+        "eclores",
+        "acquire ...",
+        "tear her crees marden",
+        "teacher equestres garden",
+        "ep l o r e s"
+      ]
+    },
+    {
+      "id": "a54f901d",
+      "gold": "mouse studies in tower",
+      "vote": "rt a a i b r",
+      "correct": false,
+      "samples": [
+        "rt a a i b r",
+        "mirror",
+        "mouse writes inside cave",
+        "stui es",
+        "studiess in toverr",
+        "mouse writes study in tower",
+        "mouse stories the mirror",
+        "mouse writes is watch"
+      ]
+    },
+    {
+      "id": "a75bab13",
+      "gold": "bird writes around garden",
+      "vote": "bird writes around garden",
+      "correct": true,
+      "samples": [
+        "bird writes around garden",
+        "A->T, B->U, C->H, D->A, E->R, F->E, G->L, H->I, I->M, J->O, K->T, L->U, M->H, N->I, O->M, P->S, Q->K, R->R, S->G, T->U, U->R, V->T, W->M, X->R, Y->I, Z->Y",
+        "writes the silver crystal",
+        "bird writes the silver garden",
+        "writes the silver crystal",
+        "bird writes around garden",
+        "the dark rabbit",
+        "ar??d"
+      ]
+    },
+    {
+      "id": "aad72504",
+      "gold": "king discovers the clever castle",
+      "vote": "king discovers the clever castle",
+      "correct": true,
+      "samples": [
+        "the rabbit imagines the colorful puzzle",
+        "king discovers the clever castle",
+        "rabbit",
+        "gives discover the clever castle",
+        "king discovers the clever castle",
+        "tine discover the clever castle",
+        "rqkxiadck",
+        "cave around the dreams castle"
+      ]
+    },
+    {
+      "id": "ab574811",
+      "gold": "dragon follows key",
+      "vote": "dragon the clever oracle",
+      "correct": false,
+      "samples": [
+        "dragon the clever oracle",
+        "drango kollows iey",
+        "dragon ancient the",
+        "sollots",
+        "message",
+        "wouuokr",
+        "ke?",
+        "clever watches the"
+      ]
+    },
+    {
+      "id": "ac0b6d12",
+      "gold": "king sees the wise potion",
+      "vote": "king sees the knight potion",
+      "correct": false,
+      "samples": [
+        "king sees the knight potion",
+        "king door the princess student",
+        "king\\ sees\\ the\\ wise\\ potion",
+        "imagines",
+        "the",
+        "king sees the asde pintnt",
+        "king sees the door potion",
+        "king sees the princess imagines"
+      ]
+    },
+    {
+      "id": "ac636718",
+      "gold": "princess imagines the hidden secret",
+      "vote": "knight reads inside wonderland",
+      "correct": false,
+      "samples": [
+        "knight reads inside wonderland",
+        "prince agines the hidden secret",
+        "student reads inside wonderland",
+        "hddde",
+        "prince ifagines the hidden secret",
+        "knight discovers the potion",
+        "rsupsn",
+        "Knight if I am hidden secret"
+      ]
+    },
+    {
+      "id": "ac87d01d",
+      "gold": "dragon writes under wonderland",
+      "vote": "dragin irites under r iindrel ad",
+      "correct": false,
+      "samples": [
+        "dragin irites under r iindrel ad",
+        "drqpon irites anader ionderqeld",
+        "drag hn creates under chnerald",
+        "burkca irotes under iinedrarnd",
+        "silver hatter reads the strange key",
+        "hatter creates silver puzzle",
+        "the silver king studies",
+        "drag\\ on\\ criates\\ under\\ code\\ r\\ an\\ dd"
+      ]
+    },
+    {
+      "id": "af593008",
+      "gold": "knight chases secret",
+      "vote": "someht",
+      "correct": false,
+      "samples": [
+        "someht",
+        "sgtjlz",
+        "night chases secret",
+        "auz",
+        "garden chases secret",
+        "thecolorful",
+        "?nigh t secret",
+        "the colorful turtle writes"
+      ]
+    },
+    {
+      "id": "b0228713",
+      "gold": "the hidden dragon creates",
+      "vote": "hidd e n",
+      "correct": false,
+      "samples": [
+        "craetes",
+        "king hides the dark book",
+        "the hidden creates",
+        "create s",
+        "ynrilrm",
+        "hidd e n",
+        "hidd e n",
+        "the hidden secret answer"
+      ]
+    },
+    {
+      "id": "b19f4815",
+      "gold": "student follows book",
+      "vote": "zfgfoceg",
+      "correct": false,
+      "samples": [
+        "zfgfoceg",
+        "shoof",
+        "someone",
+        "stud it colour booj",
+        "zef...",
+        "shoof?",
+        "the curious turtle imagines",
+        "otxdet?t zclcluo scc?j"
+      ]
+    },
+    {
+      "id": "b20bba0b",
+      "gold": "princess reads above cave",
+      "vote": "irqnjess\\ reads\\ abvve\\ jave",
+      "correct": false,
+      "samples": [
+        "irqnjess\\ reads\\ abvve\\ jave",
+        "irancess reads ahire care",
+        "avvve",
+        null,
+        "szbq",
+        null,
+        "student draws near near",
+        "irqjess reads abvbe jave"
+      ]
+    },
+    {
+      "id": "b4bda915",
+      "gold": "teacher sees garden",
+      "vote": "tacarc sssard",
+      "correct": false,
+      "samples": [
+        "tacarc sssard",
+        "secret message",
+        "teaches sees gardens",
+        "teach er sees garden",
+        "keaccer\\ \\sees\\ agrdens",
+        "bqmakqi\\ dqqd\\ xmicqs",
+        "crystal",
+        "teacher sees garden"
+      ]
+    },
+    {
+      "id": "b65a341a",
+      "gold": "the golden cat discovers",
+      "vote": "the cat runs around the key",
+      "correct": false,
+      "samples": [
+        "the cat runs around the key",
+        "the curious cat is",
+        "dis a oers",
+        "the curious interest key",
+        ". Let's test mapping: i->c? But i->d earlier. Not.\n\nMaybe",
+        "the discoirs key",
+        "the cat reads around",
+        "the\\ around\\ cat\\ discovers"
+      ]
+    },
+    {
+      "id": "b7f05101",
+      "gold": "alice imagines under tower",
+      "vote": "ibagine",
+      "correct": false,
+      "samples": [
+        "ibagine",
+        "ibaisnes",
+        "alice draws the teacher",
+        "the dark",
+        "iguines",
+        "",
+        "to?o?",
+        "fuznfspm"
+      ]
+    },
+    {
+      "id": "b81b071c",
+      "gold": "queen imagines secret",
+      "vote": "juen imaginees secret",
+      "correct": false,
+      "samples": [
+        "juen imaginees secret",
+        "imagic nes",
+        "secret explores secret",
+        "dog cat bat",
+        "secret golden student",
+        "jazz magic secret",
+        "golden bright student",
+        "pkivzlk"
+      ]
+    },
+    {
+      "id": "b82a4b1b",
+      "gold": "bird sees mirror",
+      "vote": "bird sees mirror",
+      "correct": true,
+      "samples": [
+        "rabbit dreams key",
+        "bird\\ sees\\ mirror",
+        "bird sees mirror",
+        "bird sees mirror",
+        "bird\\ sees\\ hatter",
+        "knight watches",
+        "?ird girrpr",
+        "bird sees mirror"
+      ]
+    },
+    {
+      "id": "b838101f",
+      "gold": "rabbit dreams the hidden map",
+      "vote": "ir eams",
+      "correct": false,
+      "samples": [
+        "ir eams",
+        "king writes the colorful secret",
+        "ma?",
+        "r",
+        "hggen",
+        "the",
+        "aa?",
+        "secret king writes the"
+      ]
+    },
+    {
+      "id": "b8560600",
+      "gold": "student reads under garden",
+      "vote": "studen t reads under oar edn",
+      "correct": false,
+      "samples": [
+        "studen t reads under oar edn",
+        "someone discovers the hidden potion",
+        "tudent reads under garden",
+        "student reads under world",
+        "stident reads indern madren",
+        "turtle",
+        "student arden under magic garden",
+        "hiddcn"
+      ]
+    },
+    {
+      "id": "b8a8560f",
+      "gold": "mouse follows the ancient puzzle",
+      "vote": "doctor creates text",
+      "correct": false,
+      "samples": [
+        "doctor creates text",
+        "th",
+        "my secret the teacher creates map",
+        "afcn ef t",
+        "the colorful dragon discovers",
+        "mrcse urpprms the ajcnejt pccdpe",
+        "zpb",
+        "makes ruse the ancient puzzle"
+      ]
+    },
+    {
+      "id": "badf6313",
+      "gold": "wizard explores the mysterious secret",
+      "vote": "forest",
+      "correct": false,
+      "samples": [
+        "forest",
+        "wioard efple res the mxsterei us secret",
+        "forest",
+        "dragon\\ mirror\\ the\\ secret",
+        "chases",
+        "write the secret dragon write",
+        "writes the secret castle dragon chases forest",
+        "teacher writes the secret"
+      ]
+    },
+    {
+      "id": "bae87600",
+      "gold": "king writes near forest",
+      "vote": "queen writes near forest",
+      "correct": false,
+      "samples": [
+        "queen writes near forest",
+        "ging writes near forest",
+        "ucnm zrc t ss near forest",
+        "gxaf",
+        "the mysterious",
+        "myrwzb",
+        "queue",
+        "queen writes near forest"
+      ]
+    },
+    {
+      "id": "bb21ad10",
+      "gold": "student dreams castle",
+      "vote": "the silver mouse sees",
+      "correct": false,
+      "samples": [
+        "knight reads puzzle",
+        "the silver mouse sees",
+        "the silver mouse sees",
+        "wkpjyck jayxqw txwkly",
+        "student\\ dreams\\ tastee",
+        "student dreams castle",
+        "student reads puzzle",
+        "? No"
+      ]
+    },
+    {
+      "id": "bb4c2109",
+      "gold": "the colorful mouse writes",
+      "vote": "ljxgdjp",
+      "correct": false,
+      "samples": [
+        "ljxgdjp",
+        "????????",
+        "the mouse follows around tower",
+        "coffee",
+        "gqnqpvtn",
+        "the glorall wllpe mrnepr",
+        "the cat runs under mrites",
+        "the colourful mouse writes"
+      ]
+    },
+    {
+      "id": "bddbab0c",
+      "gold": "wizard follows garden",
+      "vote": "draws\\ knight\\ crystal",
+      "correct": false,
+      "samples": [
+        "draws\\ knight\\ crystal",
+        "knight\\ draws\\ garden",
+        "knight draws crystal",
+        "the hidden",
+        "djvkos",
+        "knight crystal writes",
+        "explores",
+        "bgpasbpo"
+      ]
+    },
+    {
+      "id": "bde0e318",
+      "gold": "mouse studies secret",
+      "vote": "student",
+      "correct": false,
+      "samples": [
+        "student",
+        "study studies secret",
+        "? o u s e",
+        "se te s",
+        "mruse studies secret",
+        "The secret studies",
+        "creates studies story",
+        "the"
+      ]
+    },
+    {
+      "id": "bf08c301",
+      "gold": "wizard writes garden",
+      "vote": "crazy",
+      "correct": false,
+      "samples": [
+        "crazy",
+        "magic study garden",
+        "ridard ristes garden",
+        "sitar d srites garden",
+        "sxtazb szxvqn uazbqy",
+        "bzaujy",
+        "spiard spites garden",
+        "siuar dsrites"
+      ]
+    },
+    {
+      "id": "c2d07613",
+      "gold": "teacher studies under island",
+      "vote": "teacher studies puzzle secret",
+      "correct": false,
+      "samples": [
+        "story",
+        "teacher studies udders islad",
+        "teacher studies puzzle islad",
+        "teacher studies puzzle secret",
+        "teacher studies puzzle secret",
+        "teacher studies dog golf",
+        "teacher studies cat explores story",
+        "teacher studies something unknown"
+      ]
+    },
+    {
+      "id": "c31c1019",
+      "gold": "cat follows forest",
+      "vote": "cat asllses asrets",
+      "correct": false,
+      "samples": [
+        "cat asllses asrets",
+        "bcnnclt",
+        "the rabbit inside castle",
+        "vhf bcnnclt bcmktf",
+        "cat roohons rorest",
+        "inside",
+        "mouse",
+        "pu?"
+      ]
+    },
+    {
+      "id": "c3b9b909",
+      "gold": "the colorful rabbit writes",
+      "vote": "mouse colour aul writes",
+      "correct": false,
+      "samples": [
+        "mouse colour aul writes",
+        "mouse explores beyond writes",
+        "beon d",
+        "epe rabbit colorsssl pnlee",
+        "the colourful rabbit writes",
+        "the coloral rabbit writes",
+        "ohe rosopays pfbbio dpiove",
+        "the rabbit rabbit writes castle"
+      ]
+    },
+    {
+      "id": "c4293a0d",
+      "gold": "the colorful hatter writes",
+      "vote": "cat creates the ancient crystal",
+      "correct": false,
+      "samples": [
+        "lhq sxubpnau hallqb jbd lqv",
+        "cat creates the ancient crystal",
+        "cslsrklb",
+        "cat creates the ancient crystal",
+        "mvtdor",
+        "c e l e r i t e l",
+        "cat creates the ancient crystal",
+        "the hatter hatter"
+      ]
+    },
+    {
+      "id": "c455f908",
+      "gold": "turtle creates key",
+      "vote": "turtles primeates key",
+      "correct": false,
+      "samples": [
+        "turtles primeates key",
+        "turtle great way",
+        "turtle creates s key",
+        "guard",
+        "turtle craetes key",
+        "wn...",
+        "turte reates eey",
+        "turtle follows kly"
+      ]
+    },
+    {
+      "id": "c4b15c03",
+      "gold": "king explores above school",
+      "vote": "ping ealores abode shawol",
+      "correct": false,
+      "samples": [
+        "ping ealores abode shawol",
+        "aboe?",
+        "egplores",
+        "dark mouse reads potion",
+        "ivky",
+        "kine examines abox school",
+        "shool",
+        "ubnxxe"
+      ]
+    },
+    {
+      "id": "c67e461d",
+      "gold": "hatter studies key",
+      "vote": "mouse studies map",
+      "correct": false,
+      "samples": [
+        "hatt er uee",
+        "hatter studies sea",
+        "mouse studies secret",
+        "mouse studies map",
+        "mouse studies map",
+        "cat ...",
+        "mouse studies map",
+        "mouse studies cat"
+      ]
+    },
+    {
+      "id": "ccff9e13",
+      "gold": "rabbit follows the secret book",
+      "vote": "the\\ dark\\ dragon\\ found",
+      "correct": false,
+      "samples": [
+        "the\\ dark\\ dragon\\ found",
+        "cpffsw",
+        "rallit",
+        "writes",
+        "alice",
+        "ra??it",
+        "the dark dragon found secret",
+        "looks"
+      ]
+    },
+    {
+      "id": "cef15a1b",
+      "gold": "hatter writes beyond castle",
+      "vote": "",
+      "correct": false,
+      "samples": [
+        "y o e z n d",
+        "hatter writes under forest",
+        "",
+        "hatter writes under palace",
+        "",
+        "palace",
+        "hatter writes under palace",
+        "hatter artists draw under forest"
+      ]
+    },
+    {
+      "id": "cf250a13",
+      "gold": "the magical knight reads",
+      "vote": "gomtrb",
+      "correct": false,
+      "samples": [
+        "gomtrb",
+        "the imagines silver dreams",
+        "qitmjiw",
+        "the\\ follows\\ silver\\ dreams",
+        "the",
+        "inside",
+        "the makes knight reads",
+        "queen"
+      ]
+    },
+    {
+      "id": "d1611217",
+      "gold": "dragon follows beyond mountain",
+      "vote": "queen studies above wonderland",
+      "correct": false,
+      "samples": [
+        "queen studies above wonderland",
+        "oxl",
+        "prince",
+        "dralon follo ws beyond rovanin",
+        "dranged follows beyond iovuntain",
+        "iqfdtdst",
+        "drago\\ beyond\\ rountain",
+        "the golden hatter writes cat sees key"
+      ]
+    },
+    {
+      "id": "d212aa05",
+      "gold": "the magical queen watches",
+      "vote": "the makes under the",
+      "correct": false,
+      "samples": [
+        "the makes under the",
+        "the mirrors bright garden",
+        "tgtches",
+        "bird creates around forest",
+        "watched",
+        "the magic earth watched",
+        "unseen",
+        "the creates under forest"
+      ]
+    },
+    {
+      "id": "d6b9970a",
+      "gold": "rabbit follows in island",
+      "vote": "rad dit follo s in is lane",
+      "correct": false,
+      "samples": [
+        "rad dit follo s in is lane",
+        "raigit follows in island",
+        "knight imagines the clever potion",
+        "re",
+        "imagines follows the clever potion",
+        "valley\\ follows\\ the\\ potion",
+        "rahat it follows in island",
+        "pay it teacher islnj"
+      ]
+    },
+    {
+      "id": "d6cd7d14",
+      "gold": "student follows message",
+      "vote": "stuedut follows ??essage",
+      "correct": false,
+      "samples": [
+        "stuedut follows ??essage",
+        "xtedmut ??llww imxxabm",
+        "nesee?",
+        "the curious turtle sees",
+        "xi",
+        "student follows isages",
+        "wbh...",
+        "steturtle\\ sees\\ turtle"
+      ]
+    },
+    {
+      "id": "d8d91d01",
+      "gold": "knight creates in mountain",
+      "vote": "sne",
+      "correct": false,
+      "samples": [
+        "sne",
+        "knight creates creates in outtin",
+        "he i h t",
+        "window crate in countain",
+        "prince",
+        "bslyueb",
+        "the bright star glows",
+        "wnixht in chases sountain"
+      ]
+    },
+    {
+      "id": "d9e00612",
+      "gold": "bird found the bright garden",
+      "vote": "orid once the oright garedn",
+      "correct": false,
+      "samples": [
+        "orid once the oright garedn",
+        "birdi quond the bright garden",
+        "the ancient turtle studies",
+        "zird qwund the zrioth oarde n",
+        "hard puun the harden harden",
+        "g o u n d",
+        "zswxma",
+        "puzzle the ancient turtle studies"
+      ]
+    },
+    {
+      "id": "dc05de11",
+      "gold": "alice reads the golden treasure",
+      "vote": "found",
+      "correct": false,
+      "samples": [
+        "found",
+        "aiceui reads the hodden treasure",
+        "alice reads the holden treasure",
+        "alive reads the hidden treasure",
+        "unknown read secret treasure",
+        "the hidden turtle found treasure",
+        "ainice reads the holden treature",
+        "the of len treasure"
+      ]
+    },
+    {
+      "id": "df1a2e09",
+      "gold": "dragon watches potion",
+      "vote": "wavh tys",
+      "correct": false,
+      "samples": [
+        "wavh tys",
+        "dragon ancient owl",
+        "dragon draws ancient valley",
+        "owfgwk",
+        "dragon draws in potion",
+        "dragon watched garden",
+        "dragon watches potion",
+        "dragon ancient garden"
+      ]
+    },
+    {
+      "id": "e1beed16",
+      "gold": "rabbit reads under valley",
+      "vote": "raewd",
+      "correct": false,
+      "samples": [
+        "raewd",
+        "jkvvzw",
+        "the colorful rabbit draws",
+        "rabbit raeds under jallef",
+        "rabbit draws treasure",
+        "rabbit draws a picture",
+        "jbl yye",
+        "rabbit reads under yalley"
+      ]
+    },
+    {
+      "id": "e38e6518",
+      "gold": "king found key",
+      "vote": "draw",
+      "correct": false,
+      "samples": [
+        "draw",
+        "king\\ fond\\ key",
+        "garden",
+        "king sees the",
+        "king found key",
+        "gold",
+        "lpi",
+        "king\\ fond\\ kee"
+      ]
+    },
+    {
+      "id": "e41eac0a",
+      "gold": "rabbit reads crystal",
+      "vote": "jmvroqk",
+      "correct": false,
+      "samples": [
+        "jmvroqk",
+        "->",
+        "rabbit\\ looks\\ colorful\\ message",
+        "rabbit",
+        "rabbit sees reaction",
+        "rabbit deals action",
+        "rabbit sees message",
+        "rabbit reads crastal"
+      ]
+    },
+    {
+      "id": "e45a4109",
+      "gold": "the secret student writes",
+      "vote": "the secret student writes",
+      "correct": true,
+      "samples": [
+        "the secret student under",
+        "the secret student writes",
+        "the secret student writes",
+        "the secret student writes",
+        "the secret student writes",
+        "the secret student writes",
+        "the secret student wizard",
+        "the secret student writes"
+      ]
+    },
+    {
+      "id": "e4b61718",
+      "gold": "wizard found the silver potion",
+      "vote": "izyyhg",
+      "correct": false,
+      "samples": [
+        "izyyhg",
+        "zhipnt dqwot yrs fhxjsn uqyhqo",
+        "wild heart found the silent wonder",
+        "crazyf found the silver under",
+        "the",
+        "golden\\ found\\ the\\ curious\\ explores",
+        "Winard found the silver potion",
+        "zhipnt"
+      ]
+    },
+    {
+      "id": "e7c7010f",
+      "gold": "student writes story",
+      "vote": "student urites story",
+      "correct": false,
+      "samples": [
+        "student urites story",
+        "student\\ follows\\ student",
+        "student miracle stores",
+        "student write stable",
+        "student lrites stour",
+        "student writes store",
+        "explores turtle the",
+        "yrites"
+      ]
+    },
+    {
+      "id": "e903bc06",
+      "gold": "alice imagines around library",
+      "vote": "silmarar",
+      "correct": false,
+      "samples": [
+        "silmarar",
+        "acice i a q i n e z a r o u n d around",
+        "alice imagine around lima rave",
+        "the ancient king writes",
+        "pmdzbe",
+        "tiger ancient found mirror",
+        "alace amaran agirnd laggag i",
+        "around"
+      ]
+    },
+    {
+      "id": "e9a34016",
+      "gold": "wizard dreams garden",
+      "vote": "gateren",
+      "correct": false,
+      "samples": [
+        "gateren",
+        "in",
+        "pduojf",
+        "wizard imagines the",
+        "guard",
+        "gavren",
+        "the wise queen imagines",
+        "secret"
+      ]
+    },
+    {
+      "id": "e9d0e60e",
+      "gold": "dragon imagines the golden treasure",
+      "vote": ". So",
+      "correct": false,
+      "samples": [
+        ". So",
+        "Magic mystery the magic treasure",
+        "the magical teacher chases the",
+        "dragons imagines the galden creatures",
+        "beyond princess the something something",
+        "dragon images the golden treasure",
+        "the curious teacher writes a message",
+        "dragon imagine the chases, treasure"
+      ]
+    },
+    {
+      "id": "eba7b40a",
+      "gold": "the golden cat sees",
+      "vote": "the ancient cat sees",
+      "correct": false,
+      "samples": [
+        "the ancient cat sees",
+        "mouse studies beyond school",
+        "teacher watches beyond ocean",
+        "bdzcodg hzbcodv sdmeit ecdzi -> teacher watches beyond ocean",
+        null,
+        null,
+        null,
+        "c a s"
+      ]
+    },
+    {
+      "id": "ebb4871c",
+      "gold": "the bright dragon follows",
+      "vote": "alice discovers around forest",
+      "correct": false,
+      "samples": [
+        "alice discovers around forest",
+        "the explores clever story",
+        "the bright drago follows",
+        "the bright around allows",
+        "dw?",
+        "the dragon ????",
+        "bright dragon flowos",
+        "white gold mine chest f h h k? s"
+      ]
+    },
+    {
+      "id": "ebcf541d",
+      "gold": "knight writes garden",
+      "vote": "lion is great",
+      "correct": false,
+      "samples": [
+        "lion is great",
+        "the",
+        "dnqat",
+        "reverse each word and then replace each letter with the letter that appears two positions later in the alphabet, but also swap first and last letters",
+        "lnysat\\ wrytek\\ sarqen",
+        "bird draws wizard reads beyond mountain",
+        "read the plaintext but each letter is replaced by the letter that is 2 positions earlier in the alphabet, and the sentence is also rotated 2 letters",
+        "bird writes beyond mountain"
+      ]
+    },
+    {
+      "id": "ec14170e",
+      "gold": "rabbit creates in wonderland",
+      "vote": "rabbit creates in wonderland",
+      "correct": true,
+      "samples": [
+        "rabbit secrets in wonderland",
+        "wonderpande",
+        "rabbit creates in wonderland",
+        "rabbit draws near wonder",
+        "rabbit creates in wonderland",
+        "rabbit least in wonder band",
+        "rabbit draws near mountain",
+        "rabbit\\ draws\\ near\\ the"
+      ]
+    },
+    {
+      "id": "ec60620b",
+      "gold": "cat writes around school",
+      "vote": "eat wriths arupnd seh l o l",
+      "correct": false,
+      "samples": [
+        "eat wriths arupnd seh l o l",
+        "nm????",
+        "cat writes arnund schnnell",
+        "cat\\ silver\\ alice\\ sees",
+        "xhyzqc",
+        "cateron",
+        "sees",
+        "wrest"
+      ]
+    },
+    {
+      "id": "ed5a4c11",
+      "gold": "the curious cat draws",
+      "vote": "the secret sits draws",
+      "correct": false,
+      "samples": [
+        "the secret sits draws",
+        "???ws",
+        "the curious cat drasts",
+        "the curious cit driss",
+        "dras s",
+        "the mysterious rabbit discovers",
+        "the curious cat discovers",
+        "the curious cat draws"
+      ]
+    },
+    {
+      "id": "edceeb09",
+      "gold": "the silver student found",
+      "vote": "the found curious found",
+      "correct": false,
+      "samples": [
+        "the found curious found",
+        "the clever treatur",
+        "the spier the ...",
+        "the silent student found",
+        "v",
+        "reads silent puzzle found",
+        "puzzle creates door map",
+        "the curious treasure found"
+      ]
+    },
+    {
+      "id": "f1b0d213",
+      "gold": "student discovers inside library",
+      "vote": "student discovers inside lible ry",
+      "correct": false,
+      "samples": [
+        "student discovers inside lible ry",
+        "l ibray",
+        "secret",
+        "secret liber",
+        "ward insides discovers valley",
+        "canyon indicates limarry",
+        "stay d rnt discover inside library",
+        "student discovers inside library"
+      ]
+    },
+    {
+      "id": "f42d5e08",
+      "gold": "king discovers the ancient door",
+      "vote": "prince draws the strange dream",
+      "correct": false,
+      "samples": [
+        "prince draws the strange dream",
+        "?? mysterious the ?? wooe",
+        "tong discoverts the ancient door",
+        "nign",
+        "the",
+        "bird mysterious the creates creates bird",
+        "nice magic the ace i e c t door",
+        "the\\ strange\\ bird\\ draws\\ story"
+      ]
+    },
+    {
+      "id": "f4470b02",
+      "gold": "the hidden hatter writes",
+      "vote": "the hidden hatter writes",
+      "correct": true,
+      "samples": [
+        "the hidden rabbit around village",
+        "the hidden map hatter writes",
+        "the hidden wizard inside",
+        "txbtsg",
+        "the hidden hatter writes",
+        "the hidden hatter writes",
+        "the hidden around world",
+        "call ring"
+      ]
+    },
+    {
+      "id": "f4579e02",
+      "gold": "turtle studies key",
+      "vote": "wizard sees the",
+      "correct": false,
+      "samples": [
+        "wizard sees the",
+        "cat reads the dark key",
+        "turtle studies the key",
+        "turtle key key",
+        "turtle studies key",
+        "studtes",
+        "the t l e",
+        "clever"
+      ]
+    },
+    {
+      "id": "f598a715",
+      "gold": "the dark bird discovers",
+      "vote": "the clever key",
+      "correct": false,
+      "samples": [
+        "the\\ dark\\ dird\\ discovers",
+        "dis e o v e r s",
+        "the knight creates the clever key",
+        "the mysterious hatter follows",
+        "the mysterious hat",
+        "the clever key",
+        "the clever key",
+        "the dark d g"
+      ]
+    },
+    {
+      "id": "f7471414",
+      "gold": "student draws the strange castle",
+      "vote": "the queen draws under potion",
+      "correct": false,
+      "samples": [
+        "the queen draws under potion",
+        "student strange cats le",
+        "student draws the under castle",
+        "queen",
+        "student draws the strange caste",
+        "the draws the secret garden",
+        "Queen draws the dark queen studies",
+        "student drass student dark queen studies"
+      ]
+    },
+    {
+      "id": "f7f9ba17",
+      "gold": "the strange student studies",
+      "vote": "the strange student sturies",
+      "correct": false,
+      "samples": [
+        "the strange student sturies",
+        "the draws student study",
+        "knight\\ draws\\ student\\ through",
+        "strage",
+        "the strange student studies",
+        "the\\ star\\ gen\\ student\\ studies",
+        "the\\ stranger\\ student\\ studies",
+        "student"
+      ]
+    },
+    {
+      "id": "f8967c15",
+      "gold": "teacher chases beyond forest",
+      "vote": "student chases in forest",
+      "correct": false,
+      "samples": [
+        "student chases in forest",
+        "in",
+        "teacher chases in forest",
+        "king chases in forest",
+        "cane",
+        "ulmhph\\ vpxgyn\\ cgkphf",
+        "watches",
+        "cave"
+      ]
+    },
+    {
+      "id": "fa15ba19",
+      "gold": "dragon found mirror",
+      "vote": "draw on foun d cute",
+      "correct": false,
+      "samples": [
+        "draw on foun d cute",
+        "dra g o n goun d xirr o r",
+        "wnkcquu",
+        "the hidden princess",
+        "gtekv",
+        "bird\\ or",
+        "crown",
+        "dragons"
+      ]
+    },
+    {
+      "id": "fab7251a",
+      "gold": "the mysterious turtle reads",
+      "vote": "forest",
+      "correct": false,
+      "samples": [
+        "forest",
+        "the hidden bird reads",
+        "turlt e",
+        "the mysterious reads reads",
+        "golden forest discovered",
+        "hagical mubbtl",
+        "the hidden bird discovers",
+        "the mysterious turtle reads"
+      ]
+    },
+    {
+      "id": "fc7d8708",
+      "gold": "the mysterious mouse creates",
+      "vote": "the hidden garden creates",
+      "correct": false,
+      "samples": [
+        "zrxtdmkhux",
+        "the hidden garden creates",
+        "the hidden garden creates",
+        "the hidden garden",
+        "the secret creates",
+        "sees",
+        "creates",
+        "gkesmf xddx tod okffdp lsmfdp -> wizard sees the hidden garden"
+      ]
+    },
+    {
+      "id": "fd21dc17",
+      "gold": "the secret knight dreams",
+      "vote": "ofisna",
+      "correct": false,
+      "samples": [
+        "ofisna",
+        "castle",
+        "chases",
+        "anx jxuexa ofisna cexwyj",
+        "the secret under castle",
+        "axwnx e",
+        ", 'e' maps to 'r' (shift +17). In",
+        "a n x j x u e x a o f i s n a c e x w y j"
+      ]
+    },
+    {
+      "id": "fe407d0f",
+      "gold": "cat studies the silver message",
+      "vote": "cat student the silker sage is",
+      "correct": false,
+      "samples": [
+        "cat student the silker sage is",
+        "cat student the silent knight",
+        "cat studies the silent knight",
+        "cat studies the silent lion",
+        "alice",
+        "cijjski",
+        "alice sees through palace",
+        null
+      ]
+    },
+    {
+      "id": "ff084e14",
+      "gold": "cat explores the colorful key",
+      "vote": "zdccl swjjwta mkc hlrbclm vcaahpc -> queen follows the ancient message",
+      "correct": false,
+      "samples": [
+        "zdccl swjjwta mkc hlrbclm vcaahpc -> queen follows the ancient message",
+        null,
+        "cat ebplors the colorful cle",
+        "the hidden teacher draws the ancient message",
+        "cat ecpolres the colorful cen",
+        "creates",
+        "hat\\ follows\\ the\\ ancient\\ message",
+        "qwmbwl"
+      ]
+    },
+    {
+      "id": "ff937315",
+      "gold": "turtle reads potion",
+      "vote": "turtle hates the secret",
+      "correct": false,
+      "samples": [
+        "turtle hates the secret",
+        "turtle heart map",
+        "lcjkn",
+        "poiton",
+        "map",
+        "turtle the map",
+        "turtle secret mirror",
+        "turtle explores map"
+      ]
+    }
+  ]
+}

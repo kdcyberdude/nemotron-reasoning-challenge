@@ -100,6 +100,7 @@ def main() -> None:
     ap.add_argument("--grad-accum", type=int, default=2)        # was 8; keeps effective batch = 8
     ap.add_argument("--warmup-ratio", type=float, default=0.05)
     ap.add_argument("--weight-decay", type=float, default=0.0)
+    ap.add_argument("--max-steps", type=int, default=-1, help="Override num_train_epochs; -1 = use epochs")
     args = ap.parse_args()
 
     if args.gpu_id >= 0:
@@ -187,6 +188,7 @@ def main() -> None:
         per_device_train_batch_size=args.batch_size,
         gradient_accumulation_steps=args.grad_accum,
         num_train_epochs=args.epochs,
+        max_steps=args.max_steps,  # overrides epochs when > 0
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
         warmup_ratio=args.warmup_ratio,
@@ -196,7 +198,8 @@ def main() -> None:
         save_strategy="epoch",
         save_total_limit=1,
         bf16=True,
-        gradient_checkpointing=False,        # disabled; we have memory at seq=2048 batch=4 (see above)
+        gradient_checkpointing=True,         # needed for seq > 4096 or batch < 4 on 4090
+        gradient_checkpointing_kwargs={"use_reentrant": False},  # required for Mamba-H
         report_to=[],
         remove_unused_columns=False,
         optim="adamw_torch",

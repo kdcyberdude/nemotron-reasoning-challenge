@@ -1,0 +1,4605 @@
+{
+  "n_total": 500,
+  "n_correct": 283,
+  "accuracy": 0.566,
+  "wilson_low": 0.522216352008653,
+  "wilson_high": 0.6087771983452676,
+  "per_operator": {
+    "?": {
+      "n_total": 34,
+      "n_correct": 21,
+      "accuracy": 0.6176470588235294,
+      "wilson_low": 0.4504071999938267,
+      "wilson_high": 0.7610003514839122
+    },
+    "@": {
+      "n_total": 33,
+      "n_correct": 15,
+      "accuracy": 0.45454545454545453,
+      "wilson_low": 0.298426891258915,
+      "wilson_high": 0.6201434205625044
+    },
+    "&": {
+      "n_total": 27,
+      "n_correct": 19,
+      "accuracy": 0.7037037037037037,
+      "wilson_low": 0.515189666191624,
+      "wilson_high": 0.8414714668235244
+    },
+    "^": {
+      "n_total": 49,
+      "n_correct": 25,
+      "accuracy": 0.5102040816326531,
+      "wilson_low": 0.37467331533409215,
+      "wilson_high": 0.6442511684059913
+    },
+    "%": {
+      "n_total": 50,
+      "n_correct": 28,
+      "accuracy": 0.56,
+      "wilson_low": 0.4230578680014353,
+      "wilson_high": 0.6883801278976466
+    },
+    "{": {
+      "n_total": 38,
+      "n_correct": 25,
+      "accuracy": 0.6578947368421053,
+      "wilson_low": 0.49891811629074545,
+      "wilson_high": 0.7878777997354105
+    },
+    "*": {
+      "n_total": 30,
+      "n_correct": 21,
+      "accuracy": 0.7,
+      "wilson_low": 0.5212387898833981,
+      "wilson_high": 0.8333543735604105
+    },
+    "$": {
+      "n_total": 37,
+      "n_correct": 22,
+      "accuracy": 0.5945945945945946,
+      "wilson_low": 0.4348568313132931,
+      "wilson_high": 0.7365370416005986
+    },
+    "/": {
+      "n_total": 42,
+      "n_correct": 22,
+      "accuracy": 0.5238095238095238,
+      "wilson_low": 0.3772221394020704,
+      "wilson_high": 0.6664063552403504
+    },
+    "+": {
+      "n_total": 42,
+      "n_correct": 23,
+      "accuracy": 0.5476190476190477,
+      "wilson_low": 0.39948862747122693,
+      "wilson_high": 0.6877683618136149
+    },
+    "-": {
+      "n_total": 39,
+      "n_correct": 22,
+      "accuracy": 0.5641025641025641,
+      "wilson_low": 0.40975423474522105,
+      "wilson_high": 0.7069547583829534
+    },
+    "!": {
+      "n_total": 40,
+      "n_correct": 21,
+      "accuracy": 0.525,
+      "wilson_low": 0.37497106853929735,
+      "wilson_high": 0.6706477044981831
+    },
+    "}": {
+      "n_total": 39,
+      "n_correct": 19,
+      "accuracy": 0.48717948717948717,
+      "wilson_low": 0.3386492878313309,
+      "wilson_high": 0.6380089135430342
+    }
+  },
+  "exp_id": "S03-r16e3-synthetic_seen_operator",
+  "split_csv": "equation_numeric_guess_plan/eval/synthetic_seen_operator.csv",
+  "wall_seconds": 5.216516017913818,
+  "preds": [
+    {
+      "id": "synth_seen_0000",
+      "pred": "6123",
+      "gold": "6123",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{6123}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0001",
+      "pred": "31",
+      "gold": "31",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{31}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0002",
+      "pred": "-34",
+      "gold": "-34",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{-34}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0003",
+      "pred": "1011",
+      "gold": "1011",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{1011}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0004",
+      "pred": "43",
+      "gold": "45",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{43}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0005",
+      "pred": "6953",
+      "gold": "6953",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{6953}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0006",
+      "pred": "4706",
+      "gold": "4706",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{4706}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0007",
+      "pred": "-1",
+      "gold": "-1",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{-1}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0008",
+      "pred": "3840",
+      "gold": "3936",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{3840}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0009",
+      "pred": "5700",
+      "gold": "5700",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{5700}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0010",
+      "pred": "5019",
+      "gold": "5019",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{5019}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0011",
+      "pred": "4763",
+      "gold": "4763",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{4763}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0012",
+      "pred": "72",
+      "gold": "72",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{72}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0013",
+      "pred": "1",
+      "gold": "0",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0014",
+      "pred": "6246",
+      "gold": "6246",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{6246}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0015",
+      "pred": "3",
+      "gold": "0",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0016",
+      "pred": "51",
+      "gold": "51",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{51}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0017",
+      "pred": "-4",
+      "gold": "4",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{-4}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0018",
+      "pred": "56",
+      "gold": "56",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{56}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0019",
+      "pred": "12",
+      "gold": "12",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{12}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0020",
+      "pred": "1684",
+      "gold": "1684",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{1684}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0021",
+      "pred": "0",
+      "gold": "0",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0022",
+      "pred": "6103",
+      "gold": "6103",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{6103}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0023",
+      "pred": "7430",
+      "gold": "7430",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{7430}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0024",
+      "pred": "1",
+      "gold": "01",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0025",
+      "pred": "-43",
+      "gold": "-44",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{-43}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0026",
+      "pred": "6",
+      "gold": "0",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{6}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0027",
+      "pred": "38",
+      "gold": "20",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{38}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0028",
+      "pred": "1437",
+      "gold": "1437",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{1437}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0029",
+      "pred": "37",
+      "gold": "37",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{37}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0030",
+      "pred": "2083",
+      "gold": "2083",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{2083}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0031",
+      "pred": "2697",
+      "gold": "2597",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{2697}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0032",
+      "pred": "44",
+      "gold": "40",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{44}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0033",
+      "pred": "2117",
+      "gold": "2117",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{2117}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0034",
+      "pred": "13",
+      "gold": "1",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0035",
+      "pred": "5673",
+      "gold": "5673",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{5673}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0036",
+      "pred": "1955",
+      "gold": "1955",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{1955}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0037",
+      "pred": "70",
+      "gold": "80",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{70}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0038",
+      "pred": "1740",
+      "gold": "1740",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{1740}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0039",
+      "pred": "19",
+      "gold": "11",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{19}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0040",
+      "pred": "4558",
+      "gold": "4558",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{4558}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0041",
+      "pred": "637",
+      "gold": "637",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{637}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0042",
+      "pred": "3001",
+      "gold": "3001",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{3001}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0043",
+      "pred": "69",
+      "gold": "27",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{69}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0044",
+      "pred": "3314",
+      "gold": "3314",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{3314}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0045",
+      "pred": "135",
+      "gold": "135",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{135}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0046",
+      "pred": "7749",
+      "gold": "7749",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{7749}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0047",
+      "pred": "85",
+      "gold": "80",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0048",
+      "pred": "9994",
+      "gold": "9994",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{9994}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0049",
+      "pred": "5",
+      "gold": "50",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0050",
+      "pred": "5",
+      "gold": "67",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0051",
+      "pred": "-39",
+      "gold": "-40",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{-39}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0052",
+      "pred": "54",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0053",
+      "pred": "15",
+      "gold": "51",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0054",
+      "pred": "8486",
+      "gold": "8486",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{8486}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0055",
+      "pred": "09",
+      "gold": "09",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{09}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0056",
+      "pred": "54",
+      "gold": "-54",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0057",
+      "pred": "69",
+      "gold": "71",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{69}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0058",
+      "pred": "8",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{8}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0059",
+      "pred": "0538",
+      "gold": "538",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{0538}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0060",
+      "pred": "8746",
+      "gold": "8746",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{8746}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0061",
+      "pred": "-6",
+      "gold": "6",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{-6}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0062",
+      "pred": "1",
+      "gold": "1",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0063",
+      "pred": "2723",
+      "gold": "2723",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{2723}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0064",
+      "pred": "45",
+      "gold": "23",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{45}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0065",
+      "pred": "9829",
+      "gold": "9829",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{9829}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0066",
+      "pred": "2987",
+      "gold": "2987",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{2987}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0067",
+      "pred": "2",
+      "gold": "02",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0068",
+      "pred": "4706",
+      "gold": "4706",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{4706}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0069",
+      "pred": "3638",
+      "gold": "3638",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{3638}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0070",
+      "pred": "1639",
+      "gold": "1639",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{1639}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0071",
+      "pred": "35",
+      "gold": "33",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{35}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0072",
+      "pred": "42",
+      "gold": "40",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0073",
+      "pred": "-34",
+      "gold": "34",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{-34}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0074",
+      "pred": "3736",
+      "gold": "3736",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{3736}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0075",
+      "pred": "10",
+      "gold": "-10",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{10}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0076",
+      "pred": "3",
+      "gold": "3",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0077",
+      "pred": "83",
+      "gold": "79",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{83}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0078",
+      "pred": "63",
+      "gold": "64",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{63}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0079",
+      "pred": "57",
+      "gold": "5",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0080",
+      "pred": "1",
+      "gold": "6",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0081",
+      "pred": "13",
+      "gold": "13",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{13}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0082",
+      "pred": "37",
+      "gold": "44",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0083",
+      "pred": "3740",
+      "gold": "3740",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{3740}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0084",
+      "pred": "1052",
+      "gold": "1052",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{1052}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0085",
+      "pred": "172",
+      "gold": "101",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{172}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0086",
+      "pred": "8981",
+      "gold": "8981",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{8981}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0087",
+      "pred": "8",
+      "gold": "8",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{8}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0088",
+      "pred": "-25",
+      "gold": "5",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{-25}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0089",
+      "pred": "2263",
+      "gold": "2263",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{2263}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0090",
+      "pred": "48",
+      "gold": "48",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{48}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0091",
+      "pred": "50",
+      "gold": "50",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{50}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0092",
+      "pred": "47",
+      "gold": "47",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{47}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0093",
+      "pred": "1",
+      "gold": "9",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0094",
+      "pred": "29",
+      "gold": "29",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{29}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0095",
+      "pred": "0142",
+      "gold": "0142",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{0142}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0096",
+      "pred": "4816",
+      "gold": "4816",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{4816}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0097",
+      "pred": "85",
+      "gold": "90",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0098",
+      "pred": "2",
+      "gold": "-14",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0099",
+      "pred": "32",
+      "gold": "12",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{32}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0100",
+      "pred": "8980",
+      "gold": "8980",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{8980}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0101",
+      "pred": "76",
+      "gold": "84",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{76}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0102",
+      "pred": "1",
+      "gold": "12",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0103",
+      "pred": "-98",
+      "gold": "0",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{-98}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0104",
+      "pred": "54",
+      "gold": "30",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{54}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0105",
+      "pred": "8",
+      "gold": "8",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{8}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0106",
+      "pred": "0424",
+      "gold": "0424",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{0424}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0107",
+      "pred": "12",
+      "gold": "10",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0108",
+      "pred": "38",
+      "gold": "-38",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{38}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0109",
+      "pred": "-88",
+      "gold": "-88",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{-88}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0110",
+      "pred": "7",
+      "gold": "9",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0111",
+      "pred": "9811",
+      "gold": "9811",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{9811}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0112",
+      "pred": "8",
+      "gold": "-81",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{8}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0113",
+      "pred": "8923",
+      "gold": "8923",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{8923}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0114",
+      "pred": "2",
+      "gold": "2",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0115",
+      "pred": "46656",
+      "gold": "4617",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{46656}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0116",
+      "pred": "56",
+      "gold": "56",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{56}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0117",
+      "pred": "46",
+      "gold": "44",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{46}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0118",
+      "pred": "34",
+      "gold": "50",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{34}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0119",
+      "pred": "1152",
+      "gold": "1152",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{1152}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0120",
+      "pred": "0454",
+      "gold": "454",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{0454}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0121",
+      "pred": "4",
+      "gold": "4",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{4}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0122",
+      "pred": "33",
+      "gold": "33",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{33}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0123",
+      "pred": "14",
+      "gold": "6",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0124",
+      "pred": "-48",
+      "gold": "-48",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{-48}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0125",
+      "pred": "7",
+      "gold": "69",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0126",
+      "pred": "7635",
+      "gold": "7635",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{7635}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0127",
+      "pred": "3",
+      "gold": "3",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0128",
+      "pred": "14",
+      "gold": "-14",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0129",
+      "pred": "2062",
+      "gold": "2062",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{2062}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0130",
+      "pred": "86",
+      "gold": "80",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0131",
+      "pred": "1488",
+      "gold": "1488",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{1488}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0132",
+      "pred": "9",
+      "gold": "4",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{9}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0133",
+      "pred": "8",
+      "gold": "-8",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{8}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0134",
+      "pred": "3",
+      "gold": "30",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0135",
+      "pred": "0",
+      "gold": "0",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0136",
+      "pred": "79",
+      "gold": "79",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{79}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0137",
+      "pred": "59",
+      "gold": "9",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{59}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0138",
+      "pred": "2017",
+      "gold": "2017",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{2017}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0139",
+      "pred": "-78",
+      "gold": "-80",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{-78}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0140",
+      "pred": "9458",
+      "gold": "9458",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{9458}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0141",
+      "pred": "43",
+      "gold": "43",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{43}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0142",
+      "pred": "15",
+      "gold": "-13",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{15}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0143",
+      "pred": "75",
+      "gold": "23",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0144",
+      "pred": "-10",
+      "gold": "10",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{-10}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0145",
+      "pred": "3628",
+      "gold": "3628",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{3628}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0146",
+      "pred": "-61",
+      "gold": "61",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{-61}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0147",
+      "pred": "5950",
+      "gold": "5950",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{5950}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0148",
+      "pred": "1280",
+      "gold": "1280",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{1280}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0149",
+      "pred": "5329",
+      "gold": "5329",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{5329}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0150",
+      "pred": "5",
+      "gold": "2",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0151",
+      "pred": "-79",
+      "gold": "19",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{-79}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0152",
+      "pred": "6879",
+      "gold": "6879",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{6879}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0153",
+      "pred": "0629",
+      "gold": "0629",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{0629}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0154",
+      "pred": "38",
+      "gold": "82",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{38}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0155",
+      "pred": "45",
+      "gold": "45",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{45}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0156",
+      "pred": "4",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{4}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0157",
+      "pred": "1089",
+      "gold": "1089",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{1089}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0158",
+      "pred": "2",
+      "gold": "1",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0159",
+      "pred": "9627",
+      "gold": "9627",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{9627}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0160",
+      "pred": "5301",
+      "gold": "5301",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{5301}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0161",
+      "pred": "27",
+      "gold": "27",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{27}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0162",
+      "pred": "1",
+      "gold": "-10",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0163",
+      "pred": "1",
+      "gold": "3",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0164",
+      "pred": "7",
+      "gold": "7",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0165",
+      "pred": "165",
+      "gold": "168",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{165}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0166",
+      "pred": "5",
+      "gold": "61",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0167",
+      "pred": "11",
+      "gold": "100",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{11}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0168",
+      "pred": "71",
+      "gold": "23",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{71}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0169",
+      "pred": "4046",
+      "gold": "4046",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{4046}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0170",
+      "pred": "15",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{15}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0171",
+      "pred": "0281",
+      "gold": "0281",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{0281}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0172",
+      "pred": "-14",
+      "gold": "-4",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{-14}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0173",
+      "pred": "143",
+      "gold": "143",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{143}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0174",
+      "pred": "89",
+      "gold": "09",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{89}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0175",
+      "pred": "1470",
+      "gold": "1470",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{1470}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0176",
+      "pred": "20",
+      "gold": "-20",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{20}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0177",
+      "pred": "-4",
+      "gold": "4",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{-4}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0178",
+      "pred": "45",
+      "gold": "41",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{45}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0179",
+      "pred": "1139",
+      "gold": "1139",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{1139}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0180",
+      "pred": "-20",
+      "gold": "-20",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{-20}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0181",
+      "pred": "36",
+      "gold": "8",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{36}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0182",
+      "pred": "4673",
+      "gold": "4673",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{4673}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0183",
+      "pred": "4935",
+      "gold": "4935",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{4935}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0184",
+      "pred": "46",
+      "gold": "46",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{46}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0185",
+      "pred": "32",
+      "gold": "36",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{32}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0186",
+      "pred": "5",
+      "gold": "60",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{5}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0187",
+      "pred": "190",
+      "gold": "190",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{190}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0188",
+      "pred": "7",
+      "gold": "5",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0189",
+      "pred": "7150",
+      "gold": "7150",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{7150}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0190",
+      "pred": "9481",
+      "gold": "9481",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{9481}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0191",
+      "pred": "3011",
+      "gold": "3011",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{3011}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0192",
+      "pred": "70",
+      "gold": "70",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{70}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0193",
+      "pred": "5843",
+      "gold": "5843",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{5843}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0194",
+      "pred": "9",
+      "gold": "-9",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{9}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0195",
+      "pred": "6",
+      "gold": "66",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{6}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0196",
+      "pred": "12",
+      "gold": "28",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0197",
+      "pred": "5753",
+      "gold": "5753",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{5753}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0198",
+      "pred": "-23",
+      "gold": "23",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{-23}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0199",
+      "pred": "43",
+      "gold": "45",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{43}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0200",
+      "pred": "49",
+      "gold": "-41",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{49}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0201",
+      "pred": "8",
+      "gold": "09",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{8}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0202",
+      "pred": "4713",
+      "gold": "4713",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{4713}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0203",
+      "pred": "4083",
+      "gold": "4083",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{4083}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0204",
+      "pred": "88",
+      "gold": "1872",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{88}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0205",
+      "pred": "2221",
+      "gold": "2221",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{2221}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0206",
+      "pred": "3852",
+      "gold": "3852",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{3852}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0207",
+      "pred": "1048",
+      "gold": "1048",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{1048}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0208",
+      "pred": "86",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{86}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0209",
+      "pred": "166",
+      "gold": "166",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{166}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0210",
+      "pred": "9895",
+      "gold": "9895",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{9895}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0211",
+      "pred": "88",
+      "gold": "2",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{88}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0212",
+      "pred": "3731",
+      "gold": "3731",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{3731}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0213",
+      "pred": "3",
+      "gold": "9",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0214",
+      "pred": "77",
+      "gold": "77",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{77}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0215",
+      "pred": "149",
+      "gold": "149",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{149}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0216",
+      "pred": "23",
+      "gold": "26",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{23}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0217",
+      "pred": "0095",
+      "gold": "95",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{0095}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0218",
+      "pred": "37",
+      "gold": "43",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0219",
+      "pred": "48",
+      "gold": "-48",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{48}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0220",
+      "pred": "1",
+      "gold": "53",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0221",
+      "pred": "0255",
+      "gold": "0255",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{0255}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0222",
+      "pred": "65",
+      "gold": "29",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{65}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0223",
+      "pred": "-51",
+      "gold": "-51",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{-51}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0224",
+      "pred": "-46",
+      "gold": "46",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{-46}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0225",
+      "pred": "5",
+      "gold": "5",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{5}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0226",
+      "pred": "75",
+      "gold": "2",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{75}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0227",
+      "pred": "8153",
+      "gold": "8153",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{8153}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0228",
+      "pred": "3",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0229",
+      "pred": "57",
+      "gold": "49",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0230",
+      "pred": "1",
+      "gold": "0",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0231",
+      "pred": "9305",
+      "gold": "9305",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{9305}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0232",
+      "pred": "36",
+      "gold": "36",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{36}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0233",
+      "pred": "2951",
+      "gold": "2951",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{2951}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0234",
+      "pred": "-15",
+      "gold": "-15",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{-15}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0235",
+      "pred": "22",
+      "gold": "22",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{22}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0236",
+      "pred": "104",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{104}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0237",
+      "pred": "3623",
+      "gold": "3623",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{3623}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0238",
+      "pred": "3864",
+      "gold": "3864",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{3864}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0239",
+      "pred": "2",
+      "gold": "0",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0240",
+      "pred": "64",
+      "gold": "64",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{64}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0241",
+      "pred": "9722",
+      "gold": "9722",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{9722}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0242",
+      "pred": "13",
+      "gold": "13",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{13}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0243",
+      "pred": "1",
+      "gold": "19",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0244",
+      "pred": "32",
+      "gold": "4",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{32}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0245",
+      "pred": "3820",
+      "gold": "3820",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{3820}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0246",
+      "pred": "3",
+      "gold": "4",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0247",
+      "pred": "3030",
+      "gold": "3030",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{3030}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0248",
+      "pred": "163",
+      "gold": "163",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{163}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0249",
+      "pred": "5843",
+      "gold": "5843",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{5843}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0250",
+      "pred": "0139",
+      "gold": "0139",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{0139}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0251",
+      "pred": "7",
+      "gold": "1",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0252",
+      "pred": "35",
+      "gold": "35",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{35}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0253",
+      "pred": "33",
+      "gold": "33",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{33}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0254",
+      "pred": "35",
+      "gold": "29",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{35}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0255",
+      "pred": "9585",
+      "gold": "9585",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{9585}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0256",
+      "pred": "7739",
+      "gold": "7739",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{7739}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0257",
+      "pred": "-23",
+      "gold": "-23",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{-23}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0258",
+      "pred": "630",
+      "gold": "620",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{630}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0259",
+      "pred": "53",
+      "gold": "-51",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{53}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0260",
+      "pred": "3071",
+      "gold": "3071",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{3071}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0261",
+      "pred": "3462",
+      "gold": "3462",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{3462}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0262",
+      "pred": "1602",
+      "gold": "1608",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{1602}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0263",
+      "pred": "0",
+      "gold": "5",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0264",
+      "pred": "4265",
+      "gold": "4265",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{4265}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0265",
+      "pred": "65",
+      "gold": "61",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{65}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0266",
+      "pred": "10",
+      "gold": "10",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{10}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0267",
+      "pred": "18",
+      "gold": "18",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{18}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0268",
+      "pred": "1495",
+      "gold": "1495",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{1495}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0269",
+      "pred": "7029",
+      "gold": "6958",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{7029}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0270",
+      "pred": "9310",
+      "gold": "9310",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{9310}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0271",
+      "pred": "2",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0272",
+      "pred": "83",
+      "gold": "81",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{83}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0273",
+      "pred": "93",
+      "gold": "-93",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{93}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0274",
+      "pred": "37",
+      "gold": "79",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0275",
+      "pred": "2825",
+      "gold": "2825",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{2825}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0276",
+      "pred": "37",
+      "gold": "30",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0277",
+      "pred": "27",
+      "gold": "26",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0278",
+      "pred": "2",
+      "gold": "5",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0279",
+      "pred": "6",
+      "gold": "0",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{6}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0280",
+      "pred": "2",
+      "gold": "-2",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0281",
+      "pred": "85",
+      "gold": "0",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0282",
+      "pred": "1288",
+      "gold": "1288",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{1288}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0283",
+      "pred": "63",
+      "gold": "133",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{63}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0284",
+      "pred": "3277",
+      "gold": "3277",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{3277}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0285",
+      "pred": "1179",
+      "gold": "1179",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{1179}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0286",
+      "pred": "27",
+      "gold": "67",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0287",
+      "pred": "7",
+      "gold": "7",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0288",
+      "pred": "161",
+      "gold": "161",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{161}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0289",
+      "pred": "-16",
+      "gold": "-16",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{-16}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0290",
+      "pred": "0556",
+      "gold": "0556",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{0556}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0291",
+      "pred": "16",
+      "gold": "06",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{16}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0292",
+      "pred": "2",
+      "gold": "-24",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0293",
+      "pred": "93",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{93}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0294",
+      "pred": "96",
+      "gold": "96",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{96}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0295",
+      "pred": "0",
+      "gold": "0",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0296",
+      "pred": "4379",
+      "gold": "4379",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{4379}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0297",
+      "pred": "82",
+      "gold": "82",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{82}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0298",
+      "pred": "5239",
+      "gold": "5239",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{5239}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0299",
+      "pred": "0",
+      "gold": "0",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0300",
+      "pred": "38",
+      "gold": "15",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{38}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0301",
+      "pred": "0",
+      "gold": "1",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0302",
+      "pred": "1285",
+      "gold": "1285",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{1285}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0303",
+      "pred": "1",
+      "gold": "0",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0304",
+      "pred": "39",
+      "gold": "41",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{39}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0305",
+      "pred": "0541",
+      "gold": "0541",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{0541}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0306",
+      "pred": "2240",
+      "gold": "2240",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{2240}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0307",
+      "pred": "0",
+      "gold": "0",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0308",
+      "pred": "74",
+      "gold": "74",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{74}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0309",
+      "pred": "51",
+      "gold": "-51",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{51}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0310",
+      "pred": "94",
+      "gold": "04",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{94}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0311",
+      "pred": "75",
+      "gold": "75",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{75}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0312",
+      "pred": "6316",
+      "gold": "6316",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{6316}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0313",
+      "pred": "4225",
+      "gold": "4225",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{4225}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0314",
+      "pred": "1122",
+      "gold": "1122",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{1122}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0315",
+      "pred": "12",
+      "gold": "26",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0316",
+      "pred": "6429",
+      "gold": "6429",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{6429}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0317",
+      "pred": "1",
+      "gold": "04",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0318",
+      "pred": "7366",
+      "gold": "7366",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{7366}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0319",
+      "pred": "2032",
+      "gold": "2032",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{2032}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0320",
+      "pred": "6939",
+      "gold": "6939",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{6939}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0321",
+      "pred": "86",
+      "gold": "86",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{86}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0322",
+      "pred": "2880",
+      "gold": "2880",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{2880}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0323",
+      "pred": "128",
+      "gold": "108",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{128}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0324",
+      "pred": "42",
+      "gold": "42",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{42}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0325",
+      "pred": "85",
+      "gold": "1",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{85}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0326",
+      "pred": "5164",
+      "gold": "5164",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{5164}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0327",
+      "pred": "0715",
+      "gold": "0715",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{0715}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0328",
+      "pred": "7",
+      "gold": "0",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0329",
+      "pred": "10",
+      "gold": "10",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{10}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0330",
+      "pred": "2539",
+      "gold": "2539",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{2539}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0331",
+      "pred": "40",
+      "gold": "140",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{40}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0332",
+      "pred": "6701",
+      "gold": "6701",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{6701}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0333",
+      "pred": "1672",
+      "gold": "1672",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{1672}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0334",
+      "pred": "7827",
+      "gold": "7827",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{7827}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0335",
+      "pred": "-28",
+      "gold": "-28",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{-28}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0336",
+      "pred": "5253",
+      "gold": "5253",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{5253}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0337",
+      "pred": "27",
+      "gold": "-5",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{27}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0338",
+      "pred": "6616",
+      "gold": "6616",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{6616}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0339",
+      "pred": "25",
+      "gold": "85",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{25}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0340",
+      "pred": "132",
+      "gold": "132",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{132}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0341",
+      "pred": "4",
+      "gold": "4",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{4}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0342",
+      "pred": "2188",
+      "gold": "2188",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{2188}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0343",
+      "pred": "36",
+      "gold": "36",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{36}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0344",
+      "pred": "7",
+      "gold": "8",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0345",
+      "pred": "2",
+      "gold": "6",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0346",
+      "pred": "6319",
+      "gold": "6319",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{6319}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0347",
+      "pred": "51",
+      "gold": "51",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{51}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0348",
+      "pred": "0",
+      "gold": "0",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0349",
+      "pred": "55",
+      "gold": "-55",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{55}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0350",
+      "pred": "2804",
+      "gold": "2804",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{2804}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0351",
+      "pred": "40",
+      "gold": "40",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{40}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0352",
+      "pred": "7",
+      "gold": "6",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0353",
+      "pred": "80",
+      "gold": "68",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{80}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0354",
+      "pred": "3969",
+      "gold": "3888",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{3969}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0355",
+      "pred": "4",
+      "gold": "4",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{4}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0356",
+      "pred": "17",
+      "gold": "87",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{17}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0357",
+      "pred": "0600",
+      "gold": "600",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{0600}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0358",
+      "pred": "0",
+      "gold": "1",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0359",
+      "pred": "-12",
+      "gold": "-12",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{-12}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0360",
+      "pred": "24",
+      "gold": "36",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{24}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0361",
+      "pred": "0776",
+      "gold": "776",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{0776}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0362",
+      "pred": "0",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0363",
+      "pred": "7063",
+      "gold": "7063",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{7063}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0364",
+      "pred": "1",
+      "gold": "11",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0365",
+      "pred": "67",
+      "gold": "-67",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{67}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0366",
+      "pred": "92",
+      "gold": "82",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{92}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0367",
+      "pred": "37",
+      "gold": "19",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{37}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0368",
+      "pred": "0",
+      "gold": "2",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0369",
+      "pred": "0",
+      "gold": "0",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0370",
+      "pred": "6927",
+      "gold": "6927",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{6927}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0371",
+      "pred": "28",
+      "gold": "28",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{28}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0372",
+      "pred": "-15",
+      "gold": "-15",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{-15}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0373",
+      "pred": "133",
+      "gold": "132",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{133}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0374",
+      "pred": "4695",
+      "gold": "4695",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{4695}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0375",
+      "pred": "0",
+      "gold": "0",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0376",
+      "pred": "8777",
+      "gold": "8777",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{8777}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0377",
+      "pred": "0572",
+      "gold": "0572",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{0572}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0378",
+      "pred": "3464",
+      "gold": "3464",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{3464}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0379",
+      "pred": "1995",
+      "gold": "2106",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{1995}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0380",
+      "pred": "0470",
+      "gold": "0470",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{0470}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0381",
+      "pred": "0",
+      "gold": "0",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0382",
+      "pred": "174",
+      "gold": "174",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{174}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0383",
+      "pred": "-2",
+      "gold": "-2",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{-2}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0384",
+      "pred": "2065",
+      "gold": "2065",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{2065}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0385",
+      "pred": "199",
+      "gold": "79",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{199}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0386",
+      "pred": "7",
+      "gold": "22",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0387",
+      "pred": "3203",
+      "gold": "3203",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{3203}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0388",
+      "pred": "2031",
+      "gold": "2031",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{2031}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0389",
+      "pred": "43",
+      "gold": "82",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{43}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0390",
+      "pred": "0",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0391",
+      "pred": "1211",
+      "gold": "1211",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{1211}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0392",
+      "pred": "62",
+      "gold": "62",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{62}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0393",
+      "pred": "74",
+      "gold": "74",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{74}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0394",
+      "pred": "1760",
+      "gold": "1760",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{1760}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0395",
+      "pred": "3200",
+      "gold": "3200",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{3200}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0396",
+      "pred": "57",
+      "gold": "740",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{57}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0397",
+      "pred": "2262",
+      "gold": "2262",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{2262}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0398",
+      "pred": "-2",
+      "gold": "2",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{-2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0399",
+      "pred": "2",
+      "gold": "20",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0400",
+      "pred": "-12",
+      "gold": "-12",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{-12}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0401",
+      "pred": "0",
+      "gold": "5",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0402",
+      "pred": "324",
+      "gold": "324",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{324}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0403",
+      "pred": "66",
+      "gold": "66",
+      "operator": "+",
+      "subtype": "guess",
+      "completion": "\\boxed{66}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0404",
+      "pred": "-27",
+      "gold": "27",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{-27}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0405",
+      "pred": "35",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{35}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0406",
+      "pred": "23",
+      "gold": "23",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{23}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0407",
+      "pred": "-58",
+      "gold": "58",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{-58}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0408",
+      "pred": "174",
+      "gold": "174",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{174}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0409",
+      "pred": "6379",
+      "gold": "7031",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{6379}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0410",
+      "pred": "4373",
+      "gold": "4373",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{4373}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0411",
+      "pred": "92",
+      "gold": "1",
+      "operator": "&",
+      "subtype": "guess",
+      "completion": "\\boxed{92}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0412",
+      "pred": "2961",
+      "gold": "2961",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{2961}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0413",
+      "pred": "34",
+      "gold": "12",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{34}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0414",
+      "pred": "68",
+      "gold": "72",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{68}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0415",
+      "pred": "4151",
+      "gold": "4814",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{4151}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0416",
+      "pred": "8257",
+      "gold": "8257",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{8257}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0417",
+      "pred": "53",
+      "gold": "153",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{53}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0418",
+      "pred": "72",
+      "gold": "72",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{72}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0419",
+      "pred": "1",
+      "gold": "0",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0420",
+      "pred": "125",
+      "gold": "125",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{125}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0421",
+      "pred": "7",
+      "gold": "1",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{7}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0422",
+      "pred": "29",
+      "gold": "29",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{29}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0423",
+      "pred": "46",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "completion": "\\boxed{46}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0424",
+      "pred": "-10",
+      "gold": "-8",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{-10}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0425",
+      "pred": "-72",
+      "gold": "72",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{-72}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0426",
+      "pred": "12",
+      "gold": "1",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0427",
+      "pred": "-37",
+      "gold": "-37",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{-37}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0428",
+      "pred": "9355",
+      "gold": "9355",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{9355}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0429",
+      "pred": "-8",
+      "gold": "-8",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{-8}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0430",
+      "pred": "91",
+      "gold": "91",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{91}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0431",
+      "pred": "73",
+      "gold": "-57",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0432",
+      "pred": "0",
+      "gold": "2",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0433",
+      "pred": "13",
+      "gold": "69",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{13}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0434",
+      "pred": "3112",
+      "gold": "3112",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{3112}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0435",
+      "pred": "183",
+      "gold": "183",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{183}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0436",
+      "pred": "2",
+      "gold": "8",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0437",
+      "pred": "7127",
+      "gold": "7127",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{7127}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0438",
+      "pred": "1932",
+      "gold": "1932",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{1932}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0439",
+      "pred": "6457",
+      "gold": "6457",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{6457}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0440",
+      "pred": "4103",
+      "gold": "4103",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{4103}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0441",
+      "pred": "-13",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "completion": "\\boxed{-13}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0442",
+      "pred": "12",
+      "gold": "-12",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{12}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0443",
+      "pred": "14",
+      "gold": "4",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{14}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0444",
+      "pred": "39",
+      "gold": "1",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{39}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0445",
+      "pred": "87",
+      "gold": "87",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{87}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0446",
+      "pred": "0",
+      "gold": "0",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0447",
+      "pred": "-1",
+      "gold": "6",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{-1}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0448",
+      "pred": "1251",
+      "gold": "1251",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{1251}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0449",
+      "pred": "2",
+      "gold": "22",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{2}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0450",
+      "pred": "121",
+      "gold": "11",
+      "operator": "$",
+      "subtype": "deduce",
+      "completion": "\\boxed{121}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0451",
+      "pred": "-35",
+      "gold": "-35",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{-35}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0452",
+      "pred": "3",
+      "gold": "3",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{3}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0453",
+      "pred": "6",
+      "gold": "14",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{6}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0454",
+      "pred": "6967",
+      "gold": "6967",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{6967}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0455",
+      "pred": "-64",
+      "gold": "-64",
+      "operator": "!",
+      "subtype": "deduce",
+      "completion": "\\boxed{-64}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0456",
+      "pred": "73",
+      "gold": "71",
+      "operator": "?",
+      "subtype": "deduce",
+      "completion": "\\boxed{73}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0457",
+      "pred": "6172",
+      "gold": "6172",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{6172}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0458",
+      "pred": "-3",
+      "gold": "29",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{-3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0459",
+      "pred": "3979",
+      "gold": "3979",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{3979}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0460",
+      "pred": "2793",
+      "gold": "2793",
+      "operator": "-",
+      "subtype": "guess",
+      "completion": "\\boxed{2793}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0461",
+      "pred": "3",
+      "gold": "1",
+      "operator": "}",
+      "subtype": "guess",
+      "completion": "\\boxed{3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0462",
+      "pred": "56",
+      "gold": "-56",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{56}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0463",
+      "pred": "4373",
+      "gold": "4373",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{4373}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0464",
+      "pred": "0586",
+      "gold": "586",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{0586}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0465",
+      "pred": "90",
+      "gold": "80",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{90}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0466",
+      "pred": "0",
+      "gold": "0",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0467",
+      "pred": "29",
+      "gold": "29",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{29}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0468",
+      "pred": "8024",
+      "gold": "8084",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{8024}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0469",
+      "pred": "6117",
+      "gold": "6117",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{6117}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0470",
+      "pred": "10",
+      "gold": "10",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{10}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0471",
+      "pred": "33",
+      "gold": "33",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{33}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0472",
+      "pred": "16",
+      "gold": "-16",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{16}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0473",
+      "pred": "7727",
+      "gold": "7727",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{7727}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0474",
+      "pred": "4662",
+      "gold": "4662",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{4662}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0475",
+      "pred": "3460",
+      "gold": "3460",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{3460}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0476",
+      "pred": "7129",
+      "gold": "7129",
+      "operator": "@",
+      "subtype": "deduce",
+      "completion": "\\boxed{7129}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0477",
+      "pred": "-3",
+      "gold": "-35",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{-3}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0478",
+      "pred": "0",
+      "gold": "0",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0479",
+      "pred": "0",
+      "gold": "4",
+      "operator": "}",
+      "subtype": "deduce",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0480",
+      "pred": "0",
+      "gold": "-80",
+      "operator": "^",
+      "subtype": "guess",
+      "completion": "\\boxed{0}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0481",
+      "pred": "9279",
+      "gold": "9279",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{9279}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0482",
+      "pred": "5551",
+      "gold": "5621",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{5551}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0483",
+      "pred": "69",
+      "gold": "6900",
+      "operator": "^",
+      "subtype": "deduce",
+      "completion": "\\boxed{69}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0484",
+      "pred": "182",
+      "gold": "182",
+      "operator": "$",
+      "subtype": "guess",
+      "completion": "\\boxed{182}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0485",
+      "pred": "8704",
+      "gold": "8832",
+      "operator": "@",
+      "subtype": "guess",
+      "completion": "\\boxed{8704}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0486",
+      "pred": "7673",
+      "gold": "7673",
+      "operator": "{",
+      "subtype": "guess",
+      "completion": "\\boxed{7673}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0487",
+      "pred": "25",
+      "gold": "25",
+      "operator": "/",
+      "subtype": "guess",
+      "completion": "\\boxed{25}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0488",
+      "pred": "4679",
+      "gold": "4679",
+      "operator": "{",
+      "subtype": "deduce",
+      "completion": "\\boxed{4679}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0489",
+      "pred": "4446",
+      "gold": "4446",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{4446}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0490",
+      "pred": "8632",
+      "gold": "8632",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{8632}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0491",
+      "pred": "8066",
+      "gold": "8066",
+      "operator": "&",
+      "subtype": "deduce",
+      "completion": "\\boxed{8066}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0492",
+      "pred": "-25",
+      "gold": "25",
+      "operator": "+",
+      "subtype": "deduce",
+      "completion": "\\boxed{-25}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0493",
+      "pred": "0151",
+      "gold": "0151",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{0151}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0494",
+      "pred": "9149",
+      "gold": "9149",
+      "operator": "%",
+      "subtype": "deduce",
+      "completion": "\\boxed{9149}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0495",
+      "pred": "26",
+      "gold": "26",
+      "operator": "-",
+      "subtype": "deduce",
+      "completion": "\\boxed{26}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0496",
+      "pred": "29",
+      "gold": "29",
+      "operator": "/",
+      "subtype": "deduce",
+      "completion": "\\boxed{29}",
+      "correct": true
+    },
+    {
+      "id": "synth_seen_0497",
+      "pred": "26",
+      "gold": "12",
+      "operator": "?",
+      "subtype": "guess",
+      "completion": "\\boxed{26}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0498",
+      "pred": "33",
+      "gold": "13",
+      "operator": "%",
+      "subtype": "guess",
+      "completion": "\\boxed{33}",
+      "correct": false
+    },
+    {
+      "id": "synth_seen_0499",
+      "pred": "8",
+      "gold": "6",
+      "operator": "*",
+      "subtype": "deduce",
+      "completion": "\\boxed{8}",
+      "correct": false
+    }
+  ]
+}

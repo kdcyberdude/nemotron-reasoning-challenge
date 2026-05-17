@@ -1,0 +1,9595 @@
+{
+  "n_total": 500,
+  "n_correct": 8,
+  "accuracy": 0.016,
+  "wilson_low": 0.008129155320203278,
+  "wilson_high": 0.03125147541771118,
+  "per_operator": {
+    "@": {
+      "n_total": 42,
+      "n_correct": 1,
+      "accuracy": 0.023809523809523808,
+      "wilson_low": 0.00421529549910029,
+      "wilson_high": 0.12321481165248252
+    },
+    "&": {
+      "n_total": 43,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08201257002322722
+    },
+    "%": {
+      "n_total": 43,
+      "n_correct": 2,
+      "accuracy": 0.046511627906976744,
+      "wilson_low": 0.012848990317319689,
+      "wilson_high": 0.15455775923863058
+    },
+    "$": {
+      "n_total": 59,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.061131479784092065
+    },
+    "#": {
+      "n_total": 37,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.09406095745514377
+    },
+    "*": {
+      "n_total": 64,
+      "n_correct": 2,
+      "accuracy": 0.03125,
+      "wilson_low": 0.00861195771251659,
+      "wilson_high": 0.10697493882294247
+    },
+    "^": {
+      "n_total": 33,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.10427343003561192
+    },
+    "?": {
+      "n_total": 42,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.08380161250916197
+    },
+    "!": {
+      "n_total": 60,
+      "n_correct": 1,
+      "accuracy": 0.016666666666666666,
+      "wilson_low": 0.002948083860873682,
+      "wilson_high": 0.08855338226779477
+    },
+    "-": {
+      "n_total": 36,
+      "n_correct": 1,
+      "accuracy": 0.027777777777777776,
+      "wilson_low": 0.004920280295569679,
+      "wilson_high": 0.141700337350308
+    },
+    "+": {
+      "n_total": 41,
+      "n_correct": 1,
+      "accuracy": 0.024390243902439025,
+      "wilson_low": 0.00431842027071648,
+      "wilson_high": 0.12595347011678087
+    }
+  },
+  "exp_id": "S05-synthetic_unseen_operator_family",
+  "split_csv": "equation_numeric_guess_plan/eval/synthetic_unseen_operator_family.csv",
+  "wall_seconds": 270.3783338069916,
+  "n_samples": 8,
+  "temperature": 0.7,
+  "aggregator": "majority",
+  "mean_agreement": 0.02,
+  "preds": [
+    {
+      "id": "synth_unseen_0000",
+      "pred": "",
+      "gold": "8",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0001",
+      "pred": "",
+      "gold": "54",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0002",
+      "pred": "8192",
+      "gold": "15",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "8192",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0003",
+      "pred": "16",
+      "gold": "90",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "16",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0004",
+      "pred": "",
+      "gold": "0",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0005",
+      "pred": "",
+      "gold": "43",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0006",
+      "pred": "",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0007",
+      "pred": "17",
+      "gold": "64",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "17",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0008",
+      "pred": "",
+      "gold": "24",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0009",
+      "pred": "",
+      "gold": "26",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0010",
+      "pred": "",
+      "gold": "30",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0011",
+      "pred": "",
+      "gold": "126",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0012",
+      "pred": "",
+      "gold": "75",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0013",
+      "pred": "",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0014",
+      "pred": "",
+      "gold": "55",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0015",
+      "pred": "44",
+      "gold": "38",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "44",
+        "",
+        "26",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0016",
+      "pred": "",
+      "gold": "39",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0017",
+      "pred": "",
+      "gold": "45",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0018",
+      "pred": "",
+      "gold": "45",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0019",
+      "pred": "",
+      "gold": "20",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0020",
+      "pred": "",
+      "gold": "28",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0021",
+      "pred": "",
+      "gold": "44",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0022",
+      "pred": "",
+      "gold": "68",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0023",
+      "pred": "",
+      "gold": "68",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0024",
+      "pred": "",
+      "gold": "114",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0025",
+      "pred": "",
+      "gold": "113",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0026",
+      "pred": "342",
+      "gold": "49",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "342",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0027",
+      "pred": "",
+      "gold": "81",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0028",
+      "pred": "",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0029",
+      "pred": "",
+      "gold": "114",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0030",
+      "pred": "21",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "21",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0031",
+      "pred": "",
+      "gold": "15",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0032",
+      "pred": "",
+      "gold": "90",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0033",
+      "pred": "",
+      "gold": "57",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0034",
+      "pred": "",
+      "gold": "68",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0035",
+      "pred": "",
+      "gold": "117",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0036",
+      "pred": "",
+      "gold": "123",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0037",
+      "pred": "",
+      "gold": "123",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0038",
+      "pred": "",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0039",
+      "pred": "",
+      "gold": "55",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0040",
+      "pred": "",
+      "gold": "125",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0041",
+      "pred": "",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0042",
+      "pred": "24",
+      "gold": "4",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "24",
+        "",
+        "45",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0043",
+      "pred": "",
+      "gold": "73",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0044",
+      "pred": "3",
+      "gold": "24",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "3",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0045",
+      "pred": "",
+      "gold": "90",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0046",
+      "pred": "",
+      "gold": "12",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0047",
+      "pred": "",
+      "gold": "50",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0048",
+      "pred": "",
+      "gold": "118",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0049",
+      "pred": "",
+      "gold": "90",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0050",
+      "pred": "",
+      "gold": "38",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0051",
+      "pred": "",
+      "gold": "83",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0052",
+      "pred": "",
+      "gold": "15",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0053",
+      "pred": "-53",
+      "gold": "53",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "-53",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0054",
+      "pred": "",
+      "gold": "97",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0055",
+      "pred": "",
+      "gold": "13",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0056",
+      "pred": "",
+      "gold": "109",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0057",
+      "pred": "77",
+      "gold": "49",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "77",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0058",
+      "pred": "",
+      "gold": "87",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0059",
+      "pred": "",
+      "gold": "97",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0060",
+      "pred": "",
+      "gold": "88",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0061",
+      "pred": "24",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "24",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0062",
+      "pred": "",
+      "gold": "28",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0063",
+      "pred": "",
+      "gold": "95",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0064",
+      "pred": "",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0065",
+      "pred": "",
+      "gold": "48",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0066",
+      "pred": "",
+      "gold": "39",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0067",
+      "pred": "4",
+      "gold": "4",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "4",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0068",
+      "pred": "23",
+      "gold": "127",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "23",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0069",
+      "pred": "",
+      "gold": "81",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0070",
+      "pred": "",
+      "gold": "28",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0071",
+      "pred": "211",
+      "gold": "108",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "211",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0072",
+      "pred": "",
+      "gold": "113",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0073",
+      "pred": "",
+      "gold": "69",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0074",
+      "pred": "",
+      "gold": "78",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0075",
+      "pred": "",
+      "gold": "106",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0076",
+      "pred": "",
+      "gold": "20",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0077",
+      "pred": "499",
+      "gold": "50",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "499",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0078",
+      "pred": "",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0079",
+      "pred": "",
+      "gold": "45",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0080",
+      "pred": "",
+      "gold": "118",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0081",
+      "pred": "",
+      "gold": "42",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0082",
+      "pred": "",
+      "gold": "35",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0083",
+      "pred": "",
+      "gold": "113",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0084",
+      "pred": "",
+      "gold": "59",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0085",
+      "pred": "",
+      "gold": "27",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0086",
+      "pred": "",
+      "gold": "78",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0087",
+      "pred": "",
+      "gold": "83",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0088",
+      "pred": "",
+      "gold": "56",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0089",
+      "pred": "",
+      "gold": "2",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0090",
+      "pred": "",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0091",
+      "pred": "",
+      "gold": "123",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0092",
+      "pred": "",
+      "gold": "91",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0093",
+      "pred": "",
+      "gold": "46",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0094",
+      "pred": "",
+      "gold": "108",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0095",
+      "pred": "",
+      "gold": "77",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0096",
+      "pred": "",
+      "gold": "16",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0097",
+      "pred": "",
+      "gold": "97",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0098",
+      "pred": "",
+      "gold": "62",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0099",
+      "pred": "",
+      "gold": "55",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0100",
+      "pred": "",
+      "gold": "5",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0101",
+      "pred": "",
+      "gold": "105",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0102",
+      "pred": "",
+      "gold": "54",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0103",
+      "pred": "",
+      "gold": "9",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0104",
+      "pred": "",
+      "gold": "56",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0105",
+      "pred": "",
+      "gold": "93",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0106",
+      "pred": "",
+      "gold": "29",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0107",
+      "pred": "",
+      "gold": "88",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0108",
+      "pred": "",
+      "gold": "38",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0109",
+      "pred": "56",
+      "gold": "48",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "56",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0110",
+      "pred": "",
+      "gold": "64",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0111",
+      "pred": "",
+      "gold": "43",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0112",
+      "pred": "16",
+      "gold": "4",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "16",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0113",
+      "pred": "",
+      "gold": "11",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0114",
+      "pred": "",
+      "gold": "68",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0115",
+      "pred": "",
+      "gold": "91",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0116",
+      "pred": "",
+      "gold": "85",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0117",
+      "pred": "",
+      "gold": "18",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0118",
+      "pred": "",
+      "gold": "59",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0119",
+      "pred": "",
+      "gold": "74",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0120",
+      "pred": "8",
+      "gold": "8",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "8",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0121",
+      "pred": "",
+      "gold": "49",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0122",
+      "pred": "",
+      "gold": "115",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0123",
+      "pred": "",
+      "gold": "78",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0124",
+      "pred": "",
+      "gold": "121",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0125",
+      "pred": "146",
+      "gold": "82",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "146",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0126",
+      "pred": "",
+      "gold": "22",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0127",
+      "pred": "7",
+      "gold": "54",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "7",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0128",
+      "pred": "0",
+      "gold": "110",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "0",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0129",
+      "pred": "",
+      "gold": "87",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0130",
+      "pred": "",
+      "gold": "42",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0131",
+      "pred": "",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0132",
+      "pred": "",
+      "gold": "118",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0133",
+      "pred": "",
+      "gold": "120",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0134",
+      "pred": "",
+      "gold": "120",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0135",
+      "pred": "",
+      "gold": "114",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0136",
+      "pred": "",
+      "gold": "39",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0137",
+      "pred": "",
+      "gold": "74",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0138",
+      "pred": "",
+      "gold": "86",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0139",
+      "pred": "",
+      "gold": "53",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0140",
+      "pred": "",
+      "gold": "127",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0141",
+      "pred": "",
+      "gold": "62",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0142",
+      "pred": "",
+      "gold": "64",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0143",
+      "pred": "",
+      "gold": "118",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0144",
+      "pred": "",
+      "gold": "97",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0145",
+      "pred": "",
+      "gold": "55",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0146",
+      "pred": "",
+      "gold": "56",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0147",
+      "pred": "",
+      "gold": "90",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0148",
+      "pred": "",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0149",
+      "pred": "",
+      "gold": "119",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0150",
+      "pred": "",
+      "gold": "1",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0151",
+      "pred": "",
+      "gold": "88",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0152",
+      "pred": "",
+      "gold": "76",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0153",
+      "pred": "",
+      "gold": "48",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0154",
+      "pred": "",
+      "gold": "117",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0155",
+      "pred": "98",
+      "gold": "90",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "98"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0156",
+      "pred": "",
+      "gold": "30",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0157",
+      "pred": "",
+      "gold": "123",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0158",
+      "pred": "",
+      "gold": "102",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0159",
+      "pred": "",
+      "gold": "65",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0160",
+      "pred": "",
+      "gold": "116",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0161",
+      "pred": "",
+      "gold": "14",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0162",
+      "pred": "",
+      "gold": "27",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0163",
+      "pred": "",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0164",
+      "pred": "",
+      "gold": "120",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0165",
+      "pred": "",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0166",
+      "pred": "",
+      "gold": "127",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0167",
+      "pred": "",
+      "gold": "12",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0168",
+      "pred": "",
+      "gold": "81",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0169",
+      "pred": "",
+      "gold": "117",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0170",
+      "pred": "",
+      "gold": "115",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0171",
+      "pred": "111",
+      "gold": "79",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "111",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0172",
+      "pred": "7197",
+      "gold": "38",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "7197",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0173",
+      "pred": "",
+      "gold": "95",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0174",
+      "pred": "",
+      "gold": "13",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0175",
+      "pred": "",
+      "gold": "114",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0176",
+      "pred": "",
+      "gold": "22",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0177",
+      "pred": "",
+      "gold": "87",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0178",
+      "pred": "",
+      "gold": "11",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0179",
+      "pred": "39",
+      "gold": "41",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "39",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0180",
+      "pred": "",
+      "gold": "13",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0181",
+      "pred": "",
+      "gold": "15",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0182",
+      "pred": "42",
+      "gold": "50",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "42",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0183",
+      "pred": "60",
+      "gold": "92",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "60",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0184",
+      "pred": "",
+      "gold": "97",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0185",
+      "pred": "",
+      "gold": "36",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0186",
+      "pred": "",
+      "gold": "8",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0187",
+      "pred": "2",
+      "gold": "45",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "2",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0188",
+      "pred": "",
+      "gold": "29",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0189",
+      "pred": "",
+      "gold": "27",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0190",
+      "pred": "",
+      "gold": "69",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0191",
+      "pred": "",
+      "gold": "91",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0192",
+      "pred": "",
+      "gold": "21",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0193",
+      "pred": "175",
+      "gold": "110",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "175",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0194",
+      "pred": "",
+      "gold": "95",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0195",
+      "pred": "",
+      "gold": "54",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0196",
+      "pred": "",
+      "gold": "49",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0197",
+      "pred": "81",
+      "gold": "41",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "81",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0198",
+      "pred": "",
+      "gold": "16",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0199",
+      "pred": "",
+      "gold": "88",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0200",
+      "pred": "",
+      "gold": "28",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0201",
+      "pred": "",
+      "gold": "115",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0202",
+      "pred": "36",
+      "gold": "15",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "36"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0203",
+      "pred": "63",
+      "gold": "65",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "63",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0204",
+      "pred": "",
+      "gold": "59",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0205",
+      "pred": "",
+      "gold": "77",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0206",
+      "pred": "",
+      "gold": "39",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0207",
+      "pred": "",
+      "gold": "29",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0208",
+      "pred": "29",
+      "gold": "47",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "29",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0209",
+      "pred": "",
+      "gold": "79",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0210",
+      "pred": "",
+      "gold": "94",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0211",
+      "pred": "",
+      "gold": "83",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0212",
+      "pred": "",
+      "gold": "6",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0213",
+      "pred": "53",
+      "gold": "117",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "53"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0214",
+      "pred": "60",
+      "gold": "68",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "60",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0215",
+      "pred": "",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0216",
+      "pred": "",
+      "gold": "40",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0217",
+      "pred": "",
+      "gold": "42",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0218",
+      "pred": "",
+      "gold": "12",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0219",
+      "pred": "",
+      "gold": "25",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0220",
+      "pred": "",
+      "gold": "96",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0221",
+      "pred": "",
+      "gold": "97",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0222",
+      "pred": "",
+      "gold": "6",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0223",
+      "pred": "",
+      "gold": "12",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0224",
+      "pred": "248",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "248",
+        "8",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0225",
+      "pred": "",
+      "gold": "9",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0226",
+      "pred": "",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0227",
+      "pred": "",
+      "gold": "43",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0228",
+      "pred": "",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0229",
+      "pred": "",
+      "gold": "85",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0230",
+      "pred": "",
+      "gold": "49",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0231",
+      "pred": "",
+      "gold": "110",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0232",
+      "pred": "",
+      "gold": "84",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0233",
+      "pred": "",
+      "gold": "113",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0234",
+      "pred": "",
+      "gold": "5",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0235",
+      "pred": "",
+      "gold": "58",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0236",
+      "pred": "",
+      "gold": "18",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0237",
+      "pred": "5",
+      "gold": "7",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "5",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0238",
+      "pred": "",
+      "gold": "52",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0239",
+      "pred": "",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0240",
+      "pred": "",
+      "gold": "49",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0241",
+      "pred": "",
+      "gold": "33",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0242",
+      "pred": "",
+      "gold": "48",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0243",
+      "pred": "",
+      "gold": "114",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0244",
+      "pred": "",
+      "gold": "12",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0245",
+      "pred": "",
+      "gold": "14",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0246",
+      "pred": "",
+      "gold": "6",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0247",
+      "pred": "",
+      "gold": "91",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0248",
+      "pred": "",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0249",
+      "pred": "",
+      "gold": "40",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0250",
+      "pred": "",
+      "gold": "65",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0251",
+      "pred": "115",
+      "gold": "99",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "115",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0252",
+      "pred": "",
+      "gold": "30",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0253",
+      "pred": "3867",
+      "gold": "101",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "3867",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0254",
+      "pred": "",
+      "gold": "121",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0255",
+      "pred": "",
+      "gold": "89",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0256",
+      "pred": "",
+      "gold": "69",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0257",
+      "pred": "",
+      "gold": "59",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0258",
+      "pred": "",
+      "gold": "101",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0259",
+      "pred": "",
+      "gold": "56",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0260",
+      "pred": "",
+      "gold": "119",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0261",
+      "pred": "14",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "14"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0262",
+      "pred": "",
+      "gold": "27",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0263",
+      "pred": "",
+      "gold": "122",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0264",
+      "pred": "",
+      "gold": "45",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0265",
+      "pred": "",
+      "gold": "45",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0266",
+      "pred": "",
+      "gold": "26",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0267",
+      "pred": "",
+      "gold": "120",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0268",
+      "pred": "",
+      "gold": "73",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0269",
+      "pred": "",
+      "gold": "37",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0270",
+      "pred": "",
+      "gold": "14",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0271",
+      "pred": "5",
+      "gold": "30",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "5",
+        "",
+        "",
+        "",
+        "78",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0272",
+      "pred": "-19",
+      "gold": "14",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "-19",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0273",
+      "pred": "",
+      "gold": "45",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0274",
+      "pred": "",
+      "gold": "47",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0275",
+      "pred": "",
+      "gold": "105",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0276",
+      "pred": "",
+      "gold": "47",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0277",
+      "pred": "54",
+      "gold": "126",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "54",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0278",
+      "pred": "",
+      "gold": "123",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0279",
+      "pred": "",
+      "gold": "49",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0280",
+      "pred": "",
+      "gold": "127",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0281",
+      "pred": "",
+      "gold": "110",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0282",
+      "pred": "",
+      "gold": "37",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0283",
+      "pred": "",
+      "gold": "86",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0284",
+      "pred": "",
+      "gold": "94",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0285",
+      "pred": "",
+      "gold": "109",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0286",
+      "pred": "31",
+      "gold": "117",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "31",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0287",
+      "pred": "",
+      "gold": "30",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0288",
+      "pred": "",
+      "gold": "2",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0289",
+      "pred": "",
+      "gold": "45",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0290",
+      "pred": "",
+      "gold": "21",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0291",
+      "pred": "14",
+      "gold": "33",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "14",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0292",
+      "pred": "",
+      "gold": "39",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0293",
+      "pred": "4774",
+      "gold": "101",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "4774",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0294",
+      "pred": "",
+      "gold": "2",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0295",
+      "pred": "",
+      "gold": "87",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0296",
+      "pred": "",
+      "gold": "104",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0297",
+      "pred": "",
+      "gold": "105",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0298",
+      "pred": "",
+      "gold": "29",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0299",
+      "pred": "",
+      "gold": "33",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0300",
+      "pred": "",
+      "gold": "94",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0301",
+      "pred": "22",
+      "gold": "0",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "22",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0302",
+      "pred": "",
+      "gold": "97",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0303",
+      "pred": "",
+      "gold": "73",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0304",
+      "pred": "",
+      "gold": "70",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0305",
+      "pred": "",
+      "gold": "92",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0306",
+      "pred": "",
+      "gold": "33",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0307",
+      "pred": "",
+      "gold": "22",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0308",
+      "pred": "",
+      "gold": "56",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0309",
+      "pred": "",
+      "gold": "81",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0310",
+      "pred": "",
+      "gold": "35",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0311",
+      "pred": "",
+      "gold": "20",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0312",
+      "pred": "",
+      "gold": "47",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0313",
+      "pred": "",
+      "gold": "104",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0314",
+      "pred": "",
+      "gold": "62",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0315",
+      "pred": "",
+      "gold": "20",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0316",
+      "pred": "-14",
+      "gold": "54",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "-14",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0317",
+      "pred": "",
+      "gold": "3",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0318",
+      "pred": "",
+      "gold": "65",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0319",
+      "pred": "",
+      "gold": "22",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0320",
+      "pred": "63",
+      "gold": "27",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "63"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0321",
+      "pred": "",
+      "gold": "53",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0322",
+      "pred": "",
+      "gold": "23",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0323",
+      "pred": "",
+      "gold": "81",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0324",
+      "pred": "",
+      "gold": "125",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0325",
+      "pred": "",
+      "gold": "77",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0326",
+      "pred": "",
+      "gold": "22",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0327",
+      "pred": "",
+      "gold": "27",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0328",
+      "pred": "",
+      "gold": "35",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0329",
+      "pred": "",
+      "gold": "48",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0330",
+      "pred": "",
+      "gold": "13",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0331",
+      "pred": "",
+      "gold": "94",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0332",
+      "pred": "12",
+      "gold": "77",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "12",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0333",
+      "pred": "",
+      "gold": "63",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0334",
+      "pred": "",
+      "gold": "114",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0335",
+      "pred": "",
+      "gold": "73",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0336",
+      "pred": "7",
+      "gold": "48",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "7",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0337",
+      "pred": "",
+      "gold": "103",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0338",
+      "pred": "",
+      "gold": "4",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0339",
+      "pred": "78",
+      "gold": "8",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "78",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0340",
+      "pred": "",
+      "gold": "56",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0341",
+      "pred": "",
+      "gold": "53",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0342",
+      "pred": "",
+      "gold": "41",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0343",
+      "pred": "",
+      "gold": "108",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0344",
+      "pred": "",
+      "gold": "25",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0345",
+      "pred": "",
+      "gold": "119",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0346",
+      "pred": "",
+      "gold": "112",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0347",
+      "pred": "171",
+      "gold": "11",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "171",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0348",
+      "pred": "",
+      "gold": "85",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0349",
+      "pred": "",
+      "gold": "27",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0350",
+      "pred": "",
+      "gold": "96",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0351",
+      "pred": "",
+      "gold": "77",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0352",
+      "pred": "",
+      "gold": "112",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0353",
+      "pred": "",
+      "gold": "94",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0354",
+      "pred": "",
+      "gold": "11",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0355",
+      "pred": "",
+      "gold": "80",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0356",
+      "pred": "",
+      "gold": "26",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0357",
+      "pred": "",
+      "gold": "5",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0358",
+      "pred": "",
+      "gold": "54",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0359",
+      "pred": "",
+      "gold": "52",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0360",
+      "pred": "",
+      "gold": "90",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0361",
+      "pred": "",
+      "gold": "78",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0362",
+      "pred": "",
+      "gold": "81",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0363",
+      "pred": "",
+      "gold": "67",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0364",
+      "pred": "",
+      "gold": "95",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0365",
+      "pred": "86",
+      "gold": "78",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "86",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0366",
+      "pred": "",
+      "gold": "75",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0367",
+      "pred": "162",
+      "gold": "24",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "162"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0368",
+      "pred": "",
+      "gold": "127",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0369",
+      "pred": "0",
+      "gold": "60",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "0",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0370",
+      "pred": "",
+      "gold": "114",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0371",
+      "pred": "",
+      "gold": "16",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0372",
+      "pred": "",
+      "gold": "100",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0373",
+      "pred": "",
+      "gold": "22",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0374",
+      "pred": "",
+      "gold": "74",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0375",
+      "pred": "",
+      "gold": "103",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0376",
+      "pred": "",
+      "gold": "37",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0377",
+      "pred": "111",
+      "gold": "111",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "111"
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0378",
+      "pred": "",
+      "gold": "51",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0379",
+      "pred": "",
+      "gold": "82",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0380",
+      "pred": "",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0381",
+      "pred": "",
+      "gold": "117",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0382",
+      "pred": "",
+      "gold": "56",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0383",
+      "pred": "",
+      "gold": "109",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0384",
+      "pred": "",
+      "gold": "71",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0385",
+      "pred": "",
+      "gold": "43",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0386",
+      "pred": "17",
+      "gold": "17",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "17",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0387",
+      "pred": "",
+      "gold": "34",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0388",
+      "pred": "",
+      "gold": "125",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0389",
+      "pred": "",
+      "gold": "84",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0390",
+      "pred": "",
+      "gold": "86",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0391",
+      "pred": "1",
+      "gold": "1",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0392",
+      "pred": "3074",
+      "gold": "15",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "3074",
+        "3074",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.25,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0393",
+      "pred": "",
+      "gold": "106",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0394",
+      "pred": "",
+      "gold": "16",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0395",
+      "pred": "",
+      "gold": "109",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0396",
+      "pred": "",
+      "gold": "18",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0397",
+      "pred": "25",
+      "gold": "25",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "25",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0398",
+      "pred": "",
+      "gold": "98",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0399",
+      "pred": "",
+      "gold": "117",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0400",
+      "pred": "",
+      "gold": "18",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0401",
+      "pred": "",
+      "gold": "100",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0402",
+      "pred": "228",
+      "gold": "0",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "228",
+        "",
+        "0",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0403",
+      "pred": "",
+      "gold": "18",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0404",
+      "pred": "",
+      "gold": "14",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0405",
+      "pred": "",
+      "gold": "26",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0406",
+      "pred": "34",
+      "gold": "38",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "34",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0407",
+      "pred": "109",
+      "gold": "13",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "109"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0408",
+      "pred": "33",
+      "gold": "3",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "33",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0409",
+      "pred": "",
+      "gold": "21",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0410",
+      "pred": "",
+      "gold": "92",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0411",
+      "pred": "",
+      "gold": "1",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0412",
+      "pred": "",
+      "gold": "41",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0413",
+      "pred": "132",
+      "gold": "116",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "132",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0414",
+      "pred": "",
+      "gold": "3",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0415",
+      "pred": "",
+      "gold": "53",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0416",
+      "pred": "",
+      "gold": "106",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0417",
+      "pred": "48",
+      "gold": "66",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "48",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0418",
+      "pred": "",
+      "gold": "98",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0419",
+      "pred": "81",
+      "gold": "105",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "81",
+        "",
+        "",
+        "",
+        "29",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0420",
+      "pred": "7",
+      "gold": "7",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "7",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0421",
+      "pred": "",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0422",
+      "pred": "",
+      "gold": "10",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0423",
+      "pred": "",
+      "gold": "42",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0424",
+      "pred": "81",
+      "gold": "57",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "81",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0425",
+      "pred": "",
+      "gold": "16",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0426",
+      "pred": "122",
+      "gold": "116",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "122",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0427",
+      "pred": "",
+      "gold": "74",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0428",
+      "pred": "95",
+      "gold": "4",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "95",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0429",
+      "pred": "",
+      "gold": "125",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0430",
+      "pred": "",
+      "gold": "109",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0431",
+      "pred": "",
+      "gold": "20",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0432",
+      "pred": "",
+      "gold": "119",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0433",
+      "pred": "",
+      "gold": "86",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0434",
+      "pred": "",
+      "gold": "20",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0435",
+      "pred": "",
+      "gold": "93",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0436",
+      "pred": "",
+      "gold": "46",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0437",
+      "pred": "89",
+      "gold": "89",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "89",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": true
+    },
+    {
+      "id": "synth_unseen_0438",
+      "pred": "",
+      "gold": "41",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0439",
+      "pred": "",
+      "gold": "95",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0440",
+      "pred": "",
+      "gold": "91",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0441",
+      "pred": "16",
+      "gold": "57",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "16",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0442",
+      "pred": "96",
+      "gold": "58",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "96"
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0443",
+      "pred": "",
+      "gold": "71",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0444",
+      "pred": "",
+      "gold": "73",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0445",
+      "pred": "",
+      "gold": "104",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0446",
+      "pred": "",
+      "gold": "32",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0447",
+      "pred": "",
+      "gold": "72",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0448",
+      "pred": "",
+      "gold": "84",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0449",
+      "pred": "",
+      "gold": "27",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0450",
+      "pred": "",
+      "gold": "121",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0451",
+      "pred": "",
+      "gold": "40",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0452",
+      "pred": "47",
+      "gold": "75",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "47",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0453",
+      "pred": "",
+      "gold": "1",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0454",
+      "pred": "",
+      "gold": "53",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0455",
+      "pred": "",
+      "gold": "104",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0456",
+      "pred": "",
+      "gold": "24",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0457",
+      "pred": "",
+      "gold": "15",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0458",
+      "pred": "",
+      "gold": "51",
+      "operator": "-",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0459",
+      "pred": "2",
+      "gold": "25",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "2",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0460",
+      "pred": "",
+      "gold": "41",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0461",
+      "pred": "",
+      "gold": "47",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0462",
+      "pred": "",
+      "gold": "44",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0463",
+      "pred": "",
+      "gold": "101",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0464",
+      "pred": "",
+      "gold": "31",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0465",
+      "pred": "",
+      "gold": "104",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0466",
+      "pred": "",
+      "gold": "89",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0467",
+      "pred": "",
+      "gold": "125",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0468",
+      "pred": "",
+      "gold": "25",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0469",
+      "pred": "",
+      "gold": "28",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0470",
+      "pred": "",
+      "gold": "11",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0471",
+      "pred": "",
+      "gold": "70",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0472",
+      "pred": "",
+      "gold": "72",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0473",
+      "pred": "",
+      "gold": "107",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0474",
+      "pred": "",
+      "gold": "100",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0475",
+      "pred": "",
+      "gold": "81",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0476",
+      "pred": "",
+      "gold": "65",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0477",
+      "pred": "",
+      "gold": "75",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0478",
+      "pred": "",
+      "gold": "106",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0479",
+      "pred": "-64",
+      "gold": "28",
+      "operator": "^",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "-64",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0480",
+      "pred": "",
+      "gold": "90",
+      "operator": "$",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0481",
+      "pred": "",
+      "gold": "116",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0482",
+      "pred": "",
+      "gold": "58",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0483",
+      "pred": "",
+      "gold": "103",
+      "operator": "?",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0484",
+      "pred": "",
+      "gold": "12",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0485",
+      "pred": "",
+      "gold": "23",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0486",
+      "pred": "",
+      "gold": "62",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0487",
+      "pred": "114",
+      "gold": "120",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "114",
+        "",
+        "",
+        "59",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.125,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0488",
+      "pred": "",
+      "gold": "4",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0489",
+      "pred": "",
+      "gold": "115",
+      "operator": "%",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0490",
+      "pred": "",
+      "gold": "104",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0491",
+      "pred": "",
+      "gold": "83",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0492",
+      "pred": "",
+      "gold": "106",
+      "operator": "#",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0493",
+      "pred": "",
+      "gold": "38",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0494",
+      "pred": "",
+      "gold": "5",
+      "operator": "@",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0495",
+      "pred": "",
+      "gold": "38",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0496",
+      "pred": "",
+      "gold": "72",
+      "operator": "+",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0497",
+      "pred": "",
+      "gold": "74",
+      "operator": "!",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0498",
+      "pred": "",
+      "gold": "58",
+      "operator": "*",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    },
+    {
+      "id": "synth_unseen_0499",
+      "pred": "",
+      "gold": "101",
+      "operator": "&",
+      "subtype": "guess",
+      "samples": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "agreement": 0.0,
+      "correct": false
+    }
+  ]
+}

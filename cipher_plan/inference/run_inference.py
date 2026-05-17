@@ -71,6 +71,7 @@ def run(
     gpu_id: int,
     score: bool,
     tensor_parallel_size: int = 1,
+    gpu_memory_utilization: float = 0.85,
 ) -> None:
     # Lazy import vLLM so unit tests / dry-runs without GPU don't fail
     import os
@@ -91,7 +92,7 @@ def run(
         max_lora_rank=32,
         max_model_len=KAGGLE_PARAMS["max_model_len"],
         dtype="auto",
-        gpu_memory_utilization=0.85,
+        gpu_memory_utilization=gpu_memory_utilization,
         tensor_parallel_size=tensor_parallel_size,
         trust_remote_code=True,
         enable_prefix_caching=True,
@@ -145,6 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--gpu-id", type=int, default=0, help="CUDA device id; -1 to inherit env")
     p.add_argument("--tensor-parallel-size", type=int, default=1)
     p.add_argument("--no-score", action="store_true", help="Skip scoring (no answer column)")
+    p.add_argument("--gpu-memory-utilization", type=float, default=0.85)
     args = p.parse_args(argv)
     run(
         model_path=args.model,
@@ -154,6 +156,7 @@ def main(argv: list[str] | None = None) -> int:
         gpu_id=args.gpu_id,
         score=not args.no_score,
         tensor_parallel_size=args.tensor_parallel_size,
+        gpu_memory_utilization=args.gpu_memory_utilization,
     )
     return 0
 

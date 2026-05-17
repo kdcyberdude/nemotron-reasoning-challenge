@@ -13,20 +13,25 @@ import math
 import re
 from collections.abc import Iterable
 
-BOX_RE = re.compile(r"\\boxed\{([^{}]*)\}")
 QUOTED_RE = re.compile(r'"([^"]+)"')
 
 
 def extract_boxed(text: str) -> str | None:
     """Extract the LAST \\boxed{...} content (Kaggle picks the last one).
 
-    If none found, fall back to the LAST quoted phrase. If neither, return None.
+    Handles answers that contain or start with '}' by taking the answer on the
+    same line as the last \\boxed{ and stripping one trailing '}'.
+
+    If no \\boxed{ found, fall back to the LAST quoted phrase. If neither, return None.
     """
     if text is None:
         return None
-    boxes = BOX_RE.findall(text)
-    if boxes:
-        return boxes[-1].strip()
+    needle = r"\boxed{"
+    idx = text.rfind(needle)
+    if idx != -1:
+        line = text[idx + len(needle):].split('\n', 1)[0]
+        close = line.rfind('}')
+        return line[:close].strip() if close != -1 else line.strip()
     quoted = QUOTED_RE.findall(text)
     if quoted:
         return quoted[-1].strip()

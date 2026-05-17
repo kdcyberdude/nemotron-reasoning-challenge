@@ -1,0 +1,43 @@
+{
+  "per_category": {
+    "equation_numeric_guess": {
+      "samples": 5568,
+      "positives": 463,
+      "unique_prompts": 696,
+      "positive_rate": 0.08315373563218391
+    },
+    "bit_manipulation": {
+      "samples": 8000,
+      "positives": 1120,
+      "unique_prompts": 1000,
+      "positive_rate": 0.14
+    },
+    "cryptarithm_deduce": {
+      "samples": 8000,
+      "positives": 1058,
+      "unique_prompts": 1000,
+      "positive_rate": 0.13225
+    },
+    "equation_numeric_deduce": {
+      "samples": 8000,
+      "positives": 3726,
+      "unique_prompts": 1000,
+      "positive_rate": 0.46575
+    },
+    "cryptarithm_guess": {
+      "samples": 5720,
+      "positives": 262,
+      "unique_prompts": 715,
+      "positive_rate": 0.045804195804195806
+    },
+    "cipher": {
+      "samples": 8000,
+      "positives": 2558,
+      "unique_prompts": 1000,
+      "positive_rate": 0.31975
+    }
+  },
+  "total_samples": 43288,
+  "total_positives": 9187,
+  "wall_seconds": 12837.720328330994
+}

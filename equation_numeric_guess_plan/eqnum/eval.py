@@ -31,9 +31,35 @@ from .score import extract_boxed, score_split
 from .verifier import is_correct
 
 
+# Kaggle-compatible boxed-suffix instruction (matches cipher_plan and our SFT trainer).
+BOXED_SUFFIX = (
+    "\nPlease put your final answer inside `\\boxed{}`. "
+    "For example: `\\boxed{your answer}`"
+)
+
+
 def _load_split(path: str) -> list[dict]:
     with open(path) as f:
         return list(csv.DictReader(f))
+
+
+def _apply_chat_template(prompts: list[str], model_id: str, enable_thinking: bool = False) -> list[str]:
+    """Wrap each prompt with user role + BOXED_SUFFIX and apply the model's
+    chat template. Mirrors cipher_plan/inference/run_inference.py."""
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+    out: list[str] = []
+    for p in prompts:
+        msgs = [{"role": "user", "content": p + BOXED_SUFFIX}]
+        try:
+            wrapped = tok.apply_chat_template(
+                msgs, tokenize=False, add_generation_prompt=True, enable_thinking=enable_thinking,
+            )
+        except Exception:
+            wrapped = p + BOXED_SUFFIX
+        out.append(wrapped)
+    return out
 
 
 def run_eval(
@@ -43,9 +69,19 @@ def run_eval(
     exp_id: str,
     max_new_tokens: int = 1024,
     temperature: float = 0.0,
+    *,
+    apply_chat_template: bool = False,
+    model_id_for_template: str | None = None,
+    enable_thinking: bool = False,
 ) -> dict:
     rows = _load_split(split_csv)
-    prompts = [r["prompt"] for r in rows]
+    raw_prompts = [r["prompt"] for r in rows]
+    if apply_chat_template:
+        if model_id_for_template is None:
+            raise ValueError("model_id_for_template required when apply_chat_template=True")
+        prompts = _apply_chat_template(raw_prompts, model_id_for_template, enable_thinking=enable_thinking)
+    else:
+        prompts = raw_prompts
     t0 = time.time()
     completions = backend_fn(prompts, max_new_tokens=max_new_tokens, temperature=temperature)
     wall_s = time.time() - t0
@@ -109,6 +145,7 @@ def vllm_backend(
     tensor_parallel_size: int = 1,
     gpu_memory_utilization: float = 0.9,
     max_model_len: int | None = None,
+    max_num_seqs: int | None = None,
 ):
     """vLLM-backed generate. Preferred on home rig (5090/4090)."""
     from vllm import LLM, SamplingParams
@@ -124,6 +161,8 @@ def vllm_backend(
         llm_kwargs["max_lora_rank"] = 64
     if max_model_len:
         llm_kwargs["max_model_len"] = max_model_len
+    if max_num_seqs:
+        llm_kwargs["max_num_seqs"] = max_num_seqs
     llm = LLM(**llm_kwargs)
 
     def _call(prompts, max_new_tokens=1024, temperature=0.0):
@@ -150,6 +189,14 @@ def main() -> None:
     ap.add_argument("--max-new-tokens", type=int, default=1024)
     ap.add_argument("--tensor-parallel-size", type=int, default=1)
     ap.add_argument("--max-model-len", type=int, default=None)
+    ap.add_argument("--gpu-memory-utilization", type=float, default=0.9)
+    ap.add_argument("--max-num-seqs", type=int, default=None,
+                    help="Cap vLLM max_num_seqs (default 256). Lower on memory-constrained GPUs.")
+    ap.add_argument("--chat-template", action="store_true",
+                    help="Wrap each prompt with the model's chat template + BOXED_SUFFIX. "
+                         "Required when evaluating an adapter trained with chat-template-formatted data.")
+    ap.add_argument("--enable-thinking", action="store_true",
+                    help="When --chat-template is set, enable_thinking=True passed to apply_chat_template.")
     args = ap.parse_args()
 
     if args.backend == "hf":
@@ -158,11 +205,16 @@ def main() -> None:
         backend_fn = vllm_backend(
             args.model, args.adapter,
             tensor_parallel_size=args.tensor_parallel_size,
+            gpu_memory_utilization=args.gpu_memory_utilization,
             max_model_len=args.max_model_len,
+            max_num_seqs=args.max_num_seqs,
         )
     summary = run_eval(
         args.split, args.out, backend_fn, args.exp_id,
         max_new_tokens=args.max_new_tokens, temperature=args.temperature,
+        apply_chat_template=args.chat_template,
+        model_id_for_template=args.model if args.chat_template else None,
+        enable_thinking=args.enable_thinking,
     )
     print(f"{args.exp_id}: acc={summary['accuracy']:.4f} "
           f"[wilson lo={summary['wilson_low']:.4f}, hi={summary['wilson_high']:.4f}] "

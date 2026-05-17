@@ -2,19 +2,26 @@
 from __future__ import annotations
 
 import math
-import re
 from collections import defaultdict
 from typing import Iterable
 
-_BOXED_RE = re.compile(r"\\boxed\{([^{}]*)\}")
-
-
 def extract_boxed(text: str | None) -> str | None:
-    """Return the content of the LAST `\\boxed{...}` in *text*, or None."""
+    """Return the content of the LAST `\\boxed{...}` in *text*, or None.
+
+    Takes the answer on the same line as the last \\boxed{ and strips one
+    trailing '}', correctly handling answers that start with '}' (e.g.
+    equation_numeric_deduce uses '}' as a unary-minus prefix).
+    """
     if not text:
         return None
-    matches = _BOXED_RE.findall(text)
-    return matches[-1] if matches else None
+    needle = r"\boxed{"
+    idx = text.rfind(needle)
+    if idx == -1:
+        return None
+    line = text[idx + len(needle):].split('\n', 1)[0]
+    close = line.rfind('}')
+    result = line[:close].strip() if close != -1 else line.strip()
+    return result or None
 
 
 def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

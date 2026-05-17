@@ -1,0 +1,37 @@
+V10: priored tiered (56/514/5121), budgets=(4, 10, 40), 823 problems, 40 workers
+  [25/823] fits=25 verified=5 elapsed=1s
+  [50/823] fits=48 verified=12 elapsed=5s
+  [75/823] fits=69 verified=19 elapsed=12s
+  [100/823] fits=87 verified=26 elapsed=25s
+  [125/823] fits=103 verified=28 elapsed=43s
+  [150/823] fits=120 verified=33 elapsed=56s
+  [175/823] fits=141 verified=41 elapsed=64s
+  [200/823] fits=155 verified=45 elapsed=74s
+  [225/823] fits=173 verified=52 elapsed=89s
+  [250/823] fits=188 verified=57 elapsed=110s
+  [275/823] fits=204 verified=63 elapsed=120s
+  [300/823] fits=221 verified=69 elapsed=124s
+  [325/823] fits=240 verified=76 elapsed=131s
+  [350/823] fits=255 verified=80 elapsed=140s
+  [375/823] fits=274 verified=86 elapsed=154s
+  [400/823] fits=292 verified=88 elapsed=167s
+  [425/823] fits=309 verified=93 elapsed=184s
+  [450/823] fits=322 verified=97 elapsed=191s
+  [475/823] fits=338 verified=105 elapsed=201s
+  [500/823] fits=353 verified=108 elapsed=211s
+  [525/823] fits=373 verified=115 elapsed=220s
+  [550/823] fits=390 verified=121 elapsed=231s
+  [575/823] fits=404 verified=125 elapsed=252s
+  [600/823] fits=421 verified=130 elapsed=257s
+  [625/823] fits=439 verified=133 elapsed=262s
+  [650/823] fits=457 verified=138 elapsed=269s
+  [675/823] fits=478 verified=146 elapsed=274s
+  [700/823] fits=497 verified=153 elapsed=281s
+  [725/823] fits=514 verified=159 elapsed=286s
+  [750/823] fits=528 verified=164 elapsed=296s
+  [775/823] fits=541 verified=168 elapsed=308s
+  [800/823] fits=551 verified=172 elapsed=327s
+  [823/823] fits=552 verified=172 elapsed=464s
+
+Done in 464.0s
+Fits: 552/823 (67.1%)

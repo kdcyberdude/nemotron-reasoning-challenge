@@ -100,12 +100,16 @@ def extract_final_answer(text: str | None) -> str:
     if text is None:
         return "NOT_FOUND"
 
-    matches = re.findall(r"\\boxed\{([^}]*)(?:\}|$)", text)
-    if matches:
-        non_empty = [m.strip() for m in matches if m.strip()]
-        if non_empty:
-            return non_empty[-1]
-        return matches[-1].strip()
+    # Find the LAST \boxed{ and take everything on that same line up to the
+    # LAST '}' on that line. This correctly handles answers that start with '}'
+    # (equation_numeric_deduce uses '}' as a unary-minus prefix), AND avoids
+    # grabbing post-closing content like the '$' in '\boxed{22}$'.
+    needle = r"\boxed{"
+    idx = text.rfind(needle)
+    if idx != -1:
+        line = text[idx + len(needle):].split('\n', 1)[0]
+        close = line.rfind('}')
+        return line[:close].strip() if close != -1 else line.strip()
 
     patterns = [
         r"The final answer is:\s*([^\n]+)",

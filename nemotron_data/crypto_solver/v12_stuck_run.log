@@ -1,0 +1,135 @@
+V12 AST: 125 problems, 46 workers, budget 90s
+  [2613a77b] Candidate counts: {'+': 325, '*': 54, '-': 471}
+  [3424f037] Candidate counts: {'*': 54, '-': 1424, '+': 2262}
+  [60d928d0] Candidate counts: {'-': 54}
+  [208d7838] Candidate counts: {'+': 317, '*': 54, '-': 1644}
+  [0cdb0aae] Candidate counts: {'-': 367, '+': 317}
+  [3ef9ab02] Candidate counts: {'-': 6963, '*': 54}
+  [1153ce4a] Candidate counts: {'*': 54, '+': 325, '-': 471}
+  [180ddd62] Candidate counts: {"'": 54, ']': 367, '*': 325}
+  [36d2d728] Candidate counts: {'+': 54, '*': 54, '-': 471}
+  [141a881e] Candidate counts: {'-': 367, '+': 325, '*': 325}
+  [2f46a715] Candidate counts: {'*': 54, '+': 54, '-': 1635}
+  [00c032a8] Candidate counts: {']': 325, '<': 2256, '!': 54}
+  [05bd2dab] Candidate counts: {'{': 2371, '^': 54, '[': 2371}
+  [0e375364] Candidate counts: {'!': 9305, '{': 54, ']': 2157}
+  [30ac5c8e] Candidate counts: {'-': 471, '*': 54, '+': 325}
+  [16cf827a] Candidate counts: {'$': 2258, '-': 54, '>': 325}
+  [239771fb] Candidate counts: {'}': 317, '?': 317, '\\': 54}
+  [2ff200fb] Candidate counts: {'*': 54, '-': 2561}
+  [1cce5949] Candidate counts: {'/': 54, '-': 325}
+  [012cab1f] Candidate counts: {']': 54, '>': 2177, "'": 325}
+  [5b673564] Candidate counts: {"'": 325, '/': 2309, '`': 54}
+  [52395e9a] Candidate counts: {'{': 4743, '|': 54}
+  [57f6878e] Candidate counts: {'<': 3799, '&': 317}
+  [4b7c076e] Candidate counts: {')': 325, '^': 54, '*': 471}
+  [51352792] Candidate counts: {'-': 434, '+': 3081}
+  [053b4c86] Candidate counts: {'*': 54, '-': 367, '+': 325}
+  [08111d57] Candidate counts: {'*': 54, '+': 325}
+  [5e989cc5] Candidate counts: {'-': 6203, '*': 54}
+  [2a5e45a4] Candidate counts: {'\\': 317, '*': 325, '-': 1347}
+  [5f9f0ed7] Candidate counts: {'*': 54, '+': 2334, '-': 471}
+  [2b1a109a] Candidate counts: {'+': 325, '-': 367, '*': 54}
+  [48194d70] Candidate counts: {'*': 325, '/': 54}
+  [4dcd1b40] Candidate counts: {'`': 367, '<': 325, '\\': 54}
+  [275b0f39] Candidate counts: {'+': 54, '*': 54}
+  [2e8fc884] Candidate counts: {'-': 367, '*': 54}
+  [035c4c40] Candidate counts: {'*': 54, '-': 454}
+  [321ef6ba] Candidate counts: {'*': 54, '-': 367}
+  [46c0e367] Candidate counts: {'-': 2369, '+': 317, '*': 54}
+  [59733f94] Candidate counts: {'*': 54, '-': 471}
+  [2d7edafd] Candidate counts: {'$': 54, '}': 434}
+  [5690981d] Candidate counts: {'-': 2371, '+': 325, '*': 54}
+  [536d9cca] Candidate counts: {'*': 54, '-': 2254, '+': 325}
+  [1d15b7e6] Candidate counts: {')': 54, '?': 325, '@': 325}
+  [43674aea] Candidate counts: {'+': 317, '-': 434, '*': 54}
+  [05c36467] Candidate counts: {'<': 471, '/': 54}
+  [28827821] Candidate counts: {'*': 54, '+': 325, '-': 2555}
+  [6848a4e8] Candidate counts: {'*': 54, '+': 325}
+  [69771374] Candidate counts: {'*': 54}
+  [5/125] fits=0 elapsed=81s
+  [6c7231ac] Candidate counts: {'+': 525}
+  [10/125] fits=0 elapsed=90s
+  [15/125] fits=0 elapsed=90s
+  [20/125] fits=0 elapsed=90s
+  [25/125] fits=0 elapsed=90s
+  [30/125] fits=0 elapsed=90s
+  [35/125] fits=0 elapsed=90s
+  [40/125] fits=0 elapsed=90s
+  [45/125] fits=0 elapsed=90s
+  [6e6c2ce8] Candidate counts: {'*': 54, '+': 325}
+  [6dacf247] Candidate counts: {'$': 325, ']': 54, '\\': 2299}
+  [712fe3e4] Candidate counts: {'+': 317, '-': 471, '*': 54}
+  [85dc976c] Candidate counts: {'*': 54, '-': 2346, '+': 317}
+  [ae4aef23] Candidate counts: {'+': 317, '-': 471}
+  [982c0b42] Candidate counts: {'+': 325, '-': 1431, '*': 54}
+  [a0db1e75] Candidate counts: {'+': 325, '-': 471, '*': 54}
+  [a1220274] Candidate counts: {'-': 471, '*': 54}
+  [9a0daca9] Candidate counts: {'-': 471, '*': 54, '+': 325}
+  [71d91445] Candidate counts: {'/': 317, '#': 325}
+  [b7e92a59] Candidate counts: {'*': 54, '+': 54, '-': 1758}
+  [9fbd6a44] Candidate counts: {'+': 54, '-': 367, '*': 54}
+  [802c3591] Candidate counts: {'<': 54, '$': 2371, '&': 471}
+  [b0206bb7] Candidate counts: {'+': 2177, '*': 54, '-': 471}
+  [afb53516] Candidate counts: {'-': 471, '+': 317, '*': 54}
+  [9dae880f] Candidate counts: {'"': 2242, '>': 54, '}': 325}
+  [9d20c8a7] Candidate counts: {'\\': 54, "'": 1944}
+  [82b32563] Candidate counts: {'*': 54}
+  [c5bf415c] Candidate counts: {'+': 317, '*': 54}
+  [96e8be73] Candidate counts: {'>': 325, '(': 367}
+  [b3745e98] Candidate counts: {'*': 54, '-': 454, '+': 325}
+  [b1733f3e] Candidate counts: {'-': 2338, '+': 317, '*': 54}
+  [72413b7f] Candidate counts: {'-': 471, '*': 54}
+  [7d9ff0d2] Candidate counts: {'&': 317, '-': 54}
+  [979071a0] Candidate counts: {'&': 54, '!': 325, '"': 2229}
+  [865eca43] Candidate counts: {'*': 54, '-': 9305, '+': 1554}
+  [b16d6db2] Candidate counts: {'*': 54, '-': 351}
+  [b391ffe1] Candidate counts: {'+': 317, '*': 54}
+  [ba7d54c4] Candidate counts: {']': 4811, '&': 54}
+  [c76fc189] Candidate counts: {'*': 54, '-': 471}
+  [826bf843] Candidate counts: {'-': 454, '*': 54, '+': 1626}
+  [9a4f2f47] Candidate counts: {'+': 317, '-': 2371, '*': 54}
+  [767174e8] Candidate counts: {'\\': 317, '{': 54}
+  [8b1af00e] Candidate counts: {'`': 54, '+': 317}
+  [bb9dd0ad] Candidate counts: {'*': 454, '#': 54, '$': 325}
+  [9b4cffb2] Candidate counts: {'*': 54, '-': 2322, '+': 325}
+  [b4eab219] Candidate counts: {'+': 317, '-': 2623}
+  [8fdf7ccf] Candidate counts: {'*': 317, '+': 471, '?': 54}
+  [9346686a] Candidate counts: {'+': 2155, '*': 54, '-': 1270}
+  [7f21620f] Candidate counts: {'`': 325, '(': 54}
+  [9634f949] Candidate counts: {'`': 54, ']': 325, '/': 8159}
+  [a2b66927] Candidate counts: {'-': 1905, '+': 2296, '*': 54}
+  [b9f1d959] Candidate counts: {'+': 317, '-': 367}
+  [92135360] Candidate counts: {'\\': 54}
+  [9a19fc2d] Candidate counts: {'-': 4499, '+': 317}
+  [94e41495] Candidate counts: {'+': 1635, '*': 54, '-': 471}
+  [cc3ea471] Candidate counts: {'-': 454, '+': 325, '*': 54}
+  [cca882b8] Candidate counts: {'`': 54, '$': 317}
+  [cef4c8a9] Candidate counts: {'*': 54, '+': 325}
+  [cf4c04c0] Candidate counts: {'*': 54, '-': 1962}
+  [d129b085] Candidate counts: {'+': 317, '*': 54}
+  [cfd312b1] Candidate counts: {'-': 471, '*': 54}
+  [d25a49a0] Candidate counts: {'+': 1516, '-': 6599, '*': 50}
+  [d250fcc5] Candidate counts: {'*': 5, '-': 1198}
+  [d67cbe5f] Candidate counts: {'*': 10, '+': 991, '-': 434}
+  [d56a1b4c] Candidate counts: {']': 303, '*': 5}
+  [da10a947] Candidate counts: {']': 310, "'": 1534}
+  [da353dee] Candidate counts: {'+': 150, '*': 54}
+  [da61dedc] Candidate counts: {']': 471, '`': 54}
+  [e2c069ae] Candidate counts: {')': 54, '}': 317, '\\': 325}
+  [dcb9e01d] Candidate counts: {'^': 41, '\\': 314, '%': 1248}
+  [e82ed6be] Candidate counts: {'+': 317, '@': 1554, '*': 5}
+  [ec2099f5] Candidate counts: {'-': 434, '*': 54}
+  [e38c423b] Candidate counts: {'*': 54, '-': 454}
+  [efa7edc3] Candidate counts: {'|': 54, '{': 325}
+  [edb43422] Candidate counts: {'*': 54, '+': 325}
+  [ec8b4875] Candidate counts: {'*': 50, '-': 2052}
+  [f7e8ca63] Candidate counts: {'+': 317, '<': 471}
+  [f9a33aa1] Candidate counts: {'\\': 54, "'": 471}
+  [efc95486] Candidate counts: {'-': 1318, '*': 54}
+  [fc3982df] Candidate counts: {'+': 317, '-': 454}
+  [f3c73290] Candidate counts: {'-': 367, '*': 54}
+  [fa5dfa46] Candidate counts: {'*': 50, '-': 471, '+': 314}
+  [efc9691d] Candidate counts: {'!': 317, '-': 54}
+  [f7d26b8d] Candidate counts: {'-': 367, '+': 325, '*': 5}
+  [f01f112b] Candidate counts: {'+': 302, '-': 6531, '*': 49}

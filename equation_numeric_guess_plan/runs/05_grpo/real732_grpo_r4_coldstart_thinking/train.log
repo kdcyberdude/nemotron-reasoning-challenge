@@ -1,0 +1,291 @@
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/__init__.py:22: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/vllm_client.py:40: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+/home/kd/Desktop/proj/kaggle/nemotron/.venv/lib/python3.12/site-packages/trl/generation/vllm_generation.py:36: UserWarning: TRL currently supports vLLM versions from 0.12.0 to 0.18.0. You have version 0.20.2 installed. We recommend installing a supported version to avoid compatibility issues.
+  if is_vllm_available():
+Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+GPU: CUDA_VISIBLE_DEVICES=5
+LoRA r=4 α=8  max_steps=300  lr=5e-05
+Rollouts: 8×1024 tok @ T=1.0  vllm=False
+Loaded 732 equation_numeric problems (enable_thinking=True)
+Sample prompt[:120]: "<|im_start|>system\n<|im_end|>\n<|im_start|>user\nIn Alice's Wonderland, a secret set of transformation rules is applied to"
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/263 [00:00<00:02, 109.45it/s]Loading weights:  16%|█▋        | 43/263 [00:00<00:00, 229.07it/s]Loading weights:  30%|███       | 80/263 [00:00<00:00, 284.48it/s]Loading weights:  43%|████▎     | 114/263 [00:00<00:00, 280.71it/s]Loading weights:  59%|█████▊    | 154/263 [00:00<00:00, 303.66it/s]Loading weights:  73%|███████▎  | 193/263 [00:00<00:00, 316.76it/s]Loading weights:  89%|████████▉ | 235/263 [00:00<00:00, 337.28it/s]Loading weights: 100%|██████████| 263/263 [00:00<00:00, 282.81it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 11, 'pad_token_id': 11}.
+Generation sanity check: '                    '  (\n frac=0.00)
+Cache fix verified.
+trainable params: 2,529,792 || all params: 3,976,086,624 || trainable%: 0.0636
+Starting GRPO training...
+  0%|          | 0/300 [00:00<?, ?it/s][transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+  0%|          | 1/300 [06:24<31:57:53, 384.86s/it]                                                     0%|          | 1/300 [06:24<31:57:53, 384.86s/it]{'loss': '0', 'grad_norm': '0', 'learning_rate': '0', 'num_tokens': '4301', 'completions/mean_length': '408.6', 'completions/min_length': '43', 'completions/max_length': '1024', 'completions/clipped_ratio': '0.125', 'completions/mean_terminated_length': '320.7', 'completions/min_terminated_length': '43', 'completions/max_terminated_length': '673', 'rewards/eqnum_reward/mean': '0', 'rewards/eqnum_reward/std': '0', 'reward': '0', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0', 'entropy': '6.392', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '384.4', 'epoch': '0.001366'}
+╭─────────────────────────────────── Step 1 ───────────────────────────────────╮
+│ ┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┓ │
+│ ┃ Prompt                ┃ Completion            ┃ eqnum_reward ┃ Advantage ┃ │
+│ ┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━┩ │
+│ │ system                │  several loses TA|    │         0.00 │      0.00 │ │
+│ │                       │ -:7 Y6 orw N and      │              │           │ │
+│ │ user                  │ ... (1 we which sets  │              │           │ │
+│ │ In Alice's            │ by bizarre pattern    │              │           │ │
+│ │ Wonderland, a secret  │ Another sec   indexed │              │           │ │
+│ │ set of transformation │ =":~:                 │              │           │ │
+│ │ rules is applied to   │                       │              │           │ │
+│ │ equations. Below are  │ ... **?.lower.. N@@   │              │           │ │
+│ │ a few examples:       │ ?3ations2?:-5-Jq099   │              │           │ │
+│ │ 17/59 = 76            │ and (! (...; choice   │              │           │ │
+│ │ 73+71 = 5184          │ and2 $61; �...        │              │           │ │
+│ │ 86+75 = 6451          │ "08...) A with**" ... │              │           │ │
+│ │ 15/46 = 61            │ have..." PBS by       │              │           │ │
+│ │ 78/98 = 176           │ several approaches    │              │           │ │
+│ │ Now, determine the    │ insufficient......    │              │           │ │
+│ │ result for: 68/36     │ That was pem …        │              │           │ │
+│ │ Please put your final │ By..."0ug cost*N.M    │              │           │ │
+│ │ answer inside         │ followedX.. by de00   │              │           │ │
+│ │ `\boxed{}`. For       │ multiple              │              │           │ │
+│ │ example: `\boxed{42}` │ judgments:.10         │              │           │ │
+│ │ assistant             │ …�X----------------.… │              │           │ │
+│ │ <think>               │ used author_O object  │              │           │ │
+│ │                       │ { ... turn: ...       │              │           │ │
+│ │                       │ concurrently إن…: us  │              │           │ │
+│ │                       │ idol using atomic′ n  │              │           │ │
+│ │                       │ up7..x caracteres3;00 │              │           │ │
+│ │                       │ (Ig0 but0 ( ... - it  │              │           │ │
+│ │                       │ ?s01 ( mechanical?... │              │           │ │
+│ │                       │ though uncovered0...  │              │           │ │
+│ │                       │ - $0z … (.0           │              │           │ │
+│ │                       │ pillow:$....;... on…  │              │           │ │
+│ │                       │ and etc " and not     │              │           │ │
+│ │                       │ individual, H Kind�   │              │           │ │
+│ │                       │ (0,l……'s; absent by a │              │           │ │
+│ │                       │ as && I likewise      │              │           │ │
+│ │                       │ and00 and $2 H point  │              │           │ │
+│ │                       │ and_Bentin… digital   │              │           │ │
+│ │                       │ P...   -0 R - P"…     │              │           │ │
+│ │                       │ a:્ર02” upgrad         │              │           │ │
+│ │                       │ cosmetic ( - ..…      │              │           │ │
+│ │                       │ healthy,] id from."   │              │           │ │
+│ │                       │ produc� by un%. (? =  │              │           │ │
+│ │                       │ It from the l         │              │           │ │
+│ │                       │ thicknesses thirteen  │              │           │ │
+│ │                       │ …q (0 functions how   │              │           │ │
+│ │                       │ IS two! theor-- (     │              │           │ │
+│ │                       │ .sCREATE hunt about   │              │           │ │
+│ │                       │ ze\ view… cause di    │              │           │ │
+│ │                       │ aided ... and of SUB  │              │           │ │
+│ │                       │ Weout.. $ GLæ = B]( s │              │           │ │
+│ │                       │ at reflection some……  │              │           │ │
+│ │                       │ variety et0 ...**:    │              │           │ │
+│ │                       │ incThe1!) (… [;0:98   │              │           │ │
+│ │                       │ (0rn…  K something/q  │              │           │ │
+│ │                       │ b?" using [ (..."=".  │              │           │ │
+│ │                       │ →LP℃ by es (�=" x     │              │           │ │
+│ │                       │ for. cost?Bench ? 0   │              │           │ │
+│ │                       │ ... on $2 para**      │              │           │ │
+│ │                       │ building0’s $$"...?   │              │           │ │
+│ │                       │ the / Across’s$ (.",  │              │           │ │
+│ │                       │ f ( (TB.. a… x'sy ·   │              │           │ │
+│ │                       │ pr...  ( then0.]101 s │              │           │ │
+│ │                       │ giovY...×... conf     │              │           │ │
+│ │                       │ given decree...," -   │              │           │ │
+│ │                       │ ( den/D...1 (�…2      │              │           │ │
+│ │                       │ University?.. e2 that │              │           │ │
+│ │                       │ possibly several      │              │           │ │
+│ │                       │ predictions unl as» $ │              │           │ │
+│ │                       │ - three​'s";…...​$(     │              │           │ │
+│ │                       │ open 냄새:**.fl       │              │           │ │
+│ │                       │ argument2..." I\\(stv │              │           │ │
+│ │                       │ ש local               │              │           │ │
+│ │                       │ downregulated, one    │              │           │ │
+│ │                       │ direct;...;… and      │              │           │ │
+│ │                       │ greatly v,( ... {     │              │           │ │
+│ │                       │  $....0 after getting │              │           │ │
+│ │                       │ so for... method obs  │              │           │ │
+│ │                       │ - tie the}R …\"…      │              │           │ │
+│ │                       │ based of hours of;    │              │           │ │
+│ │                       │ using  our saw IF     │              │           │ │
+│ │                       │ slowly m..."          │              │           │ │
+│ │                       │ utilizing related     │              │           │ │
+│ │                       │ honest? a etc’s Land  │              │           │ │
+│ │                       │ app showing           │              │           │ │
+│ │                       │ reasoned—and to...    │              │           │ │
+│ │                       │ -TO…")))              │              │           │ │
+│ │                       │  used improper waited │              │           │ │
+│ │                       │ am choice lyn...      │              │           │ │
+│ │                       │ should's long�*x      │              │           │ │
+│ │                       │ glauben and (…,”      │              │           │ │
+│ │                       │ result but arranged … │              │           │ │
+│ │                       │ normal-q levels: (.." │              │           │ │
+│ │                       │ gradually Russian     │              │           │ │
+│ │                       │ string ( as....TV     │              │           │ │
+│ │                       │ from construction     │              │           │ │
+│ │                       │ reality,kthink        │              │           │ │
+│ │                       │ Ukraine RR: was---ुड   │              │           │ │
+│ │                       │ environment того by   │              │           │ │
+│ │                       │ twice subjected in¹." │              │           │ │
+│ │                       │ causing clicking      │              │           │ │
+│ │                       │ rather in… … by       │              │           │ │
+│ │                       │ Ivan\" ( T … att J's  │              │           │ │
+│ │                       │ ( (yn â unit(y        │              │           │ │
+│ │                       │ control goal(N...‑    │              │           │ │
+│ │                       │ u.. for---… start     │              │           │ │
+│ │                       │ stating Why should'$” │              │           │ │
+│ │                       │ "'s layout resulted?” │              │           │ │
+│ │                       │ edge copied both      │              │           │ │
+│ │                       │ direct checked        │              │           │ │
+│ │                       │ RETURN./ bigger due   │              │           │ │
+│ │                       │ •'s freq::up ev- by   │              │           │ │
+│ │                       │ local.** reused\quad… │              │           │ │
+│ │                       │ with`? relevance      │              │           │ │
+│ │                       │ token (... but would  │              │           │ │
+│ │                       │ forced O string state │              │           │ │
+│ │                       │ at behind=false(s     │              │           │ │
+│ │                       │ this� Dost antig3     │              │           │ │
+│ │                       │ (;..."],..あなた=\"�  │              │           │ │
+│ │                       │ bio then modality..." │              │           │ │
+│ │                       │ flav call appraisal   │              │           │ │
+│ │                       │ recall being---       │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │ rač neo ... will      │              │           │ │
+│ │                       │ combatAA;             │              │           │ │
+│ │                       │  eri how.html.-2… " - │              │           │ │
+│ │                       │ and large perhaps     │              │           │ │
+│ │                       │ Z``..." self ……       │              │           │ │
+│ │                       │ diversification       │              │           │ │
+│ │                       │ used"+ other Rور...   │              │           │ │
+│ │                       │ .\…า so — giving      │              │           │ │
+│ │                       │ nods… successfully    │              │           │ │
+│ │                       │ molecule of… continue │              │           │ │
+│ │                       │ � product.            │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │ ….. there is (        │              │           │ │
+│ │                       │ كثيراًHolid            │              │           │ │
+│ │                       │ consultation same     │              │           │ │
+│ │                       │ pulse Don=s0”: denote │              │           │ │
+│ │                       │ ...  element " by     │              │           │ │
+│ │                       │ meIA ... and          │              │           │ │
+│ │                       │ modelling diver..     │              │           │ │
+│ │                       │ product tqdm f ...    │              │           │ │
+│ │                       │ with a….- (`          │              │           │ │
+│ │                       │ constantly            │              │           │ │
+│ │                       │ explained.. and #€?…  │              │           │ │
+│ │                       │ value - fear should   │              │           │ │
+│ │                       │ didn as that mostly   │              │           │ │
+│ │                       │ issues or., tro:",…   │              │           │ │
+│ │                       │ cost  (- Gal.. leg‐   │              │           │ │
+│ │                       │ %] med… ... KO.       │              │           │ │
+│ │                       │ proton ('s psy mod    │              │           │ │
+│ │                       │ object " ( by         │              │           │ │
+│ │                       │ extensively Igor0     │              │           │ │
+│ │                       │ Myth\),... especially │              │           │ │
+│ │                       │ / likelihood Kritikt  │              │           │ │
+│ │                       │ ore… ( @… e this      │              │           │ │
+│ │                       │ responsibility tac    │              │           │ │
+│ │                       │ monet if writing or   │              │           │ │
+│ │                       │ pairs majorivan… The] │              │           │ │
+│ │                       │ 동시에 recurs on      │              │           │ │
+│ │                       │ emphasize coal get    │              │           │ │
+│ │                       │ hint Surveillance a…  │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │ ";                    │              │           │ │
+│ │                       │  Note —  -            │              │           │ │
+│ │                       │ function[like broke   │              │           │ │
+│ │                       │ thinking..."          │              │           │ │
+│ │                       │ caption’île adul as   │              │           │ │
+│ │                       │ l.count? …            │              │           │ │
+│ │                       │ abnormal(?```ored$$   │              │           │ │
+│ │                       │ let's synonym---son   │              │           │ │
+│ │                       │ enables you/?';       │              │           │ │
+│ │                       │  without topic N hoe  │              │           │ │
+│ │                       │ the;’s setting RAID   │              │           │ │
+│ │                       │ flag l”…”...          │              │           │ │
+│ │                       │ containing …){ed "    │              │           │ │
+│ │                       │ You checked byl       │              │           │ │
+│ │                       │ reproduce." ...       │              │           │ │
+│ │                       │ areS.$ Creation all   │              │           │ │
+│ │                       │ coordinates with bin  │              │           │ │
+│ │                       │ strik--; counting sin │              │           │ │
+│ │                       │ AA;... when key leads │              │           │ │
+│ │                       │ courtesy s at .:      │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │  followed in E.       │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │ '' elements expressed │              │           │ │
+│ │                       │ לא оцени identified   │              │           │ │
+│ │                       │ s. catalog .... –     │              │           │ │
+│ │                       │ (... lips's=          │              │           │ │
+│ │                       │ determination         │              │           │ │
+│ │                       │ unitsOH, g s\"y.. ... │              │           │ │
+│ │                       │ then.y and if of your │              │           │ │
+│ │                       │ understanding tuning  │              │           │ │
+│ │                       │ remainder hải …   …   │              │           │ │
+│ │                       │ ([                    │              │           │ │
+│ │                       │  Table casts to       │              │           │ │
+│ │                       │ RSV�... the engine's  │              │           │ │
+│ │                       │ ..… yourcation RL us  │              │           │ │
+│ │                       │ would called again “  │              │           │ │
+│ │                       │ … grip                │              │           │ │
+│ │                       │ concluding.;,g... "!  │              │           │ │
+│ │                       │ … thing crit          │              │           │ │
+│ │                       │ distances execution"; │              │           │ │
+│ │                       │ Pro… two—that         │              │           │ │
+│ │                       │ accounts constitute   │              │           │ │
+│ │                       │ oneself… “ f ...      │              │           │ │
+│ ├───────────────────────┼───────────────────────┼──────────────┼───────────┤ │
+│ │ system                │                       │         0.00 │      0.00 │ │
+│ │                       │  at7 ( **,            │              │           │ │
+│ │ user                  │                       │              │           │ │
+│ │ In Alice's            │      choose spam −?   │              │           │ │
+│ │ Wonderland, a secret  │ this (37 x B4         │              │           │ │
+│ │ set of transformation │                       │              │           │ │
+│ │ rules is applied to   │                       │              │           │ │
+│ │ equations. Below are  │ 310 Admin,6 F2 ( }).  │              │           │ │
+│ │ a few examples:       │ altern:.              │              │           │ │
+│ │ 17/59 = 76            │  ` or; to3?           │              │           │ │
+│ │ 73+71 = 5184          │                       │              │           │ │
+│ │ 86+75 = 6451          │ >                     │              │           │ │
+│ │ 15/46 = 61            │ |____                 │              │           │ │
+│ │ 78/98 = 176           │ 乱         35((396    │              │           │ │
+│ │ Now, determine the    │ diminish by, , (4 :l– │              │           │ │
+│ │ result for: 68/36     │ ? // think Solution2  │              │           │ │
+│ │ Please put your final │ with -3 + (           │              │           │ │
+│ │ answer inside         │ settings.423,5?2      │              │           │ │
+│ │ `\boxed{}`. For       │ Processing.hors       │              │           │ │
+│ │ example: `\boxed{42}` │ therefore this in (   │              │           │ │
+│ │ assistant             │ let\ish since that    │              │           │ │
+│ │ <think>               │ or010-------- "390Z   │              │           │ │
+│ │                       │ go system ( for!!�F7  │              │           │ │
+│ │                       │ and therein 70 think  │              │           │ │
+│ │                       │ through一个 ( (= 2    │              │           │ │
+│ │                       │ Gary | if             │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │  M (i (  cher2� a  .. │              │           │ │
+│ │                       │ if40;point if that7   │              │           │ │
+│ │                       │ or și By 和? atlabel: │              │           │ │
+│ │                       │  which it and several │              │           │ │
+│ │                       │ living                │              │           │ │
+│ │                       │                       │              │           │ │
+│ │                       │ 1 (aught properties,  │              │           │ │
+│ │                       │ ( to02  in and        │              │           │ │
+│ │                       │ which57,22…           │              │           │ │
+│ │                       │  this using2 (,77     │              │           │ │
+│ │                       │ using6 (              │              │           │ │
+│ │                       │ ?                     │              │           │ │
+│ │                       │  (73?2 using online   │              │           │ │
+│ │                       │ and ( which like:"    │              │           │ │
+│ │                       │ for via in ecc21 — to │              │           │ │
+│ │                       │ - direction           │              │           │ │
+│ │                       │ decreasing1 /.. and   │              │           │ │
+│ │                       │ ]: using version that │              │           │ │
+│ │                       │ ( 이어                │              │           │ │
+│ │                       │   – | complement лег  │              │           │ │
+│ │                       │ Les                   │              │           │ │
+│ │                       │  which was as направ  │              │           │ │
+│ │                       │ 3 strand1 which       │              │           │ │
+│ │                       │ Vbou Haskell°x ( —    │              │           │ │
+│ │                       │ how exactly           │              │           │ │
+│ │                       │ into*(3?---- formbox  │              │           │ │
+│ │                       │ and which fastener3,  │              │           │ │
+│ │                       │ itself十 - and2 [ - … │              │           │ │
+│ │                       │ on61 -> for안         │              │           │ │
+│ └───────────────────────┴───────────────────────┴──────────────┴───────────┘ │
+╰──────────────────────────────────────────────────────────────────────────────╯
