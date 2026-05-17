@@ -1,6 +1,0 @@
-{"id": "2bdf114f", "category": "gravity", "prediction": "30.16", "gold": "30.16", "verified": true}
-{"id": "2ec73c8f", "category": "unit_conversion", "prediction": "54.69", "gold": "54.69", "verified": true}
-{"id": "677055ae", "category": "unit_conversion", "prediction": "25.07", "gold": "25.07", "verified": true}
-{"id": "76c43525", "category": "unit_conversion", "prediction": "33.37", "gold": "33.37", "verified": true}
-{"id": "7b47f88d", "category": "gravity", "prediction": "9.0", "gold": "9.0", "verified": true}
-{"id": "a8ec75af", "category": "unit_conversion", "prediction": "17.98", "gold": "17.99", "verified": false}
