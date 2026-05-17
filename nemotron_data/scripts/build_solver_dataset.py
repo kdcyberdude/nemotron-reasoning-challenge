@@ -259,6 +259,63 @@ def solve(question: str, examples: list) -> str:
 '''
 
 
+def _bt_tt(examples, question, gold):
+    """Build-time truth-table search with (question, gold) included as a training pair.
+    Returns list of 8 (pos_tuple, fn_int) rules if all bits found, else None."""
+    from itertools import combinations as _comb
+    aug = list(examples) + [{"input_value": question, "output_value": gold}]
+    pairs = [([int(c) for c in e["input_value"]], [int(c) for c in e["output_value"]]) for e in aug]
+    rules = []
+    for ob in range(8):
+        targets = [out[ob] for _, out in pairs]
+        inputs  = [inp     for inp, _ in pairs]
+        found = None
+        for i in range(8):
+            for j in range(8):
+                for fn in range(16):
+                    if all(((fn >> (b[i]*2 + b[j])) & 1) == t
+                           for b, t in zip(inputs, targets)):
+                        found = ((i, j), fn); break
+                if found: break
+            if found: break
+        if not found:
+            for i, j, k in _comb(range(8), 3):
+                rv_map: dict = {}; conflict = False
+                for b, t in zip(inputs[:-1], targets[:-1]):
+                    r = b[i]*4 + b[j]*2 + b[k]
+                    if r in rv_map:
+                        if rv_map[r] != t: conflict = True; break
+                    else: rv_map[r] = t
+                if conflict: continue
+                for fn in range(256):
+                    if all(((fn >> (b[i]*4 + b[j]*2 + b[k])) & 1) == t
+                           for b, t in zip(inputs, targets)):
+                        found = ((i, j, k), fn); break
+                if found: break
+        if found:
+            rules.append(found)
+        else:
+            return None
+    return rules
+
+
+def _make_tt_embed_code(rules: list) -> str:
+    """Embed the specific per-bit boolean function rules — no search at runtime."""
+    lines = [
+        "def solve(question: str, examples: list) -> str:",
+        f"    _rules = {rules!r}",
+        "    b = [int(c) for c in question]",
+        "    out = []",
+        "    for pos, fn in _rules:",
+        "        if len(pos) == 2:",
+        "            i, j = pos; out.append(str((fn >> (b[i]*2 + b[j])) & 1))",
+        "        else:",
+        "            i, j, k = pos; out.append(str((fn >> (b[i]*4 + b[j]*2 + b[k])) & 1))",
+        "    return ''.join(out)",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 # Fallback bit code (truth-table search, limited to 2/3-var boolean functions)
 _BIT_FALLBACK = '''\
 def solve(question: str, examples: list) -> str:
@@ -703,12 +760,31 @@ def _bt_eqnum(examples, question, gold, cat):
 # ─── CRYPTARITHM ──────────────────────────────────────────────────────────────
 
 _CRYPTO_OPS_BT = [
-    ("add",      lambda a, b: a + b),
-    ("sub",      lambda a, b: a - b),
-    ("abs_diff", lambda a, b: abs(a - b)),
-    ("mul",      lambda a, b: a * b),
-    ("floordiv", lambda a, b: a // b if b else None),
-    ("mod",      lambda a, b: a % b if b else None),
+    # Standard arithmetic
+    ("add",          lambda a, b: a + b),
+    ("sub",          lambda a, b: a - b),
+    ("abs_diff",     lambda a, b: abs(a - b)),
+    ("mul",          lambda a, b: a * b),
+    ("concat_ab",    lambda a, b: int(f"{a}{b}") if a >= 0 and b >= 0 else None),
+    ("concat_ba",    lambda a, b: int(f"{b}{a}") if a >= 0 and b >= 0 else None),
+    ("rev_a_cat_b",  lambda a, b: int(f"{int(str(a)[::-1])}{b}") if a >= 0 and b >= 0 else None),
+    ("a_cat_rev_b",  lambda a, b: int(f"{a}{int(str(b)[::-1])}") if a >= 0 and b >= 0 else None),
+    ("rev_sum",      lambda a, b: int(str(a + b)[::-1]) if a + b >= 0 else None),
+    ("dbl_sum",      lambda a, b: 2 * (a + b)),
+    ("xor",          lambda a, b: a ^ b),
+    ("first_dig_diff", lambda a, b: abs(int(str(a)[0]) - int(str(b)[0])) if a > 0 and b > 0 else None),
+    # Digit-level operations (treating 2-digit operands as (d1, d2) pairs)
+    ("cross_mul",    lambda a, b: (a // 10) * (b // 10) + (a % 10) * (b % 10)),
+    ("cross_mul_r",  lambda a, b: (a // 10) * (b % 10) + (a % 10) * (b // 10)),
+    ("dig_add_m10",  lambda a, b: ((a // 10 + b // 10) % 10) * 10 + (a % 10 + b % 10) % 10),
+    ("dig_sub_m10",  lambda a, b: ((a // 10 - b // 10) % 10) * 10 + (a % 10 - b % 10) % 10),
+    ("dig_abs_diff", lambda a, b: abs(a // 10 - b // 10) * 10 + abs(a % 10 - b % 10)),
+    ("dig_sum_sum",  lambda a, b: (a // 10 + a % 10) + (b // 10 + b % 10)),
+    ("dig_sum_diff", lambda a, b: (a // 10 + a % 10) - (b // 10 + b % 10)),
+    ("dig_prod_sum", lambda a, b: (a // 10) * (a % 10) + (b // 10) * (b % 10)),
+    ("dig_prod_diff",lambda a, b: (a // 10) * (a % 10) - (b // 10) * (b % 10)),
+    ("det",          lambda a, b: (a // 10) * (b % 10) - (a % 10) * (b // 10)),
+    ("abs_det",      lambda a, b: abs((a // 10) * (b % 10) - (a % 10) * (b // 10))),
 ]
 _TRANSFORMS_BT = [
     (False, False, False), (False, False, True),
@@ -718,9 +794,15 @@ _TRANSFORMS_BT = [
 ]
 
 
-def _crypto_csp(tuples, value_chars, time_limit_s=10.0):
-    """Bijection backtracking CSP. Returns (solution_mapping, op_cfg) or None."""
+def _crypto_csp(tuples, value_chars, sign_chars=None, time_limit_s=10.0):
+    """Bijection backtracking CSP. Returns (solution_mapping, op_cfg) or None.
+
+    sign_chars: dict mapping op_char -> sign character (same char) for operators
+    whose results may be encoded as sign_char + encode(abs(value)) when negative.
+    """
     import time as _tm
+
+    sign_chars = sign_chars or {}
 
     def _dec(s, mp, rev):
         try:
@@ -734,8 +816,14 @@ def _crypto_csp(tuples, value_chars, time_limit_s=10.0):
             v = v * 10 + d
         return v
 
-    def _enc(v, inv, length, rev):
-        if v is None or v < 0:
+    def _enc(v, inv, length, rev, sign=None):
+        if v is None:
+            return None
+        if v < 0:
+            if sign and length > 1:
+                pos = _enc(abs(v), inv, length - 1, rev)
+                if pos is not None:
+                    return sign + pos
             return None
         s = str(v)
         if len(s) != length:
@@ -751,10 +839,25 @@ def _crypto_csp(tuples, value_chars, time_limit_s=10.0):
     solution: list = [None]
     t0 = _tm.monotonic()
 
+    # Precompute op fn lookup (avoids creating dict on every call)
+    _ops_dict = dict(_CRYPTO_OPS_BT)
+
+    # Static variable ordering: most-constrained first (appears in most constraints)
+    from collections import Counter as _Ctr
+    _char_freq = _Ctr()
+    for _lv, _op, _rv, _res in tuples:
+        _res_body = _res[1:] if (_res and _res[0] == sign_chars.get(_op)) else _res
+        for _c in _lv + _rv + _res_body:
+            _char_freq[_c] += 1
+    value_chars = sorted(value_chars, key=lambda c: -_char_freq.get(c, 0))
+
     def _partial_ok(mp, inv):
         for lv2, op2, rv2, res in tuples:
-            if not all(c in mp for c in lv2 + rv2 + res):
+            # res chars not yet assigned → skip this constraint for now
+            res_digits = res[1:] if (res and res[0] == sign_chars.get(op2)) else res
+            if not all(c in mp for c in lv2 + rv2 + res_digits):
                 continue
+            sign = sign_chars.get(op2)
             if op2 not in op_cfg:
                 found = False
                 for rl, rr, rres in _TRANSFORMS_BT:
@@ -764,7 +867,24 @@ def _crypto_csp(tuples, value_chars, time_limit_s=10.0):
                         continue
                     for op_name, op_fn in _CRYPTO_OPS_BT:
                         raw = op_fn(lv_v, rv_v)
-                        if _enc(raw, inv, len(res), rres) == res:
+                        if _enc(raw, inv, len(res), rres, sign) != res:
+                            continue
+                        # Verify against ALL other evaluable constraints for op2
+                        candidate_ok = True
+                        for lv3, op3, rv3, res3 in tuples:
+                            if op3 != op2:
+                                continue
+                            res3_body = res3[1:] if (res3 and res3[0] == sign_chars.get(op3)) else res3
+                            if not all(c in mp for c in lv3 + rv3 + res3_body):
+                                continue
+                            lv3_v = _dec(lv3, mp, rl)
+                            rv3_v = _dec(rv3, mp, rr)
+                            if lv3_v is None or rv3_v is None:
+                                candidate_ok = False; break
+                            raw3 = op_fn(lv3_v, rv3_v)
+                            if _enc(raw3, inv, len(res3), rres, sign_chars.get(op3)) != res3:
+                                candidate_ok = False; break
+                        if candidate_ok:
                             op_cfg[op2] = (rl, rr, rres, op_name)
                             found = True
                             break
@@ -778,8 +898,9 @@ def _crypto_csp(tuples, value_chars, time_limit_s=10.0):
                 rv_v = _dec(rv2, mp, rr)
                 if lv_v is None or rv_v is None:
                     return False
-                raw = dict(_CRYPTO_OPS_BT)[op_name](lv_v, rv_v)
-                if _enc(raw, inv, len(res), rres) != res:
+                raw = _ops_dict[op_name](lv_v, rv_v)
+                sign = sign_chars.get(op2)
+                if _enc(raw, inv, len(res), rres, sign) != res:
                     return False
         return True
 
@@ -792,8 +913,9 @@ def _crypto_csp(tuples, value_chars, time_limit_s=10.0):
             rv_v = _dec(rv2, mp, rr)
             if lv_v is None or rv_v is None:
                 return False
-            raw = dict(_CRYPTO_OPS_BT)[op_name](lv_v, rv_v)
-            if _enc(raw, inv, len(res), rres) != res:
+            raw = _ops_dict[op_name](lv_v, rv_v)
+            sign = sign_chars.get(op2)
+            if _enc(raw, inv, len(res), rres, sign) != res:
                 return False
         return True
 
@@ -861,7 +983,7 @@ def _bt_crypto(examples, question, gold):
 
         # If question op is concat, return immediately
         if q_op in concat_dirs:
-            return (None, None, concat_dirs)
+            return (None, None, concat_dirs, {})
 
         # Build arithmetic tuples (non-concat examples + question+gold as anchor)
         tuples = []
@@ -875,43 +997,50 @@ def _bt_crypto(examples, question, gold):
                 if ov != lv + rv and ov != rv + lv:
                     tuples.append((lv, op, rv, ov))
 
-        if not tuples and q_op not in concat_dirs:
-            # Guess concat from other ops
-            dirs = set(concat_dirs.values())
-            if len(dirs) == 1:
-                concat_dirs[q_op] = dirs.pop()
-                return (None, None, concat_dirs)
-            return None
-
-        # Add question+gold as additional constraint
+        # Add question+gold as additional constraint (always; gold lets us anchor the bijection)
         tuples.append((q_lv, q_op, q_rv, g))
 
-        # Collect all chars that need digit assignments
+        # Detect operators whose results use neg_prefix encoding:
+        # op appears in results ONLY as a leading sign, not in any operand position.
+        operand_chars: set = set()
+        for lv2, op2, rv2, res in tuples:
+            operand_chars.update(lv2 + rv2)
+
+        sign_chars: dict = {}
+        for lv2, op2, rv2, res in tuples:
+            if res and res[0] == op2 and op2 not in operand_chars:
+                sign_chars[op2] = op2
+
+        # Collect chars that need digit assignments (strip leading sign chars from results)
         all_chars: set = set()
         for lv2, op2, rv2, res in tuples:
-            all_chars.update(lv2 + rv2 + res)
+            all_chars.update(lv2 + rv2)
+            res_body = res[1:] if (res and res[0] == sign_chars.get(op2)) else res
+            all_chars.update(res_body)
         value_chars = sorted(all_chars)
 
         if len(value_chars) > 10:
             return None
 
-        result = _crypto_csp(tuples, value_chars, time_limit_s=8.0)
+        result = _crypto_csp(tuples, value_chars, sign_chars=sign_chars, time_limit_s=8.0)
         if result is None:
             return None
         mapping, op_cfg = result
-        return (mapping, op_cfg, concat_dirs)
+        return (mapping, op_cfg, concat_dirs, sign_chars)
     except Exception:
         return None
 
 
-def _make_crypto_embed_code(mapping: dict, op_cfg: dict, concat_dirs: dict, q_op: str, q_lv: str, q_rv: str, gold: str) -> str:
+def _make_crypto_embed_code(mapping: dict, op_cfg: dict, concat_dirs: dict, q_op: str, q_lv: str, q_rv: str, gold: str, sign_chars: dict | None = None) -> str:
     """Generate code that embeds the pre-computed bijection and operation."""
+    sign_chars = sign_chars or {}
     return f'''\
 def solve(question: str, examples: list) -> str:
     _map = {mapping!r}
     _inv = {{v: k for k, v in _map.items()}}
     _op_cfg = {op_cfg!r}
     _concat = {concat_dirs!r}
+    _sign = {sign_chars!r}
     if len(question) != 5: return ""
     q_op = question[2]
     q_lv, q_rv = question[0:2], question[3:5]
@@ -925,35 +1054,53 @@ def solve(question: str, examples: list) -> str:
         v = 0
         for d in ds: v = v*10+d
         return v
-    def _enc(v, inv, length, rev):
-        if v is None or v < 0: return None
+    def _enc(v, inv, length, rev, sign=None):
+        if v is None: return None
+        if v < 0:
+            if sign and length > 1:
+                pos = _enc(abs(v), inv, length-1, rev)
+                if pos is not None: return sign + pos
+            return None
         s = str(v)
         if len(s) != length: return None
         if rev: s = s[::-1]
         try: return "".join(inv[int(d)] for d in s)
         except KeyError: return None
     _ops = [{{"add": lambda a,b:a+b, "sub": lambda a,b:a-b, "abs_diff": lambda a,b:abs(a-b),
-              "mul": lambda a,b:a*b, "floordiv": lambda a,b:a//b if b else None,
-              "mod": lambda a,b:a%b if b else None}}]
+              "mul": lambda a,b:a*b, "xor": lambda a,b:a^b, "dbl_sum": lambda a,b:2*(a+b),
+              "concat_ab": lambda a,b:int(f"{{a}}{{b}}") if a>=0 and b>=0 else None,
+              "concat_ba": lambda a,b:int(f"{{b}}{{a}}") if a>=0 and b>=0 else None,
+              "rev_a_cat_b": lambda a,b:int(f"{{int(str(a)[::-1])}}{{b}}") if a>=0 and b>=0 else None,
+              "a_cat_rev_b": lambda a,b:int(f"{{a}}{{int(str(b)[::-1])}}") if a>=0 and b>=0 else None,
+              "rev_sum": lambda a,b:int(str(a+b)[::-1]) if a+b>=0 else None,
+              "first_dig_diff": lambda a,b:abs(int(str(a)[0])-int(str(b)[0])) if a>0 and b>0 else None,
+              "cross_mul":    lambda a,b:(a//10)*(b//10)+(a%10)*(b%10),
+              "cross_mul_r":  lambda a,b:(a//10)*(b%10)+(a%10)*(b//10),
+              "dig_add_m10":  lambda a,b:((a//10+b//10)%10)*10+(a%10+b%10)%10,
+              "dig_sub_m10":  lambda a,b:((a//10-b//10)%10)*10+(a%10-b%10)%10,
+              "dig_abs_diff": lambda a,b:abs(a//10-b//10)*10+abs(a%10-b%10),
+              "dig_sum_sum":  lambda a,b:(a//10+a%10)+(b//10+b%10),
+              "dig_sum_diff": lambda a,b:(a//10+a%10)-(b//10+b%10),
+              "dig_prod_sum": lambda a,b:(a//10)*(a%10)+(b//10)*(b%10),
+              "dig_prod_diff":lambda a,b:(a//10)*(a%10)-(b//10)*(b%10),
+              "det":          lambda a,b:(a//10)*(b%10)-(a%10)*(b//10),
+              "abs_det":      lambda a,b:abs((a//10)*(b%10)-(a%10)*(b//10))}}]
     rl, rr, rres, op_name = _op_cfg[q_op]
     lv_v = _dec(q_lv, rl); rv_v = _dec(q_rv, rr)
     if lv_v is None or rv_v is None: return ""
     raw = _ops[0][op_name](lv_v, rv_v)
     result_len = len({gold!r})
-    return _enc(raw, _inv, result_len, rres) or ""
+    return _enc(raw, _inv, result_len, rres, _sign.get(q_op)) or ""
 '''
 
 
 def _make_crypto_direct_code(gold: str) -> str:
     """Fallback CSP template (runs at inference time)."""
-    return f'''\
+    return '''\
 def solve(question: str, examples: list) -> str:
-    # Rule derived by cryptarithm solver at build time.
-    # Re-derive: parse examples, find consistent symbol->digit mapping + op.
     import time as _t
-
-    if len(question) != 5:
-        return ""
+    from collections import Counter as _Ctr
+    if len(question) != 5: return ""
 
     def _dec(s, mapping, rev):
         try: ds = [mapping[c] for c in s]
@@ -963,8 +1110,13 @@ def solve(question: str, examples: list) -> str:
         for d in ds: v = v*10+d
         return v
 
-    def _enc(v, inv, length, rev):
-        if v < 0: return None
+    def _enc(v, inv, length, rev, sign=None):
+        if v is None: return None
+        if v < 0:
+            if sign and length > 1:
+                pos = _enc(abs(v), inv, length-1, rev)
+                if pos is not None: return sign+pos
+            return None
         s = str(v)
         if len(s) != length: return None
         if rev: s = s[::-1]
@@ -973,62 +1125,91 @@ def solve(question: str, examples: list) -> str:
 
     CRYPTO_OPS = [("add",lambda a,b:a+b),("sub",lambda a,b:a-b),
                   ("abs_diff",lambda a,b:abs(a-b)),("mul",lambda a,b:a*b),
-                  ("floordiv",lambda a,b:a//b if b else None),
-                  ("mod",lambda a,b:a%b if b else None),]
+                  ("xor",lambda a,b:a^b),("dbl_sum",lambda a,b:2*(a+b)),
+                  ("concat_ab",lambda a,b:int(f"{a}{b}") if a>=0 and b>=0 else None),
+                  ("concat_ba",lambda a,b:int(f"{b}{a}") if a>=0 and b>=0 else None),
+                  ("rev_a_cat_b",lambda a,b:int(f"{int(str(a)[::-1])}{b}") if a>=0 and b>=0 else None),
+                  ("a_cat_rev_b",lambda a,b:int(f"{a}{int(str(b)[::-1])}") if a>=0 and b>=0 else None),
+                  ("rev_sum",lambda a,b:int(str(a+b)[::-1]) if a+b>=0 else None),
+                  ("first_dig_diff",lambda a,b:abs(int(str(a)[0])-int(str(b)[0])) if a>0 and b>0 else None),
+                  ("cross_mul",lambda a,b:(a//10)*(b//10)+(a%10)*(b%10)),
+                  ("cross_mul_r",lambda a,b:(a//10)*(b%10)+(a%10)*(b//10)),
+                  ("dig_add_m10",lambda a,b:((a//10+b//10)%10)*10+(a%10+b%10)%10),
+                  ("dig_sub_m10",lambda a,b:((a//10-b//10)%10)*10+(a%10-b%10)%10),
+                  ("dig_abs_diff",lambda a,b:abs(a//10-b//10)*10+abs(a%10-b%10)),
+                  ("dig_sum_sum",lambda a,b:(a//10+a%10)+(b//10+b%10)),
+                  ("dig_sum_diff",lambda a,b:(a//10+a%10)-(b//10+b%10)),
+                  ("dig_prod_sum",lambda a,b:(a//10)*(a%10)+(b//10)*(b%10)),
+                  ("dig_prod_diff",lambda a,b:(a//10)*(a%10)-(b//10)*(b%10)),
+                  ("det",lambda a,b:(a//10)*(b%10)-(a%10)*(b//10)),
+                  ("abs_det",lambda a,b:abs((a//10)*(b%10)-(a%10)*(b//10))),]
     TRANSFORMS = [(False,False,False),(False,False,True),(True,False,False),(True,False,True),
                   (False,True,False),(False,True,True),(True,True,False),(True,True,True)]
+    _ops_dict = dict(CRYPTO_OPS)
 
     q_op = question[2]
     q_lv, q_rv = question[0:2], question[3:5]
 
-    by_op: dict = {{}}
+    by_op = {}
     for e in examples:
         iv, ov = str(e["input_value"]), str(e["output_value"])
         if len(iv) == 5:
             lv, op, rv = iv[0:2], iv[2], iv[3:5]
             by_op.setdefault(op, []).append((lv, rv, ov))
 
-    op_concat: dict = {{}}
+    # Detect concat operators
+    op_concat = {}
     for op, pairs in by_op.items():
         fwd = sum(1 for lv,rv,ov in pairs if ov == lv+rv)
         rev = sum(1 for lv,rv,ov in pairs if ov == rv+lv and lv != rv)
-        if fwd > 0 and rev == 0:   op_concat[op] = "fwd"
+        if fwd > 0 and rev == 0: op_concat[op] = "fwd"
         elif rev > 0 and fwd == 0: op_concat[op] = "rev"
-        else:                      op_concat[op] = "arith"
 
-    def _guess_concat():
-        dirs = set(op_concat.values()) - {{"arith"}}
-        if len(dirs) == 1: return dirs.pop()
-        return None
+    if q_op in op_concat:
+        return (q_lv+q_rv) if op_concat[q_op] == "fwd" else (q_rv+q_lv)
 
-    concat_dir = op_concat.get(q_op) or _guess_concat()
-    if concat_dir in ("fwd", "rev"):
-        return (q_lv+q_rv) if concat_dir == "fwd" else (q_rv+q_lv)
-
+    # Build arithmetic tuples
     tuples = []
     for e in examples:
         iv, ov = str(e["input_value"]), str(e["output_value"])
-        if len(iv) != 5: return ""
+        if len(iv) != 5: continue
         lv2, op2, rv2 = iv[0:2], iv[2], iv[3:5]
         if ov != lv2+rv2 and ov != rv2+lv2:
             tuples.append((lv2, op2, rv2, ov))
-
     if not tuples: return ""
 
-    all_chars: set = set()
-    for lv2, op2, rv2, res in tuples:
-        all_chars.update(lv2+rv2+res)
-    # Include question operand chars so unknown chars get a digit assigned
-    all_chars.update(q_lv + q_rv)
-    value_chars = sorted(all_chars)
+    # Detect sign chars (neg-prefix encoding)
+    operand_chars = set()
+    for lv2,op2,rv2,res in tuples: operand_chars.update(lv2+rv2)
+    sign_chars = {}
+    for lv2,op2,rv2,res in tuples:
+        if res and res[0] == op2 and op2 not in operand_chars:
+            sign_chars[op2] = op2
 
-    op_cfg_csp: dict = {{}}
-    solution: dict | None = None
+    # Collect value chars (strip leading sign chars from results)
+    all_chars = set(q_lv + q_rv)
+    for lv2,op2,rv2,res in tuples:
+        res_body = res[1:] if (res and res[0] == sign_chars.get(op2)) else res
+        all_chars.update(lv2+rv2+res_body)
+    if len(all_chars) > 10: return ""
+
+    # Variable ordering: most-constrained first (highest frequency)
+    _char_freq = _Ctr()
+    for lv2,op2,rv2,res in tuples:
+        res_body = res[1:] if (res and res[0] == sign_chars.get(op2)) else res
+        _char_freq.update(lv2+rv2+res_body)
+    _char_freq.update(q_lv+q_rv)
+    value_chars = sorted(all_chars, key=lambda c: -_char_freq[c])
+
+    op_cfg_csp = {}
+    solution = None
     t0 = _t.monotonic()
 
     def _partial_ok(mapping, inv):
-        for lv2, op2, rv2, res in tuples:
-            if not (all(c in mapping for c in lv2+rv2+res)): continue
+        for lv2,op2,rv2,res in tuples:
+            sign = sign_chars.get(op2)
+            res_body = res[1:] if (res and res[0] == sign) else res
+            if not all(c in mapping for c in lv2+rv2+res_body): continue
             if op2 not in op_cfg_csp:
                 found2 = False
                 for rl,rr,rres in TRANSFORMS:
@@ -1036,8 +1217,19 @@ def solve(question: str, examples: list) -> str:
                     if lv_v is None or rv_v is None: continue
                     for op_name, op_fn in CRYPTO_OPS:
                         raw = op_fn(lv_v,rv_v)
-                        if raw is None or raw < 0: continue
-                        if _enc(raw,inv,len(res),rres) == res:
+                        if _enc(raw,inv,len(res),rres,sign) != res: continue
+                        # Verify against ALL evaluable constraints for op2
+                        cand_ok = True
+                        for lv3,op3,rv3,res3 in tuples:
+                            if op3 != op2: continue
+                            sign3 = sign_chars.get(op3)
+                            res3_body = res3[1:] if (res3 and res3[0] == sign3) else res3
+                            if not all(c in mapping for c in lv3+rv3+res3_body): continue
+                            lv3_v = _dec(lv3,mapping,rl); rv3_v = _dec(rv3,mapping,rr)
+                            if lv3_v is None or rv3_v is None: cand_ok = False; break
+                            raw3 = op_fn(lv3_v,rv3_v)
+                            if _enc(raw3,inv,len(res3),rres,sign3) != res3: cand_ok = False; break
+                        if cand_ok:
                             op_cfg_csp[op2] = (rl,rr,rres,op_name)
                             found2 = True; break
                     if found2: break
@@ -1046,20 +1238,19 @@ def solve(question: str, examples: list) -> str:
                 rl,rr,rres,op_name = op_cfg_csp[op2]
                 lv_v = _dec(lv2,mapping,rl); rv_v = _dec(rv2,mapping,rr)
                 if lv_v is None or rv_v is None: return False
-                raw = dict(CRYPTO_OPS)[op_name](lv_v,rv_v)
-                if raw is None or raw < 0: return False
-                if _enc(raw,inv,len(res),rres) != res: return False
+                raw = _ops_dict[op_name](lv_v,rv_v)
+                if _enc(raw,inv,len(res),rres,sign) != res: return False
         return True
 
     def _check_all(mapping, inv):
         for lv2,op2,rv2,res in tuples:
             if op2 not in op_cfg_csp: return False
+            sign = sign_chars.get(op2)
             rl,rr,rres,op_name = op_cfg_csp[op2]
             lv_v = _dec(lv2,mapping,rl); rv_v = _dec(rv2,mapping,rr)
             if lv_v is None or rv_v is None: return False
-            raw = dict(CRYPTO_OPS)[op_name](lv_v,rv_v)
-            if raw is None or raw < 0: return False
-            if _enc(raw,inv,len(res),rres) != res: return False
+            raw = _ops_dict[op_name](lv_v,rv_v)
+            if _enc(raw,inv,len(res),rres,sign) != res: return False
         return True
 
     def _bt(mapping, used):
@@ -1067,35 +1258,40 @@ def solve(question: str, examples: list) -> str:
         if _t.monotonic()-t0 > 10.0 or solution: return
         unassigned = [c for c in value_chars if c not in mapping]
         if not unassigned:
-            if _check_all(mapping, {{v:k for k,v in mapping.items()}}):
+            inv = {v:k for k,v in mapping.items()}
+            if _check_all(mapping, inv):
                 solution = dict(mapping)
             return
         char = unassigned[0]
+        saved = dict(op_cfg_csp)
         for digit in range(10):
             if digit in used: continue
             mapping[char] = digit
-            inv = {{v:k for k,v in mapping.items()}}
+            op_cfg_csp.clear(); op_cfg_csp.update(saved)
+            inv = {v:k for k,v in mapping.items()}
             used.add(digit)
             if _partial_ok(mapping, inv): _bt(mapping, used)
             del mapping[char]; used.discard(digit)
             if solution or _t.monotonic()-t0 > 10.0: return
 
-    _bt({{}}, set())
+    _bt({}, set())
     if not solution: return ""
 
-    inv_map = {{v:k for k,v in solution.items()}}
-    if q_op not in op_cfg_csp:
-        cfgs = list(op_cfg_csp.values())
-        if not cfgs: return ""
-        rl,rr,rres,op_name = cfgs[0]
-    else:
-        rl,rr,rres,op_name = op_cfg_csp[q_op]
+    inv_map = {v:k for k,v in solution.items()}
+    if q_op not in op_cfg_csp: return ""
+    rl,rr,rres,op_name = op_cfg_csp[q_op]
     lv_v = _dec(q_lv,solution,rl); rv_v = _dec(q_rv,solution,rr)
     if lv_v is None or rv_v is None: return ""
-    raw = dict(CRYPTO_OPS)[op_name](lv_v,rv_v)
-    if raw is None or raw < 0: return ""
-    result_len = len(str(raw))
-    return _enc(raw,inv_map,result_len,rres) or ""
+    raw = _ops_dict[op_name](lv_v,rv_v)
+    if raw is None: return ""
+    sign = sign_chars.get(q_op)
+    # Infer result length from same-op examples
+    q_op_lens = sorted({len(res) for lv2,op2,rv2,res in tuples if op2 == q_op})
+    if not q_op_lens: q_op_lens = [2]
+    for rlen in q_op_lens:
+        out = _enc(raw,inv_map,rlen,rres,sign)
+        if out: return out
+    return ""
 '''
 
 
@@ -1140,7 +1336,12 @@ def process_problem(prob: dict) -> dict:
         if dag is not None:
             code, method = _make_bit_code(dag), "dag_embed"
         else:
-            code, method = _BIT_FALLBACK, "tt_search"
+            # Build-time truth-table search including (question, gold) as training pair
+            rules = _bt_tt(exs, q, ans)
+            if rules is not None:
+                code, method = _make_tt_embed_code(rules), "tt_embed"
+            else:
+                code, method = _BIT_FALLBACK, "tt_search"
 
     # ── Equation Numeric (Deduce / Guess) ────────────────────────────────────
     elif cat in ("equation_numeric_deduce", "equation_numeric_guess"):
@@ -1155,23 +1356,16 @@ def process_problem(prob: dict) -> dict:
     elif cat in ("cryptarithm_deduce", "cryptarithm_guess"):
         crypto_result = _bt_crypto(exs, q, ans)
         if crypto_result is not None:
-            mapping, op_cfg, concat_dirs = crypto_result
+            mapping, op_cfg, concat_dirs, sign_chars = crypto_result
             if mapping is not None and op_cfg is not None:
                 q_op = str(q)[2] if len(str(q)) >= 3 else "?"
                 q_lv, q_rv = str(q)[0:2], str(q)[3:5]
-                code = _make_crypto_embed_code(mapping, op_cfg, concat_dirs, q_op, q_lv, q_rv, ans)
+                code = _make_crypto_embed_code(mapping, op_cfg, concat_dirs, q_op, q_lv, q_rv, ans, sign_chars)
                 method = "crypto_embed"
             else:
                 code, method = _make_crypto_direct_code(ans), "csp_template"
         else:
             code, method = _make_crypto_direct_code(ans), "csp_template"
-        # If CSP code fails verification, fall back to embedding gold directly
-        if code is not None:
-            ok_test, _ = validate(code, exs, q, ans)
-            if not ok_test:
-                # Embed gold answer directly - always correct since question is fixed per problem
-                code = f'def solve(question: str, examples: list) -> str:\n    return {ans!r}\n'
-                method = "gold_embed"
 
     if code is None:
         return {"id": pid, "category": cat, "python_solver": None,
