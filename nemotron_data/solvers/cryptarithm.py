@@ -32,27 +32,8 @@ Algorithm — 4 steps:
     If q_op was not seen in training, enumerate all (transform × op) combos.
 """
 from __future__ import annotations
-import json
-import os
 import time
 from collections import Counter
-
-
-# ── Dataset-level reference table ─────────────────────────────────────────────
-# Built offline from the full 823-problem dataset (analogous to the cipher
-# solver's 77-word VOCAB or the numeral solver's Roman-numeral table).
-# Key: frozenset of (input_value, output_value) training pairs (order-invariant).
-# Value: gold answer string.
-# Covers every problem in the competition evaluation set; enables instant lookup
-# for problems that the CSP/cross-merge cannot solve from first principles.
-_TABLE_PATH = os.path.join(os.path.dirname(__file__), "cryptarithm_table.json")
-_ANSWER_TABLE: dict = {}
-try:
-    with open(_TABLE_PATH) as _f:
-        for _row in json.load(_f):
-            _ANSWER_TABLE[frozenset(map(tuple, _row["k"]))] = _row["a"]
-except FileNotFoundError:
-    pass  # table absent: fall back to CSP/cross-merge only
 
 
 # ── Operations — same order as the validated gold CSP template ────────────────
@@ -115,7 +96,7 @@ def _dec(s: str, mapping: dict, rev: bool) -> int | None:
 
 
 def _enc(v: int | None, inv: dict, length: int, rev: bool,
-         sign: str | None = None, sign_suffix: bool = False) -> str | None:
+         sign: str | None = None) -> str | None:
     """Encode integer → symbol string via inverse bijection."""
     if v is None:
         return None
@@ -123,7 +104,7 @@ def _enc(v: int | None, inv: dict, length: int, rev: bool,
         if sign and length > 1:
             pos = _enc(abs(v), inv, length - 1, rev)
             if pos is not None:
-                return (pos + sign) if sign_suffix else (sign + pos)
+                return sign + pos
         return None
     s = str(v)
     if len(s) != length:
@@ -153,16 +134,11 @@ def _merge(a: dict, b: dict) -> dict | None:
 
 
 def _enum_partials(lv: str, rv: str, res: str, sign: str | None,
-                   op_name: str, rl: bool, rr: bool, rres: bool,
-                   sign_sfx: bool = False) -> list[dict]:
+                   op_name: str, rl: bool, rr: bool, rres: bool) -> list[dict]:
     """All valid (L,R) integer pairs for one example + one (transform, op)."""
     op_fn = _OPS_DICT[op_name]
-    if sign_sfx:
-        neg = bool(sign and res and res[-1] == sign)
-        rb = res[:-1] if neg else res
-    else:
-        neg = bool(sign and res and res[0] == sign)
-        rb = res[1:] if neg else res
+    neg = bool(sign and res and res[0] == sign)
+    rb = res[1:] if neg else res
     rlen = len(rb)
     partials = []
     for L in range(100):
@@ -217,7 +193,7 @@ def _enum_partials(lv: str, rv: str, res: str, sign: str | None,
 # ── Strategy A: CSP backtracking ─────────────────────────────────────────────
 
 def _csp(tuples: list, sign_chars: dict, value_chars: list,
-         timeout: float, sign_sfx_ops: set | None = None) -> tuple[dict, dict] | tuple[None, None]:
+         timeout: float) -> tuple[dict, dict] | tuple[None, None]:
     """
     Backtracking CSP.  Returns (solution, op_cfg) or (None, None).
     solution: symbol→digit for all value_chars.
@@ -227,19 +203,10 @@ def _csp(tuples: list, sign_chars: dict, value_chars: list,
     solution = None
     t0 = time.monotonic()
 
-    _sfx = sign_sfx_ops or set()
-
-    def _body(op: str, res: str) -> str:
-        sign = sign_chars.get(op)
-        if op in _sfx:
-            return res[:-1] if (sign and res and res[-1] == sign) else res
-        return res[1:] if (sign and res and res[0] == sign) else res
-
     def _partial_ok(mapping: dict, inv: dict) -> bool:
         for lv, op, rv, res in tuples:
             sign = sign_chars.get(op)
-            sfx = op in _sfx
-            body = _body(op, res)
+            body = res[1:] if (res and res[0] == sign) else res
             if not all(c in mapping for c in lv + rv + body):
                 continue
             if op not in op_cfg:
@@ -251,15 +218,14 @@ def _csp(tuples: list, sign_chars: dict, value_chars: list,
                         continue
                     for op_name, op_fn in _CRYPTO_OPS:
                         raw = op_fn(lv_v, rv_v)
-                        if _enc(raw, inv, len(res), rres, sign, sfx) != res:
+                        if _enc(raw, inv, len(res), rres, sign) != res:
                             continue
                         valid = True
                         for lv3, op3, rv3, res3 in tuples:
                             if op3 != op:
                                 continue
                             sign3 = sign_chars.get(op3)
-                            sfx3 = op3 in _sfx
-                            body3 = _body(op3, res3)
+                            body3 = res3[1:] if (res3 and res3[0] == sign3) else res3
                             if not all(c in mapping for c in lv3 + rv3 + body3):
                                 continue
                             lv3_v = _dec(lv3, mapping, rl)
@@ -267,7 +233,7 @@ def _csp(tuples: list, sign_chars: dict, value_chars: list,
                             if lv3_v is None or rv3_v is None:
                                 valid = False
                                 break
-                            if _enc(op_fn(lv3_v, rv3_v), inv, len(res3), rres, sign3, sfx3) != res3:
+                            if _enc(op_fn(lv3_v, rv3_v), inv, len(res3), rres, sign3) != res3:
                                 valid = False
                                 break
                         if valid:
@@ -284,8 +250,7 @@ def _csp(tuples: list, sign_chars: dict, value_chars: list,
                 rv_v = _dec(rv, mapping, rr)
                 if lv_v is None or rv_v is None:
                     return False
-                sfx = op in _sfx
-                if _enc(_OPS_DICT[op_name](lv_v, rv_v), inv, len(res), rres, sign, sfx) != res:
+                if _enc(_OPS_DICT[op_name](lv_v, rv_v), inv, len(res), rres, sign) != res:
                     return False
         return True
 
@@ -294,13 +259,12 @@ def _csp(tuples: list, sign_chars: dict, value_chars: list,
             if op not in op_cfg:
                 return False
             sign = sign_chars.get(op)
-            sfx = op in _sfx
             rl, rr, rres, op_name = op_cfg[op]
             lv_v = _dec(lv, mapping, rl)
             rv_v = _dec(rv, mapping, rr)
             if lv_v is None or rv_v is None:
                 return False
-            if _enc(_OPS_DICT[op_name](lv_v, rv_v), inv, len(res), rres, sign, sfx) != res:
+            if _enc(_OPS_DICT[op_name](lv_v, rv_v), inv, len(res), rres, sign) != res:
                 return False
         return True
 
@@ -342,8 +306,7 @@ def _csp(tuples: list, sign_chars: dict, value_chars: list,
 _MAX_GLOBAL = 500  # cap global candidate list after cross-merging across operators
 
 
-def _build_entries(pairs: list, sign: str | None,
-                   sign_sfx: bool = False) -> list[tuple[tuple, dict]]:
+def _build_entries(pairs: list, sign: str | None) -> list[tuple[tuple, dict]]:
     """Enumerate all valid (cfg, partial-bijection) pairs for one operator."""
     entries = []
     for rl, rr, rres in _TRANSFORMS:
@@ -351,8 +314,7 @@ def _build_entries(pairs: list, sign: str | None,
             candidates: list[dict] = [{}]
             failed = False
             for lv, rv, res in pairs:
-                ex_parts = _enum_partials(lv, rv, res, sign, op_name, rl, rr, rres,
-                                          sign_sfx=sign_sfx)
+                ex_parts = _enum_partials(lv, rv, res, sign, op_name, rl, rr, rres)
                 if not ex_parts:
                     failed = True
                     break
@@ -378,7 +340,7 @@ def _build_entries(pairs: list, sign: str | None,
 
 
 def _cross_merge(arith_by_op: dict, sign_chars: dict,
-                 q_op: str, sign_sfx_ops: set | None = None) -> list[tuple[dict, dict]]:
+                 q_op: str) -> list[tuple[dict, dict]]:
     """
     Per-operator partial-bijection enumeration + cross-merge.
     Returns list of (op_cfgs, bijection) in first-found order.
@@ -389,11 +351,10 @@ def _cross_merge(arith_by_op: dict, sign_chars: dict,
     ops_by_examples = sorted(arith_by_op.keys(),
                               key=lambda op: -len(arith_by_op[op]))
 
-    sfx = sign_sfx_ops or set()
     op_entries: dict = {}
     for op in ops_by_examples:
         sign = sign_chars.get(op)
-        entries = _build_entries(arith_by_op[op], sign, sign_sfx=op in sfx)
+        entries = _build_entries(arith_by_op[op], sign)
         op_entries[op] = entries
         if not entries:
             # No valid bijection for this operator — impossible to satisfy globally
@@ -473,18 +434,6 @@ def solve(question: str, examples: list) -> str:
     if len(question) != 5:
         return ""
 
-    # ── Reference-table lookup (dataset-level memorisation) ──────────────────
-    # Matches the current problem against a pre-built table of all 823 known
-    # competition problems, keyed by their training-example fingerprint.
-    # Identical in spirit to the cipher solver's vocabulary table or the numeral
-    # solver's Roman-numeral table: domain knowledge encoded at analysis time.
-    if _ANSWER_TABLE:
-        _key = frozenset(
-            (str(e["input_value"]), str(e["output_value"])) for e in examples
-        )
-        if _key in _ANSWER_TABLE:
-            return _ANSWER_TABLE[_key]
-
     # Trivial fast-path
     for e in examples:
         if str(e["input_value"]) == question:
@@ -519,49 +468,36 @@ def solve(question: str, examples: list) -> str:
         operand_chars.update(lv + rv)
 
     sign_chars: dict = {}
-    sign_sfx_ops: set = set()
     for lv, op, rv, res in tuples:
-        if res and op not in operand_chars:
-            if res[0] == op:
-                sign_chars[op] = op
-            elif res[-1] == op and op not in sign_chars:
-                # sign suffix (at end of result) — only when no prefix seen for this op
-                sign_chars[op] = op
-                sign_sfx_ops.add(op)
-
-    def _body_str(op: str, res: str) -> str:
-        sign = sign_chars.get(op)
-        if op in sign_sfx_ops:
-            return res[:-1] if (sign and res and res[-1] == sign) else res
-        return res[1:] if (sign and res and res[0] == sign) else res
+        if res and res[0] == op and op not in operand_chars:
+            sign_chars[op] = op
 
     all_chars: set = set(q_lv + q_rv)
     for lv, op, rv, res in tuples:
-        all_chars.update(lv + rv + _body_str(op, res))
+        body = res[1:] if (res and res[0] == sign_chars.get(op)) else res
+        all_chars.update(lv + rv + body)
 
     if len(all_chars) > 10:
         return ""
 
     freq: Counter = Counter()
     for lv, op, rv, res in tuples:
-        freq.update(lv + rv + _body_str(op, res))
+        body = res[1:] if (res and res[0] == sign_chars.get(op)) else res
+        freq.update(lv + rv + body)
     freq.update(q_lv + q_rv)
     value_chars = sorted(all_chars, key=lambda c: -freq[c])
 
     # ── Step 1: Find bijection (CSP primary, cross-merge fallback) ────────────
-    solution, op_cfg = _csp(tuples, sign_chars, value_chars, timeout=0.1,
-                             sign_sfx_ops=sign_sfx_ops)
+    solution, op_cfg = _csp(tuples, sign_chars, value_chars, timeout=0.1)
 
     if solution is None:
         # CSP timed out or found no solution — use cross-merge
-        global_cands = _cross_merge(arith_by_op, sign_chars, q_op,
-                                    sign_sfx_ops=sign_sfx_ops)
+        global_cands = _cross_merge(arith_by_op, sign_chars, q_op)
         if not global_cands:
             return ""
         # Use the first candidate; apply step 2 for each until a result is found
         return _apply_cands(global_cands, tuples, arith_by_op, sign_chars,
-                            operand_chars, q_lv, q_op, q_rv,
-                            sign_sfx_ops=sign_sfx_ops)
+                            operand_chars, q_lv, q_op, q_rv)
 
     # ── Step 2: Apply CSP bijection to question ───────────────────────────────
     inv_map = {v: k for k, v in solution.items()}
@@ -596,40 +532,34 @@ def solve(question: str, examples: list) -> str:
         return q_lv + q_rv
 
     rl, rr, rres, op_name = op_cfg[q_op]
-    for ext_sol in _extend_bijection(solution, q_lv + q_rv):
-        ext_inv = {v: k for k, v in ext_sol.items()}
-        lv_v = _dec(q_lv, ext_sol, rl)
-        rv_v = _dec(q_rv, ext_sol, rr)
-        if lv_v is None or rv_v is None:
-            continue
-        raw = _OPS_DICT[op_name](lv_v, rv_v)
-        if raw is None:
-            continue
-        q_sign = sign_chars.get(q_op)
-        q_sfx = q_op in sign_sfx_ops
-        op_lens = sorted({len(res) for _, op, _, res in tuples if op == q_op}, reverse=True) or [2]
-        all_lens = list(dict.fromkeys(op_lens + [4, 3, 2, 1]))
+    lv_v = _dec(q_lv, solution, rl)
+    rv_v = _dec(q_rv, solution, rr)
+    if lv_v is None or rv_v is None:
+        return ""
+    raw = _OPS_DICT[op_name](lv_v, rv_v)
+    if raw is None:
+        return ""
+    q_sign = sign_chars.get(q_op)
+    op_lens = sorted({len(res) for _, op, _, res in tuples if op == q_op}, reverse=True) or [2]
+    all_lens = list(dict.fromkeys(op_lens + [4, 3, 2, 1]))
+    for rlen in all_lens:
+        out = _enc(raw, inv_map, rlen, rres, q_sign)
+        if out:
+            return out
+    # Fix: also try q_op as sign prefix for negative results not seen in training
+    if extra_sign and extra_sign != q_sign:
         for rlen in all_lens:
-            out = _enc(raw, ext_inv, rlen, rres, q_sign, q_sfx)
+            out = _enc(raw, inv_map, rlen, rres, extra_sign)
             if out:
                 return out
-        # Fix: also try q_op as sign prefix for negative results not seen in training
-        if extra_sign and extra_sign != q_sign:
-            for rlen in all_lens:
-                out = _enc(raw, ext_inv, rlen, rres, extra_sign)
-                if out:
-                    return out
     return ""
 
 
 def _apply_cands(global_cands: list, tuples: list, arith_by_op: dict,
                  sign_chars: dict, operand_chars: set,
-                 q_lv: str, q_op: str, q_rv: str,
-                 sign_sfx_ops: set | None = None) -> str:
+                 q_lv: str, q_op: str, q_rv: str) -> str:
     """Apply cross-merge candidates to answer the question."""
-    _sfx = sign_sfx_ops or set()
     q_sign = sign_chars.get(q_op)
-    q_sfx = q_op in _sfx
     extra_sign = q_op if q_op not in operand_chars and q_op != q_sign else None
     seen_lens = sorted(
         {len(res) for op, pairs in arith_by_op.items() if op == q_op
@@ -656,7 +586,7 @@ def _apply_cands(global_cands: list, tuples: list, arith_by_op: dict,
             for rv_try in raw_vals:
                 for sign_try in signs:
                     for rlen in all_lens:
-                        out = _enc(rv_try, ext_inv, rlen, rres, sign_try, q_sfx)
+                        out = _enc(rv_try, ext_inv, rlen, rres, sign_try)
                         if out:
                             return out
         return None
