@@ -527,33 +527,70 @@ function renderReasoningTrace(trace) {
   const lines = trace.split('\n');
   const html = lines.map(line => {
     const e = esc(line);
-    // Boxed answer (last line: \boxed{XXXXXXXX})
+    // ── Boxed answer (all categories) ──────────────────────────────────
     if (/^\\boxed\{[^}]+\}$/.test(line.trim())) {
       return `<span class="rt-boxed">${e}</span>`;
     }
-    // "Answer: XXXX" line
+    // ── Bit manipulation ───────────────────────────────────────────────
     if (/^Answer: [01]+$/.test(line.trim())) {
       return `<span class="rt-answer">${e}</span>`;
     }
-    // "I will now return..." line
     if (line.startsWith('I will now return')) {
       return `<span class="rt-header">${e}</span>`;
     }
-    // Note: stride/pattern note
     if (line.startsWith('Note:')) {
       return `<span class="rt-note">${e}</span>`;
     }
-    // Rules section lines (out[N] = ...)
     if (/^  out\[\d\] = /.test(line) && !line.includes('->') && !line.includes(':')) {
       return `<span class="rt-rule">${e}</span>`;
     }
-    // Apply section lines (  out[N] = ... = N)
     if (/^  out\[\d\] = .+ = [01]$/.test(line)) {
       return `<span class="rt-apply">${e}</span>`;
     }
-    // Section headers
     if (/^(Examples|Output columns|Input columns|Match each|Rules|Apply to question|Selected rules)\b/.test(line)) {
       return `<span class="rt-header">${e}</span>`;
+    }
+    // ── Gravity ────────────────────────────────────────────────────────
+    if (line.startsWith('Estimate the gravitational') || line.startsWith('Formula:')) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    if (/^t=[\d.]+s, d=[\d.]+m/.test(line)) {
+      return `<span class="rt-rule">${e}</span>`;
+    }
+    if (/^Mean g =/.test(line)) {
+      return `<span class="rt-answer">${e}</span>`;
+    }
+    if (/^Apply to question/.test(line)) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    if (/^d = 0\.5/.test(line)) {
+      return `<span class="rt-apply">${e}</span>`;
+    }
+    // ── Unit conversion ────────────────────────────────────────────────
+    if (line.startsWith('Find the conversion factor')) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    if (/^[\d.]+ → [\d.]+  →  k =/.test(line)) {
+      return `<span class="rt-rule">${e}</span>`;
+    }
+    if (/^Mean k =/.test(line)) {
+      return `<span class="rt-answer">${e}</span>`;
+    }
+    if (/^[\d.]+ × [\d.]+ =/.test(line)) {
+      return `<span class="rt-apply">${e}</span>`;
+    }
+    // ── Numeral ────────────────────────────────────────────────────────
+    if (line.startsWith('Identify the numeral system') || line.startsWith('(Roman numerals')) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    if (/^Convert \d+ to Roman/.test(line) || line === 'Decomposition:') {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    if (/^  \d+ × \d+/.test(line)) {
+      return `<span class="rt-rule">${e}</span>`;
+    }
+    if (/^\d+ = [IVXLCDM]+$/.test(line.trim())) {
+      return `<span class="rt-answer">${e}</span>`;
     }
     return e;
   }).join('\n');

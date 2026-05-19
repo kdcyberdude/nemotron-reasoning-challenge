@@ -11,7 +11,12 @@ DATASET_DIR = os.path.join(ROOT, "..", "dataset")
 SOLVER_FILE = os.path.join(DATASET_DIR, "solver_dataset.jsonl")
 PROBLEMS_DIR = os.path.join(DATASET_DIR, "problems")
 FAILED_FILE = os.path.join(DATASET_DIR, "failed_predictions.jsonl")
-REASONING_FILE = os.path.join(DATASET_DIR, "reasoning_bit_manipulation.jsonl")
+REASONING_FILES = [
+    os.path.join(DATASET_DIR, "reasoning_bit_manipulation_s1s3.jsonl"),
+    os.path.join(DATASET_DIR, "reasoning_gravity.jsonl"),
+    os.path.join(DATASET_DIR, "reasoning_unit_conversion.jsonl"),
+    os.path.join(DATASET_DIR, "reasoning_numeral.jsonl"),
+]
 TOKEN_COUNTS_FILE = os.path.join(DATASET_DIR, "token_counts.json")
 
 
@@ -30,11 +35,12 @@ def build_data():
             solvers[d["id"]] = d
 
     reasoning = {}
-    if os.path.exists(REASONING_FILE):
-        with open(REASONING_FILE) as f:
-            for line in f:
-                d = json.loads(line)
-                reasoning[d["id"]] = d.get("reasoning_trace", "")
+    for rfile in REASONING_FILES:
+        if os.path.exists(rfile):
+            with open(rfile) as f:
+                for line in f:
+                    d = json.loads(line)
+                    reasoning[d["id"]] = d.get("reasoning_trace", "")
 
     token_counts = {}
     if os.path.exists(TOKEN_COUNTS_FILE):
@@ -168,7 +174,7 @@ def _extract_selected(trace: str) -> list:
 
 def build_op_tree():
     """Parse reasoning traces and return operation-tree statistics."""
-    if not os.path.exists(REASONING_FILE):
+    if not os.path.exists(REASONING_FILES[0]):
         return None
 
     # bit_counts[group][family][detail] = total bit slots
@@ -178,7 +184,7 @@ def build_op_tree():
     total_bits = 0
     total_problems = 0
 
-    with open(REASONING_FILE) as f:
+    with open(REASONING_FILES[0]) as f:
         for line in f:
             d = json.loads(line)
             pid = d["id"]
@@ -285,7 +291,7 @@ def build_expr_tree():
         total_problems – number of problems (1602)
         tree           – nested dict (D3-compatible hierarchy)
     """
-    if not os.path.exists(REASONING_FILE):
+    if not os.path.exists(REASONING_FILES[0]):
         return None
 
     # pattern_id → count of bit-slots using this pattern
@@ -296,7 +302,7 @@ def build_expr_tree():
     total_bits = 0
     total_problems = 0
 
-    with open(REASONING_FILE) as f:
+    with open(REASONING_FILES[0]) as f:
         for line in f:
             d = json.loads(line)
             pid = d["id"]
@@ -432,7 +438,7 @@ def build_depth_tree():
 
     Returns a D3-compatible hierarchy plus a depth_distribution summary.
     """
-    if not os.path.exists(REASONING_FILE):
+    if not os.path.exists(REASONING_FILES[0]):
         return None
 
     counts: Counter = Counter()
@@ -440,7 +446,7 @@ def build_depth_tree():
     total_bits = 0
     total_problems = 0
 
-    with open(REASONING_FILE) as f:
+    with open(REASONING_FILES[0]) as f:
         for line in f:
             d = json.loads(line)
             pid = d["id"]
