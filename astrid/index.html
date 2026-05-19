@@ -527,8 +527,12 @@ function renderReasoningTrace(trace) {
   const lines = trace.split('\n');
   const html = lines.map(line => {
     const e = esc(line);
-    // ── Boxed answer (all categories) ──────────────────────────────────
+    // ── Boxed answer: standalone \boxed{...} line (all categories) ─────
     if (/^\\boxed\{[^}]+\}$/.test(line.trim())) {
+      return `<span class="rt-boxed">${e}</span>`;
+    }
+    // "The answer in \boxed{–} is \boxed{...}" (gravity/unit/numeral)
+    if (/\\boxed\{[^}]+\}$/.test(line)) {
       return `<span class="rt-boxed">${e}</span>`;
     }
     // ── Bit manipulation ───────────────────────────────────────────────
@@ -550,46 +554,74 @@ function renderReasoningTrace(trace) {
     if (/^(Examples|Output columns|Input columns|Match each|Rules|Apply to question|Selected rules)\b/.test(line)) {
       return `<span class="rt-header">${e}</span>`;
     }
-    // ── Gravity ────────────────────────────────────────────────────────
-    if (line.startsWith('Estimate the gravitational') || line.startsWith('Formula:')) {
+    // ── Shared: intro/meta lines (gravity + unit_conversion) ───────────
+    if (line.startsWith('We need to') || line.startsWith('I will put my final answer')) {
       return `<span class="rt-header">${e}</span>`;
     }
-    if (/^t=[\d.]+s, d=[\d.]+m/.test(line)) {
-      return `<span class="rt-rule">${e}</span>`;
-    }
-    if (/^Mean g =/.test(line)) {
+    // Median result lines
+    if (/^The median (k|factor) is /.test(line)) {
       return `<span class="rt-answer">${e}</span>`;
     }
-    if (/^Apply to question/.test(line)) {
-      return `<span class="rt-header">${e}</span>`;
+    // k / factor summary lines
+    if (/^(k|factor) values(\s*\(sorted\))?:/.test(line)) {
+      return `<span class="rt-note">${e}</span>`;
     }
-    if (/^d = 0\.5/.test(line)) {
-      return `<span class="rt-apply">${e}</span>`;
+    // ── Gravity ────────────────────────────────────────────────────────
+    // Example header: "t = 3.22s, d = 60.58m:"
+    if (/^t = [\d.]+s, d = [\d.]+m:$/.test(line)) {
+      return `<span class="rt-note">${e}</span>`;
+    }
+    // Sub-headers: "t^2 = X * X:", "k = ... / ...", "For t = X:", "d = k * t^2:"
+    if (/^(t\^2 =|k =|For t =|d =)/.test(line)) {
+      return `<span class="rt-header">${e}</span>`;
     }
     // ── Unit conversion ────────────────────────────────────────────────
-    if (line.startsWith('Find the conversion factor')) {
+    // Example pair: "24.56 -> 37.45"
+    if (/^[\d.]+ -> [\d.]+$/.test(line)) {
+      return `<span class="rt-note">${e}</span>`;
+    }
+    // "Casting input to N decimal places..."
+    if (line.startsWith('Casting input to')) {
       return `<span class="rt-header">${e}</span>`;
     }
-    if (/^[\d.]+ → [\d.]+  →  k =/.test(line)) {
+    // "factor = out / in"
+    if (/^factor = /.test(line)) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // "Converting X:" / "X * Y:"
+    if (/^Converting [\d.]+:$/.test(line) || /^[\d.]+ \* [\d.]+:$/.test(line)) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // ── Arithmetic: long multiplication / running sum ──────────────────
+    // "a.bc * d.ef = g.hijk"  (multiplication row)
+    if (/^[\d.]+ \* [\d.]+ = [\d.]+$/.test(line)) {
       return `<span class="rt-rule">${e}</span>`;
     }
-    if (/^Mean k =/.test(line)) {
-      return `<span class="rt-answer">${e}</span>`;
+    // "x.xxxx + y.yyyy = z.zzzz"  (running sum row)
+    if (/^[\d.]+ \+ [\d.]+ = [\d.]+$/.test(line)) {
+      return `<span class="rt-rule">${e}</span>`;
     }
-    if (/^[\d.]+ × [\d.]+ =/.test(line)) {
+    // Long division steps: "= N + scale * remainder / denom"
+    if (/^= [\d.]+ \+ [\d.]+ \* \d+ \/ \d+$/.test(line)) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // Final result line: "= number"  (after division or multiplication block)
+    if (/^= [\d.]+$/.test(line)) {
       return `<span class="rt-apply">${e}</span>`;
     }
     // ── Numeral ────────────────────────────────────────────────────────
-    if (line.startsWith('Identify the numeral system') || line.startsWith('(Roman numerals')) {
+    if (line.startsWith('This is an Arabic to Roman')) {
       return `<span class="rt-header">${e}</span>`;
     }
-    if (/^Convert \d+ to Roman/.test(line) || line === 'Decomposition:') {
+    if (/^Converting \d+:$/.test(line)) {
       return `<span class="rt-header">${e}</span>`;
     }
-    if (/^  \d+ × \d+/.test(line)) {
+    // "  N >= V -> SYM, remainder R"
+    if (/^  \d+ >= \d+ -> [IVXLCDM]+, remainder \d+$/.test(line)) {
       return `<span class="rt-rule">${e}</span>`;
     }
-    if (/^\d+ = [IVXLCDM]+$/.test(line.trim())) {
+    // "Result: X X X -> {XXX}"
+    if (/^Result: .+ -> \{[IVXLCDM]+\}$/.test(line)) {
       return `<span class="rt-answer">${e}</span>`;
     }
     return e;
