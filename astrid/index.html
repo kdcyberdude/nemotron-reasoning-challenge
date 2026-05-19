@@ -610,7 +610,16 @@ function renderReasoningTrace(trace) {
       return `<span class="rt-apply">${e}</span>`;
     }
     // ── Numeral ────────────────────────────────────────────────────────
-    if (line.startsWith('This is an Arabic to Roman')) {
+    if (line.startsWith('We need to determine the conversion rule') ||
+        line.startsWith('This is Arabic to Roman')) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // Reference table header
+    if (line === 'Reference table (1-100):') {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // Reference table entries: "  N = ROMAN"
+    if (/^  \d+ = [IVXLCDM]+$/.test(line)) {
       return `<span class="rt-header">${e}</span>`;
     }
     if (/^Converting \d+:$/.test(line)) {
@@ -620,9 +629,17 @@ function renderReasoningTrace(trace) {
     if (/^  \d+ >= \d+ -> [IVXLCDM]+, remainder \d+$/.test(line)) {
       return `<span class="rt-rule">${e}</span>`;
     }
-    // "Result: X X X -> {XXX}"
-    if (/^Result: .+ -> \{[IVXLCDM]+\}$/.test(line)) {
+    // "Result: X X X -> XXX"
+    if (/^Result: .+ -> [IVXLCDM]+$/.test(line)) {
       return `<span class="rt-answer">${e}</span>`;
+    }
+    // "The answer in \boxed is"
+    if (line === 'The answer in \\boxed is') {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // Example lines indented under "We need to determine...": "  N -> ROMAN"
+    if (/^  \d+ -> [IVXLCDM]+$/.test(line)) {
+      return `<span class="rt-note">${e}</span>`;
     }
     return e;
   }).join('\n');

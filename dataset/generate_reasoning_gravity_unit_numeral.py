@@ -283,16 +283,46 @@ _ROMAN_VALS = [
     (1,    "I"),
 ]
 
+# Pre-build reference table for 1–100
+_ROMAN_TABLE: list[tuple[int, str]] = []
+for _n in range(1, 101):
+    _rem = _n
+    _parts = []
+    for _val, _sym in _ROMAN_VALS:
+        while _rem >= _val:
+            _parts.append(_sym)
+            _rem -= _val
+    _ROMAN_TABLE.append((_n, "".join(_parts)))
+
+
+def _to_roman(n: int) -> str:
+    remaining = n
+    parts: list = []
+    for val, sym in _ROMAN_VALS:
+        while remaining >= val:
+            parts.append(sym)
+            remaining -= val
+    return "".join(parts)
+
 
 def numeral_trace(prob: dict) -> str:
+    examples = prob.get("examples", [])
     question = prob.get("question", "")
     n = int(question)
 
     lines: list = []
-    lines.append("This is an Arabic to Roman numeral conversion.")
+    lines.append("We need to determine the conversion rule from the examples:")
+    for ex in examples[:3]:
+        lines.append(f"  {ex['input_value']} -> {ex['output_value']}")
     lines.append("")
-    lines.append(f"Converting {n}:")
+    lines.append("This is Arabic to Roman numeral conversion.")
+    lines.append("")
+    lines.append("Reference table (1-100):")
+    for arabic, roman in _ROMAN_TABLE:
+        lines.append(f"  {arabic} = {roman}")
+    lines.append("")
 
+    lines.append(f"Converting {n}:")
     remaining = n
     parts: list = []
     for val, sym in _ROMAN_VALS:
@@ -304,10 +334,11 @@ def numeral_trace(prob: dict) -> str:
     computed = "".join(parts)
     lines.append("")
     spaced = " ".join(parts)
-    lines.append(f"Result: {spaced} -> {{{computed}}}")
+    lines.append(f"Result: {spaced} -> {computed}")
     lines.append("")
     lines.append("I will now return the answer in \\boxed{}")
-    lines.append(f"The answer in \\boxed{{–}} is \\boxed{{{computed}}}")
+    lines.append("The answer in \\boxed is")
+    lines.append(f"\\boxed{{{computed}}}")
     return "\n".join(lines)
 
 
@@ -343,7 +374,7 @@ def write_traces(category: str, trace_fn, out_file: str) -> None:
             record = {
                 "id": prob["id"],
                 "category": prob["category"],
-                "prompt": prob["prompt"],
+                "prompt": prob["prompt"] + "\nPlease put your final answer inside `\\boxed{}`. For example: `\\boxed{your answer}`",
                 "question": prob.get("question", ""),
                 "answer": prob["answer"],
                 "reasoning_trace": trace,
