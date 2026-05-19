@@ -682,16 +682,17 @@ function selectProblem(id) {
     </div>` : '';
 
   currentProblem = prob;
-  currentRtView = 'trace';
+  currentRtView = 'sequence';
   // Reasoning trace section (if present)
   let traceSection = '';
   if (prob.reasoning_trace) {
+    const seqText = buildFullSequence(prob);
     traceSection = `
     <div class="section">
       <div class="rt-section-bar">
         <div class="rt-toggle-group">
-          <button class="rt-toggle-btn active" data-view="trace" onclick="switchRtView('trace')">Trace</button>
-          <button class="rt-toggle-btn" data-view="sequence" onclick="switchRtView('sequence')">Sequence</button>
+          <button class="rt-toggle-btn" data-view="trace" onclick="switchRtView('trace')">Trace</button>
+          <button class="rt-toggle-btn active" data-view="sequence" onclick="switchRtView('sequence')">Sequence</button>
           <button class="rt-toggle-btn" data-view="tokens" onclick="switchRtView('tokens')">Tokens</button>
         </div>
         <div class="rt-stats">
@@ -700,7 +701,7 @@ function selectProblem(id) {
           <span class="rt-stat"><span class="rt-tok-count" id="rt-tokens">—</span> tok</span>
         </div>
       </div>
-      <div id="rt-content">${renderReasoningTrace(prob.reasoning_trace)}</div>
+      <div id="rt-content">${renderColoredSeq(parseSegments(seqText))}</div>
     </div>`;
   }
   // Solver section (always shown when present)
@@ -733,6 +734,7 @@ function selectProblem(id) {
   Prism.highlightAllUnder(document.getElementById('detail-panel'));
   if (prob.reasoning_trace) {
     updateStats(buildFullSequence(prob));
+    ensureTokenizer();
   }
 }
 
@@ -840,10 +842,11 @@ function buildFullSequence(prob) {
   }
   const thinking = boxedIdx >= 0 ? lines.slice(0, boxedIdx).join('\n').trimEnd() : trace;
   const answer   = boxedIdx >= 0 ? lines[boxedIdx] : `\\boxed{${prob.answer}}`;
+  const boxedInstruction = 'Please put your final answer inside `\\boxed{}`. For example: `\\boxed{your answer}`';
   // Matches apply_chat_template output: empty system block, \n between turns
   return (
     `<|im_start|>system\n<|im_end|>\n` +
-    `<|im_start|>user\n${prob.prompt}<|im_end|>\n` +
+    `<|im_start|>user\n${prob.prompt}\n${boxedInstruction}<|im_end|>\n` +
     `<|im_start|>assistant\n<think>\n${thinking}\n</think>\n${answer}<|im_end|>\n`
   );
 }
