@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astrid — Nemotron Explorer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3250;
+  --accent: #6366f1;
+  --accent-dim: rgba(99,102,241,0.15);
+  --text: #e2e8f0;
+  --text-muted: #8892b0;
+  --text-dim: #4a5568;
+  --green: #10b981;
+  --yellow: #f59e0b;
+
+  --cat-bit_manipulation: #6366f1;
+  --cat-gravity: #06b6d4;
+  --cat-unit_conversion: #8b5cf6;
+  --cat-cipher: #ec4899;
+  --cat-numeral: #f59e0b;
+  --cat-cryptarithm_deduce: #ef4444;
+  --cat-equation_numeric_deduce: #10b981;
+  --cat-cryptarithm_guess: #f97316;
+  --cat-equation_numeric_guess: #14b8a6;
+}
+
+html { overflow-y: auto; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+/* ── Layout ── */
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Heatmap panel ── */
+.heatmap-panel {
+  flex-shrink: 0;
+  background: #fff;
+  border-bottom: 1px solid #dde1e8;
+}
+
+.hm-category { padding: 6px 14px 8px; }
+.hm-cat-title {
+  font-size: 13px; font-weight: 500; color: #333;
+  text-align: center; margin-bottom: 6px;
+}
+.hm-grid {
+  display: flex; flex-wrap: wrap; gap: 2px;
+}
+.hm-cell {
+  width: 10px; height: 10px; border-radius: 2px;
+  cursor: pointer; flex-shrink: 0;
+  transition: transform .1s, box-shadow .1s;
+}
+.hm-cell:hover { transform: scale(1.5); z-index: 2; position: relative; }
+.hm-cell.selected { outline: 2px solid #1a1d27; outline-offset: 1px; transform: scale(1.4); z-index: 3; position: relative; }
+
+/* status colors */
+.hm-cell.solved  { background: #22c55e; }
+.hm-cell.failed  { background: #f87171; }
+
+/* Tooltip */
+#hm-tooltip {
+  position: fixed; pointer-events: none; z-index: 1000;
+  background: rgba(15,17,23,0.92); color: #e2e8f0;
+  padding: 5px 10px; border-radius: 6px; font-size: 12px;
+  white-space: nowrap; display: none;
+  border: 1px solid rgba(99,102,241,0.4);
+}
+
+#topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 100;
+}
+
+#topbar h1 { font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: -0.5px; flex-shrink: 0; }
+#topbar .divider { color: var(--border); flex-shrink: 0; }
+#topbar .count { font-size: 13px; color: var(--text-muted); flex-shrink: 0; }
+
+.cat-pills { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.cat-pill {
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  border: 1.5px solid transparent; cursor: pointer; transition: all .15s;
+  white-space: nowrap;
+}
+.cat-pill.active { border-color: currentColor; background: rgba(255,255,255,0.07); }
+.cat-pill:hover:not(.active) { background: rgba(255,255,255,0.05); }
+
+#body { display: flex; height: 100vh; flex-shrink: 0; overflow: hidden; }
+
+/* ── Sidebar ── */
+#sidebar {
+  width: 280px; min-width: 220px; max-width: 360px;
+  display: flex; flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+#search-wrap { padding: 10px 10px 8px; }
+#search {
+  width: 100%; padding: 7px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 13px; outline: none;
+}
+#search:focus { border-color: var(--accent); }
+#search::placeholder { color: var(--text-dim); }
+
+#list-count { padding: 0 12px 6px; font-size: 11px; color: var(--text-muted); }
+
+#problem-list {
+  flex: 1; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+
+.prob-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; cursor: pointer;
+  border-bottom: 1px solid rgba(46,50,80,0.4);
+  transition: background .1s;
+}
+.prob-item:hover { background: var(--surface2); }
+.prob-item.active { background: var(--accent-dim); border-left: 2px solid var(--accent); padding-left: 10px; }
+
+.prob-id { font-size: 12px; font-family: 'SF Mono', Monaco, monospace; color: var(--text); flex-shrink: 0; }
+.prob-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge {
+  padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600;
+  background: rgba(255,255,255,0.06); color: var(--text-muted);
+  white-space: nowrap;
+}
+.badge.cat { color: white; }
+.badge.method { opacity: 0.7; }
+
+/* ── Detail panel ── */
+#detail {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
+}
+
+#detail-empty {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  color: var(--text-dim); font-size: 15px;
+}
+
+#detail-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+#detail-header {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+  flex-shrink: 0;
+}
+
+#detail-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#detail-id { font-size: 16px; font-weight: 700; font-family: monospace; }
+#detail-verified { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+#detail-verified.yes { background: rgba(16,185,129,0.15); color: var(--green); }
+#detail-verified.no { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+#detail-body {
+  flex: 1; overflow-y: auto; padding: 20px;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+
+/* Problem tab */
+.problem-text {
+  font-size: 14px; line-height: 1.7; white-space: pre-wrap;
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  background: var(--surface); padding: 16px; border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Problem sections */
+.section { margin-top: 20px; }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+/* ── Reasoning/Sequence/Tokens section ── */
+.rt-section-bar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px; flex-wrap: wrap;
+}
+/* view toggle group */
+.rt-toggle-group {
+  display: flex; border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden; flex-shrink: 0;
+}
+.rt-toggle-btn {
+  padding: 3px 11px; font-size: 11px; font-weight: 600;
+  border: none; border-right: 1px solid var(--border);
+  background: var(--surface2); color: var(--text-muted);
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.rt-toggle-btn:last-child { border-right: none; }
+.rt-toggle-btn.active {
+  background: rgba(99,102,241,0.18); color: var(--accent);
+}
+.rt-toggle-btn:hover:not(.active) { color: var(--text); background: var(--surface); }
+/* stats row */
+.rt-stats {
+  margin-left: auto; display: flex; gap: 12px; align-items: center;
+  font-size: 11px; color: var(--text-dim); flex-shrink: 0;
+}
+.rt-stat { display: flex; align-items: center; gap: 4px; }
+.rt-stat-val { color: var(--text-muted); font-weight: 600; font-family: monospace; }
+.rt-tok-count { color: var(--accent); }
+
+/* ── Colored sequence view ── */
+.seq-view {
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-all;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px;
+}
+.seg-system  { color: #6b7280; }
+.seg-user    { color: #60a5fa; }
+.seg-think   { color: #f59e0b; }
+.seg-answer  { color: #10b981; }
+.seg-plain   { color: #10b981; }
+.seg-special { color: #a78bfa; font-weight: 700;
+  background: rgba(167,139,250,0.1); border-radius: 2px; padding: 0 2px; }
+
+/* ── Token chips ── */
+.tok-view {
+  display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px; min-height: 60px;
+}
+.tok-chip {
+  display: inline-flex; flex-direction: column; align-items: center;
+  padding: 3px 7px; border-radius: 4px; border: 1px solid;
+  font-family: 'SF Mono', Monaco, monospace; font-size: 11px;
+  cursor: default; transition: transform .1s;
+}
+.tok-chip:hover { transform: scale(1.1); z-index: 1; position: relative; }
+.tok-text { font-size: 11px; white-space: pre; max-width: 110px;
+  overflow: hidden; text-overflow: ellipsis; }
+.tok-id   { font-size: 9px; opacity: 0.45; margin-top: 1px; }
+.tok-system  { background:rgba(107,114,128,.1); border-color:rgba(107,114,128,.3); color:#6b7280; }
+.tok-user    { background:rgba(96,165,250,.1);  border-color:rgba(96,165,250,.3);  color:#60a5fa; }
+.tok-think   { background:rgba(245,158,11,.1);  border-color:rgba(245,158,11,.3);  color:#f59e0b; }
+.tok-answer  { background:rgba(16,185,129,.1);  border-color:rgba(16,185,129,.3);  color:#10b981; }
+.tok-special { background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.4); color:#a78bfa; font-weight:700; }
+.tok-loading { color: var(--text-dim); font-size: 12px; padding: 8px; width: 100%;
+  display: flex; align-items: center; gap: 8px; }
+.tok-loading .spinner { width:14px;height:14px;border:2px solid var(--border);
+  border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite; }
+.qa-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.qa-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: 1; min-width: 120px; }
+.qa-box-label {
+  padding: 5px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; border-bottom: 1px solid var(--border);
+  color: var(--text-muted); background: var(--surface2);
+}
+.qa-box-value {
+  padding: 10px 12px; font-family: 'SF Mono', Monaco, monospace;
+  font-size: 14px; line-height: 1.5; color: var(--text); white-space: pre-wrap;
+}
+.qa-box-value.answer { color: var(--green); font-weight: 600; }
+
+pre[class*="language-"] {
+  margin: 0 !important; border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  background: #1e1e2e !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  max-height: none !important;
+}
+
+/* Reasoning trace display */
+.reasoning-trace {
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--text);
+}
+.reasoning-trace .rt-header { color: var(--text-muted); }
+.reasoning-trace .rt-note   { color: #f59e0b; font-style: italic; }
+.reasoning-trace .rt-rule   { color: #10b981; }
+.reasoning-trace .rt-apply  { color: #6366f1; }
+.reasoning-trace .rt-answer { color: #10b981; font-weight: 700; }
+.reasoning-trace .rt-boxed  { color: #10b981; font-weight: 700; font-size: 14px; }
+
+/* ── Token distribution panel ── */
+#dist-panel {
+  flex-shrink: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: none;
+}
+#dist-header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 6px 16px 4px;
+}
+#dist-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-muted); flex-shrink: 0;
+}
+.dist-stat { font-size: 11px; color: var(--text-dim); }
+.dist-stat span { font-family: monospace; font-weight: 600; }
+.dist-stat.median span { color: #f59e0b; }
+.dist-stat.mean   span { color: #10b981; }
+.dist-stat.range  span { color: var(--text-muted); }
+#dist-svg-wrap { padding: 0 4px 6px; }
+#dist-svg-wrap svg { display: block; width: 100%; overflow: visible; }
+
+/* Loading */
+#loading { display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column; gap: 12px; }
+#loading .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#loading p { color: var(--text-muted); font-size: 14px; }
+
+/* Resize handle */
+#resize-handle {
+  width: 4px; cursor: col-resize; background: transparent; flex-shrink: 0;
+  transition: background .15s;
+}
+#resize-handle:hover, #resize-handle.dragging { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Loading dataset…</p>
+</div>
+
+<div id="hm-tooltip"></div>
+<div id="app" style="display:none">
+  <div id="topbar">
+    <h1>Astrid</h1>
+    <span class="divider">|</span>
+    <span class="count" id="total-count"></span>
+    <div class="cat-pills" id="cat-pills"></div>
+
+  </div>
+  <div id="dist-panel">
+    <div id="dist-header">
+      <span id="dist-title">Token distribution</span>
+    </div>
+    <div id="dist-svg-wrap"></div>
+  </div>
+  <div class="heatmap-panel top" id="heatmap-top"></div>
+  <div id="body">
+    <div id="sidebar">
+      <div id="search-wrap">
+        <input id="search" type="text" placeholder="Search by ID or text…" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="list-count"></div>
+      <div id="problem-list"></div>
+    </div>
+    <div id="resize-handle"></div>
+    <div id="detail">
+      <div id="detail-empty">← Select a problem</div>
+      <div id="detail-content" style="display:none">
+        <div id="detail-header">
+          <div id="detail-meta">
+            <span id="detail-id"></span>
+            <span id="detail-cat-badge" class="badge cat"></span>
+            <span id="detail-method" class="badge method"></span>
+            <span id="detail-verified" class="badge"></span>
+          </div>
+        </div>
+        <div id="detail-body">
+          <div id="detail-panel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script>
+const CAT_COLORS = {
+  bit_manipulation: '#6366f1',
+  gravity: '#06b6d4',
+  unit_conversion: '#8b5cf6',
+  cipher: '#ec4899',
+  numeral: '#f59e0b',
+  cryptarithm_deduce: '#ef4444',
+  equation_numeric_deduce: '#10b981',
+  cryptarithm_guess: '#f97316',
+  equation_numeric_guess: '#14b8a6',
+};
+
+const CAT_LABELS = {
+  bit_manipulation: 'Bit',
+  gravity: 'Gravity',
+  unit_conversion: 'Unit',
+  cipher: 'Cipher',
+  numeral: 'Numeral',
+  cryptarithm_deduce: 'Crypto-D',
+  equation_numeric_deduce: 'Eq-D',
+  cryptarithm_guess: 'Crypto-G',
+  equation_numeric_guess: 'Eq-G',
+};
+
+let allProblems = [];
+let filtered = [];
+let activeCategory = 'all';
+let searchQuery = '';
+let selectedId = null;
+
+// Inline reasoning-trace state
+let currentProblem = null;
+let currentRtView  = 'trace';
+let tokState = 'idle'; // 'idle' | 'loading' | 'ready' | 'error'
+let tokInst  = null;
+let pendingTokText = null;
+
+async function loadData() {
+  const resp = await fetch('data.json');
+  allProblems = await resp.json();
+}
+
+function catColor(cat) { return CAT_COLORS[cat] || '#666'; }
+function catLabel(cat) { return CAT_LABELS[cat] || cat; }
+
+function buildCatPills() {
+  const counts = {};
+  allProblems.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+
+  const pills = document.getElementById('cat-pills');
+  const all = document.createElement('span');
+  all.className = 'cat-pill active';
+  all.textContent = `All (${allProblems.length})`;
+  all.style.color = '#a0aec0';
+  all.dataset.cat = 'all';
+  all.onclick = () => setCat('all');
+  pills.appendChild(all);
+
+  Object.entries(counts).sort((a,b) => b[1]-a[1]).forEach(([cat, cnt]) => {
+    const pill = document.createElement('span');
+    pill.className = 'cat-pill';
+    pill.textContent = `${catLabel(cat)} (${cnt})`;
+    pill.style.color = catColor(cat);
+    pill.dataset.cat = cat;
+    pill.onclick = () => setCat(cat);
+    pills.appendChild(pill);
+  });
+
+  document.getElementById('total-count').textContent = `${allProblems.length} problems`;
+}
+
+function setCat(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.cat === cat);
+  });
+  applyFilter();
+  const subset = cat === 'all' ? allProblems : allProblems.filter(p => p.category === cat);
+  const label  = cat === 'all' ? 'All categories' : (CAT_LABELS[cat] || cat);
+  renderDistChart(subset, label);
+}
+
+function applyFilter() {
+  const q = searchQuery.toLowerCase();
+  filtered = allProblems.filter(p => {
+    if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+    if (q) {
+      return p.id.includes(q) || p.prompt.toLowerCase().includes(q) || p.method.includes(q);
+    }
+    return true;
+  });
+  renderList();
+}
+
+function renderList() {
+  const list = document.getElementById('problem-list');
+  const frag = document.createDocumentFragment();
+
+  filtered.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'prob-item' + (p.id === selectedId ? ' active' : '');
+    item.dataset.id = p.id;
+
+    const idEl = document.createElement('span');
+    idEl.className = 'prob-id';
+    idEl.textContent = p.id;
+
+    const badges = document.createElement('div');
+    badges.className = 'prob-badges';
+
+    const catBadge = document.createElement('span');
+    catBadge.className = 'badge cat';
+    catBadge.textContent = catLabel(p.category);
+    catBadge.style.background = catColor(p.category) + '28';
+    catBadge.style.color = catColor(p.category);
+
+    const methodBadge = document.createElement('span');
+    methodBadge.className = 'badge method';
+    methodBadge.textContent = p.method;
+
+    badges.appendChild(catBadge);
+    badges.appendChild(methodBadge);
+    item.appendChild(idEl);
+    item.appendChild(badges);
+    item.onclick = () => selectProblem(p.id);
+    frag.appendChild(item);
+  });
+
+  list.innerHTML = '';
+  list.appendChild(frag);
+  document.getElementById('list-count').textContent = `${filtered.length} shown`;
+}
+
+function renderReasoningTrace(trace) {
+  // Colour-code key sections of the reasoning trace for readability
+  const lines = trace.split('\n');
+  const html = lines.map(line => {
+    const e = esc(line);
+    // Boxed answer (last line: \boxed{XXXXXXXX})
+    if (/^\\boxed\{[^}]+\}$/.test(line.trim())) {
+      return `<span class="rt-boxed">${e}</span>`;
+    }
+    // "Answer: XXXX" line
+    if (/^Answer: [01]+$/.test(line.trim())) {
+      return `<span class="rt-answer">${e}</span>`;
+    }
+    // "I will now return..." line
+    if (line.startsWith('I will now return')) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    // Note: stride/pattern note
+    if (line.startsWith('Note:')) {
+      return `<span class="rt-note">${e}</span>`;
+    }
+    // Rules section lines (out[N] = ...)
+    if (/^  out\[\d\] = /.test(line) && !line.includes('->') && !line.includes(':')) {
+      return `<span class="rt-rule">${e}</span>`;
+    }
+    // Apply section lines (  out[N] = ... = N)
+    if (/^  out\[\d\] = .+ = [01]$/.test(line)) {
+      return `<span class="rt-apply">${e}</span>`;
+    }
+    // Section headers
+    if (/^(Examples|Output columns|Input columns|Match each|Rules|Apply to question|Selected rules)\b/.test(line)) {
+      return `<span class="rt-header">${e}</span>`;
+    }
+    return e;
+  }).join('\n');
+  return `<div class="reasoning-trace">${html}</div>`;
+}
+
+function selectProblem(id) {
+  selectedId = id;
+  const prob = allProblems.find(p => p.id === id);
+  if (!prob) return;
+
+  document.querySelectorAll('.prob-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === id);
+  });
+  syncHeatmapSelection(id);
+
+  document.getElementById('detail-empty').style.display = 'none';
+  document.getElementById('detail-content').style.display = 'flex';
+  document.getElementById('detail-content').style.flexDirection = 'column';
+
+  // Meta header
+  document.getElementById('detail-id').textContent = prob.id;
+
+  const catBadge = document.getElementById('detail-cat-badge');
+  catBadge.textContent = prob.category;
+  catBadge.style.background = catColor(prob.category) + '28';
+  catBadge.style.color = catColor(prob.category);
+
+  document.getElementById('detail-method').textContent = prob.method;
+
+  const verEl = document.getElementById('detail-verified');
+  verEl.textContent = prob.verified ? '✓ verified' : '✗ unverified';
+  verEl.className = 'badge ' + (prob.verified ? 'yes' : 'no');
+
+  // Build the detail panel
+  const predictionHtml = prob.failed ? `
+    <div class="qa-box" style="border-color:#ef444440">
+      <div class="qa-box-label" style="color:#f87171">Model Prediction</div>
+      <div class="qa-box-value" style="color:#fca5a5">${esc(prob.prediction || '—')}</div>
+    </div>` : '';
+
+  currentProblem = prob;
+  currentRtView = 'trace';
+  // Choose what to show in the third section
+  let thirdSection = '';
+  if (prob.reasoning_trace) {
+    thirdSection = `
+    <div class="section">
+      <div class="rt-section-bar">
+        <div class="rt-toggle-group">
+          <button class="rt-toggle-btn active" data-view="trace" onclick="switchRtView('trace')">Trace</button>
+          <button class="rt-toggle-btn" data-view="sequence" onclick="switchRtView('sequence')">Sequence</button>
+          <button class="rt-toggle-btn" data-view="tokens" onclick="switchRtView('tokens')">Tokens</button>
+        </div>
+        <div class="rt-stats">
+          <span class="rt-stat"><span class="rt-stat-val" id="rt-chars">—</span> chars</span>
+          <span class="rt-stat"><span class="rt-stat-val" id="rt-words">—</span> words</span>
+          <span class="rt-stat"><span class="rt-tok-count" id="rt-tokens">—</span> tok</span>
+        </div>
+      </div>
+      <div id="rt-content">${renderReasoningTrace(prob.reasoning_trace)}</div>
+    </div>`;
+  } else if (prob.solver) {
+    thirdSection = `
+    <div class="section">
+      <div class="section-label">Python Solver</div>
+      <pre><code class="language-python">${esc(prob.solver)}</code></pre>
+    </div>`;
+  }
+
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="problem-text">${esc(prob.prompt)}</div>
+
+    <div class="section">
+      <div class="section-label">Question &amp; Answer</div>
+      <div class="qa-row">
+        <div class="qa-box">
+          <div class="qa-box-label">Question</div>
+          <div class="qa-box-value">${esc(prob.question)}</div>
+        </div>
+        <div class="qa-box">
+          <div class="qa-box-label">Answer</div>
+          <div class="qa-box-value answer">${esc(prob.answer)}</div>
+        </div>
+        ${predictionHtml}
+      </div>
+    </div>
+    ${thirdSection}`;
+
+  Prism.highlightAllUnder(document.getElementById('detail-panel'));
+  if (prob.reasoning_trace) {
+    updateStats(buildFullSequence(prob));
+  }
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Token distribution chart ───────────────────────────────────────────────────
+
+function renderDistChart(probs, label) {
+  const counts = probs.map(p => p.token_count).filter(c => c != null && c > 0);
+  const panel  = document.getElementById('dist-panel');
+  if (!counts.length) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+
+  const sorted = counts.slice().sort((a, b) => a - b);
+  const min    = sorted[0];
+  const max    = sorted[sorted.length - 1];
+  const sum    = counts.reduce((a, b) => a + b, 0);
+  const mean   = Math.round(sum / counts.length);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  const p5     = sorted[Math.floor(sorted.length * 0.05)];
+  const p95    = sorted[Math.floor(sorted.length * 0.95)];
+
+  // Update header stats
+  document.getElementById('dist-title').textContent =
+    `${label} — token distribution  (n = ${counts.length.toLocaleString()})`;
+  const hdr = document.getElementById('dist-header');
+  hdr.innerHTML = `
+    <span id="dist-title">${label} — token distribution</span>
+    <span class="dist-stat">n = <span>${counts.length.toLocaleString()}</span></span>
+    <span class="dist-stat range">range <span>${min.toLocaleString()}–${max.toLocaleString()}</span></span>
+    <span class="dist-stat">p5 <span style="color:var(--text-muted)">${p5.toLocaleString()}</span></span>
+    <span class="dist-stat median">median <span>${median.toLocaleString()}</span></span>
+    <span class="dist-stat mean">mean <span>${mean.toLocaleString()}</span></span>
+    <span class="dist-stat">p95 <span style="color:var(--text-muted)">${p95.toLocaleString()}</span></span>
+  `;
+
+  // Build histogram bins
+  const N_BINS = 50;
+  const span   = max - min || 1;
+  const bins   = new Array(N_BINS).fill(0);
+  counts.forEach(c => {
+    bins[Math.min(Math.floor((c - min) / span * N_BINS), N_BINS - 1)]++;
+  });
+  const maxBin = Math.max(...bins);
+
+  // SVG layout
+  const W = 1000, H = 90;
+  const ML = 36, MR = 12, MT = 6, MB = 22;
+  const iW = W - ML - MR, iH = H - MT - MB;
+  const bW = iW / N_BINS;
+
+  // Bars
+  const bars = bins.map((cnt, i) => {
+    const x  = ML + i * bW;
+    const bh = maxBin > 0 ? (cnt / maxBin) * iH : 0;
+    const y  = MT + iH - bh;
+    // Highlight IQR (p25–p75)
+    const binVal = min + (i + 0.5) / N_BINS * span;
+    const iqr = (binVal >= sorted[Math.floor(sorted.length * 0.25)] &&
+                 binVal <= sorted[Math.floor(sorted.length * 0.75)]);
+    const fill = iqr ? '#818cf8' : '#6366f1';
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bW - 0.8).toFixed(1)}" height="${bh.toFixed(1)}" fill="${fill}" opacity="0.88"/>`;
+  }).join('');
+
+  // X-axis ticks (5 evenly spaced)
+  const N_TICKS = 5;
+  const ticks = Array.from({ length: N_TICKS + 1 }, (_, i) => {
+    const frac = i / N_TICKS;
+    const val  = Math.round(min + frac * span);
+    const x    = (ML + frac * iW).toFixed(1);
+    return `<line x1="${x}" y1="${MT}" x2="${x}" y2="${MT + iH}" stroke="#2e3250" stroke-width="0.4"/>
+            <text x="${x}" y="${H - 4}" text-anchor="middle" fill="#4a5568" font-size="9" font-family="monospace">${val.toLocaleString()}</text>`;
+  }).join('');
+
+  // Y-axis label (max count)
+  const yLabel = `<text x="${ML - 4}" y="${MT + 4}" text-anchor="end" fill="#4a5568" font-size="9" font-family="monospace">${maxBin}</text>
+                  <text x="${ML - 4}" y="${MT + iH}" text-anchor="end" fill="#4a5568" font-size="9" font-family="monospace">0</text>`;
+
+  // Median + mean vlines
+  const medX  = (ML + ((median - min) / span) * iW).toFixed(1);
+  const meanX = (ML + ((mean   - min) / span) * iW).toFixed(1);
+  const p5x   = (ML + ((p5     - min) / span) * iW).toFixed(1);
+  const p95x  = (ML + ((p95    - min) / span) * iW).toFixed(1);
+  const vlines = `
+    <line x1="${p5x}"   y1="${MT}" x2="${p5x}"   y2="${MT + iH}" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="${p95x}"  y1="${MT}" x2="${p95x}"  y2="${MT + iH}" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="${medX}"  y1="${MT}" x2="${medX}"  y2="${MT + iH}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <line x1="${meanX}" y1="${MT}" x2="${meanX}" y2="${MT + iH}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,2"/>
+  `;
+
+  document.getElementById('dist-svg-wrap').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${ticks}${bars}${vlines}${yLabel}</svg>`;
+}
+
+// ── Inline reasoning-trace toggle ─────────────────────────────────────────────
+
+function buildFullSequence(prob) {
+  const trace = (prob.reasoning_trace || '').trimEnd();
+  const lines  = trace.split('\n');
+  let boxedIdx = -1;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (lines[i].trimStart().startsWith('\\boxed{')) { boxedIdx = i; break; }
+  }
+  const thinking = boxedIdx >= 0 ? lines.slice(0, boxedIdx).join('\n').trimEnd() : trace;
+  const answer   = boxedIdx >= 0 ? lines[boxedIdx] : `\\boxed{${prob.answer}}`;
+  // Matches apply_chat_template output: empty system block, \n between turns
+  return (
+    `<|im_start|>system\n<|im_end|>\n` +
+    `<|im_start|>user\n${prob.prompt}<|im_end|>\n` +
+    `<|im_start|>assistant\n<think>\n${thinking}\n</think>\n${answer}<|im_end|>\n`
+  );
+}
+
+function parseSegments(raw) {
+  const RE   = /(<\|im_start\|>|<\|im_end\|>|<think>|<\/think>)/g;
+  const parts = raw.split(RE);
+  const segs  = [];
+  let state   = 'plain';
+  for (const p of parts) {
+    if (!p) continue;
+    if (p === '<|im_start|>' || p === '<|im_end|>' || p === '<think>' || p === '</think>') {
+      segs.push({ type: 'special', text: p });
+      if      (p === '<|im_start|>') state = 'role_pending';
+      else if (p === '<|im_end|>')   state = 'plain';
+      else if (p === '<think>')      state = 'think';
+      else if (p === '</think>')     state = 'answer';
+    } else if (state === 'role_pending') {
+      const nlIdx = p.indexOf('\n');
+      if (nlIdx >= 0) {
+        const role = p.slice(0, nlIdx);
+        const rest = p.slice(nlIdx);
+        segs.push({ type: 'special', text: role });
+        if (rest) segs.push({ type: role === 'user' ? 'user' : 'answer', text: rest });
+        state = role === 'user' ? 'user' : 'answer';
+      } else {
+        segs.push({ type: 'special', text: p });
+        state = p.trim() === 'user' ? 'user' : 'answer';
+      }
+    } else {
+      segs.push({ type: state, text: p });
+    }
+  }
+  return segs;
+}
+
+function renderColoredSeq(segs) {
+  const html = segs.map(s => `<span class="seg-${s.type}">${esc(s.text)}</span>`).join('');
+  return `<div class="seq-view">${html}</div>`;
+}
+
+function updateStats(seqText) {
+  const chars      = seqText.length;
+  const words      = seqText.trim() ? seqText.trim().split(/\s+/).length : 0;
+  const approxTok  = Math.round(chars / 4);
+  const charsEl = document.getElementById('rt-chars');
+  const wordsEl = document.getElementById('rt-words');
+  const toksEl  = document.getElementById('rt-tokens');
+  if (charsEl) charsEl.textContent = chars.toLocaleString();
+  if (wordsEl) wordsEl.textContent = words.toLocaleString();
+  if (toksEl)  toksEl.textContent  = '~' + approxTok.toLocaleString();
+  pendingTokText = seqText;
+  if      (tokState === 'idle')  ensureTokenizer();
+  else if (tokState === 'ready') realTokenCount(seqText);
+}
+
+async function ensureTokenizer() {
+  if (tokState === 'ready')   return tokInst;
+  if (tokState === 'loading' || tokState === 'error') return null;
+  tokState = 'loading';
+  try {
+    const { AutoTokenizer } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js');
+    tokInst  = await AutoTokenizer.from_pretrained('nvidia/Nemotron-Cascade-2-30B-A3B');
+    tokState = 'ready';
+    if (pendingTokText) realTokenCount(pendingTokText);
+    if (currentRtView === 'tokens' && currentProblem) renderTokensView(currentProblem);
+    return tokInst;
+  } catch(e) {
+    console.warn('Tokenizer load failed:', e);
+    tokState = 'error';
+    return null;
+  }
+}
+
+function realTokenCount(seqText) {
+  if (!tokInst) return;
+  try {
+    const enc   = tokInst(seqText, { add_special_tokens: false });
+    const count = enc.input_ids.size ?? enc.input_ids.data.length;
+    const toksEl = document.getElementById('rt-tokens');
+    if (toksEl) toksEl.textContent = count.toLocaleString();
+  } catch(e) { /* ignore */ }
+}
+
+async function renderTokensView(prob) {
+  const content = document.getElementById('rt-content');
+  if (!content) return;
+  const seqText = buildFullSequence(prob);
+  content.innerHTML = `<div class="tok-view"><div class="tok-loading"><div class="spinner"></div>Loading tokenizer…</div></div>`;
+  const tokenizer = await ensureTokenizer();
+  if (!tokenizer) {
+    content.innerHTML = `<div class="tok-view"><div class="tok-loading" style="color:#f59e0b">⚠ Tokenizer unavailable — showing approximate count only.</div></div>`;
+    return;
+  }
+  try {
+    const enc  = tokenizer(seqText, { add_special_tokens: false });
+    const ids  = Array.from(enc.input_ids.data);
+    const toksEl = document.getElementById('rt-tokens');
+    if (toksEl) toksEl.textContent = ids.length.toLocaleString();
+
+    const segs    = parseSegments(seqText);
+    const typeNums = { plain:0, special:1, user:2, think:3, answer:4 };
+    const typeMap  = new Int8Array(seqText.length);
+    let pos = 0;
+    for (const seg of segs) {
+      const t = typeNums[seg.type] ?? 4;
+      for (let i = 0; i < seg.text.length && pos < typeMap.length; i++, pos++) typeMap[pos] = t;
+    }
+    const typeCls = ['tok-answer','tok-special','tok-user','tok-think','tok-answer'];
+    let charPos = 0;
+    const chipsHtml = ids.map(id => {
+      const txt = tokenizer.decode([id], { skip_special_tokens: false });
+      const mid = Math.min(charPos + Math.floor((txt.length || 1) / 2), typeMap.length - 1);
+      const cls = typeCls[typeMap[mid] ?? 0] || 'tok-answer';
+      const disp = esc(txt.replace(/\n/g,'↵').replace(/\r/g,'').replace(/\t/g,'→'));
+      charPos += txt.length;
+      return `<div class="tok-chip ${cls}" title="ID: ${id}"><span class="tok-text">${disp}</span><span class="tok-id">${id}</span></div>`;
+    }).join('');
+    content.innerHTML = `<div class="tok-view">${chipsHtml}</div>`;
+  } catch(e) {
+    console.error(e);
+    content.innerHTML = `<div class="tok-view"><div class="tok-loading" style="color:#ef4444">Tokenization error: ${esc(String(e))}</div></div>`;
+  }
+}
+
+async function switchRtView(view) {
+  if (!currentProblem) return;
+  currentRtView = view;
+  document.querySelectorAll('.rt-toggle-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === view);
+  });
+  const content = document.getElementById('rt-content');
+  if (!content) return;
+  if (view === 'trace') {
+    content.innerHTML = renderReasoningTrace(currentProblem.reasoning_trace || '');
+  } else if (view === 'sequence') {
+    const seqText = buildFullSequence(currentProblem);
+    content.innerHTML = renderColoredSeq(parseSegments(seqText));
+    updateStats(seqText);
+  } else if (view === 'tokens') {
+    await renderTokensView(currentProblem);
+  }
+}
+
+// Search
+let searchTimer;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { searchQuery = e.target.value; applyFilter(); }, 200);
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.target === document.getElementById('search')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const idx = filtered.findIndex(p => p.id === selectedId);
+    const next = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
+    if (next >= 0 && next < filtered.length) {
+      selectProblem(filtered[next].id);
+      // scroll into view
+      const el = document.querySelector(`.prob-item[data-id="${filtered[next].id}"]`);
+      if (el) el.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (e.key === '/') { e.preventDefault(); document.getElementById('search').focus(); }
+});
+
+// Resize handle
+const handle = document.getElementById('resize-handle');
+const sidebar = document.getElementById('sidebar');
+let dragging = false, startX, startW;
+handle.addEventListener('mousedown', e => {
+  dragging = true; startX = e.clientX; startW = sidebar.offsetWidth;
+  handle.classList.add('dragging');
+  document.body.style.userSelect = 'none';
+});
+document.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const w = Math.max(180, Math.min(520, startW + e.clientX - startX));
+  sidebar.style.width = w + 'px';
+});
+document.addEventListener('mouseup', () => {
+  dragging = false;
+  handle.classList.remove('dragging');
+  document.body.style.userSelect = '';
+});
+
+// ── Heatmap ──
+const CAT_ORDER = [
+  'bit_manipulation','gravity','unit_conversion','cipher','numeral',
+  'cryptarithm_deduce','equation_numeric_deduce','cryptarithm_guess','equation_numeric_guess'
+];
+const CAT_FULL = {
+  bit_manipulation: 'Bit Manipulation', gravity: 'Gravity',
+  unit_conversion: 'Unit Conversion', cipher: 'Cipher', numeral: 'Numeral',
+  cryptarithm_deduce: 'Cryptarithm Deduce', equation_numeric_deduce: 'Equation Numeric Deduce',
+  cryptarithm_guess: 'Cryptarithm Guess', equation_numeric_guess: 'Equation Numeric Guess',
+};
+
+function cellStatus(p) {
+  return p.failed ? 'failed' : 'solved';
+}
+
+function buildHeatmap(containerId) {
+  const container = document.getElementById(containerId);
+  const byCategory = {};
+  CAT_ORDER.forEach(c => { byCategory[c] = []; });
+  allProblems.forEach(p => { if (byCategory[p.category]) byCategory[p.category].push(p); });
+
+  CAT_ORDER.forEach(cat => {
+    const probs = byCategory[cat];
+    if (!probs.length) return;
+    const solved = probs.filter(p => !p.failed).length;
+
+    const section = document.createElement('div');
+    section.className = 'hm-category';
+
+    const title = document.createElement('div');
+    title.className = 'hm-cat-title';
+    title.textContent = `${CAT_FULL[cat]} (${solved} solved / ${probs.length} total)`;
+    section.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'hm-grid';
+
+    probs.forEach(p => {
+      const cell = document.createElement('div');
+      cell.className = `hm-cell ${cellStatus(p)}`;
+      if (p.id === selectedId) cell.classList.add('selected');
+      cell.dataset.id = p.id;
+      cell.addEventListener('mouseenter', e => showHmTooltip(e, p));
+      cell.addEventListener('mouseleave', hideHmTooltip);
+      cell.addEventListener('click', () => {
+        selectProblem(p.id);
+        // scroll problem into view in sidebar
+        const el = document.querySelector(`.prob-item[data-id="${p.id}"]`);
+        if (el) el.scrollIntoView({ block: 'nearest' });
+      });
+      grid.appendChild(cell);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+}
+
+function syncHeatmapSelection(id) {
+  document.querySelectorAll('.hm-cell').forEach(el => {
+    el.classList.toggle('selected', el.dataset.id === id);
+  });
+}
+
+const tooltip = document.getElementById('hm-tooltip');
+function showHmTooltip(e, p) {
+  const status = p.failed ? 'Failed' : 'Solved';
+  tooltip.textContent = `${p.id} — ${CAT_FULL[p.category]} — ${status} — "${p.answer}"`;
+  tooltip.style.display = 'block';
+  positionTooltip(e);
+}
+function hideHmTooltip() { tooltip.style.display = 'none'; }
+function positionTooltip(e) {
+  const x = e.clientX + 12, y = e.clientY - 28;
+  tooltip.style.left = Math.min(x, window.innerWidth - tooltip.offsetWidth - 8) + 'px';
+  tooltip.style.top = Math.max(4, y) + 'px';
+}
+document.addEventListener('mousemove', e => {
+  if (tooltip.style.display === 'block') positionTooltip(e);
+});
+
+// Boot
+loadData().then(() => {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  buildCatPills();
+  applyFilter();
+  buildHeatmap('heatmap-top');
+  renderDistChart(allProblems, 'All categories');
+  if (filtered.length > 0) selectProblem(filtered[0].id);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Expression Depth Tree — Bit Manipulation</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0c0e14;
+  color: #e2e8f0;
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid #1a2035;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+header h1 { font-size: 15px; font-weight: 700; color: #f0f4ff; }
+header .sub { font-size: 10px; color: #3d4e6a; flex: 1; }
+header a { font-size: 11px; color: #4e6af5; text-decoration: none; }
+header a:hover { color: #818cf8; }
+
+#layout { flex: 1; display: flex; min-height: 0; }
+
+/* ── Tree scroll area ─────────────────────────────── */
+#tree-wrap {
+  flex: 1;
+  overflow: auto;
+  padding: 30px 20px 30px 30px;
+}
+#tree-svg { display: block; }
+
+/* ── Sidebar ────────────────────────────────────────── */
+#side {
+  width: 280px;
+  flex-shrink: 0;
+  border-left: 1px solid #1a2035;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.side-section {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid #1a2035;
+}
+.side-section h2 {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #3d4e6a;
+  margin-bottom: 10px;
+}
+
+/* depth distribution bars */
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: background .12s;
+}
+.dist-row:hover { background: #131828; }
+.dist-row.active { background: #151d35; }
+.dist-depth {
+  font-size: 9px;
+  font-weight: 700;
+  color: #4a5568;
+  width: 46px;
+  flex-shrink: 0;
+}
+.dist-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: #131828;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.dist-bar { height: 100%; border-radius: 3px; transition: width .4s; }
+.dist-pct {
+  font-size: 9px;
+  color: #4a5568;
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.dist-count {
+  font-size: 9px;
+  color: #2d3a55;
+  width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* detail panel */
+#detail {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+#detail h2 {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #3d4e6a;
+  margin-bottom: 10px;
+}
+
+/* selected node detail */
+#node-detail { display: none; margin-bottom: 16px; }
+.nd-name { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+.nd-label { font-size: 11px; color: #64748b; margin-bottom: 10px; }
+.nd-stat { font-size: 10px; color: #4a5568; display: flex; justify-content: space-between; padding: 3px 0; }
+.nd-stat b { color: #e2e8f0; }
+.nd-bar-wrap { height: 4px; background: #131828; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.nd-bar { height: 100%; border-radius: 2px; }
+
+/* synthetic examples */
+#synth-panel { display: none; }
+.synth-hdr { font-size: 10px; color: #64748b; margin-bottom: 8px; line-height: 1.5; }
+.synth-item {
+  background: #0f1420;
+  border: 1px solid #1a2a45;
+  border-radius: 5px;
+  padding: 7px 9px;
+  margin-bottom: 5px;
+}
+.synth-expr {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a78bfa;
+  margin-bottom: 2px;
+}
+.synth-note { font-size: 9px; color: #374151; }
+.synth-ops {
+  float: right;
+  font-size: 8px;
+  color: #1e3a5f;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* level-picker hint */
+#level-hint {
+  font-size: 10px;
+  color: #374151;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* legend */
+#legend {
+  padding: 10px 16px;
+  border-top: 1px solid #1a2035;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.leg { display: flex; align-items: center; gap: 4px; font-size: 9px; color: #3d4e6a; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* tooltip */
+#tip {
+  position: fixed;
+  background: #111827;
+  border: 1px solid #1e2a45;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 10px;
+  color: #cbd5e1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .1s;
+  z-index: 999;
+  max-width: 220px;
+  line-height: 1.6;
+}
+#tip.show { opacity: 1; }
+#tip b { color: #f0f4ff; }
+
+/* SVG depth group bands */
+.depth-band { opacity: .035; }
+.depth-label-text {
+  font-family: 'SF Mono','Cascadia Code','Fira Code',monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  fill: #2d3a55;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Expression Depth Tree</h1>
+  <span class="sub">1602 problems × 8 output bits — organized by operator nesting depth</span>
+  <a href="/">← Astrid</a>
+</header>
+
+<div id="layout">
+  <div id="tree-wrap">
+    <svg id="tree-svg"></svg>
+  </div>
+
+  <aside id="side">
+    <!-- Depth distribution -->
+    <div class="side-section">
+      <h2>Depth distribution</h2>
+      <div id="dist-rows"></div>
+    </div>
+
+    <!-- Detail / Synthetic panel -->
+    <div id="detail">
+      <h2 id="detail-hdr">Selected node</h2>
+
+      <div id="node-detail">
+        <div class="nd-name" id="nd-name">AND</div>
+        <div class="nd-label" id="nd-label"></div>
+        <div class="nd-stat">Bit rules <b id="nd-count">—</b></div>
+        <div class="nd-stat">Problems  <b id="nd-probs">—</b></div>
+        <div class="nd-stat">Share of all <b id="nd-pct">—</b></div>
+        <div class="nd-bar-wrap"><div class="nd-bar" id="nd-bar"></div></div>
+      </div>
+
+      <div id="synth-panel">
+        <p class="synth-hdr">
+          These compound expressions do <b>not appear</b> in the current dataset.<br>
+          Use <code>generate_synthetic_bit_manip.py --level N</code> to create training problems at any depth.
+        </p>
+        <div id="synth-list"></div>
+      </div>
+
+      <div id="level-hint">
+        Click any node or depth row to inspect it.
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div id="legend"></div>
+  </aside>
+</div>
+
+<div id="tip"></div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+// ── Colors ────────────────────────────────────────────────────────────────────
+const C = {
+  const:    "#f59e0b",   // amber   — 0 / 1 constant
+  var_leaf: "#22d3ee",   // cyan    — identity (copy)
+  var:      "#1e3a5f",   // dim     — generic var arg
+  NOT:      "#f97316",   // orange
+  AND:      "#22c55e",   // green
+  OR:       "#3b82f6",   // blue
+  XOR:      "#a855f7",   // purple
+  fn3:      "#ef4444",   // red     — 3-variable truth table
+  depth0:   "#0d3a3a",   // teal band
+  depth1:   "#1a2a0d",   // green band
+  depth2:   "#2a1a0d",   // amber band
+  depth3:   "#2a0d2a",   // purple band (synthetic)
+  group:    "#1a2035",   // depth group node bg
+};
+
+const DEPTH_COLORS = ["#0097a7", "#4caf50", "#ff9800", "#9c27b0"];
+const BAND_COLORS  = [C.depth0, C.depth1, C.depth2, C.depth3];
+
+function opColor(d) {
+  const t = d.data.type, k = d.data.op_key;
+  if (t === "const")            return C.const;
+  if (t === "var_leaf")         return C.var_leaf;
+  if (t === "var")              return C.var;
+  if (t === "depth_group" || t === "depth_group_synthetic")
+    return DEPTH_COLORS[d.data.depth] || "#64748b";
+  if (t === "root")             return "transparent";
+  if (t === "op3")              return C.fn3;
+  if (k === "NOT")              return C.NOT;
+  if (k === "AND")              return C.AND;
+  if (k === "OR")               return C.OR;
+  if (k === "XOR")              return C.XOR;
+  if (t === "op")               return C.NOT;
+  return "#64748b";
+}
+
+function nodeR(d) {
+  const t = d.data.type;
+  if (t === "root")             return 3;
+  if (t === "depth_group" || t === "depth_group_synthetic") return 18;
+  if (t === "var")              return 7;
+  if (t === "const" || t === "var_leaf") return 18;
+  if (t === "op3")              return 18;
+  return 20;
+}
+
+// ── Tooltip ───────────────────────────────────────────────────────────────────
+const tip = document.getElementById("tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.classList.add("show"); moveTip(ev); }
+function moveTip(ev) {
+  tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 240) + "px";
+  tip.style.top  = (ev.clientY - 8) + "px";
+}
+function hideTip() { tip.classList.remove("show"); }
+
+// ── Detail panel ──────────────────────────────────────────────────────────────
+let totalBits = 0;
+
+function showNodeDetail(d) {
+  const nd = d.data;
+  if (!nd.count || nd.type === "root") return;
+
+  document.getElementById("level-hint").style.display = "none";
+  document.getElementById("synth-panel").style.display = "none";
+  document.getElementById("node-detail").style.display = "block";
+  document.getElementById("detail-hdr").textContent = "Selected node";
+
+  const color = opColor(d);
+  document.getElementById("nd-name").textContent = nd.label || nd.name;
+  document.getElementById("nd-name").style.color  = color;
+  document.getElementById("nd-label").textContent = nd.description || nd.label || "";
+  document.getElementById("nd-count").textContent = nd.count.toLocaleString();
+  document.getElementById("nd-probs").textContent = (nd.problems || "—").toLocaleString();
+  const pct = totalBits ? (nd.count / totalBits * 100).toFixed(1) : "?";
+  document.getElementById("nd-pct").textContent  = pct + "%";
+  document.getElementById("nd-bar").style.width  = pct + "%";
+  document.getElementById("nd-bar").style.background = color;
+}
+
+function showSynthPanel(examples) {
+  document.getElementById("level-hint").style.display = "none";
+  document.getElementById("node-detail").style.display = "none";
+  document.getElementById("synth-panel").style.display = "block";
+  document.getElementById("detail-hdr").textContent = "Depth 3+ Synthetic";
+
+  const list = document.getElementById("synth-list");
+  list.innerHTML = "";
+  examples.forEach(ex => {
+    const div = document.createElement("div");
+    div.className = "synth-item";
+    div.innerHTML =
+      `<span class="synth-ops">${ex.ops} ops</span>` +
+      `<div class="synth-expr">${ex.expr}</div>` +
+      `<div class="synth-note">${ex.note}</div>`;
+    list.appendChild(div);
+  });
+}
+
+// ── Build distribution rows ───────────────────────────────────────────────────
+function buildDistRows(distData, groupNodes) {
+  const el = document.getElementById("dist-rows");
+  distData.forEach((d, i) => {
+    const row = document.createElement("div");
+    row.className = "dist-row";
+    row.dataset.depth = d.depth;
+    const color = DEPTH_COLORS[i] || "#64748b";
+    row.innerHTML =
+      `<div class="dist-depth">Depth ${d.depth}</div>` +
+      `<div class="dist-bar-wrap"><div class="dist-bar" style="width:${d.pct}%;background:${color}"></div></div>` +
+      `<div class="dist-pct">${d.pct}%</div>` +
+      `<div class="dist-count">${d.count.toLocaleString()}</div>`;
+    el.appendChild(row);
+  });
+
+  // Synthetic row
+  const synth = document.createElement("div");
+  synth.className = "dist-row";
+  synth.dataset.depth = 3;
+  const color3 = DEPTH_COLORS[3];
+  synth.innerHTML =
+    `<div class="dist-depth" style="color:#5b21b6">Depth 3+</div>` +
+    `<div class="dist-bar-wrap"><div class="dist-bar" style="width:0%;background:${color3}"></div></div>` +
+    `<div class="dist-pct" style="color:#5b21b6">synthetic</div>` +
+    `<div class="dist-count" style="color:#5b21b6">—</div>`;
+  el.appendChild(synth);
+
+  // Click: filter/highlight corresponding group
+  el.querySelectorAll(".dist-row").forEach(row => {
+    row.addEventListener("click", () => {
+      el.querySelectorAll(".dist-row").forEach(r => r.classList.remove("active"));
+      row.classList.add("active");
+      const depth = +row.dataset.depth;
+      const gn = groupNodes.find(g => g.data.depth === depth);
+      if (gn) {
+        if (gn.data.synthetic) {
+          showSynthPanel(gn.data.examples);
+        } else {
+          showNodeDetail(gn);
+        }
+      }
+    });
+  });
+}
+
+// ── Legend ────────────────────────────────────────────────────────────────────
+function buildLegend() {
+  const items = [
+    { color: C.const,    label: "0/1 const"  },
+    { color: C.var_leaf, label: "v (copy)"   },
+    { color: C.NOT,      label: "NOT"        },
+    { color: C.AND,      label: "AND"        },
+    { color: C.OR,       label: "OR"         },
+    { color: C.XOR,      label: "XOR"        },
+    { color: C.fn3,      label: "fn₃ (3-var)"},
+    { color: C.var,      label: "arg v"      },
+  ];
+  const el = document.getElementById("legend");
+  items.forEach(({ color, label }) => {
+    const d = document.createElement("div");
+    d.className = "leg";
+    d.innerHTML = `<div class="leg-dot" style="background:${color}"></div>${label}`;
+    el.appendChild(d);
+  });
+}
+
+// ── Main ──────────────────────────────────────────────────────────────────────
+fetch("/op_depth_tree.json")
+  .then(r => r.json())
+  .then(data => {
+    totalBits = data.total_bits;
+    buildLegend();
+    buildDistRows(data.depth_distribution, drawTree(data.tree));
+  });
+
+function drawTree(treeData) {
+  // ── Layout ────────────────────────────────────────────────────────────────
+  const NODE_SEP  = 56;   // vertical gap between siblings
+  const LEVEL_SEP = 195;  // horizontal gap between depth levels
+  const MARGIN    = { top: 28, right: 120, bottom: 28, left: 30 };
+
+  const root = d3.hierarchy(treeData);
+  const layout = d3.tree().nodeSize([NODE_SEP, LEVEL_SEP]);
+  layout(root);
+
+  const allNodes = root.descendants();
+  const minX = d3.min(allNodes, d => d.x);
+  const maxX = d3.max(allNodes, d => d.x);
+  const maxY = d3.max(allNodes, d => d.y);
+
+  const svgW = maxY + MARGIN.left + MARGIN.right;
+  const svgH = (maxX - minX) + MARGIN.top + MARGIN.bottom;
+
+  const svg = d3.select("#tree-svg")
+    .attr("width",  svgW)
+    .attr("height", svgH);
+
+  const g = svg.append("g")
+    .attr("transform", `translate(${MARGIN.left},${MARGIN.top - minX})`);
+
+  // ── Background depth bands ─────────────────────────────────────────────────
+  // Compute X positions for depth-group nodes to set band boundaries
+  const groupNodes = allNodes.filter(d => d.data.type === "depth_group" || d.data.type === "depth_group_synthetic");
+
+  // Unique depth levels → column x values
+  const depthCols = [...new Set(allNodes.map(d => d.depth))].sort((a,b)=>a-b);
+
+  // For each "tree depth" (not expression depth), all nodes at same tree depth
+  // share a tree.y value. We want bands per EXPRESSION depth.
+  // Group nodes are at tree-depth 1, so band x = their y ± LEVEL_SEP/2
+  groupNodes.forEach((gn, i) => {
+    const bandX = gn.y - LEVEL_SEP / 2;
+    const bandW = LEVEL_SEP;
+    const color = BAND_COLORS[gn.data.depth] || BAND_COLORS[3];
+    g.insert("rect", ":first-child")
+      .attr("class", "depth-band")
+      .attr("x", bandX)
+      .attr("y", minX - MARGIN.top)
+      .attr("width", bandW)
+      .attr("height", svgH)
+      .attr("fill", color);
+  });
+
+  // ── Column header labels ───────────────────────────────────────────────────
+  const headerG = svg.append("g").attr("transform", `translate(${MARGIN.left}, 14)`);
+
+  groupNodes.forEach(gn => {
+    const depth = gn.data.depth;
+    const label = depth < 3 ? `DEPTH ${depth}` : "SYNTHETIC";
+    const color = DEPTH_COLORS[depth] || "#5b21b6";
+    headerG.append("text")
+      .attr("class", "depth-label-text")
+      .attr("x", gn.y)
+      .attr("text-anchor", "middle")
+      .attr("fill", color)
+      .attr("opacity", 0.6)
+      .text(label);
+  });
+
+  // ── Links ──────────────────────────────────────────────────────────────────
+  g.selectAll(".link")
+    .data(root.links())
+    .join("path")
+    .attr("fill", "none")
+    .attr("stroke", d => {
+      if (d.source.data.type === "root") return "#0f1624";
+      if (d.target.data.type === "var")  return C.var;
+      return "#1a2640";
+    })
+    .attr("stroke-width", d => d.source.data.type === "root" ? 1 : 1.5)
+    .attr("stroke-opacity", d => d.target.data.type === "var" ? 0.3 : 0.8)
+    .attr("d", d3.linkHorizontal().x(d => d.y).y(d => d.x));
+
+  // ── Nodes ──────────────────────────────────────────────────────────────────
+  const node = g.selectAll(".node")
+    .data(allNodes)
+    .join("g")
+    .attr("transform", d => `translate(${d.y},${d.x})`)
+    .style("cursor", d => d.data.count ? "pointer" : "default")
+    .on("mouseenter", (ev, d) => {
+      if (d.data.type === "root" || d.data.type === "var") return;
+      if (d.data.type === "depth_group_synthetic") {
+        showTip(ev, `<b>Depth 3+ Synthetic</b><br>${d.data.description}`);
+        return;
+      }
+      const pct = d.data.count ? (d.data.count / totalBits * 100).toFixed(1) : null;
+      showTip(ev,
+        `<b>${d.data.label || d.data.name}</b><br>` +
+        (pct ? `${d.data.count.toLocaleString()} bit rules (${pct}%)<br>` : "") +
+        (d.data.problems ? `${d.data.problems.toLocaleString()} problems` : "") +
+        (d.data.description ? `<br><span style="color:#4a5568">${d.data.description}</span>` : "")
+      );
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", hideTip)
+    .on("click", (ev, d) => {
+      if (d.data.type === "depth_group_synthetic") {
+        showSynthPanel(d.data.examples);
+      } else if (d.data.count && d.data.type !== "root") {
+        showNodeDetail(d);
+      }
+    });
+
+  // Circles
+  node.append("circle")
+    .attr("r", nodeR)
+    .attr("fill", d => d.data.type === "root" ? "transparent" : opColor(d))
+    .attr("fill-opacity", d => {
+      if (d.data.type === "root") return 0;
+      if (d.data.type === "var")  return 0.15;
+      if (d.data.type === "depth_group" || d.data.type === "depth_group_synthetic") return 0.18;
+      return 0.88;
+    })
+    .attr("stroke", d => {
+      if (d.data.type === "root") return "none";
+      if (d.data.type === "var")  return C.var;
+      if (d.data.type === "depth_group" || d.data.type === "depth_group_synthetic")
+        return opColor(d);
+      return "rgba(255,255,255,0.12)";
+    })
+    .attr("stroke-width", d => {
+      if (d.data.type === "depth_group" || d.data.type === "depth_group_synthetic") return 1.5;
+      if (d.data.type === "var") return 1;
+      return 1;
+    });
+
+  // Text inside node circles
+  const TEXT_LIGHT = new Set(["#f59e0b","#22d3ee","#22c55e","#f97316"]);
+
+  node.filter(d =>
+    d.data.type !== "root" &&
+    d.data.type !== "var" &&
+    d.data.type !== "depth_group" &&
+    d.data.type !== "depth_group_synthetic" &&
+    nodeR(d) >= 14
+  )
+    .append("text")
+    .attr("text-anchor", "middle")
+    .attr("dominant-baseline", "central")
+    .attr("font-size", d => {
+      const n = d.data.name || "";
+      return n.length > 8 ? "6px" : n.length > 5 ? "7px" : n.length > 3 ? "8px" : "9px";
+    })
+    .attr("font-weight", "700")
+    .attr("fill", d => TEXT_LIGHT.has(opColor(d)) ? "#0c0e14" : "#f0f4ff")
+    .attr("pointer-events", "none")
+    .text(d => {
+      // Shorten label to fit in node
+      const n = d.data.name || "";
+      if (n.length > 9) return n.slice(0, 7) + "…";
+      return n;
+    });
+
+  // Depth-group label next to node (right side)
+  node.filter(d => d.data.type === "depth_group" || d.data.type === "depth_group_synthetic")
+    .append("text")
+    .attr("text-anchor", "start")
+    .attr("x", nodeR(d => d) + 6)
+    .attr("dominant-baseline", "central")
+    .attr("font-size", "9px")
+    .attr("font-weight", "700")
+    .attr("fill", opColor)
+    .attr("pointer-events", "none")
+    .text(d => d.data.label);
+
+  // var label
+  node.filter(d => d.data.type === "var")
+    .append("text")
+    .attr("text-anchor", "middle")
+    .attr("dominant-baseline", "central")
+    .attr("font-size", "7px")
+    .attr("fill", "#2d3f5f")
+    .attr("pointer-events", "none")
+    .text(d => d.data.name);
+
+  // ── Count + pct badges below operator nodes ────────────────────────────────
+  const hasCount = d =>
+    d.data.count && d.data.type !== "root" && d.data.type !== "var";
+
+  g.selectAll(".node")
+    .filter(hasCount)
+    .append("text")
+    .attr("text-anchor", "middle")
+    .attr("y", d => nodeR(d) + 12)
+    .attr("font-size", "9.5px")
+    .attr("font-weight", "700")
+    .attr("fill", opColor)
+    .attr("pointer-events", "none")
+    .text(d => "×" + d.data.count.toLocaleString());
+
+  g.selectAll(".node")
+    .filter(hasCount)
+    .append("text")
+    .attr("text-anchor", "middle")
+    .attr("y", d => nodeR(d) + 23)
+    .attr("font-size", "8px")
+    .attr("fill", "#2d3a55")
+    .attr("pointer-events", "none")
+    .text(d => (d.data.count / totalBits * 100).toFixed(1) + "%");
+
+  return groupNodes;
+}
+</script>
+</body>
+</html>
