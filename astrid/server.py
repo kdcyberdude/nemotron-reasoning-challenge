@@ -16,6 +16,7 @@ REASONING_FILES = [
     os.path.join(DATASET_DIR, "reasoning_gravity.jsonl"),
     os.path.join(DATASET_DIR, "reasoning_unit_conversion.jsonl"),
     os.path.join(DATASET_DIR, "reasoning_numeral.jsonl"),
+    os.path.join(DATASET_DIR, "reasoning_cipher.jsonl"),
 ]
 TOKEN_COUNTS_FILE = os.path.join(DATASET_DIR, "token_counts.json")
 

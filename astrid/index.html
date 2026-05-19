@@ -666,10 +666,10 @@ function selectProblem(id) {
 
   currentProblem = prob;
   currentRtView = 'trace';
-  // Choose what to show in the third section
-  let thirdSection = '';
+  // Reasoning trace section (if present)
+  let traceSection = '';
   if (prob.reasoning_trace) {
-    thirdSection = `
+    traceSection = `
     <div class="section">
       <div class="rt-section-bar">
         <div class="rt-toggle-group">
@@ -685,13 +685,13 @@ function selectProblem(id) {
       </div>
       <div id="rt-content">${renderReasoningTrace(prob.reasoning_trace)}</div>
     </div>`;
-  } else if (prob.solver) {
-    thirdSection = `
+  }
+  // Solver section (always shown when present)
+  const solverSection = prob.solver ? `
     <div class="section">
       <div class="section-label">Python Solver</div>
       <pre><code class="language-python">${esc(prob.solver)}</code></pre>
-    </div>`;
-  }
+    </div>` : '';
 
   document.getElementById('detail-panel').innerHTML = `
     <div class="problem-text">${esc(prob.prompt)}</div>
@@ -710,7 +710,8 @@ function selectProblem(id) {
         ${predictionHtml}
       </div>
     </div>
-    ${thirdSection}`;
+    ${traceSection}
+    ${solverSection}`;
 
   Prism.highlightAllUnder(document.getElementById('detail-panel'));
   if (prob.reasoning_trace) {
