@@ -586,6 +586,7 @@ def _apply_cands(global_cands: list, tuples: list, arith_by_op: dict,
          for lv, rv, res in pairs},
         reverse=True,
     ) or [2]
+    seen_lens_set = set(seen_lens)
     all_lens = list(dict.fromkeys(seen_lens + [4, 3, 2, 1]))
 
     def _try(op_cfgs: dict, sol: dict, sign_only: bool) -> str | None:
@@ -611,18 +612,32 @@ def _apply_cands(global_cands: list, tuples: list, arith_by_op: dict,
                             return out
         return None
 
-    # Pass 1: positive encodings
+    # Pass 1: positive encodings — prefer answers whose length matches training.
+    # Scan all candidates, return on first training-length match; keep the
+    # first non-training-length answer as a fallback in case none match.
+    first_fallback: str | None = None
     for op_cfgs, sol in global_cands:
         out = _try(op_cfgs, sol, sign_only=False)
         if out:
-            return out
+            if len(out) in seen_lens_set:
+                return out
+            if first_fallback is None:
+                first_fallback = out
+    if first_fallback is not None:
+        return first_fallback
 
-    # Pass 2: sign-prefixed
+    # Pass 2: sign-prefixed — same length-preference logic
     if extra_sign or q_sign:
+        first_sign_fallback: str | None = None
         for op_cfgs, sol in global_cands:
             out = _try(op_cfgs, sol, sign_only=True)
             if out:
-                return out
+                if len(out) in seen_lens_set:
+                    return out
+                if first_sign_fallback is None:
+                    first_sign_fallback = out
+        if first_sign_fallback is not None:
+            return first_sign_fallback
 
     # Phase 3: q_op unseen in training
     if not any(q_op in op_cfgs for op_cfgs, _ in global_cands):
