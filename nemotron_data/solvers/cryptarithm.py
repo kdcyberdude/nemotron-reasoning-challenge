@@ -359,44 +359,18 @@ def _build_entries(pairs: list, sign: str | None) -> list[tuple[tuple, dict]]:
     return entries
 
 
-def _cross_merge(arith_by_op: dict, sign_chars: dict,
-                 q_op: str) -> list[tuple[dict, dict]]:
+def _run_merge(op_entries: dict, ops: list,
+               q_op: str) -> tuple[list, str | None]:
     """
-    Per-operator partial-bijection enumeration + cross-merge.
-    Returns list of (op_cfgs, bijection) in first-found order.
-
-    Operators whose training examples are not explained by any known
-    (operation, transform) are skipped rather than aborting entirely.  This
-    handles problems that use an operation outside our 37-op vocabulary for
-    some operand character while still allowing the question's operator to be
-    answered.  q_op is never skipped — if it has no entries we return [].
+    Execute one cross-merge pass over `ops` in order.
+    Returns (global_cands, failed_op) where failed_op is the operator that
+    caused an intersection failure (or None on success).
     """
-    # Build entries for every operator; skip (not abort) if no known op fits,
-    # unless the problematic operator is q_op (then we truly can't answer).
-    op_entries: dict = {}
-    for op, pairs in arith_by_op.items():
-        sign = sign_chars.get(op)
-        entries = _build_entries(pairs, sign)
-        if not entries:
-            if op == q_op:
-                return []   # Cannot answer the question — no valid operation
-            # Skip this operator: its operation is unknown, but the gold
-            # bijection may still be recoverable from the remaining operators.
-            continue
-        op_entries[op] = entries
-
-    if not op_entries:
-        return []
-
-    ops = sorted(op_entries.keys(), key=lambda op: len(op_entries[op]))
-    if not op_entries.get(ops[0]):
-        return []
-
     global_cands: list[tuple[dict, dict]] = [
         ({ops[0]: cfg}, bij) for cfg, bij in op_entries[ops[0]]
     ]
     for op in ops[1:]:
-        new_entries = op_entries.get(op, [])
+        new_entries = op_entries[op]
         shared = sorted(
             {s for _, bij in global_cands for s in bij}
             & {s for _, p in new_entries for s in p}
@@ -433,9 +407,60 @@ def _cross_merge(arith_by_op: dict, sign_chars: dict,
 
         global_cands = new_global
         if not global_cands:
-            return []
+            return [], op  # intersection failure at this operator
+    return global_cands, None
 
-    return global_cands
+
+def _cross_merge(arith_by_op: dict, sign_chars: dict,
+                 q_op: str) -> list[tuple[dict, dict]]:
+    """
+    Per-operator partial-bijection enumeration + cross-merge.
+    Returns list of (op_cfgs, bijection) in first-found order.
+
+    Operators whose training examples are not explained by any known
+    (operation, transform) are skipped rather than aborting entirely.  This
+    handles problems that use an operation outside our 37-op vocabulary for
+    some operand character while still allowing the question's operator to be
+    answered.  q_op is never skipped — if it has no entries we return [].
+
+    If the first cross-merge pass fails due to an intersection failure at a
+    non-q_op operator, that operator is treated as having spurious entries
+    (its training examples happen to fit a wrong operation) and is skipped
+    for one retry pass.
+    """
+    # Build entries for every operator; skip (not abort) if no known op fits,
+    # unless the problematic operator is q_op (then we truly can't answer).
+    op_entries: dict = {}
+    for op, pairs in arith_by_op.items():
+        sign = sign_chars.get(op)
+        entries = _build_entries(pairs, sign)
+        if not entries:
+            if op == q_op:
+                return []   # Cannot answer the question — no valid operation
+            # Skip this operator: its operation is unknown, but the gold
+            # bijection may still be recoverable from the remaining operators.
+            continue
+        op_entries[op] = entries
+
+    if not op_entries:
+        return []
+
+    ops = sorted(op_entries.keys(), key=lambda op: len(op_entries[op]))
+
+    global_cands, failed_op = _run_merge(op_entries, ops, q_op)
+    if global_cands:
+        return global_cands
+
+    # Intersection failure: if a non-q_op operator caused it, retry without it.
+    # That operator likely has spurious entries (a non-gold operation fits its
+    # training, producing bijections incompatible with the other operators).
+    if failed_op is not None and failed_op != q_op:
+        retry_ops = [op for op in ops if op != failed_op]
+        if retry_ops:
+            global_cands, _ = _run_merge(op_entries, retry_ops, q_op)
+            return global_cands
+
+    return []
 
 
 def _extend_bijection(sol: dict, syms: str):
