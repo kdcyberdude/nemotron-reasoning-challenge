@@ -451,14 +451,24 @@ def _cross_merge(arith_by_op: dict, sign_chars: dict,
     if global_cands:
         return global_cands
 
-    # Intersection failure: if a non-q_op operator caused it, retry without it.
-    # That operator likely has spurious entries (a non-gold operation fits its
-    # training, producing bijections incompatible with the other operators).
+    # Intersection failure: first try excluding the specific failing operator
+    # (fast path — handles most cases); if that retry also fails, try every
+    # other non-q_op exclusion to find a different spurious operator.
     if failed_op is not None and failed_op != q_op:
         retry_ops = [op for op in ops if op != failed_op]
         if retry_ops:
-            global_cands, _ = _run_merge(op_entries, retry_ops, q_op)
-            return global_cands
+            cands, _ = _run_merge(op_entries, retry_ops, q_op)
+            if cands:
+                return cands
+        # First retry failed — exhaustive single-exclusion search
+        for exclude_op in ops:
+            if exclude_op == q_op or exclude_op == failed_op:
+                continue
+            retry_ops2 = [op for op in ops if op != exclude_op]
+            if retry_ops2:
+                cands, _ = _run_merge(op_entries, retry_ops2, q_op)
+                if cands:
+                    return cands
 
     return []
 
