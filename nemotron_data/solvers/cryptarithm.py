@@ -364,24 +364,32 @@ def _cross_merge(arith_by_op: dict, sign_chars: dict,
     """
     Per-operator partial-bijection enumeration + cross-merge.
     Returns list of (op_cfgs, bijection) in first-found order.
-    Builds entries lazily in example-count order and stops immediately if any
-    operator yields 0 entries (cross-merge would fail anyway).
+
+    Operators whose training examples are not explained by any known
+    (operation, transform) are skipped rather than aborting entirely.  This
+    handles problems that use an operation outside our 37-op vocabulary for
+    some operand character while still allowing the question's operator to be
+    answered.  q_op is never skipped — if it has no entries we return [].
     """
-    # Sort operators: most examples first (most constrained → fewest entries → fastest prune)
-    ops_by_examples = sorted(arith_by_op.keys(),
-                              key=lambda op: -len(arith_by_op[op]))
-
+    # Build entries for every operator; skip (not abort) if no known op fits,
+    # unless the problematic operator is q_op (then we truly can't answer).
     op_entries: dict = {}
-    for op in ops_by_examples:
+    for op, pairs in arith_by_op.items():
         sign = sign_chars.get(op)
-        entries = _build_entries(arith_by_op[op], sign)
-        op_entries[op] = entries
+        entries = _build_entries(pairs, sign)
         if not entries:
-            # No valid bijection for this operator — impossible to satisfy globally
-            return []
+            if op == q_op:
+                return []   # Cannot answer the question — no valid operation
+            # Skip this operator: its operation is unknown, but the gold
+            # bijection may still be recoverable from the remaining operators.
+            continue
+        op_entries[op] = entries
 
-    ops = sorted(arith_by_op.keys(), key=lambda op: len(op_entries.get(op, [])))
-    if not ops or not op_entries.get(ops[0]):
+    if not op_entries:
+        return []
+
+    ops = sorted(op_entries.keys(), key=lambda op: len(op_entries[op]))
+    if not op_entries.get(ops[0]):
         return []
 
     global_cands: list[tuple[dict, dict]] = [
