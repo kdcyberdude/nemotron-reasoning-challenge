@@ -418,6 +418,7 @@ _SIG_MUL_P1               = frozenset({"mul_p1"})
 _SIG_ADD_CONCAT4          = frozenset({"add", "concat", "concat_int", "rconcat", "rconcat_int"})
 _SIG_ADD_M1               = frozenset({"add_m1"})
 _SIG_MUL_ONLY             = frozenset({"mul"})
+_SIG_ADD_MULM1            = frozenset({"add", "mul_m1"})
 
 
 def solve(question: str, examples: list) -> str:
@@ -543,8 +544,13 @@ def solve(question: str, examples: list) -> str:
         or (train_sig == _SIG_CONCAT4_MUL   and majority == (False, False))      # 592107c3 (FF; all TT cases plain)
         or (train_sig == _SIG_ADD           and majority == (False, False))      # 21dff465 (FF; only pass dc178d1c is TT)
     )
-    # sfx format for {add,mul_p1} + TT (5f5227b5, 899e7ce8; 662fd21c is FF+plain)
-    _sfx_bonus = (train_sig == _SIG_ADD_MULP1 and majority == (True, True))
+    # sfx format for {add,mul_p1}+TT (5f5227b5,899e7ce8; 662fd21c is FF+plain) and
+    # {add,mul_m1}+TT (fixes 9ef98294 '64]'; TT passing 5d89a09c/f642e7b5 have op='-',
+    # their sfx variants score 8000-9000 << gold at 12500 → safe)
+    _sfx_bonus = (
+        (train_sig == _SIG_ADD_MULP1 and majority == (True, True))
+        or (train_sig == _SIG_ADD_MULM1 and majority == (True, True))
+    )
     # {add_m1}+TT: sign_is_neg logic wrongly prefers '-01' over '01'; override in pool loop.
     _addm1_tt_plain = (train_sig == _SIG_ADD_M1 and majority == (True, True))
 
