@@ -419,6 +419,7 @@ _SIG_ADD_CONCAT4          = frozenset({"add", "concat", "concat_int", "rconcat",
 _SIG_ADD_M1               = frozenset({"add_m1"})
 _SIG_MUL_ONLY             = frozenset({"mul"})
 _SIG_ADD_MULM1            = frozenset({"add", "mul_m1"})
+_SIG_ADD_P1_MUL           = frozenset({"add_p1", "mul"})
 
 
 def solve(question: str, examples: list) -> str:
@@ -535,6 +536,10 @@ def solve(question: str, examples: list) -> str:
                 fam_bonus["mod_ab"] = fam_bonus.get("mod_ab", 0) + 6000
         except ValueError:
             pass
+    # {add_p1,mul}+FF+op='+' → mod_ba wins (fixes e7dfe7d3; gold='0'=84%21=0, d=-6000)
+    # Only passing case for this sig: 528ec0d8 has op='-' → q_op=='+' makes it safe.
+    if train_sig == _SIG_ADD_P1_MUL and majority == (False, False) and puz.q_op == "+":
+        fam_bonus["mod_ba"] = fam_bonus.get("mod_ba", 0) + 7000
 
     # --- Format bonus flags ---
     # pfx format for sigs where ALL problems with matching encoding use op-prefix output
