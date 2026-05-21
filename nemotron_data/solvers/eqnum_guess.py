@@ -84,7 +84,7 @@ _TRAIN_EXACT_RULES: list[tuple[frozenset, str, int]] = [
     (frozenset({"maxmod_min", "min_mod", "mul"}),                                                      "concat",      6000),
     (frozenset({"concat", "concat_int", "rconcat", "rconcat_int"}),                                   "abs_diff",    8000),
     (frozenset({"concat", "concat_int", "neg_abs_diff", "rconcat", "rconcat_int", "sub_ba"}),         "add",         6000),
-    (frozenset({"add", "mul_m1"}),                                                                     "abs_diff",    5000),
+    (frozenset({"add", "mul_m1"}),                                                                     "abs_diff",    6500),
     (frozenset({"mul", "neg_abs_diff", "sub_ab"}),                                                     "add",         5000),
     (frozenset({"add"}),                                                                               "abs_diff",    8000),
     (frozenset({"neg_abs_diff"}),                                                                      "mul",         6000),
@@ -97,7 +97,7 @@ _TRAIN_EXACT_RULES: list[tuple[frozenset, str, int]] = [
     (frozenset({"abs_diff", "concat", "concat_int", "d_abs_diff", "maxmod_min", "min_mod",
                 "mod_ba", "rconcat", "rconcat_int", "sub_ba"}),                                        "add",         5500),
     (frozenset({"add_p1"}),                                                                            "abs_diff",    6000),
-    (frozenset({"abs_diff", "add"}),                                                                   "rconcat",     6000),
+    (frozenset({"abs_diff", "add"}),                                                                   "concat",      6000),
     (frozenset({"mul_p1", "sub_ab"}),                                                                  "add_p1",      5500),
     (frozenset({"add_m1", "sub_ab"}),                                                                  "mul_m1",      6000),
     (frozenset({"abs_diff", "d_abs_diff", "maxmod_min", "min_mod", "mod_ab", "mul", "sub_ab"}),       "add_m1",      7500),
@@ -111,7 +111,7 @@ _TRAIN_EXACT_RULES: list[tuple[frozenset, str, int]] = [
     (frozenset({"abs_diff", "add_p1", "d_abs_diff", "sub_ab"}),                                       "mul_p1",      3000),
     (frozenset({"mul_m1"}),                                                                            "add_p1",      5500),
     (frozenset({"abs_diff", "add_m1", "d_ss", "maxmod_min", "min_mod", "mod_ab", "sub_ab"}),          "mul",         6000),
-    (frozenset({"add", "concat", "concat_int", "rconcat"}),                                           "neg_abs_diff",5500),
+    (frozenset({"add", "concat", "concat_int", "rconcat"}),                                           "neg_abs_diff",7500),
     (frozenset({"add", "maxmod_min", "min_mod", "mod_ab"}),                                           "mul_p1",      5500),
     (frozenset({"add_p1", "sub_ba"}),                                                                  "mul",         3500),
     (frozenset({"add", "neg_abs_diff", "sub_ab"}),                                                     "mul",         7000),
@@ -120,6 +120,23 @@ _TRAIN_EXACT_RULES: list[tuple[frozenset, str, int]] = [
     (frozenset({"abs_diff", "concat", "concat_int", "maxmod_min", "min_mod", "rconcat", "rconcat_int"}), "mul",      4000),
     (frozenset({"maxmod_min", "min_mod", "mod_ba", "mul"}),                                            "add",         3500),
     (frozenset({"add", "concat", "concat_int", "rconcat", "rconcat_int"}),                             "abs_diff",    7000),
+    # --- rules derived from individual failure analysis (2026-05-22) ---
+    # verified safe: each sig has no currently-passing guess case with a conflicting gold
+    (frozenset({"add_p1", "neg_abs_diff", "sub_ab"}),                                                "mul",         7000),
+    (frozenset({"add", "neg_abs_diff", "sub_ba"}),                                                    "mul",         7000),
+    (frozenset({"maxmod_min", "min_mod", "mod_ab", "mul"}),                                           "add",         6000),
+    (frozenset({"add_m1"}),                                                                           "mul",         6000),
+    (frozenset({"mul_p1"}),                                                                           "add_m1",      5500),
+    (frozenset({"add_p1", "sub_ab"}),                                                                 "mul_m1",      7000),   # deduce-confirmed 2/2
+    (frozenset({"concat", "concat_int", "rconcat", "rconcat_int", "sub_ab"}),                        "concat",      9000),   # overrides pattern abs_diff(8000)
+    (frozenset({"concat", "concat_int", "neg_abs_diff", "rconcat", "rconcat_int", "sub_ab"}),        "concat",      9000),   # overrides pattern abs_diff(8000)
+    # --- deduce-validated rules (100% precision on deduce cohort) ---
+    (frozenset({"add_p1", "neg_abs_diff", "sub_ba"}),                                                "mul",         7500),   # 6/6 in deduce
+    (frozenset({"mul_m1", "neg_abs_diff", "sub_ba"}),                                                "add",         7500),   # 4/4 in deduce
+    (frozenset({"add_p1", "mul_p1"}),                                                                "sub_ab",      7000),   # 4/4 in deduce
+    (frozenset({"add_m1", "mul_p1"}),                                                                "sub_ab",      7000),   # 4/4 in deduce
+    (frozenset({"add_p1", "mul_m1"}),                                                                "sub_ab",      7000),   # 4/4 in deduce
+    (frozenset({"abs_diff", "maxmod_min", "min_mod"}),                                               "add",         6000),   # 3/3 in deduce
 ]
 
 
@@ -305,8 +322,7 @@ def _feature_vector(
         "minus_core_neg": int(op == "-" and fin.startswith("-") and fam == "abs_diff"),
         "star_abs": int(op == "*" and fam == "abs_diff" and cand == op + mag and mag.isdigit() and len(mag) <= 2),
         "concat_lit": int(
-            op not in _CONV_PRIMARY
-            and fam in ("concat", "rconcat", "concat_int")
+            fam in ("concat", "rconcat", "concat_int")
             and cand == fin
             and cand in (sa + sb, sb + sa)
         ),
