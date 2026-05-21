@@ -418,7 +418,6 @@ _SIG_MUL_P1               = frozenset({"mul_p1"})
 _SIG_ADD_CONCAT4          = frozenset({"add", "concat", "concat_int", "rconcat", "rconcat_int"})
 _SIG_ADD_M1               = frozenset({"add_m1"})
 _SIG_MUL_ONLY             = frozenset({"mul"})
-_SIG_ADD_P1_SUBAB         = frozenset({"add_p1", "sub_ab"})
 
 
 def solve(question: str, examples: list) -> str:
@@ -522,10 +521,9 @@ def solve(question: str, examples: list) -> str:
                 fam_bonus["mul"] = fam_bonus.get("mul", 0) + 9000
         except ValueError:
             pass
-    # {add_p1,sub_ab}+TT → concat wins over mul_m1 (fixes df92aa6a; gold='7682'=concat(TT,rev_res), d=-4500)
-    # d6baf5e6 (TT passing): concat gives '6987' at 6000 << mul_m1 at 8000 → safe.
-    if train_sig == _SIG_ADD_P1_SUBAB and majority == (True, True):
-        fam_bonus["concat"] = fam_bonus.get("concat", 0) + 5000
+    # {add_p1,sub_ab}+TT: concat(TT,rev_res)=rev(sb+sa)=sa+sb for 2-digit nums → concat_lit always
+    # fires for BOTH df92aa6a(need concat) and d6baf5e6(need mul_m1). No rule can fix one without
+    # breaking the other; both cases are structurally indistinguishable. BLOCKED.
     # {mul}+TT+A_enc>B_enc → mod_ab wins (fixes 672029b2; gold='31'=rev(mod_ab(TT)), d=-5000)
     # All TT passing cases (23f98595,5f6b6ea3,ec37a5e7) have A_enc<B_enc → condition False → safe.
     if train_sig == _SIG_MUL_ONLY and majority == (True, True):
