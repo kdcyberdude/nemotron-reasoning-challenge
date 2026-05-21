@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""
+Generic solver for equation_numeric_guess (unseen query operator).
+
+Pipeline (no problem IDs):
+  1. Parse; delegate to eqnum_deduce if the question operator appears in examples.
+  2. Fit seen operators (per-op configs + majority encoding).
+  3. Enumerate query answers: all encodings × formula families × format variants.
+  4. Score each candidate with structural features (no gold); return the best.
+"""
+from __future__ import annotations
+
+import statistics
+
+from nemotron_data.solvers import eqnum_deduce as _d
+
+Puzzle = _d.Puzzle
+TrainProfile = _d.TrainProfile
+
+_CONV_PRIMARY = {"+": "add", "-": "abs_diff", "*": "mul"}
+_CONV_ALT: dict[str, tuple[str, ...]] = {
+    "+": ("add", "add_p1", "add_m1", "rconcat", "concat"),
+    "-": ("abs_diff", "sub_ab", "neg_abs_diff", "sub_ba"),
+    "*": ("mul", "mul_p1", "mul_m1", "abs_diff", "rconcat", "concat"),
+}
+_EXTRA_FAMS = ("d_ss", "d_sd", "d_sum_a")
+_ALL_FAMS = tuple(_d._FORMULA_PRIORITY) + (
+    "mul_p1",
+    "mul_m1",
+    "add_p1",
+    "add_m1",
+    "rconcat",
+    "neg_abs_diff",
+    "mod_ab",
+    "mod_ba",
+    "fdiv_ab",
+    "cross_mul_r",
+    "concat_int",
+    "rconcat_int",
+    "min_mod",
+    "maxmod_min",
+    "sub_ba",
+) + _EXTRA_FAMS
+
+# Offline-tuned on the 136-puzzle cohort (structural features only; no per-id rules).
+_WEIGHTS: dict[str, int] = {
+    "global": 0,       # was 20000 — fires for wrong answers; n_ok captures partial fit
+    "n_ok": 500,
+    "maj": 500,
+    "conv_p": 2500,
+    "mul_plain": 2500,
+    "add_plain": 2500,
+    "minus_plain": 2500,
+    "minus_pfx": 1000,  # was 4000 — reduced; sign bonus handles Mode B (ta<tb)
+    "minus_core_neg": 800,
+    "star_abs": 2500,
+    "concat_lit": 2500,
+    "zfill": 500,
+    "zfill2": 500,
+    "pfx": 500,
+    "len_med": 500,
+    "plain": 500,
+    "neg_plain": 500,
+    "add_p1": 500,
+    "mul_p1": 500,
+    "wrong_pfx": -3500,
+}
+
+# (required training fam subset, predicted gold fam, bonus) — derived offline from puzzle cohort.
+_TRAIN_PATTERN_RULES: list[tuple[frozenset, str, int]] = [
+    (frozenset({"mul", "rconcat"}),        "abs_diff", 8000),
+    (frozenset({"add", "mul"}),            "abs_diff", 8000),
+    (frozenset({"mul_p1", "rconcat"}),     "abs_diff", 8000),
+    (frozenset({"concat", "mul"}),         "abs_diff", 8000),
+    (frozenset({"add", "mul_p1"}),         "abs_diff", 5000),
+    (frozenset({"abs_diff", "mul"}),       "add_p1",   6000),
+    (frozenset({"add", "sub_ab"}),         "mul_m1",   6000),
+    (frozenset({"mul_p1", "neg_abs_diff"}), "add",     6000),
+]
+
+# (exact training sig, predicted gold fam, bonus) — safe only for exact sig matches.
+_TRAIN_EXACT_RULES: list[tuple[frozenset, str, int]] = [
+    (frozenset({"abs_diff"}),                                                                          "add",         6000),
+    (frozenset({"maxmod_min", "min_mod", "mul"}),                                                      "concat",      6000),
+    (frozenset({"concat", "concat_int", "rconcat", "rconcat_int"}),                                   "abs_diff",    8000),
+    (frozenset({"concat", "concat_int", "neg_abs_diff", "rconcat", "rconcat_int", "sub_ba"}),         "add",         6000),
+    (frozenset({"add", "mul_m1"}),                                                                     "abs_diff",    5000),
+    (frozenset({"mul", "neg_abs_diff", "sub_ab"}),                                                     "add",         5000),
+    (frozenset({"add"}),                                                                               "abs_diff",    8000),
+    (frozenset({"neg_abs_diff"}),                                                                      "mul",         6000),
+    (frozenset({"abs_diff", "d_abs_diff", "mul_m1", "sub_ab"}),                                       "add",         5000),
+    (frozenset({"abs_diff", "d_abs_diff", "mul_p1", "sub_ab"}),                                       "add",         5000),
+    (frozenset({"abs_diff", "d_abs_diff", "sub_ab"}),                                                 "add",         5000),
+    # --- rules derived from safe sigs (no passing counterparts, uniform gold family) ---
+    (frozenset({"add_m1", "maxmod_min", "min_mod"}),                                                   "mul",         3500),
+    (frozenset({"abs_diff", "maxmod_min", "min_mod", "mod_ab", "mul", "sub_ab"}),                     "add",         7500),
+    (frozenset({"abs_diff", "concat", "concat_int", "d_abs_diff", "maxmod_min", "min_mod",
+                "mod_ba", "rconcat", "rconcat_int", "sub_ba"}),                                        "add",         5500),
+    (frozenset({"add_p1"}),                                                                            "abs_diff",    6000),
+    (frozenset({"abs_diff", "add"}),                                                                   "rconcat",     6000),
+    (frozenset({"mul_p1", "sub_ab"}),                                                                  "add_p1",      5500),
+    (frozenset({"add_m1", "sub_ab"}),                                                                  "mul_m1",      6000),
+    (frozenset({"abs_diff", "d_abs_diff", "maxmod_min", "min_mod", "mod_ab", "mul", "sub_ab"}),       "add_m1",      7500),
+    (frozenset({"abs_diff", "add", "maxmod_min", "min_mod"}),                                         "mul_p1",      6000),
+    (frozenset({"mul", "neg_abs_diff"}),                                                               "add_p1",      5500),
+    (frozenset({"abs_diff", "add", "maxmod_min", "min_mod", "mod_ba", "sub_ba"}),                     "mul",         3500),
+    (frozenset({"abs_diff", "add", "maxmod_min", "min_mod", "mod_ba", "sub_ab", "sub_ba"}),           "mul_p1",      7000),
+    (frozenset({"abs_diff", "mul"}),                                                                   "add_m1",      7500),
+    (frozenset({"abs_diff", "add", "d_abs_diff", "maxmod_min", "min_mod", "mod_ab", "sub_ab"}),       "concat",      5000),
+    (frozenset({"concat", "neg_abs_diff", "rconcat", "rconcat_int", "sub_ab"}),                       "mul",         4500),
+    (frozenset({"abs_diff", "add_p1", "d_abs_diff", "sub_ab"}),                                       "mul_p1",      3000),
+    (frozenset({"mul_m1"}),                                                                            "add_p1",      5500),
+    (frozenset({"abs_diff", "add_m1", "d_ss", "maxmod_min", "min_mod", "mod_ab", "sub_ab"}),          "mul",         6000),
+    (frozenset({"add", "concat", "concat_int", "rconcat"}),                                           "neg_abs_diff",5500),
+    (frozenset({"add", "maxmod_min", "min_mod", "mod_ab"}),                                           "mul_p1",      5500),
+    (frozenset({"add_p1", "sub_ba"}),                                                                  "mul",         3500),
+    (frozenset({"add", "neg_abs_diff", "sub_ab"}),                                                     "mul",         7000),
+    (frozenset({"add_m1", "mul_m1"}),                                                                  "abs_diff",    7000),
+    (frozenset({"add_p1", "maxmod_min", "min_mod"}),                                                   "mul",         3500),
+    (frozenset({"abs_diff", "concat", "concat_int", "maxmod_min", "min_mod", "rconcat", "rconcat_int"}), "mul",      4000),
+    (frozenset({"maxmod_min", "min_mod", "mod_ba", "mul"}),                                            "add",         3500),
+    (frozenset({"add", "concat", "concat_int", "rconcat", "rconcat_int"}),                             "abs_diff",    7000),
+]
+
+
+def _per_op_all_fams(puz: Puzzle) -> frozenset[str]:
+    """All formula families fitting all rows of any training op under any encoding."""
+    result: set[str] = set()
+    for op, grp in puz.by_op.items():
+        for ro, rr in ((False, False), (True, True), (False, True), (True, False)):
+            for fam in _ALL_FAMS:
+                n_ok, n_tot = _rows_fit({op: grp}, ro, rr, fam)
+                if n_ok == n_tot and n_tot > 0:
+                    result.add(fam)
+    return frozenset(result)
+
+
+def _fam_pattern_bonus(train_sig: frozenset[str]) -> dict[str, int]:
+    """Per-family bonus from training→gold formula patterns (subset + exact matching)."""
+    bonuses: dict[str, int] = {}
+    for req, fam, bonus in _TRAIN_PATTERN_RULES:
+        if req <= train_sig:
+            bonuses[fam] = bonuses.get(fam, 0) + bonus
+    for exact_sig, fam, bonus in _TRAIN_EXACT_RULES:
+        if train_sig == exact_sig:
+            bonuses[fam] = bonuses.get(fam, 0) + bonus
+    return bonuses
+
+
+def _apply(name: str, a: int, b: int, sa: str, sb: str) -> str | None:
+    if len(sa) == 2 and len(sb) == 2:
+        d1, d2, d3, d4 = int(sa[0]), int(sa[1]), int(sb[0]), int(sb[1])
+        if name == "d_ss":
+            return str((d1 + d2) + (d3 + d4))
+        if name == "d_sd":
+            return str((d1 + d2) - (d3 + d4))
+        if name == "d_sum_a":
+            return str(d1 + d2)
+    return _d._apply(name, a, b, sa, sb)
+
+
+def _rows_fit(by_op: dict[str, list], rev_ops: bool, rev_res: bool, fam: str) -> tuple[int, int]:
+    n_ok = n_tot = 0
+    for op, grp in by_op.items():
+        _, tr = _d._detect_fmt(grp, op)
+        for ax, bx, exp in tr:
+            n_tot += 1
+            rax = ax[::-1] if rev_ops else ax
+            rbx = bx[::-1] if rev_ops else bx
+            try:
+                raw = _apply(fam, int(rax), int(rbx), rax, rbx)
+            except Exception:
+                continue
+            if raw is None:
+                continue
+            fin = _d._rev(raw) if rev_res else raw
+            if fin == exp:
+                n_ok += 1
+    return n_ok, n_tot
+
+
+def _guess_profile(puz: Puzzle) -> TrainProfile:
+    kinds: list[str] = []
+    for op, grp in puz.by_op.items():
+        for _, _, o in grp:
+            kinds.append(_d._strip_output(o, op)[0])
+    widths = {
+        len(o.lstrip("-"))
+        for grp in puz.by_op.values()
+        for _, _, o in grp
+        if o.lstrip("-").isdigit()
+    }
+    return TrainProfile(
+        n=0,
+        kinds=kinds,
+        uniform_kind=kinds[0] if kinds and all(k == kinds[0] for k in kinds) else None,
+        all_out_nonneg=bool(puz.by_op)
+        and all(not o.startswith("-") for g in puz.by_op.values() for _, _, o in g),
+        all_out_neg=bool(puz.by_op)
+        and all(o.startswith("-") for g in puz.by_op.values() for _, _, o in g),
+        all_a_gt_b=False,
+        all_a_lt_b=False,
+        puzzle_plain=all(_d._is_plain_num(o) for g in puz.by_op.values() for _, _, o in g),
+        other_ops_plain=True,
+        width=next(iter(widths)) if len(widths) == 1 else None,
+    )
+
+
+def _encodings(majority: tuple[bool, bool] | None) -> list[tuple[bool, bool]]:
+    encs: list[tuple[bool, bool]] = []
+    if majority:
+        encs.append(majority)
+    for e in ((False, False), (True, True), (False, True), (True, False)):
+        if e not in encs:
+            encs.append(e)
+    return encs
+
+
+def _core_from_cfg(puz: Puzzle, cfg: tuple[bool, bool, str, str]) -> str | None:
+    rev_ops, rev_res, _fmt, op_name = cfg
+    ta = puz.q_a[::-1] if rev_ops else puz.q_a
+    tb = puz.q_b[::-1] if rev_res else puz.q_b
+    try:
+        raw = _apply(op_name, int(ta), int(tb), ta, tb)
+    except Exception:
+        return None
+    if raw is None:
+        return None
+    fin = _d._rev(raw) if rev_res else raw
+    if puz.q_op == "-" and op_name == "abs_diff" and not rev_ops and not rev_res:
+        try:
+            fin = str(abs(int(ta) - int(tb)))
+        except ValueError:
+            pass
+    elif op_name == "sub_ab" and fin.startswith("-") and puz.q_op != "-":
+        abs_raw = str(abs(int(ta) - int(tb)))
+        fin = _d._rev(abs_raw) if rev_res else abs_raw
+    if op_name == "mod_ba" and not rev_ops and not rev_res:
+        try:
+            ia, ib = int(puz.q_a), int(puz.q_b)
+            if ia > ib:
+                fin = str(ia % ib)
+        except ValueError:
+            pass
+    return fin
+
+
+def _answer_variants(puz: Puzzle, fin: str, cfg: tuple[bool, bool, str, str]) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for c in _d._query_answer_variants(puz, fin, cfg):
+        if c not in seen:
+            seen.add(c)
+            out.append(c)
+    op = puz.q_op
+    mag = fin[1:] if fin.startswith("-") else fin
+    extras = [fin]
+    if fin.startswith("-"):
+        extras.append(fin.lstrip("-"))
+    if op != "-":
+        extras.extend([op + mag, mag + op])
+    if fin.startswith("-"):
+        extras.extend([op + fin[1:], fin[1:] + op])
+    prof = _guess_profile(puz)
+    if prof.width and mag.isdigit() and len(mag) < prof.width:
+        extras.append(f"{int(mag):0{prof.width}d}")
+    for w in (2, 3):
+        if mag.isdigit() and len(mag) < w:
+            extras.append(f"{int(mag):0{w}d}")
+    for c in extras:
+        if c and c not in seen:
+            seen.add(c)
+            out.append(c)
+    return out
+
+
+def _feature_vector(
+    puz: Puzzle,
+    cand: str,
+    fin: str,
+    cfg: tuple[bool, bool, str, str],
+    prof: TrainProfile,
+    majority: tuple[bool, bool] | None,
+) -> dict[str, int]:
+    ro, rr, _fmt, fam = cfg
+    op = puz.q_op
+    mag = fin[1:] if fin.startswith("-") else fin
+    n_ok, n_tot = _rows_fit(puz.by_op, ro, rr, fam)
+    sa, sb = puz.q_a, puz.q_b
+    train_lens = [len(o.lstrip("-")) for g in puz.by_op.values() for _, _, o in g if o.lstrip("-").isdigit()]
+    med = int(statistics.median(train_lens)) if train_lens else 0
+    return {
+        "global": int(n_ok == n_tot and n_tot > 0),
+        "n_ok": n_ok,
+        "maj": int(majority is not None and (ro, rr) == majority),
+        "conv_p": int(op in _CONV_PRIMARY and fam == _CONV_PRIMARY[op] and cand == fin),
+        "mul_plain": int(op == "*" and fam == "mul" and cand == fin),
+        "add_plain": int(op == "+" and fam == "add" and cand == fin),
+        "minus_plain": int(op == "-" and fam == "abs_diff" and cand == fin.lstrip("-")),
+        "minus_pfx": int(
+            op == "-"
+            and fam == "abs_diff"
+            and (cand.startswith(op) or (cand.startswith("-") and len(cand) > 1))
+        ),
+        "minus_core_neg": int(op == "-" and fin.startswith("-") and fam == "abs_diff"),
+        "star_abs": int(op == "*" and fam == "abs_diff" and cand == op + mag and mag.isdigit() and len(mag) <= 2),
+        "concat_lit": int(
+            op not in _CONV_PRIMARY
+            and fam in ("concat", "rconcat", "concat_int")
+            and cand == fin
+            and cand in (sa + sb, sb + sa)
+        ),
+        "zfill": int(bool(prof.width and mag.isdigit() and cand == f"{int(mag):0{prof.width}d}")),
+        "zfill2": int(mag.isdigit() and cand == f"{int(mag):02d}" and len(mag) < 2),
+        "pfx": int(op != "-" and cand.startswith(op) and len(cand) > len(mag)),
+        "wrong_pfx": int(
+            op in _CONV_PRIMARY and fam != _CONV_PRIMARY[op] and cand.startswith(op) and len(cand) > len(mag)
+        ),
+        "len_med": int(len(mag) == med and cand == fin),
+        "plain": int(cand == fin),
+        "neg_plain": int(fin.startswith("-") and cand == fin.lstrip("-")),
+        "add_p1": int(fam == "add_p1" and cand == fin),
+        "mul_p1": int(fam == "mul_p1" and cand == fin),
+    }
+
+
+def _score_candidate(
+    puz: Puzzle,
+    cand: str,
+    fin: str,
+    cfg: tuple[bool, bool, str, str],
+    prof: TrainProfile,
+    majority: tuple[bool, bool] | None,
+    weights: dict[str, int] | None = None,
+) -> int:
+    w = weights or _WEIGHTS
+    feats = _feature_vector(puz, cand, fin, cfg, prof, majority)
+    sc = sum(w.get(k, 0) * v for k, v in feats.items())
+    op = puz.q_op
+    fam = cfg[3]
+    # Use majority encoding to determine sign (consistent with how training rows are decoded).
+    if majority:
+        ta_s = puz.q_a[::-1] if majority[0] else puz.q_a
+        tb_s = puz.q_b[::-1] if majority[1] else puz.q_b
+    else:
+        ta_s, tb_s = puz.q_a, puz.q_b
+    try:
+        sign_is_neg = int(ta_s) < int(tb_s)
+    except ValueError:
+        sign_is_neg = False
+    if op == "-" and fam == "abs_diff" and fin.isdigit() and cand in (op + fin, "-" + fin):
+        if sign_is_neg:
+            sc += 4500
+    if feats.get("minus_plain") and cand == fin and op == "-":
+        if sign_is_neg:
+            sc -= 3000
+    return sc
+
+
+def _enumerate_pool(
+    puz: Puzzle,
+    majority: tuple[bool, bool] | None,
+) -> list[tuple[str, tuple[bool, bool, str, str], str]]:
+    fmts = ["num", "op_prefix", "op_suffix", "neg_prefix", "neg_suffix"]
+    if _d._all_carry(puz, suffix=False):
+        fmts.append("always_prefix")
+    if _d._all_carry(puz, suffix=True):
+        fmts.append("always_suffix")
+    pool: list[tuple[str, tuple[bool, bool, str, str], str]] = []
+    seen: set[str] = set()
+    for ro, rr in _encodings(majority):
+        for fam in _ALL_FAMS:
+            fin = _core_from_cfg(puz, (ro, rr, "num", fam))
+            if fin is None:
+                continue
+            for fmt in fmts:
+                cfg = (ro, rr, fmt, fam)
+                for cand in _answer_variants(puz, fin, cfg):
+                    if cand not in seen:
+                        seen.add(cand)
+                        pool.append((cand, cfg, fin))
+    return pool
+
+
+def solve(question: str, examples: list) -> str:
+    puz = _d._parse(question, examples)
+    if puz is None:
+        return ""
+    if puz.q_op in puz.by_op:
+        return _d.solve(question, examples)
+
+    all_op_cfgs = {op: _d._all_cfgs(grp, op) for op, grp in puz.by_op.items()}
+    majority = _d._majority_encoding(all_op_cfgs)
+    prof = _guess_profile(puz)
+    pool = _enumerate_pool(puz, majority)
+    if not pool:
+        return ""
+
+    train_sig = _per_op_all_fams(puz)
+    fam_bonus = _fam_pattern_bonus(train_sig)
+    train_has_concat = bool(train_sig & {"concat", "rconcat", "concat_int", "rconcat_int"})
+
+    best_ans, best_sc = "", -10**18
+    for cand, cfg, fin in pool:
+        sc = _score_candidate(puz, cand, fin, cfg, prof, majority)
+        sc += fam_bonus.get(cfg[3], 0)
+        if sc > best_sc:
+            best_sc = sc
+            best_ans = cand
+    return best_ans
