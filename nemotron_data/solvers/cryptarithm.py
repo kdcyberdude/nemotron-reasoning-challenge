@@ -127,8 +127,9 @@ def _enc(v: int | None, inv: dict, length: int, rev: bool,
                 return sign + pos
         return None
     s = str(v)
-    if len(s) != length:
+    if len(s) > length:
         return None
+    s = s.zfill(length)   # allow leading-zero results
     if rev:
         s = s[::-1]
     try:
@@ -179,8 +180,9 @@ def _enum_partials(lv: str, rv: str, res: str, sign: str | None,
             elif raw < 0:
                 continue
             raw_s = str(raw)
-            if len(raw_s) != rlen:
+            if len(raw_s) > rlen:
                 continue
+            raw_s = raw_s.zfill(rlen)   # allow leading-zero results
             if rres:
                 raw_s = raw_s[::-1]
             p: dict = {}

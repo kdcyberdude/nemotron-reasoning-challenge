@@ -1,0 +1,2446 @@
+[
+  {
+    "id": "053f4545",
+    "question": "06@77",
+    "answer": "731",
+    "prediction": "7706",
+    "examples": [
+      {
+        "input_value": "79-12",
+        "output_value": "67"
+      },
+      {
+        "input_value": "27-05",
+        "output_value": "22"
+      },
+      {
+        "input_value": "65-21",
+        "output_value": "44"
+      },
+      {
+        "input_value": "65?19",
+        "output_value": "5905"
+      }
+    ]
+  },
+  {
+    "id": "065f9dea",
+    "question": "43*96",
+    "answer": "*53",
+    "prediction": "6432",
+    "examples": [
+      {
+        "input_value": "19}15",
+        "output_value": "1464"
+      },
+      {
+        "input_value": "74!78",
+        "output_value": "7874"
+      },
+      {
+        "input_value": "64!23",
+        "output_value": "2364"
+      }
+    ]
+  },
+  {
+    "id": "078df00e",
+    "question": "56*02",
+    "answer": "1031",
+    "prediction": "0031",
+    "examples": [
+      {
+        "input_value": "06+67",
+        "output_value": "731"
+      },
+      {
+        "input_value": "45+99",
+        "output_value": "451"
+      },
+      {
+        "input_value": "51-05",
+        "output_value": "-53"
+      }
+    ]
+  },
+  {
+    "id": "0c0683c3",
+    "question": "79\"59",
+    "answer": "138",
+    "prediction": "\"20",
+    "examples": [
+      {
+        "input_value": "21-75",
+        "output_value": "54"
+      },
+      {
+        "input_value": "39-42",
+        "output_value": "3"
+      },
+      {
+        "input_value": "56-50",
+        "output_value": "6"
+      },
+      {
+        "input_value": "70-11",
+        "output_value": "59"
+      },
+      {
+        "input_value": "14-90",
+        "output_value": "76"
+      }
+    ]
+  },
+  {
+    "id": "0f8452df",
+    "question": "90:68",
+    "answer": "159",
+    "prediction": "9068",
+    "examples": [
+      {
+        "input_value": "42$62",
+        "output_value": "$20"
+      },
+      {
+        "input_value": "57@27",
+        "output_value": "1539"
+      },
+      {
+        "input_value": "66@48",
+        "output_value": "3168"
+      }
+    ]
+  },
+  {
+    "id": "1b019515",
+    "question": "57&77",
+    "answer": "134",
+    "prediction": "5777",
+    "examples": [
+      {
+        "input_value": "76<97",
+        "output_value": "7373"
+      },
+      {
+        "input_value": "93!27",
+        "output_value": "!66"
+      },
+      {
+        "input_value": "25!54",
+        "output_value": "!29"
+      }
+    ]
+  },
+  {
+    "id": "1b3beb8f",
+    "question": "87|22",
+    "answer": "108",
+    "prediction": "8722",
+    "examples": [
+      {
+        "input_value": "80[32",
+        "output_value": "16"
+      },
+      {
+        "input_value": "49[33",
+        "output_value": "16"
+      },
+      {
+        "input_value": "82[20",
+        "output_value": "2"
+      },
+      {
+        "input_value": "76*52",
+        "output_value": "3952"
+      },
+      {
+        "input_value": "61*24",
+        "output_value": "1464"
+      }
+    ]
+  },
+  {
+    "id": "1da822f1",
+    "question": "26%23",
+    "answer": "598",
+    "prediction": "48",
+    "examples": [
+      {
+        "input_value": "58*31",
+        "output_value": "88"
+      },
+      {
+        "input_value": "79*93",
+        "output_value": "171"
+      },
+      {
+        "input_value": "19*99",
+        "output_value": "117"
+      },
+      {
+        "input_value": "77*88",
+        "output_value": "164"
+      }
+    ]
+  },
+  {
+    "id": "209d28ca",
+    "question": "84[87",
+    "answer": "171",
+    "prediction": "8487",
+    "examples": [
+      {
+        "input_value": "35}22",
+        "output_value": "13"
+      },
+      {
+        "input_value": "10^96",
+        "output_value": "961"
+      },
+      {
+        "input_value": "66}15",
+        "output_value": "51"
+      },
+      {
+        "input_value": "23^91",
+        "output_value": "2094"
+      }
+    ]
+  },
+  {
+    "id": "20f0fac9",
+    "question": "31%96",
+    "answer": "2976",
+    "prediction": "3196",
+    "examples": [
+      {
+        "input_value": "78]18",
+        "output_value": "6"
+      },
+      {
+        "input_value": "95]24",
+        "output_value": "23"
+      },
+      {
+        "input_value": "52*94",
+        "output_value": "145"
+      },
+      {
+        "input_value": "21]91",
+        "output_value": "7"
+      }
+    ]
+  },
+  {
+    "id": "21dff465",
+    "question": "73@82",
+    "answer": "@9",
+    "prediction": "155",
+    "examples": [
+      {
+        "input_value": "30?45",
+        "output_value": "75"
+      },
+      {
+        "input_value": "57?67",
+        "output_value": "124"
+      },
+      {
+        "input_value": "40?37",
+        "output_value": "77"
+      }
+    ]
+  },
+  {
+    "id": "23f98595",
+    "question": "33'69",
+    "answer": "03",
+    "prediction": "8613",
+    "examples": [
+      {
+        "input_value": "17-59",
+        "output_value": "5476"
+      },
+      {
+        "input_value": "62-45",
+        "output_value": "4041"
+      },
+      {
+        "input_value": "58-38",
+        "output_value": "5507"
+      }
+    ]
+  },
+  {
+    "id": "260f20c1",
+    "question": "22\\65",
+    "answer": "43",
+    "prediction": "2265",
+    "examples": [
+      {
+        "input_value": "84[69",
+        "output_value": "153"
+      },
+      {
+        "input_value": "13+97",
+        "output_value": "1260"
+      },
+      {
+        "input_value": "46+47",
+        "output_value": "2161"
+      },
+      {
+        "input_value": "52[80",
+        "output_value": "132"
+      }
+    ]
+  },
+  {
+    "id": "272bde97",
+    "question": "14+31",
+    "answer": "55",
+    "prediction": "45",
+    "examples": [
+      {
+        "input_value": "31-55",
+        "output_value": "-24"
+      },
+      {
+        "input_value": "21-97",
+        "output_value": "-76"
+      },
+      {
+        "input_value": "47*44",
+        "output_value": "4447"
+      }
+    ]
+  },
+  {
+    "id": "27661a37",
+    "question": "96+77",
+    "answer": "741",
+    "prediction": "641",
+    "examples": [
+      {
+        "input_value": "12*54",
+        "output_value": "549"
+      },
+      {
+        "input_value": "76-28",
+        "output_value": "51"
+      },
+      {
+        "input_value": "07-79",
+        "output_value": "72"
+      },
+      {
+        "input_value": "28*19",
+        "output_value": "2647"
+      }
+    ]
+  },
+  {
+    "id": "28f7012c",
+    "question": "41+75",
+    "answer": "7541",
+    "prediction": "17",
+    "examples": [
+      {
+        "input_value": "47*91",
+        "output_value": "6041"
+      },
+      {
+        "input_value": "62-33",
+        "output_value": "7"
+      },
+      {
+        "input_value": "89-71",
+        "output_value": "31"
+      }
+    ]
+  },
+  {
+    "id": "2f7e0e78",
+    "question": "98-99",
+    "answer": "01",
+    "prediction": "781",
+    "examples": [
+      {
+        "input_value": "66+09",
+        "output_value": "551"
+      },
+      {
+        "input_value": "74+42",
+        "output_value": "07"
+      },
+      {
+        "input_value": "49+19",
+        "output_value": "481"
+      }
+    ]
+  },
+  {
+    "id": "32a31236",
+    "question": "52[96",
+    "answer": "44",
+    "prediction": "5296",
+    "examples": [
+      {
+        "input_value": "63|08",
+        "output_value": "6308"
+      },
+      {
+        "input_value": "14|62",
+        "output_value": "1462"
+      },
+      {
+        "input_value": "61/34",
+        "output_value": "886"
+      },
+      {
+        "input_value": "26|16",
+        "output_value": "2616"
+      }
+    ]
+  },
+  {
+    "id": "32e9a308",
+    "question": "94`31",
+    "answer": "124",
+    "prediction": "2915",
+    "examples": [
+      {
+        "input_value": "86-22",
+        "output_value": "1893"
+      },
+      {
+        "input_value": "39-29",
+        "output_value": "1132"
+      },
+      {
+        "input_value": "54-54",
+        "output_value": "2917"
+      },
+      {
+        "input_value": "25-67",
+        "output_value": "1676"
+      }
+    ]
+  },
+  {
+    "id": "356e927c",
+    "question": "24#28",
+    "answer": "421",
+    "prediction": "2824",
+    "examples": [
+      {
+        "input_value": "18-43",
+        "output_value": "4572"
+      },
+      {
+        "input_value": "46-34",
+        "output_value": "2572"
+      },
+      {
+        "input_value": "49`55",
+        "output_value": "93"
+      }
+    ]
+  },
+  {
+    "id": "35e12b34",
+    "question": "65`48",
+    "answer": "041",
+    "prediction": "82",
+    "examples": [
+      {
+        "input_value": "79+65",
+        "output_value": "14"
+      },
+      {
+        "input_value": "94+43",
+        "output_value": "51"
+      },
+      {
+        "input_value": "45+11",
+        "output_value": "34"
+      }
+    ]
+  },
+  {
+    "id": "3687bc41",
+    "question": "08`14",
+    "answer": "121",
+    "prediction": "0814",
+    "examples": [
+      {
+        "input_value": "81}95",
+        "output_value": "14"
+      },
+      {
+        "input_value": "89|63",
+        "output_value": "8963"
+      },
+      {
+        "input_value": "56|56",
+        "output_value": "5656"
+      },
+      {
+        "input_value": "97|35",
+        "output_value": "9735"
+      }
+    ]
+  },
+  {
+    "id": "38489191",
+    "question": "70/51",
+    "answer": "/19",
+    "prediction": "7051",
+    "examples": [
+      {
+        "input_value": "46%21",
+        "output_value": "67"
+      },
+      {
+        "input_value": "44%79",
+        "output_value": "123"
+      },
+      {
+        "input_value": "96(33",
+        "output_value": "3169"
+      },
+      {
+        "input_value": "75(40",
+        "output_value": "3001"
+      }
+    ]
+  },
+  {
+    "id": "386b6d03",
+    "question": "79'97",
+    "answer": "671",
+    "prediction": "9779",
+    "examples": [
+      {
+        "input_value": "47[35",
+        "output_value": "2293"
+      },
+      {
+        "input_value": "82-68",
+        "output_value": "-85"
+      },
+      {
+        "input_value": "09[97",
+        "output_value": "0117"
+      }
+    ]
+  },
+  {
+    "id": "3bf05c35",
+    "question": "86+87",
+    "answer": "641",
+    "prediction": "01",
+    "examples": [
+      {
+        "input_value": "28-36",
+        "output_value": "91"
+      },
+      {
+        "input_value": "51-97",
+        "output_value": "46"
+      },
+      {
+        "input_value": "02-01",
+        "output_value": "01"
+      }
+    ]
+  },
+  {
+    "id": "44a57762",
+    "question": "56[71",
+    "answer": "5011",
+    "prediction": "28",
+    "examples": [
+      {
+        "input_value": "57|64",
+        "output_value": "121"
+      },
+      {
+        "input_value": "49|62",
+        "output_value": "021"
+      },
+      {
+        "input_value": "77|21",
+        "output_value": "98"
+      }
+    ]
+  },
+  {
+    "id": "48c25e0e",
+    "question": "43&11",
+    "answer": "53",
+    "prediction": "4311",
+    "examples": [
+      {
+        "input_value": "82-18",
+        "output_value": "1476"
+      },
+      {
+        "input_value": "93^50",
+        "output_value": "^43"
+      },
+      {
+        "input_value": "26-61",
+        "output_value": "1586"
+      }
+    ]
+  },
+  {
+    "id": "4e840a1a",
+    "question": "15+53",
+    "answer": "38",
+    "prediction": "69",
+    "examples": [
+      {
+        "input_value": "58*93",
+        "output_value": "152"
+      },
+      {
+        "input_value": "26*21",
+        "output_value": "48"
+      },
+      {
+        "input_value": "56*65",
+        "output_value": "122"
+      }
+    ]
+  },
+  {
+    "id": "4f06e1c0",
+    "question": "07+38",
+    "answer": "351",
+    "prediction": "3807",
+    "examples": [
+      {
+        "input_value": "79*29",
+        "output_value": "2979"
+      },
+      {
+        "input_value": "12*65",
+        "output_value": "6512"
+      },
+      {
+        "input_value": "47*03",
+        "output_value": "0347"
+      }
+    ]
+  },
+  {
+    "id": "549f5220",
+    "question": "48*55",
+    "answer": "5548",
+    "prediction": "0264",
+    "examples": [
+      {
+        "input_value": "12+01",
+        "output_value": "13"
+      },
+      {
+        "input_value": "77+25",
+        "output_value": "921"
+      },
+      {
+        "input_value": "94-82",
+        "output_value": "12"
+      },
+      {
+        "input_value": "85+13",
+        "output_value": "98"
+      },
+      {
+        "input_value": "32-15",
+        "output_value": "82"
+      }
+    ]
+  },
+  {
+    "id": "5541d35c",
+    "question": "97*93",
+    "answer": "2803",
+    "prediction": "1803",
+    "examples": [
+      {
+        "input_value": "33-12",
+        "output_value": "-21"
+      },
+      {
+        "input_value": "37+87",
+        "output_value": "151"
+      },
+      {
+        "input_value": "32-34",
+        "output_value": "-02"
+      }
+    ]
+  },
+  {
+    "id": "592107c3",
+    "question": "75/62",
+    "answer": "/13",
+    "prediction": "7562",
+    "examples": [
+      {
+        "input_value": "70<36",
+        "output_value": "2520"
+      },
+      {
+        "input_value": "21+95",
+        "output_value": "2195"
+      },
+      {
+        "input_value": "69<15",
+        "output_value": "1035"
+      }
+    ]
+  },
+  {
+    "id": "5a0d5d2a",
+    "question": "39+94",
+    "answer": "341",
+    "prediction": "241",
+    "examples": [
+      {
+        "input_value": "27-65",
+        "output_value": "61"
+      },
+      {
+        "input_value": "47*42",
+        "output_value": "7771"
+      },
+      {
+        "input_value": "81-09",
+        "output_value": "-27"
+      }
+    ]
+  },
+  {
+    "id": "5a9fcf68",
+    "question": "24@28",
+    "answer": "4443",
+    "prediction": "2824",
+    "examples": [
+      {
+        "input_value": "36?55",
+        "output_value": "8?"
+      },
+      {
+        "input_value": "97?14",
+        "output_value": "83?"
+      },
+      {
+        "input_value": "23?74",
+        "output_value": "51?"
+      }
+    ]
+  },
+  {
+    "id": "5d055504",
+    "question": "76!23",
+    "answer": "99",
+    "prediction": "4412",
+    "examples": [
+      {
+        "input_value": "51>09",
+        "output_value": "0531"
+      },
+      {
+        "input_value": "94>17",
+        "output_value": "9743"
+      },
+      {
+        "input_value": "41>57",
+        "output_value": "0501"
+      }
+    ]
+  },
+  {
+    "id": "5d89a09c",
+    "question": "78-78",
+    "answer": "0",
+    "prediction": "-0",
+    "examples": [
+      {
+        "input_value": "49*28",
+        "output_value": "7077"
+      },
+      {
+        "input_value": "32*02",
+        "output_value": "954"
+      },
+      {
+        "input_value": "46+78",
+        "output_value": "151"
+      },
+      {
+        "input_value": "48*91",
+        "output_value": "5951"
+      },
+      {
+        "input_value": "28*01",
+        "output_value": "918"
+      }
+    ]
+  },
+  {
+    "id": "5f5227b5",
+    "question": "06@52",
+    "answer": "53@",
+    "prediction": "5206",
+    "examples": [
+      {
+        "input_value": "53^32",
+        "output_value": "608"
+      },
+      {
+        "input_value": "02%69",
+        "output_value": "611"
+      },
+      {
+        "input_value": "64%86",
+        "output_value": "411"
+      },
+      {
+        "input_value": "81%56",
+        "output_value": "38"
+      }
+    ]
+  },
+  {
+    "id": "5f6b6ea3",
+    "question": "51(63",
+    "answer": "6",
+    "prediction": "045",
+    "examples": [
+      {
+        "input_value": "34+19",
+        "output_value": "3193"
+      },
+      {
+        "input_value": "55+45",
+        "output_value": "0792"
+      },
+      {
+        "input_value": "63+52",
+        "output_value": "009"
+      }
+    ]
+  },
+  {
+    "id": "603ad93b",
+    "question": "32*05",
+    "answer": "9411",
+    "prediction": "0511",
+    "examples": [
+      {
+        "input_value": "38+05",
+        "output_value": "231"
+      },
+      {
+        "input_value": "17-64",
+        "output_value": "52"
+      },
+      {
+        "input_value": "97+37",
+        "output_value": "151"
+      },
+      {
+        "input_value": "65-29",
+        "output_value": "-63"
+      },
+      {
+        "input_value": "83+43",
+        "output_value": "17"
+      }
+    ]
+  },
+  {
+    "id": "648e2da2",
+    "question": "34+88",
+    "answer": "031",
+    "prediction": "131",
+    "examples": [
+      {
+        "input_value": "84-33",
+        "output_value": "51"
+      },
+      {
+        "input_value": "67*35",
+        "output_value": "8204"
+      },
+      {
+        "input_value": "02*81",
+        "output_value": "063"
+      }
+    ]
+  },
+  {
+    "id": "662fd21c",
+    "question": "70]53",
+    "answer": "17",
+    "prediction": "7053",
+    "examples": [
+      {
+        "input_value": "51!65",
+        "output_value": "116"
+      },
+      {
+        "input_value": "43[47",
+        "output_value": "2022"
+      },
+      {
+        "input_value": "20[79",
+        "output_value": "1581"
+      }
+    ]
+  },
+  {
+    "id": "66a0856f",
+    "question": "74[36",
+    "answer": "38",
+    "prediction": "7436",
+    "examples": [
+      {
+        "input_value": "70-75",
+        "output_value": "7075"
+      },
+      {
+        "input_value": "60-87",
+        "output_value": "6087"
+      },
+      {
+        "input_value": "53-49",
+        "output_value": "5349"
+      }
+    ]
+  },
+  {
+    "id": "672029b2",
+    "question": "98-83",
+    "answer": "31",
+    "prediction": "2833",
+    "examples": [
+      {
+        "input_value": "27*77",
+        "output_value": "4455"
+      },
+      {
+        "input_value": "18*84",
+        "output_value": "8883"
+      },
+      {
+        "input_value": "78*99",
+        "output_value": "3168"
+      }
+    ]
+  },
+  {
+    "id": "688c807b",
+    "question": "28\\64",
+    "answer": "1793",
+    "prediction": "2864",
+    "examples": [
+      {
+        "input_value": "76&34",
+        "output_value": "&42"
+      },
+      {
+        "input_value": "49<39",
+        "output_value": "88"
+      },
+      {
+        "input_value": "50&40",
+        "output_value": "&10"
+      },
+      {
+        "input_value": "64&35",
+        "output_value": "&29"
+      }
+    ]
+  },
+  {
+    "id": "68903918",
+    "question": "59-69",
+    "answer": "4072",
+    "prediction": "-10",
+    "examples": [
+      {
+        "input_value": "54/69",
+        "output_value": "15"
+      },
+      {
+        "input_value": "92/78",
+        "output_value": "14"
+      },
+      {
+        "input_value": "23+20",
+        "output_value": "43"
+      }
+    ]
+  },
+  {
+    "id": "69fe4b0d",
+    "question": "70-11",
+    "answer": "59",
+    "prediction": "-59",
+    "examples": [
+      {
+        "input_value": "90#96",
+        "output_value": "8639"
+      },
+      {
+        "input_value": "63^42",
+        "output_value": "105"
+      },
+      {
+        "input_value": "61#74",
+        "output_value": "4513"
+      },
+      {
+        "input_value": "31#74",
+        "output_value": "2293"
+      },
+      {
+        "input_value": "58^68",
+        "output_value": "126"
+      }
+    ]
+  },
+  {
+    "id": "6be00ae9",
+    "question": "29+11",
+    "answer": "401",
+    "prediction": "301",
+    "examples": [
+      {
+        "input_value": "35*26",
+        "output_value": "6823"
+      },
+      {
+        "input_value": "46*41",
+        "output_value": "698"
+      },
+      {
+        "input_value": "61-26",
+        "output_value": "-64"
+      },
+      {
+        "input_value": "52*43",
+        "output_value": "058"
+      },
+      {
+        "input_value": "07-66",
+        "output_value": "-4"
+      }
+    ]
+  },
+  {
+    "id": "6c402bb7",
+    "question": "81-52",
+    "answer": "44",
+    "prediction": "-7",
+    "examples": [
+      {
+        "input_value": "38>92",
+        "output_value": "7042"
+      },
+      {
+        "input_value": "13>39",
+        "output_value": "3882"
+      },
+      {
+        "input_value": "12`84",
+        "output_value": "72"
+      },
+      {
+        "input_value": "43`65",
+        "output_value": "22"
+      }
+    ]
+  },
+  {
+    "id": "6e6401d7",
+    "question": "94\\93",
+    "answer": "1",
+    "prediction": "8743",
+    "examples": [
+      {
+        "input_value": "95'87",
+        "output_value": "8266"
+      },
+      {
+        "input_value": "14'63",
+        "output_value": "883"
+      },
+      {
+        "input_value": "40'97",
+        "output_value": "3881"
+      }
+    ]
+  },
+  {
+    "id": "6f88e240",
+    "question": "43<61",
+    "answer": "445",
+    "prediction": "6143",
+    "examples": [
+      {
+        "input_value": "06-41",
+        "output_value": "47"
+      },
+      {
+        "input_value": "45)45",
+        "output_value": "0"
+      },
+      {
+        "input_value": "41)12",
+        "output_value": "7"
+      }
+    ]
+  },
+  {
+    "id": "707fd23a",
+    "question": "77+42",
+    "answer": "3235",
+    "prediction": "119",
+    "examples": [
+      {
+        "input_value": "37}95",
+        "output_value": "132"
+      },
+      {
+        "input_value": "54#81",
+        "output_value": "27"
+      },
+      {
+        "input_value": "37}24",
+        "output_value": "61"
+      },
+      {
+        "input_value": "56}65",
+        "output_value": "121"
+      }
+    ]
+  },
+  {
+    "id": "7475f2bf",
+    "question": "26+86",
+    "answer": "111",
+    "prediction": "112",
+    "examples": [
+      {
+        "input_value": "93\\28",
+        "output_value": "65"
+      },
+      {
+        "input_value": "33(95",
+        "output_value": "3135"
+      },
+      {
+        "input_value": "88(48",
+        "output_value": "4224"
+      },
+      {
+        "input_value": "36\\12",
+        "output_value": "24"
+      },
+      {
+        "input_value": "63\\74",
+        "output_value": "11"
+      }
+    ]
+  },
+  {
+    "id": "7c0c5227",
+    "question": "69-55",
+    "answer": "14",
+    "prediction": "-14",
+    "examples": [
+      {
+        "input_value": "58*47",
+        "output_value": "0926"
+      },
+      {
+        "input_value": "63+23",
+        "output_value": "2363"
+      },
+      {
+        "input_value": "68*18",
+        "output_value": "6696"
+      }
+    ]
+  },
+  {
+    "id": "7d8fe3a8",
+    "question": "91%84",
+    "answer": "7644",
+    "prediction": "9184",
+    "examples": [
+      {
+        "input_value": "22\"20",
+        "output_value": "43"
+      },
+      {
+        "input_value": "84\"52",
+        "output_value": "137"
+      },
+      {
+        "input_value": "69|71",
+        "output_value": "|2"
+      }
+    ]
+  },
+  {
+    "id": "7d9f6c40",
+    "question": "98+47",
+    "answer": "461",
+    "prediction": "361",
+    "examples": [
+      {
+        "input_value": "71-81",
+        "output_value": "-1"
+      },
+      {
+        "input_value": "97-58",
+        "output_value": "-6"
+      },
+      {
+        "input_value": "06-03",
+        "output_value": "03"
+      },
+      {
+        "input_value": "51-72",
+        "output_value": "-21"
+      }
+    ]
+  },
+  {
+    "id": "8154fbdc",
+    "question": "66`82",
+    "answer": "8481",
+    "prediction": "6682",
+    "examples": [
+      {
+        "input_value": "93<77",
+        "output_value": "9377"
+      },
+      {
+        "input_value": "82-79",
+        "output_value": "-96"
+      },
+      {
+        "input_value": "03<31",
+        "output_value": "0331"
+      }
+    ]
+  },
+  {
+    "id": "83f2724b",
+    "question": "35>13",
+    "answer": "22",
+    "prediction": "1335",
+    "examples": [
+      {
+        "input_value": "32:56",
+        "output_value": "88"
+      },
+      {
+        "input_value": "92[66",
+        "output_value": "4191"
+      },
+      {
+        "input_value": "82[23",
+        "output_value": "698"
+      },
+      {
+        "input_value": "87[09",
+        "output_value": "0207"
+      }
+    ]
+  },
+  {
+    "id": "861cb154",
+    "question": "14!24",
+    "answer": "2271",
+    "prediction": "2414",
+    "examples": [
+      {
+        "input_value": "69(06",
+        "output_value": "63("
+      },
+      {
+        "input_value": "77`94",
+        "output_value": "621"
+      },
+      {
+        "input_value": "76(36",
+        "output_value": "4("
+      }
+    ]
+  },
+  {
+    "id": "899e7ce8",
+    "question": "33@23",
+    "answer": "1@",
+    "prediction": "2333",
+    "examples": [
+      {
+        "input_value": "38)66",
+        "output_value": "9745"
+      },
+      {
+        "input_value": "83/37",
+        "output_value": "111"
+      },
+      {
+        "input_value": "06/66",
+        "output_value": "621"
+      },
+      {
+        "input_value": "92)35",
+        "output_value": "8351"
+      },
+      {
+        "input_value": "52/35",
+        "output_value": "87"
+      }
+    ]
+  },
+  {
+    "id": "8ae8e12a",
+    "question": "08-17",
+    "answer": "9",
+    "prediction": "-9",
+    "examples": [
+      {
+        "input_value": "81*71",
+        "output_value": "603"
+      },
+      {
+        "input_value": "35+55",
+        "output_value": "5535"
+      },
+      {
+        "input_value": "49+21",
+        "output_value": "2149"
+      }
+    ]
+  },
+  {
+    "id": "8df3daad",
+    "question": "45|11",
+    "answer": "34",
+    "prediction": "4511",
+    "examples": [
+      {
+        "input_value": "73@78",
+        "output_value": "7378"
+      },
+      {
+        "input_value": "60+19",
+        "output_value": "6019"
+      },
+      {
+        "input_value": "69+97",
+        "output_value": "6997"
+      }
+    ]
+  },
+  {
+    "id": "8e3e4928",
+    "question": "57$07",
+    "answer": "5",
+    "prediction": "0757",
+    "examples": [
+      {
+        "input_value": "82\\83",
+        "output_value": "4601"
+      },
+      {
+        "input_value": "08\"95",
+        "output_value": "9508"
+      },
+      {
+        "input_value": "44\"28",
+        "output_value": "2844"
+      },
+      {
+        "input_value": "09\\84",
+        "output_value": "0234"
+      }
+    ]
+  },
+  {
+    "id": "92e320c9",
+    "question": "45/78",
+    "answer": "3511",
+    "prediction": "4578",
+    "examples": [
+      {
+        "input_value": "23%11",
+        "output_value": "12"
+      },
+      {
+        "input_value": "77%50",
+        "output_value": "27"
+      },
+      {
+        "input_value": "48\"99",
+        "output_value": "148"
+      }
+    ]
+  },
+  {
+    "id": "940df3f4",
+    "question": "27!82",
+    "answer": "5102",
+    "prediction": "8227",
+    "examples": [
+      {
+        "input_value": "74#48",
+        "output_value": "131"
+      },
+      {
+        "input_value": "79-22",
+        "output_value": "57"
+      },
+      {
+        "input_value": "91#84",
+        "output_value": "76"
+      }
+    ]
+  },
+  {
+    "id": "945c151e",
+    "question": "38+08",
+    "answer": "461",
+    "prediction": "9366",
+    "examples": [
+      {
+        "input_value": "42*54",
+        "output_value": "9701"
+      },
+      {
+        "input_value": "18*78",
+        "output_value": "6407"
+      },
+      {
+        "input_value": "79*01",
+        "output_value": "969"
+      },
+      {
+        "input_value": "02*33",
+        "output_value": "956"
+      }
+    ]
+  },
+  {
+    "id": "966c1f9f",
+    "question": "31+45",
+    "answer": "66",
+    "prediction": "76",
+    "examples": [
+      {
+        "input_value": "43*19",
+        "output_value": "4903"
+      },
+      {
+        "input_value": "53-24",
+        "output_value": "-7"
+      },
+      {
+        "input_value": "51-49",
+        "output_value": "-97"
+      }
+    ]
+  },
+  {
+    "id": "9c91b226",
+    "question": "29?26",
+    "answer": "03",
+    "prediction": "2629",
+    "examples": [
+      {
+        "input_value": "38@26",
+        "output_value": "541"
+      },
+      {
+        "input_value": "32\"43",
+        "output_value": "287"
+      },
+      {
+        "input_value": "93@81",
+        "output_value": "75"
+      }
+    ]
+  },
+  {
+    "id": "9ef98294",
+    "question": "89]25",
+    "answer": "64]",
+    "prediction": "2589",
+    "examples": [
+      {
+        "input_value": "05!93",
+        "output_value": "9491"
+      },
+      {
+        "input_value": "42|64",
+        "output_value": "07"
+      },
+      {
+        "input_value": "13!75",
+        "output_value": "6671"
+      },
+      {
+        "input_value": "58|62",
+        "output_value": "111"
+      },
+      {
+        "input_value": "43!68",
+        "output_value": "3292"
+      }
+    ]
+  },
+  {
+    "id": "9fa9ecdc",
+    "question": "50^86",
+    "answer": "36",
+    "prediction": "5086",
+    "examples": [
+      {
+        "input_value": "97%32",
+        "output_value": "3103"
+      },
+      {
+        "input_value": "25/84",
+        "output_value": "109"
+      },
+      {
+        "input_value": "31%85",
+        "output_value": "2634"
+      },
+      {
+        "input_value": "59/46",
+        "output_value": "105"
+      },
+      {
+        "input_value": "45/67",
+        "output_value": "112"
+      }
+    ]
+  },
+  {
+    "id": "a361a1b7",
+    "question": "53:99",
+    "answer": ":46",
+    "prediction": "5399",
+    "examples": [
+      {
+        "input_value": "90@12",
+        "output_value": "9012"
+      },
+      {
+        "input_value": "99@42",
+        "output_value": "9942"
+      },
+      {
+        "input_value": "88<41",
+        "output_value": "3609"
+      },
+      {
+        "input_value": "74<61",
+        "output_value": "4515"
+      },
+      {
+        "input_value": "64<35",
+        "output_value": "2241"
+      }
+    ]
+  },
+  {
+    "id": "a87565bb",
+    "question": "81)85",
+    "answer": "67",
+    "prediction": "8185",
+    "examples": [
+      {
+        "input_value": "46$71",
+        "output_value": "74$"
+      },
+      {
+        "input_value": "64^78",
+        "output_value": "6478"
+      },
+      {
+        "input_value": "77^61",
+        "output_value": "7761"
+      },
+      {
+        "input_value": "17^61",
+        "output_value": "1761"
+      }
+    ]
+  },
+  {
+    "id": "abbb5d43",
+    "question": "86{99",
+    "answer": "8513",
+    "prediction": "8699",
+    "examples": [
+      {
+        "input_value": "51^81",
+        "output_value": "132"
+      },
+      {
+        "input_value": "90/42",
+        "output_value": "48"
+      },
+      {
+        "input_value": "63^32",
+        "output_value": "95"
+      }
+    ]
+  },
+  {
+    "id": "b075e716",
+    "question": "30+80",
+    "answer": "2400",
+    "prediction": "110",
+    "examples": [
+      {
+        "input_value": "53[16",
+        "output_value": "68"
+      },
+      {
+        "input_value": "51[77",
+        "output_value": "127"
+      },
+      {
+        "input_value": "70-54",
+        "output_value": "16"
+      },
+      {
+        "input_value": "52[61",
+        "output_value": "112"
+      }
+    ]
+  },
+  {
+    "id": "b2e5c467",
+    "question": "61^07",
+    "answer": "9111",
+    "prediction": "68",
+    "examples": [
+      {
+        "input_value": "35@81",
+        "output_value": "17"
+      },
+      {
+        "input_value": "95@97",
+        "output_value": "831"
+      },
+      {
+        "input_value": "25@32",
+        "output_value": "57"
+      }
+    ]
+  },
+  {
+    "id": "b451be8a",
+    "question": "22%42",
+    "answer": "64",
+    "prediction": "4222",
+    "examples": [
+      {
+        "input_value": "52@06",
+        "output_value": "53@"
+      },
+      {
+        "input_value": "81<88",
+        "output_value": "4851"
+      },
+      {
+        "input_value": "32<25",
+        "output_value": "6911"
+      },
+      {
+        "input_value": "13<34",
+        "output_value": "3331"
+      }
+    ]
+  },
+  {
+    "id": "b7ad0671",
+    "question": "28:12",
+    "answer": "16",
+    "prediction": "1228",
+    "examples": [
+      {
+        "input_value": "22@75",
+        "output_value": "4521"
+      },
+      {
+        "input_value": "58-63",
+        "output_value": "121"
+      },
+      {
+        "input_value": "37-45",
+        "output_value": "721"
+      },
+      {
+        "input_value": "28@77",
+        "output_value": "4136"
+      }
+    ]
+  },
+  {
+    "id": "b8f00ea7",
+    "question": "36\\28",
+    "answer": "5615",
+    "prediction": "2836",
+    "examples": [
+      {
+        "input_value": "82:87",
+        "output_value": ":05"
+      },
+      {
+        "input_value": "41:15",
+        "output_value": ":73"
+      },
+      {
+        "input_value": "42:31",
+        "output_value": "11"
+      },
+      {
+        "input_value": "11#21",
+        "output_value": "32"
+      }
+    ]
+  },
+  {
+    "id": "bba186c3",
+    "question": "71)42",
+    "answer": "704",
+    "prediction": "4271",
+    "examples": [
+      {
+        "input_value": "14-04",
+        "output_value": "18"
+      },
+      {
+        "input_value": "99-07",
+        "output_value": "961"
+      },
+      {
+        "input_value": "66*95",
+        "output_value": "7"
+      }
+    ]
+  },
+  {
+    "id": "bce10d97",
+    "question": "31-45",
+    "answer": "2",
+    "prediction": "-14",
+    "examples": [
+      {
+        "input_value": "41*84",
+        "output_value": "8441"
+      },
+      {
+        "input_value": "45+21",
+        "output_value": "66"
+      },
+      {
+        "input_value": "95+58",
+        "output_value": "441"
+      },
+      {
+        "input_value": "21*83",
+        "output_value": "8321"
+      }
+    ]
+  },
+  {
+    "id": "be877da5",
+    "question": "93-91",
+    "answer": "02",
+    "prediction": "-02",
+    "examples": [
+      {
+        "input_value": "09+03",
+        "output_value": "0309"
+      },
+      {
+        "input_value": "56*05",
+        "output_value": "1523"
+      },
+      {
+        "input_value": "77*02",
+        "output_value": "1451"
+      }
+    ]
+  },
+  {
+    "id": "c2945f2c",
+    "question": "07*79",
+    "answer": "1976",
+    "prediction": "0976",
+    "examples": [
+      {
+        "input_value": "81+79",
+        "output_value": "511"
+      },
+      {
+        "input_value": "19-41",
+        "output_value": "7"
+      },
+      {
+        "input_value": "58-87",
+        "output_value": "7"
+      }
+    ]
+  },
+  {
+    "id": "c561264c",
+    "question": "79+02",
+    "answer": "0279",
+    "prediction": "711",
+    "examples": [
+      {
+        "input_value": "54-34",
+        "output_value": "2"
+      },
+      {
+        "input_value": "42-01",
+        "output_value": "41"
+      },
+      {
+        "input_value": "86-52",
+        "output_value": "34"
+      },
+      {
+        "input_value": "93-35",
+        "output_value": "-41"
+      },
+      {
+        "input_value": "46*72",
+        "output_value": "7246"
+      }
+    ]
+  },
+  {
+    "id": "c6961082",
+    "question": "69]99",
+    "answer": "6831",
+    "prediction": "6999",
+    "examples": [
+      {
+        "input_value": "55'82",
+        "output_value": "'27"
+      },
+      {
+        "input_value": "27'50",
+        "output_value": "'23"
+      },
+      {
+        "input_value": "54'75",
+        "output_value": "'21"
+      },
+      {
+        "input_value": "84'23",
+        "output_value": "'61"
+      },
+      {
+        "input_value": "64'64",
+        "output_value": "0"
+      }
+    ]
+  },
+  {
+    "id": "c6da25af",
+    "question": "16}95",
+    "answer": "121",
+    "prediction": "9516",
+    "examples": [
+      {
+        "input_value": "65+76",
+        "output_value": "2573"
+      },
+      {
+        "input_value": "21:89",
+        "output_value": "68"
+      },
+      {
+        "input_value": "13+76",
+        "output_value": "7702"
+      }
+    ]
+  },
+  {
+    "id": "c763054a",
+    "question": "97-12",
+    "answer": "85",
+    "prediction": "-85",
+    "examples": [
+      {
+        "input_value": "66*66",
+        "output_value": "6666"
+      },
+      {
+        "input_value": "24*32",
+        "output_value": "3224"
+      },
+      {
+        "input_value": "91*47",
+        "output_value": "4791"
+      },
+      {
+        "input_value": "62+96",
+        "output_value": "59"
+      },
+      {
+        "input_value": "29*55",
+        "output_value": "5529"
+      }
+    ]
+  },
+  {
+    "id": "c885e697",
+    "question": "34*82",
+    "answer": "8234",
+    "prediction": "4021",
+    "examples": [
+      {
+        "input_value": "66-83",
+        "output_value": "-82"
+      },
+      {
+        "input_value": "12+59",
+        "output_value": "611"
+      },
+      {
+        "input_value": "55-54",
+        "output_value": "-01"
+      },
+      {
+        "input_value": "79+78",
+        "output_value": "481"
+      }
+    ]
+  },
+  {
+    "id": "d17632d2",
+    "question": "38\\29",
+    "answer": "571",
+    "prediction": "2938",
+    "examples": [
+      {
+        "input_value": "41<21",
+        "output_value": "2"
+      },
+      {
+        "input_value": "53&51",
+        "output_value": "525"
+      },
+      {
+        "input_value": "23&09",
+        "output_value": "0882"
+      },
+      {
+        "input_value": "25<51",
+        "output_value": "7"
+      }
+    ]
+  },
+  {
+    "id": "d6baf5e6",
+    "question": "87*69",
+    "answer": "7847",
+    "prediction": "8847",
+    "examples": [
+      {
+        "input_value": "64-01",
+        "output_value": "63"
+      },
+      {
+        "input_value": "73+48",
+        "output_value": "221"
+      },
+      {
+        "input_value": "65-42",
+        "output_value": "23"
+      },
+      {
+        "input_value": "21-72",
+        "output_value": "-51"
+      },
+      {
+        "input_value": "78-25",
+        "output_value": "53"
+      }
+    ]
+  },
+  {
+    "id": "dc178d1c",
+    "question": "65+69",
+    "answer": "04",
+    "prediction": "251",
+    "examples": [
+      {
+        "input_value": "17\"04",
+        "output_value": "111"
+      },
+      {
+        "input_value": "29\"45",
+        "output_value": "641"
+      },
+      {
+        "input_value": "72\"48",
+        "output_value": "111"
+      }
+    ]
+  },
+  {
+    "id": "df92aa6a",
+    "question": "82*76",
+    "answer": "7682",
+    "prediction": "6781",
+    "examples": [
+      {
+        "input_value": "02+12",
+        "output_value": "24"
+      },
+      {
+        "input_value": "23-25",
+        "output_value": "-02"
+      },
+      {
+        "input_value": "82+17",
+        "output_value": "001"
+      },
+      {
+        "input_value": "94-63",
+        "output_value": "31"
+      }
+    ]
+  },
+  {
+    "id": "e1728524",
+    "question": "99/99",
+    "answer": "1089",
+    "prediction": "9999",
+    "examples": [
+      {
+        "input_value": "12&13",
+        "output_value": "01"
+      },
+      {
+        "input_value": "57:58",
+        "output_value": "161"
+      },
+      {
+        "input_value": "06&91",
+        "output_value": "14&"
+      },
+      {
+        "input_value": "64:92",
+        "output_value": "67"
+      },
+      {
+        "input_value": "87&89",
+        "output_value": "02"
+      }
+    ]
+  },
+  {
+    "id": "e2f2bea4",
+    "question": "29*26",
+    "answer": "3075",
+    "prediction": "4075",
+    "examples": [
+      {
+        "input_value": "61+75",
+        "output_value": "7561"
+      },
+      {
+        "input_value": "19-54",
+        "output_value": "64"
+      },
+      {
+        "input_value": "21-37",
+        "output_value": "-16"
+      }
+    ]
+  },
+  {
+    "id": "e307429d",
+    "question": "47[44",
+    "answer": "6523",
+    "prediction": "4447",
+    "examples": [
+      {
+        "input_value": "42\\92",
+        "output_value": "5\\"
+      },
+      {
+        "input_value": "34/94",
+        "output_value": "29"
+      },
+      {
+        "input_value": "82\\67",
+        "output_value": "84\\"
+      },
+      {
+        "input_value": "71/14",
+        "output_value": "85"
+      }
+    ]
+  },
+  {
+    "id": "e4cc7639",
+    "question": "48*64",
+    "answer": "113",
+    "prediction": "3072",
+    "examples": [
+      {
+        "input_value": "62[83",
+        "output_value": "5146"
+      },
+      {
+        "input_value": "99[39",
+        "output_value": "3861"
+      },
+      {
+        "input_value": "14[53",
+        "output_value": "742"
+      },
+      {
+        "input_value": "33[43",
+        "output_value": "1419"
+      },
+      {
+        "input_value": "80!25",
+        "output_value": "5"
+      }
+    ]
+  },
+  {
+    "id": "e7b87b82",
+    "question": "29*39",
+    "answer": "10",
+    "prediction": "1131",
+    "examples": [
+      {
+        "input_value": "61>72",
+        "output_value": "133"
+      },
+      {
+        "input_value": "48>99",
+        "output_value": "147"
+      },
+      {
+        "input_value": "71>20",
+        "output_value": "91"
+      },
+      {
+        "input_value": "93<37",
+        "output_value": "3440"
+      },
+      {
+        "input_value": "80>82",
+        "output_value": "162"
+      }
+    ]
+  },
+  {
+    "id": "e7dfe7d3",
+    "question": "21+84",
+    "answer": "0",
+    "prediction": "105",
+    "examples": [
+      {
+        "input_value": "25)26",
+        "output_value": "650"
+      },
+      {
+        "input_value": "58)11",
+        "output_value": "638"
+      },
+      {
+        "input_value": "19%96",
+        "output_value": "116"
+      }
+    ]
+  },
+  {
+    "id": "e9e6b620",
+    "question": "91+66",
+    "answer": "25",
+    "prediction": "157",
+    "examples": [
+      {
+        "input_value": "69}44",
+        "output_value": "112"
+      },
+      {
+        "input_value": "17}34",
+        "output_value": "50"
+      },
+      {
+        "input_value": "91]83",
+        "output_value": "7552"
+      },
+      {
+        "input_value": "10}39",
+        "output_value": "48"
+      },
+      {
+        "input_value": "65]45",
+        "output_value": "2924"
+      }
+    ]
+  },
+  {
+    "id": "ea829b32",
+    "question": "54|97",
+    "answer": "151",
+    "prediction": "5497",
+    "examples": [
+      {
+        "input_value": "85]82",
+        "output_value": "]3"
+      },
+      {
+        "input_value": "33]83",
+        "output_value": "]50"
+      },
+      {
+        "input_value": "98]60",
+        "output_value": "]38"
+      },
+      {
+        "input_value": "87]79",
+        "output_value": "]8"
+      }
+    ]
+  },
+  {
+    "id": "ea9f3811",
+    "question": "46}59",
+    "answer": "}13",
+    "prediction": "4659",
+    "examples": [
+      {
+        "input_value": "82+71",
+        "output_value": "8271"
+      },
+      {
+        "input_value": "37{45",
+        "output_value": "1666"
+      },
+      {
+        "input_value": "22+80",
+        "output_value": "2280"
+      },
+      {
+        "input_value": "21+73",
+        "output_value": "2173"
+      }
+    ]
+  },
+  {
+    "id": "ead0e1dd",
+    "question": "63/38",
+    "answer": "911",
+    "prediction": "3863",
+    "examples": [
+      {
+        "input_value": "87`52",
+        "output_value": "35"
+      },
+      {
+        "input_value": "65`02",
+        "output_value": "63"
+      },
+      {
+        "input_value": "62`09",
+        "output_value": "`46"
+      }
+    ]
+  },
+  {
+    "id": "ec37a5e7",
+    "question": "42-59",
+    "answer": "-17",
+    "prediction": "0822",
+    "examples": [
+      {
+        "input_value": "15*06",
+        "output_value": "0603"
+      },
+      {
+        "input_value": "81*54",
+        "output_value": "018"
+      },
+      {
+        "input_value": "35*55",
+        "output_value": "5192"
+      },
+      {
+        "input_value": "46*95",
+        "output_value": "6773"
+      },
+      {
+        "input_value": "82*78",
+        "output_value": "6342"
+      }
+    ]
+  },
+  {
+    "id": "ed80cf3e",
+    "question": "31*14",
+    "answer": "1431",
+    "prediction": "335",
+    "examples": [
+      {
+        "input_value": "56-78",
+        "output_value": "-22"
+      },
+      {
+        "input_value": "34-95",
+        "output_value": "-61"
+      },
+      {
+        "input_value": "67+11",
+        "output_value": "1167"
+      }
+    ]
+  },
+  {
+    "id": "eeae398e",
+    "question": "65/58",
+    "answer": "3770",
+    "prediction": "6558",
+    "examples": [
+      {
+        "input_value": "63]67",
+        "output_value": "4"
+      },
+      {
+        "input_value": "18]81",
+        "output_value": "9"
+      },
+      {
+        "input_value": "72-22",
+        "output_value": "95"
+      },
+      {
+        "input_value": "64]48",
+        "output_value": "16"
+      },
+      {
+        "input_value": "65]15",
+        "output_value": "5"
+      }
+    ]
+  },
+  {
+    "id": "ef1b13ac",
+    "question": "74+66",
+    "answer": "8",
+    "prediction": "140",
+    "examples": [
+      {
+        "input_value": "19$41",
+        "output_value": "60"
+      },
+      {
+        "input_value": "51?71",
+        "output_value": "5171"
+      },
+      {
+        "input_value": "85$70",
+        "output_value": "155"
+      }
+    ]
+  },
+  {
+    "id": "f2ff37b2",
+    "question": "91(29",
+    "answer": "2639",
+    "prediction": "9129",
+    "examples": [
+      {
+        "input_value": "66^67",
+        "output_value": "1"
+      },
+      {
+        "input_value": "87^60",
+        "output_value": "27"
+      },
+      {
+        "input_value": "80+96",
+        "output_value": "8096"
+      }
+    ]
+  },
+  {
+    "id": "f971f8dd",
+    "question": "88:34",
+    "answer": "131",
+    "prediction": "3488",
+    "examples": [
+      {
+        "input_value": "71]54",
+        "output_value": "567"
+      },
+      {
+        "input_value": "32\"79",
+        "output_value": "5"
+      },
+      {
+        "input_value": "62\"77",
+        "output_value": "52"
+      }
+    ]
+  },
+  {
+    "id": "f9bd3119",
+    "question": "53)73",
+    "answer": ")2",
+    "prediction": "7353",
+    "examples": [
+      {
+        "input_value": "91*42",
+        "output_value": "34"
+      },
+      {
+        "input_value": "93|17",
+        "output_value": "9672"
+      },
+      {
+        "input_value": "11|02",
+        "output_value": "022"
+      },
+      {
+        "input_value": "86*59",
+        "output_value": "361"
+      },
+      {
+        "input_value": "01*96",
+        "output_value": "97"
+      }
+    ]
+  }
+]

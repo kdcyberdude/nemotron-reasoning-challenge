@@ -20,23 +20,18 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from nemotron_data.solvers.bit_manipulation import extract_bit_manipulation_answer as extract_boxed
+
 BOXED_SUFFIX = (
     "\nPlease put your final answer inside `\\boxed{}`. "
     "For example: `\\boxed{your answer}`"
 )
-_BOXED_RE = re.compile(r"\\boxed\{([01]{8})\}")
-
-
-def extract_boxed(text: str) -> str | None:
-    m = _BOXED_RE.search(text)
-    return m.group(1) if m else None
 
 
 _debug_calls = 0  # only print first N reward calls

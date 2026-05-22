@@ -2,7 +2,7 @@
 """
 Solver: cryptarithm_guess category
 =====================================
-Delegates to the shared CSP-backtracking cryptarithm solver.
-See cryptarithm.py for the full algorithm.
+Runtime generic cascade (examples only). Per-problem embedded solvers
+live in dataset/solver_dataset.jsonl for training eval.
 """
-from .cryptarithm import solve  # noqa: F401 — re-export
+from .cryptarithm_guess_generic import solve  # noqa: F401 — re-export

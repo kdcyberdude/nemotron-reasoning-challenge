@@ -115,3 +115,4 @@ all_hard_categories_plan/runs/*/samples.jsonl
 # ── nemotron_data: exploration workspace (moved from sibling dir) ──────────────
 # Timestamped backup files
 nemotron_data/*.bak_*
+submissions/

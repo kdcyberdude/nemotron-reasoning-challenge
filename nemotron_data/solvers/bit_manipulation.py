@@ -102,7 +102,18 @@ What does NOT exist in this dataset:
   - XOR-with-constant functions (0% occurrence — checked for safety only)
 """
 from __future__ import annotations
+
+import re
 from itertools import combinations as _comb
+
+# Matches GRPO reward in bit_manipulation_plan/sft/train_bitman_grpo.py
+_BOXED_8BIT_RE = re.compile(r"\\boxed\{([01]{8})\}")
+
+
+def extract_bit_manipulation_answer(text: str) -> str | None:
+    """Return the first \\boxed{XXXXXXXX} with exactly eight binary digits, or None."""
+    m = _BOXED_8BIT_RE.search(text or "")
+    return m.group(1) if m else None
 
 
 def solve(question: str, examples: list) -> str:

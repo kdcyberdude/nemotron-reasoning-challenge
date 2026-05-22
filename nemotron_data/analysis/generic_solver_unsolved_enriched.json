@@ -1,0 +1,8 @@
+{
+  "status": "resolved",
+  "as_of": "2026-05-21",
+  "solver": "nemotron_data/solvers/eqnum_deduce.py",
+  "pass_rate": "596/596",
+  "note": "All IDs in generic_solver_unsolved_enriched.historical.json now pass. Keep historical file for cohort-contradiction research (e.g. 31eb8247 vs 904e3a54).",
+  "unsolved": []
+}

@@ -17,6 +17,8 @@ REASONING_FILES = [
     os.path.join(DATASET_DIR, "reasoning_unit_conversion.jsonl"),
     os.path.join(DATASET_DIR, "reasoning_numeral.jsonl"),
     os.path.join(DATASET_DIR, "reasoning_cipher.jsonl"),
+    os.path.join(DATASET_DIR, "reasoning_equation_numeric_deduce.jsonl"),
+    os.path.join(DATASET_DIR, "reasoning_cryptarithm_deduce.jsonl"),
 ]
 TOKEN_COUNTS_FILE = os.path.join(DATASET_DIR, "token_counts.json")
 
