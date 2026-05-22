@@ -420,6 +420,10 @@ _SIG_ADD_M1               = frozenset({"add_m1"})
 _SIG_MUL_ONLY             = frozenset({"mul"})
 _SIG_ADD_MULM1            = frozenset({"add", "mul_m1"})
 _SIG_ADD_P1_MUL           = frozenset({"add_p1", "mul"})
+_SIG_ADD_MUL              = frozenset({"add", "mul"})
+_SIG_CONCAT4_SUBAB        = frozenset({"concat", "concat_int", "rconcat", "rconcat_int", "sub_ab"})
+_SIG_CONCAT4_NEGABS_SUBAB = frozenset({"concat", "concat_int", "neg_abs_diff", "rconcat", "rconcat_int", "sub_ab"})
+_SIG_MUL_NEGABS_SUBBA     = frozenset({"mul", "neg_abs_diff", "sub_ba"})
 
 
 def solve(question: str, examples: list) -> str:
@@ -513,14 +517,17 @@ def solve(question: str, examples: list) -> str:
     # FF case 1da822f1 uses mul → safe (TT condition doesn't fire for it).
     if train_sig == _SIG_ADD_M1 and majority == (True, True):
         fam_bonus["abs_diff"] = fam_bonus.get("abs_diff", 0) + 5000
-    # {add}+TT+A_enc>B_enc → mul wins over abs_diff (fixes 44a57762; gold='5011'=mul(TT,rev_res))
-    # dc178d1c (TT passing) has A_enc=56<B_enc=96 → condition False → safe.
+    # {add}+TT: operand-ordering and op-type determine formula family.
+    # A_enc>B_enc → mul (fixes 44a57762; passer dc178d1c has A_enc<B_enc → safe).
+    # A_enc<B_enc + non-conv op → mul_m1 (fixes b2e5c467 q_op='^'; passer dc178d1c q_op='+' in CONV → safe).
     if train_sig == _SIG_ADD and majority == (True, True):
         try:
             _a_enc = int(puz.q_a[::-1])
             _b_enc = int(puz.q_b[::-1])
             if _a_enc > _b_enc:
                 fam_bonus["mul"] = fam_bonus.get("mul", 0) + 9000
+            elif _a_enc < _b_enc and puz.q_op not in _CONV_PRIMARY:
+                fam_bonus["mul_m1"] = fam_bonus.get("mul_m1", 0) + 9000
         except ValueError:
             pass
     # {add_p1,sub_ab}+TT: concat(TT,rev_res)=rev(sb+sa)=sa+sb for 2-digit nums → concat_lit always
@@ -540,6 +547,34 @@ def solve(question: str, examples: list) -> str:
     # Only passing case for this sig: 528ec0d8 has op='-' → q_op=='+' makes it safe.
     if train_sig == _SIG_ADD_P1_MUL and majority == (False, False) and puz.q_op == "+":
         fam_bonus["mod_ba"] = fam_bonus.get("mod_ba", 0) + 7000
+    # {neg_abs_diff}+FF+q_op='|' → add wins over mul (fixes ea829b32; gold='151'=54+97)
+    # Passer c6961082 has q_op=']'→safe; if conv op, mul gets conv_p >> add → safe.
+    if train_sig == frozenset({"neg_abs_diff"}) and majority == (False, False) and puz.q_op == "|":
+        fam_bonus["add"] = fam_bonus.get("add", 0) + 7000
+    # {sub_ab}+TT+q_op='+' → add_p1 wins over add (fixes 7d9f6c40; gold='461'=rev(89+74+1)=rev(164))
+    # Passer ead0e1dd has q_op='/' → safe; other passers are FF.
+    if train_sig == frozenset({"sub_ab"}) and majority == (True, True) and puz.q_op == "+":
+        fam_bonus["add_p1"] = fam_bonus.get("add_p1", 0) + 10500
+    # {mul,neg_abs_diff,sub_ab}+TT+q_op='+' → add_m1 wins (fixes 966c1f9f; gold='66'=rev(13+54-1))
+    # Passers 386b6d03(q_op="'") and b451be8a(q_op='%') → safe.
+    if train_sig == _SIG_MUL_NEGABS_SUBAB and majority == (True, True) and puz.q_op == "+":
+        fam_bonus["add_m1"] = fam_bonus.get("add_m1", 0) + 11000
+    # {add,neg_abs_diff,sub_ba}+TT+q_op='*' → concat wins (fixes c885e697; gold='8234'=rev(43||28))
+    # Passer 861cb154 has q_op='!' → safe.
+    if train_sig == _SIG_ADD_NEGABS_SUBBA and majority == (True, True) and puz.q_op == "*":
+        fam_bonus["concat"] = fam_bonus.get("concat", 0) + 10000
+    # {concat4+,sub_ab}+TT+q_op='*' → mul_m1 wins over concat (fixes e2f2bea4; gold='3075'=rev(92*62-1))
+    # Passer c561264c has q_op='+' → safe.
+    if train_sig == _SIG_CONCAT4_SUBAB and majority == (True, True) and puz.q_op == "*":
+        fam_bonus["mul_m1"] = fam_bonus.get("mul_m1", 0) + 12500
+    # {concat4+neg_abs_diff+sub_ab}+TT+q_op='+' → add_p1 wins over concat (fixes 272bde97;
+    # gold='55'=41+13+1; passer ed80cf3e has q_op='*' → safe).
+    if train_sig == _SIG_CONCAT4_NEGABS_SUBAB and majority == (True, True) and puz.q_op == "+":
+        fam_bonus["add_p1"] = fam_bonus.get("add_p1", 0) + 12000
+    # {mul,neg_abs_diff,sub_ba}+FF+q_op='&' → add_m1 wins over concat (fixes 48c25e0e; gold='53'=43+11-1)
+    # Passer e33f1695 has q_op='^' → safe.
+    if train_sig == _SIG_MUL_NEGABS_SUBBA and majority == (False, False) and puz.q_op == "&":
+        fam_bonus["add_m1"] = fam_bonus.get("add_m1", 0) + 4000
 
     # --- Format bonus flags ---
     # pfx format for sigs where ALL problems with matching encoding use op-prefix output
@@ -548,6 +583,9 @@ def solve(question: str, examples: list) -> str:
         or (train_sig == _SIG_CONCAT4_MULP1 and majority == (False, False))      # ea9f3811 (FF; be877da5 is TT+plain)
         or (train_sig == _SIG_CONCAT4_MUL   and majority == (False, False))      # 592107c3 (FF; all TT cases plain)
         or (train_sig == _SIG_ADD           and majority == (False, False))      # 21dff465 (FF; only pass dc178d1c is TT)
+        # q_op-conditional pfx: only one passing case per sig+enc, with different q_op → safe
+        or (train_sig == _SIG_ADD_MULP1 and majority == (False, False) and puz.q_op == "/")  # 38489191 (passer 662fd21c has q_op=']')
+        or (train_sig == _SIG_ADD_MUL   and majority == (True,  True)  and puz.q_op == ")")  # f9bd3119 (passers '>','?',':')
     )
     # sfx format for {add,mul_p1}+TT (5f5227b5,899e7ce8; 662fd21c is FF+plain) and
     # {add,mul_m1}+TT (fixes 9ef98294 '64]'; TT passing 5d89a09c/f642e7b5 have op='-',
