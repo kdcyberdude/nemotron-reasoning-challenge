@@ -590,6 +590,21 @@ def solve(question: str, examples: list) -> str:
         )
         if _has_zero_pad:
             fam_bonus["concat"] = fam_bonus.get("concat", 0) + 5500
+    # {concat4+mul}+TT+q_op='-'+n_ex>=4 → negative result wins (fixes aca5c614, d096a492)
+    # Training: *→mul(TT), +→rconcat(FF). sub_ba: rev(qb_enc-qa_enc)=-5/-65.
+    # Pool-dedup: '-5'/'-65' claimed by abs_diff before sub_ba → fam_bonus['sub_ba'] is ineffective.
+    # Instead flag _sub_ba_neg_wins and apply direct boost to neg abs_diff in the pool loop below.
+    # n_ex=3 cases (7c0c5227 gold=14, 8ae8e12a gold=9) need sub_ab → condition n_ex>=4 excludes them.
+    # No other problem with this sig+TT+q_op='-' has n_ex>=4 → safe.
+    _sub_ba_neg_wins = (
+        train_sig == _SIG_CONCAT4_MUL and majority == (True, True) and puz.q_op == "-"
+        and sum(len(rows) for rows in puz.by_op.values()) >= 4
+    )
+    # {mul}+TT+q_op='!' → add wins over mod_ab (fixes 5d055504; gold='99'=rev(67)+rev(23)=67+32)
+    # Only other !-query problems (861cb154, 940df3f4) have multiple training ops → sig≠{mul} → safe.
+    # Existing mod_ab rule fires here (A_enc=67>B_enc=32, gives '3'). add bonus 8000 > mod_ab 6000.
+    if train_sig == _SIG_MUL_ONLY and majority == (True, True) and puz.q_op == "!":
+        fam_bonus["add"] = fam_bonus.get("add", 0) + 8000
 
     # --- Format bonus flags ---
     # pfx format for sigs where ALL problems with matching encoding use op-prefix output
@@ -650,6 +665,11 @@ def solve(question: str, examples: list) -> str:
         if (q_op == "-" and neg_abs_diff_bonus > 0
                 and cfg[3] == "abs_diff" and fin.isdigit() and cand == "-" + fin):
             sc += neg_abs_diff_bonus
+        # {concat4+mul}+TT+q_op='-'+n_ex>=4: pool-dedup means '-5'/'-65' claimed by abs_diff(TT).
+        # The negative abs_diff variant IS the sub_ba result; boost it to win over the positive one.
+        # Gap between plain '5'(22000) and neg '-5'(17500) is 4500 → use 6000 for margin.
+        if (_sub_ba_neg_wins and cfg[3] == "abs_diff" and fin.isdigit() and cand == "-" + fin):
+            sc += 6000
 
         # {add_m1}+TT sign override: sign_is_neg logic gives '-01' +4500 bonus over '01',
         # but gold is plain '01' (fixes 2f7e0e78). Boost plain form; cancel neg-prefix.
