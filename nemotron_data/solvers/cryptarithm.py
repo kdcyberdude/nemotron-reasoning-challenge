@@ -119,6 +119,7 @@ _CRYPTO_OPS: list[tuple[str, object]] = [
     ("b_sq_plus_a",   lambda a, b: b * b + a),
     ("a_sq_minus_b",  lambda a, b: a * a - b),
     ("b_sq_minus_a",  lambda a, b: b * b - a),
+    ("neg_abs_diff",  lambda a, b: -abs(a - b)),
 ]
 _OPS_DICT = dict(_CRYPTO_OPS)
 

@@ -90,8 +90,9 @@ def _compute_feasible_lens() -> None:
             for b in range(1 if op_name in ("mod", "floordiv", "b_mod_a") else 0, 100):
                 try:
                     r = op_fn(a, b)
-                    if r is not None and r >= 0:
-                        lens.add(len(str(r)))
+                    if r is not None:
+                        # Include magnitude length for negative results (sign-encoded)
+                        lens.add(len(str(abs(r))) if r < 0 else len(str(r)))
                 except Exception:
                     pass
         _OP_FEASIBLE_LENS[op_name] = frozenset(lens)

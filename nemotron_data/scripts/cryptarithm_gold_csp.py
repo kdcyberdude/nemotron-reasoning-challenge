@@ -100,6 +100,7 @@ _EMBED_OPS = '''\
         "a_plus_b_x_a": lambda a,b:(a+b)*a, "a_plus_b_x_b": lambda a,b:(a+b)*b,
         "a_sq_plus_b": lambda a,b:a*a+b, "b_sq_plus_a": lambda a,b:b*b+a,
         "a_sq_minus_b": lambda a,b:a*a-b, "b_sq_minus_a": lambda a,b:b*b-a,
+        "neg_abs_diff": lambda a,b:-abs(a-b),
     }
 '''
 
@@ -251,9 +252,13 @@ def _gold_verify_problem(prob: dict) -> dict | None:
             }
         return None
 
+    import nemotron_data.solvers.cryptarithm as _cm
+    _saved_max = _cm._MAX_GLOBAL
+    _cm._MAX_GLOBAL = 5000  # larger cap for offline gold-verification
     global_cands = _cross_merge_filtered(
         arith_by_op, sign_chars, suffix_sign_chars, op_allowed_lens, q_op
     )
+    _cm._MAX_GLOBAL = _saved_max
     # NOTE: do NOT early-return when global_cands is empty — Case D below handles the
     # sign-detection false-positive scenario where the empty list is caused by
     # incorrectly stripping q_op characters as sign prefixes.
@@ -470,24 +475,31 @@ def _gold_verify_problem(prob: dict) -> dict | None:
                 # Check consistency with q_op training examples
                 consistent = True
                 for lv, rv, res in q_pairs:
-                    body = res
-                    if q_sign and res and res[0] == q_sign:
-                        body = res[1:]
-                    elif q_suffix and res and res[-1] == q_suffix and len(res) > 1:
-                        body = res[:-1]
+                    is_neg = bool(q_sign and res and res[0] == q_sign)
+                    is_neg_suf = bool(q_suffix and res and res[-1] == q_suffix and len(res) > 1)
+                    body = res[1:] if is_neg else (res[:-1] if is_neg_suf else res)
+                    if len(body) != 2:
+                        consistent = False; break
+                    found_any = False
                     for rl, rr, rres in _PREF_TRANSFORMS:
                         lv_v = _dec(lv, bij, rl)
                         rv_v = _dec(rv, bij, rr)
-                        o_v = _dec(body, bij, rres)
-                        if lv_v is None or rv_v is None or o_v is None:
+                        o_mag = _dec(body, bij, rres)
+                        if lv_v is None or rv_v is None or o_mag is None:
                             continue
+                        # op result must equal -o_mag (negative) or o_mag (positive)
+                        expected = -o_mag if (is_neg or is_neg_suf) else o_mag
                         for _op_name, op_fn in _CRYPTO_OPS:
-                            if op_fn(lv_v, rv_v) == o_v:
-                                break  # found some op that fits
-                        else:
-                            consistent = False
+                            try:
+                                if op_fn(lv_v, rv_v) == expected:
+                                    found_any = True
+                                    break
+                            except Exception:
+                                pass
+                        if found_any:
                             break
-                    if not consistent:
+                    if not found_any:
+                        consistent = False
                         break
                 if not consistent:
                     continue
