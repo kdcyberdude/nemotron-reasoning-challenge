@@ -86,6 +86,39 @@ _CRYPTO_OPS: list[tuple[str, object]] = [
     ("b_mod_a",       lambda a, b: b % a if a != 0 else None),      # B%A (40)
     ("dig_and",       lambda a, b: (a//10 & b//10)*10 + (a%10 & b%10)),  # digit-wise AND (38)
     ("gcd",           lambda a, b: __import__('math').gcd(a, b)),   # GCD (23)
+    # ── Additional ops for unverified problem coverage ────────────────────────
+    ("min",           lambda a, b: min(a, b)),
+    ("max",           lambda a, b: max(a, b)),
+    ("lcm",           lambda a, b: a * b // __import__('math').gcd(a, b) if a and b else None),
+    ("a_times10_plus_b", lambda a, b: a * 10 + b),
+    ("b_times10_plus_a", lambda a, b: b * 10 + a),
+    ("add_1",         lambda a, b: a + b + 1),
+    ("sub_1",         lambda a, b: a + b - 1),
+    ("a_sub_b_p1",    lambda a, b: a - b + 1),
+    ("b_sub_a_p1",    lambda a, b: b - a + 1),
+    ("mul_p1",        lambda a, b: a * b + 1),
+    ("mul_m1",        lambda a, b: a * b - 1),
+    ("dsum_add",      lambda a, b: sum(int(d) for d in str(a + b)) if a + b >= 0 else None),
+    ("dsum_sub",      lambda a, b: sum(int(d) for d in str(abs(a - b)))),
+    ("dsum_mul",      lambda a, b: sum(int(d) for d in str(a * b)) if a * b >= 0 else None),
+    ("rev_concat_ab", lambda a, b: int(f"{a}{b}"[::-1]) if a >= 0 and b >= 0 else None),
+    ("rev_concat_ba", lambda a, b: int(f"{b}{a}"[::-1]) if a >= 0 and b >= 0 else None),
+    ("tens_a_units_b",lambda a, b: (a // 10) * 10 + (b % 10)),
+    ("units_a_tens_b",lambda a, b: (a % 10) * 10 + (b // 10)),
+    ("a_plus_b_sq",   lambda a, b: (a + b) ** 2),
+    ("mul_floor10",   lambda a, b: (a * b) // 10),
+    ("mul_mod100",    lambda a, b: (a * b) % 100),
+    ("sum_sq",        lambda a, b: a * a + b * b),
+    ("diff_sq",       lambda a, b: abs(a * a - b * b)),
+    ("max_mod_min",   lambda a, b: max(a, b) % min(a, b) if min(a, b) > 0 else None),
+    ("units_a_x_tens_b", lambda a, b: (a % 10) * (b // 10)),
+    ("tens_a_x_units_b", lambda a, b: (a // 10) * (b % 10)),
+    ("a_plus_b_x_a",  lambda a, b: (a + b) * a),
+    ("a_plus_b_x_b",  lambda a, b: (a + b) * b),
+    ("a_sq_plus_b",   lambda a, b: a * a + b),
+    ("b_sq_plus_a",   lambda a, b: b * b + a),
+    ("a_sq_minus_b",  lambda a, b: a * a - b),
+    ("b_sq_minus_a",  lambda a, b: b * b - a),
 ]
 _OPS_DICT = dict(_CRYPTO_OPS)
 

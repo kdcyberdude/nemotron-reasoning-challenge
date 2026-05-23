@@ -92,6 +92,106 @@ def _parse_crypto(prob: dict):
     return tuples, concat_dirs, sign_chars, q_op, q_lv, q_rv, value_chars
 
 
+def _build_ops_dict() -> dict:
+    """Python-scalar lambdas mirroring crypto_brute_fast._np_ops() + _NP_OPS_LONG.
+
+    Every op-name brute_fast can emit in cfg must appear here; otherwise the
+    embed-code raises KeyError on _ops[op_name](...) and the solver returns "".
+    """
+    return {
+        # Core arithmetic / bitwise
+        "add": lambda a, b: a + b,
+        "sub": lambda a, b: a - b,
+        "abs_diff": lambda a, b: abs(a - b),
+        "mul": lambda a, b: a * b,
+        "xor": lambda a, b: a ^ b,
+        "dbl_sum": lambda a, b: 2 * (a + b),
+        "b_minus_a": lambda a, b: b - a,
+        "bitwise_or": lambda a, b: a | b,
+        "bitwise_and": lambda a, b: a & b,
+        "avg_floor": lambda a, b: (a + b) // 2,
+        "mod": lambda a, b: a % b if b else None,
+        "b_mod_a": lambda a, b: b % a if a else None,
+        "floordiv": lambda a, b: a // b if b else None,
+        "b_floordiv_a": lambda a, b: b // a if a else None,
+        "pow2_a": lambda a, b: a * a,
+        "pow2_b": lambda a, b: b * b,
+        "gcd": lambda a, b: math.gcd(a, b),
+        "lcm": lambda a, b: a * b // math.gcd(a, b) if a > 0 and b > 0 else None,
+        # 2-digit-aware operations
+        "cross_mul": lambda a, b: (a // 10) * (b // 10) + (a % 10) * (b % 10),
+        "cross_mul_r": lambda a, b: (a // 10) * (b % 10) + (a % 10) * (b // 10),
+        "det": lambda a, b: (a // 10) * (b % 10) - (a % 10) * (b // 10),
+        "abs_det": lambda a, b: abs((a // 10) * (b % 10) - (a % 10) * (b // 10)),
+        "dig_add_m10": lambda a, b: ((a // 10 + b // 10) % 10) * 10 + (a % 10 + b % 10) % 10,
+        "dig_sub_m10": lambda a, b: ((a // 10 - b // 10) % 10) * 10 + (a % 10 - b % 10) % 10,
+        "dig_abs_diff": lambda a, b: abs(a // 10 - b // 10) * 10 + abs(a % 10 - b % 10),
+        "dig_sum_sum": lambda a, b: (a // 10 + a % 10) + (b // 10 + b % 10),
+        "dig_sum_diff": lambda a, b: (a // 10 + a % 10) - (b // 10 + b % 10),
+        "dig_prod_sum": lambda a, b: (a // 10) * (a % 10) + (b // 10) * (b % 10),
+        "dig_prod_diff": lambda a, b: (a // 10) * (a % 10) - (b // 10) * (b % 10),
+        "dig_xor": lambda a, b: ((a // 10) ^ (b // 10)) * 10 + ((a % 10) ^ (b % 10)),
+        "dig_or": lambda a, b: ((a // 10) | (b // 10)) * 10 + ((a % 10) | (b % 10)),
+        "dig_and": lambda a, b: ((a // 10) & (b // 10)) * 10 + ((a % 10) & (b % 10)),
+        "prod_digits": lambda a, b: (a // 10) * (a % 10) * (b // 10) * (b % 10),
+        "dig_sum_product": lambda a, b: (a // 10 + a % 10) * (b // 10 + b % 10),
+        "lrot_a": lambda a, b: (a % 10) * 10 + (a // 10),
+        "rrot_a": lambda a, b: (a // 10) + (a % 10) * 10,
+        "lrot_b": lambda a, b: (b % 10) * 10 + (b // 10),
+        "rrot_b": lambda a, b: (b // 10) + (b % 10) * 10,
+        # Concat / interleave
+        "concat_ab": lambda a, b: int(f"{a}{b}") if a >= 0 and b >= 0 else None,
+        "concat_ba": lambda a, b: int(f"{b}{a}") if a >= 0 and b >= 0 else None,
+        "rev_a_cat_b": lambda a, b: int(f"{int(str(a)[::-1])}{b}") if a >= 0 and b >= 0 else None,
+        "a_cat_rev_b": lambda a, b: int(f"{a}{int(str(b)[::-1])}") if a >= 0 and b >= 0 else None,
+        "rev_sum": lambda a, b: int(str(a + b)[::-1]) if a + b >= 0 else None,
+        "first_dig_diff": lambda a, b: abs(int(str(a)[0]) - int(str(b)[0])) if a > 0 and b > 0 else None,
+        "interleave_ab": lambda a, b: (a // 10) * 1000 + (b // 10) * 100 + (a % 10) * 10 + (b % 10),
+        "interleave_ba": lambda a, b: (b // 10) * 1000 + (a // 10) * 100 + (b % 10) * 10 + (a % 10),
+        "rev_concat_a": lambda a, b: (a % 10) * 100 + (a // 10) * 10 + b % 10,
+        "ab_plus_ba": lambda a, b: a * 100 + b + b * 100 + a,
+        # Linear combinations
+        "max": lambda a, b: max(a, b),
+        "min": lambda a, b: min(a, b),
+        "a_plus_2b": lambda a, b: a + 2 * b,
+        "2a_plus_b": lambda a, b: 2 * a + b,
+        "a_minus_2b": lambda a, b: a - 2 * b,
+        "2a_minus_b": lambda a, b: 2 * a - b,
+        "b_minus_2a": lambda a, b: b - 2 * a,
+        "2b_minus_a": lambda a, b: 2 * b - a,
+        "3a": lambda a, b: 3 * a,
+        "3b": lambda a, b: 3 * b,
+        "4a": lambda a, b: 4 * a,
+        "4b": lambda a, b: 4 * b,
+        "ab_plus_a": lambda a, b: a * b + a,
+        "ab_plus_b": lambda a, b: a * b + b,
+        "ab_minus_a": lambda a, b: a * b - a,
+        "ab_minus_b": lambda a, b: a * b - b,
+        "a2_plus_b": lambda a, b: a * a + b,
+        "b2_plus_a": lambda a, b: b * b + a,
+        "a2_minus_b": lambda a, b: a * a - b,
+        "b2_minus_a": lambda a, b: b * b - a,
+        "a2_plus_b2": lambda a, b: a * a + b * b,
+        "a2_minus_b2": lambda a, b: a * a - b * b,
+        "sum_sq": lambda a, b: (a + b) ** 2,
+        "diff_sq": lambda a, b: (a - b) ** 2,
+        "mul_dig1_a": lambda a, b: (a // 10) * b,
+        "mul_dig0_a": lambda a, b: (a % 10) * b,
+        "mul_dig1_b": lambda a, b: a * (b // 10),
+        "mul_dig0_b": lambda a, b: a * (b % 10),
+        "mul_plus_sum": lambda a, b: a * b + a + b,
+        "mul_minus_sum": lambda a, b: a * b - a - b,
+        "half_a": lambda a, b: a // 2,
+        "half_b": lambda a, b: b // 2,
+        "triple_sum": lambda a, b: 3 * (a + b),
+        "apb_m10": lambda a, b: (a + b) % 10,
+        "ab_m100": lambda a, b: (a * b) % 100,
+        "sum_mod10_x10": lambda a, b: ((a + b) % 10) * 10,
+        "diff_abs_sum": lambda a, b: abs(a - b) + a + b,
+        "max_minus_min": lambda a, b: max(a, b) - min(a, b),
+    }
+
+
 def _apply_solution(
     mapping: dict,
     op_cfg: dict,
@@ -145,39 +245,7 @@ def _apply_solution(
         except KeyError:
             return None
 
-    _ops = {
-        "add": lambda a, b: a + b,
-        "sub": lambda a, b: a - b,
-        "abs_diff": lambda a, b: abs(a - b),
-        "mul": lambda a, b: a * b,
-        "xor": lambda a, b: a ^ b,
-        "dbl_sum": lambda a, b: 2 * (a + b),
-        "concat_ab": lambda a, b: int(f"{a}{b}") if a >= 0 and b >= 0 else None,
-        "concat_ba": lambda a, b: int(f"{b}{a}") if a >= 0 and b >= 0 else None,
-        "rev_a_cat_b": lambda a, b: int(f"{int(str(a)[::-1])}{b}") if a >= 0 and b >= 0 else None,
-        "a_cat_rev_b": lambda a, b: int(f"{a}{int(str(b)[::-1])}") if a >= 0 and b >= 0 else None,
-        "rev_sum": lambda a, b: int(str(a + b)[::-1]) if a + b >= 0 else None,
-        "first_dig_diff": lambda a, b: abs(int(str(a)[0]) - int(str(b)[0])) if a > 0 and b > 0 else None,
-        "cross_mul": lambda a, b: (a // 10) * (b // 10) + (a % 10) * (b % 10),
-        "cross_mul_r": lambda a, b: (a // 10) * (b % 10) + (a % 10) * (b // 10),
-        "dig_add_m10": lambda a, b: ((a // 10 + b // 10) % 10) * 10 + (a % 10 + b % 10) % 10,
-        "dig_sub_m10": lambda a, b: ((a // 10 - b // 10) % 10) * 10 + (a % 10 - b % 10) % 10,
-        "dig_abs_diff": lambda a, b: abs(a // 10 - b // 10) * 10 + abs(a % 10 - b % 10),
-        "dig_sum_sum": lambda a, b: (a // 10 + a % 10) + (b // 10 + b % 10),
-        "dig_sum_diff": lambda a, b: (a // 10 + a % 10) - (b // 10 + b % 10),
-        "dig_prod_sum": lambda a, b: (a // 10) * (a % 10) + (b // 10) * (b % 10),
-        "dig_prod_diff": lambda a, b: (a // 10) * (a % 10) - (b // 10) * (b % 10),
-        "det": lambda a, b: (a // 10) * (b % 10) - (a % 10) * (b // 10),
-        "abs_det": lambda a, b: abs((a // 10) * (b % 10) - (a % 10) * (b // 10)),
-        "b_minus_a": lambda a, b: b - a,
-        "bitwise_or": lambda a, b: a | b,
-        "bitwise_and": lambda a, b: a & b,
-        "pow2_a": lambda a, b: a * a,
-        "pow2_b": lambda a, b: b * b,
-        "mod": lambda a, b: a % b if b else None,
-        "floordiv": lambda a, b: a // b if b else None,
-        "gcd": lambda a, b: math.gcd(a, b),
-    }
+    _ops = _build_ops_dict()
 
     lv_v = _dec(q_lv, rl)
     rv_v = _dec(q_rv, rr)
@@ -187,22 +255,94 @@ def _apply_solution(
     if raw is None:
         return ""
 
-    all_lens = sorted({len(str(e["output_value"])) for e in examples}, reverse=True)
+    sign_char = sign_chars.get(q_op)
+    sign_set = set(sign_chars.values())
+
+    def _val_len(s: str) -> int:
+        return len(s) - 1 if (s and s[0] in sign_set) else len(s)
+
     ex_lens = sorted(
         {
-            len(str(e["output_value"]))
+            _val_len(str(e["output_value"]))
             for e in examples
             if len(str(e["input_value"])) == 5
             and str(e["input_value"])[2] == q_op
             and q_op not in concat_dirs
-        },
-        reverse=True,
+        }
     )
-    for rlen in ex_lens or all_lens or [2, 3, 4]:
-        out = _enc(raw, rlen, rres, sign_chars.get(q_op))
+    all_lens = sorted({_val_len(str(e["output_value"])) for e in examples})
+    bases = ex_lens or all_lens or [2, 3, 4]
+    for vl in bases:
+        rlen = vl + 1 if raw < 0 else vl
+        out = _enc(raw, rlen, rres, sign_char)
         if out:
             return out
     return ""
+
+
+_EMBED_OPS_DICT = '''\
+    import math as _m
+    _ops = {
+        "add": lambda a,b: a+b, "sub": lambda a,b: a-b, "abs_diff": lambda a,b: abs(a-b),
+        "mul": lambda a,b: a*b, "xor": lambda a,b: a^b, "dbl_sum": lambda a,b: 2*(a+b),
+        "b_minus_a": lambda a,b: b-a, "bitwise_or": lambda a,b: a|b, "bitwise_and": lambda a,b: a&b,
+        "avg_floor": lambda a,b: (a+b)//2,
+        "mod": lambda a,b: a%b if b else None, "b_mod_a": lambda a,b: b%a if a else None,
+        "floordiv": lambda a,b: a//b if b else None, "b_floordiv_a": lambda a,b: b//a if a else None,
+        "pow2_a": lambda a,b: a*a, "pow2_b": lambda a,b: b*b,
+        "gcd": lambda a,b: _m.gcd(a,b),
+        "lcm": lambda a,b: a*b//_m.gcd(a,b) if a>0 and b>0 else None,
+        "cross_mul": lambda a,b: (a//10)*(b//10)+(a%10)*(b%10),
+        "cross_mul_r": lambda a,b: (a//10)*(b%10)+(a%10)*(b//10),
+        "det": lambda a,b: (a//10)*(b%10)-(a%10)*(b//10),
+        "abs_det": lambda a,b: abs((a//10)*(b%10)-(a%10)*(b//10)),
+        "dig_add_m10": lambda a,b: ((a//10+b//10)%10)*10+(a%10+b%10)%10,
+        "dig_sub_m10": lambda a,b: ((a//10-b//10)%10)*10+(a%10-b%10)%10,
+        "dig_abs_diff": lambda a,b: abs(a//10-b//10)*10+abs(a%10-b%10),
+        "dig_sum_sum": lambda a,b: (a//10+a%10)+(b//10+b%10),
+        "dig_sum_diff": lambda a,b: (a//10+a%10)-(b//10+b%10),
+        "dig_prod_sum": lambda a,b: (a//10)*(a%10)+(b//10)*(b%10),
+        "dig_prod_diff": lambda a,b: (a//10)*(a%10)-(b//10)*(b%10),
+        "dig_xor": lambda a,b: ((a//10)^(b//10))*10+((a%10)^(b%10)),
+        "dig_or": lambda a,b: ((a//10)|(b//10))*10+((a%10)|(b%10)),
+        "dig_and": lambda a,b: ((a//10)&(b//10))*10+((a%10)&(b%10)),
+        "prod_digits": lambda a,b: (a//10)*(a%10)*(b//10)*(b%10),
+        "dig_sum_product": lambda a,b: (a//10+a%10)*(b//10+b%10),
+        "lrot_a": lambda a,b: (a%10)*10+(a//10), "rrot_a": lambda a,b: (a//10)+(a%10)*10,
+        "lrot_b": lambda a,b: (b%10)*10+(b//10), "rrot_b": lambda a,b: (b//10)+(b%10)*10,
+        "concat_ab": lambda a,b: int(f"{a}{b}") if a>=0 and b>=0 else None,
+        "concat_ba": lambda a,b: int(f"{b}{a}") if a>=0 and b>=0 else None,
+        "rev_a_cat_b": lambda a,b: int(f"{int(str(a)[::-1])}{b}") if a>=0 and b>=0 else None,
+        "a_cat_rev_b": lambda a,b: int(f"{a}{int(str(b)[::-1])}") if a>=0 and b>=0 else None,
+        "rev_sum": lambda a,b: int(str(a+b)[::-1]) if a+b>=0 else None,
+        "first_dig_diff": lambda a,b: abs(int(str(a)[0])-int(str(b)[0])) if a>0 and b>0 else None,
+        "interleave_ab": lambda a,b: (a//10)*1000+(b//10)*100+(a%10)*10+(b%10),
+        "interleave_ba": lambda a,b: (b//10)*1000+(a//10)*100+(b%10)*10+(a%10),
+        "rev_concat_a": lambda a,b: (a%10)*100+(a//10)*10+b%10,
+        "ab_plus_ba": lambda a,b: a*100+b+b*100+a,
+        "max": lambda a,b: max(a,b), "min": lambda a,b: min(a,b),
+        "a_plus_2b": lambda a,b: a+2*b, "2a_plus_b": lambda a,b: 2*a+b,
+        "a_minus_2b": lambda a,b: a-2*b, "2a_minus_b": lambda a,b: 2*a-b,
+        "b_minus_2a": lambda a,b: b-2*a, "2b_minus_a": lambda a,b: 2*b-a,
+        "3a": lambda a,b: 3*a, "3b": lambda a,b: 3*b,
+        "4a": lambda a,b: 4*a, "4b": lambda a,b: 4*b,
+        "ab_plus_a": lambda a,b: a*b+a, "ab_plus_b": lambda a,b: a*b+b,
+        "ab_minus_a": lambda a,b: a*b-a, "ab_minus_b": lambda a,b: a*b-b,
+        "a2_plus_b": lambda a,b: a*a+b, "b2_plus_a": lambda a,b: b*b+a,
+        "a2_minus_b": lambda a,b: a*a-b, "b2_minus_a": lambda a,b: b*b-a,
+        "a2_plus_b2": lambda a,b: a*a+b*b, "a2_minus_b2": lambda a,b: a*a-b*b,
+        "sum_sq": lambda a,b: (a+b)**2, "diff_sq": lambda a,b: (a-b)**2,
+        "mul_dig1_a": lambda a,b: (a//10)*b, "mul_dig0_a": lambda a,b: (a%10)*b,
+        "mul_dig1_b": lambda a,b: a*(b//10), "mul_dig0_b": lambda a,b: a*(b%10),
+        "mul_plus_sum": lambda a,b: a*b+a+b, "mul_minus_sum": lambda a,b: a*b-a-b,
+        "half_a": lambda a,b: a//2, "half_b": lambda a,b: b//2,
+        "triple_sum": lambda a,b: 3*(a+b),
+        "apb_m10": lambda a,b: (a+b)%10, "ab_m100": lambda a,b: (a*b)%100,
+        "sum_mod10_x10": lambda a,b: ((a+b)%10)*10,
+        "diff_abs_sum": lambda a,b: abs(a-b)+a+b,
+        "max_minus_min": lambda a,b: max(a,b)-min(a,b),
+    }
+'''
 
 
 def _make_embed_code(
@@ -212,7 +352,7 @@ def _make_embed_code(
     sign_chars: dict,
 ) -> str:
     """Embedded solver without gold length or example fast-path."""
-    return f'''\
+    head = f'''\
 def solve(question: str, examples: list) -> str:
     _map = {mapping!r}
     _inv = {{v: k for k, v in _map.items()}}
@@ -245,43 +385,30 @@ def solve(question: str, examples: list) -> str:
         if rev: s = s[::-1]
         try: return "".join(inv[int(d)] for d in s)
         except KeyError: return None
-    _ops = {{"add": lambda a,b:a+b, "sub": lambda a,b:a-b, "abs_diff": lambda a,b:abs(a-b),
-              "mul": lambda a,b:a*b, "xor": lambda a,b:a^b, "dbl_sum": lambda a,b:2*(a+b),
-              "concat_ab": lambda a,b:int(f"{{a}}{{b}}") if a>=0 and b>=0 else None,
-              "concat_ba": lambda a,b:int(f"{{b}}{{a}}") if a>=0 and b>=0 else None,
-              "rev_a_cat_b": lambda a,b:int(f"{{int(str(a)[::-1])}}{{b}}") if a>=0 and b>=0 else None,
-              "a_cat_rev_b": lambda a,b:int(f"{{a}}{{int(str(b)[::-1])}}") if a>=0 and b>=0 else None,
-              "rev_sum": lambda a,b:int(str(a+b)[::-1]) if a+b>=0 else None,
-              "first_dig_diff": lambda a,b:abs(int(str(a)[0])-int(str(b)[0])) if a>0 and b>0 else None,
-              "cross_mul": lambda a,b:(a//10)*(b//10)+(a%10)*(b%10),
-              "cross_mul_r": lambda a,b:(a//10)*(b%10)+(a%10)*(b//10),
-              "dig_add_m10": lambda a,b:((a//10+b//10)%10)*10+(a%10+b%10)%10,
-              "dig_sub_m10": lambda a,b:((a//10-b//10)%10)*10+(a%10-b%10)%10,
-              "dig_abs_diff": lambda a,b:abs(a//10-b//10)*10+abs(a%10-b%10),
-              "dig_sum_sum": lambda a,b:(a//10+a%10)+(b//10+b%10),
-              "dig_sum_diff": lambda a,b:(a//10+a%10)-(b//10+b%10),
-              "dig_prod_sum": lambda a,b:(a//10)*(a%10)+(b//10)*(b%10),
-              "dig_prod_diff":lambda a,b:(a//10)*(a%10)-(b//10)*(b%10),
-              "det": lambda a,b:(a//10)*(b%10)-(a%10)*(b//10),
-              "abs_det": lambda a,b:abs((a//10)*(b%10)-(a%10)*(b//10)),
-              "b_minus_a": lambda a,b:b-a, "bitwise_or": lambda a,b:a|b,
-              "bitwise_and": lambda a,b:a&b, "pow2_a": lambda a,b:a*a, "pow2_b": lambda a,b:b*b,
-              "mod": lambda a,b:a%b if b else None, "floordiv": lambda a,b:a//b if b else None,
-              "gcd": lambda a,b: __import__("math").gcd(a,b)}}
+'''
+    tail = '''\
     rl, rr, rres, op_name = _op_cfg[q_op]
     lv_v = _dec(q_lv, rl); rv_v = _dec(q_rv, rr)
     if lv_v is None or rv_v is None: return ""
-    raw = _ops[op_name](lv_v, rv_v)
+    _fn = _ops.get(op_name)
+    if _fn is None: return ""
+    raw = _fn(lv_v, rv_v)
     if raw is None: return ""
-    _all_lens = sorted({{len(str(e["output_value"])) for e in examples}}, reverse=True)
-    _ex_lens = sorted({{len(str(e["output_value"])) for e in examples
+    _sign_set = set(_sign.values())
+    def _val_len(s):
+        return len(s)-1 if (s and s[0] in _sign_set) else len(s)
+    _ex_lens = sorted({_val_len(str(e["output_value"])) for e in examples
                        if len(str(e["input_value"]))==5 and str(e["input_value"])[2]==q_op
-                       and q_op not in _concat}}, reverse=True)
-    for _rlen in (_ex_lens or _all_lens or [2,3,4]):
-        _out = _enc(raw, _inv, _rlen, rres, _sign.get(q_op))
+                       and q_op not in _concat})
+    _all_lens = sorted({_val_len(str(e["output_value"])) for e in examples})
+    _sign_char = _sign.get(q_op)
+    for _vl in (_ex_lens or _all_lens or [2,3,4]):
+        _rlen = _vl+1 if raw < 0 else _vl
+        _out = _enc(raw, _inv, _rlen, rres, _sign_char)
         if _out: return _out
     return ""
 '''
+    return head + _EMBED_OPS_DICT + tail
 
 
 def _try_csp(prob: dict) -> tuple[str, dict] | None:
@@ -329,6 +456,46 @@ def _try_gold_anchor(prob: dict) -> tuple[str, dict] | None:
     return code, {"method": "gold_anchor_csp", "answer": ans}
 
 
+def _complete_bij_for_question(
+    bij: dict,
+    op_cfg: dict,
+    concat_dirs: dict,
+    sign_chars: dict,
+    question: str,
+    examples: list,
+    target_ans: str,
+) -> dict | None:
+    """Extend `bij` with digits for q-operand chars that brute_fast left unset.
+
+    brute_fast's apply_cfg_to_question fills mystery operand chars locally via
+    permutation enumeration but doesn't surface them in the returned bij. The
+    embed-emitted solver needs every q-operand char in `_map`, otherwise `_dec`
+    raises KeyError and returns "". Pick a free-digit assignment that
+    reproduces `target_ans`.
+    """
+    import itertools as _it
+
+    if len(question) != 5:
+        return bij
+    q_lv, q_rv = question[0:2], question[3:5]
+    missing = sorted({c for c in q_lv + q_rv if c not in bij})
+    if not missing:
+        return bij
+
+    used = set(bij.values())
+    free = sorted(d for d in range(10) if d not in used)
+    if len(missing) > len(free):
+        return None
+
+    for perm in _it.permutations(free, len(missing)):
+        ext = dict(bij)
+        ext.update(zip(missing, perm))
+        candidate = _apply_solution(ext, op_cfg, concat_dirs, sign_chars, question, examples)
+        if candidate == target_ans:
+            return ext
+    return None
+
+
 def _try_brute_fast(prob: dict) -> tuple[str, dict] | None:
     """Numpy-vectorized search (examples-only voting; gold only for build verify)."""
     import crypto_brute_fast as fast
@@ -347,12 +514,19 @@ def _try_brute_fast(prob: dict) -> tuple[str, dict] | None:
         return code, {"method": "fast_concat", "answer": ans}
 
     op_cfg_embed = {op: (*transform, op_name) for op, (transform, op_name) in cfg.items()}
+    bij = _complete_bij_for_question(
+        bij, op_cfg_embed, concat_dirs, sign_chars, prob["question"], prob["examples"], ans
+    )
+    if bij is None:
+        return None
     code = _make_embed_code(bij, op_cfg_embed, concat_dirs, sign_chars)
     return code, {"method": "fast_brute", "answer": ans}
 
 
 def _try_brute_slow(prob: dict, cores: int = 4) -> tuple[str, dict] | None:
     """Fallback: itertools brute (slow; use only when fast search fails)."""
+    if cores < 1:
+        return None
     import crypto_brute_solve as mod
 
     ans, bij, op_map = mod.brute_force_problem(prob, n_cores=cores, verbose=False)
